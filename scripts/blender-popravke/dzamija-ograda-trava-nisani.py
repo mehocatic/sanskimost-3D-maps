@@ -279,3 +279,6 @@ def pave(origin, U, PU, PV, TU, TV, allowed, deep_r, mats, top, bottom, name, ba
 U = Vector((0.843, 0.537)).normalized()
 pave(Vector((-187.635, -314.849)), U, 0.49, 0.345, 0.472, 0.328, {'yard'}, 10,
      ['Džamija · dvorišne kocke %d' % k for k in range(6)], 0.16, 0.10,
+     'Kamene kocke oko džamije', 'Podloga kamenih kocki oko džamije', 'Džamija · podloga između kocaka')
+
+def near_walk(c):
