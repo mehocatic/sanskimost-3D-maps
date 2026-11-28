@@ -62,3 +62,7 @@ gz = (GATE[0] + GATE[1]) / 2
 offG = min(o for z, o in zip(zs, offW) if abs(z - gz) < 2.5)
 offW = [offG if GATE[0] - 1.6 < z < GATE[1] + 1.6 else o for z, o in zip(zs, offW)]
 def xW(z):
+    z = min(max(z, zs[0]), zs[-1])
+    for i in range(len(zs) - 1):
+        if zs[i] <= z <= zs[i + 1]:
+            t = (z - zs[i]) / (zs[i + 1] - zs[i] or 1); return EDGE - (offW[i] + t * (offW[i + 1] - offW[i]))
