@@ -55,3 +55,7 @@ def covered(x,y):
     h=CB.ray_cast(Vector((x,y,80)),DOWN)
     return bool(h[0]) and h[0].z>tz(x,y)+2.5
 # grid aligned with courtyard pavers
+O=Vector((-187.635,-314.849)); U=Vector((0.843,0.537)).normalized(); V=Vector((-U.y,U.x))
+PU,PV,TU,TV=0.49,0.345,0.472,0.328
+def world(i,j,a,b): # a,b local offsets within cell
+    off=0.5*PU if j%2 else 0
