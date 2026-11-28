@@ -237,3 +237,7 @@ def pave(origin, U, PU, PV, TU, TV, allowed, deep_r, mats, top, bottom, name, ba
                 if not cov.get((i + di, j + dj), True): return False
         return True
     def clip(poly):
+        out = []
+        for k in range(len(poly)):
+            a, b = poly[k], poly[(k + 1) % len(poly)]
+            ea, eb = excluded(a), excluded(b)
