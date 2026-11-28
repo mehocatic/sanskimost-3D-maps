@@ -13,3 +13,7 @@ def hz(B,x,y):
 JP=[(-142.8,-322.0),(-129.0,-322.0),(-130.4,-333.0),(-136.0,-350.5),(-136.6,-353.8),(-139.6,-352.0),(-146.5,-341.0)]
 def inpoly(x,y,P):
     h=False
+    for i in range(len(P)):
+        (ax,ay),(bx,by)=P[i-1],P[i]
+        if (ay>y)!=(by>y) and x<ax+(bx-ax)*(y-ay)/(by-ay): h=not h
+    return h
