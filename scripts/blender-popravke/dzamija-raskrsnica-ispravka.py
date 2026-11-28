@@ -10,3 +10,6 @@ D = bpy.data; DOWN = Vector((0, 0, -1))
 
 
 def bvh_of(objs):
+    bm = bmesh.new()
+    for o in objs:
+        t = bmesh.new(); t.from_mesh(o.data); t.transform(o.matrix_world)
