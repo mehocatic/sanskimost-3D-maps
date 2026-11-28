@@ -29,3 +29,7 @@ def hz(B, x, y):
 
 def in_house(x, y):
     return any(hz(HOUSES, x + dx, y + dy) is not None for dx, dy in ((0, 0), (.15, 0), (-.15, 0), (0, .15), (0, -.15)))
+
+
+def inpoly(x, y, P):
+    h = False
