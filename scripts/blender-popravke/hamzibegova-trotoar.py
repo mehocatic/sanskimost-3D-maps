@@ -29,3 +29,7 @@ for seg,(y0,y1) in zip(SEGS,YR):
                 t=0.0
                 while t<8 and hz(ROAD,p+nrm*t) is not None: t+=0.05
                 e=p+nrm*(t-0.1)
+                zs=[hz(WALK,e+nrm*s) for s in (0.5,0.9,1.3)]; zs=[z for z in zs if z is not None]
+                z=max(zs) if zs else (hz(UNDER,e+nrm*0.8) or 1.5)+0.12
+                run.append((e,nrm,z))
+            k+=1.0
