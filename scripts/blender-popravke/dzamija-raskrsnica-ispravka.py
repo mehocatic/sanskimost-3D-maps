@@ -160,3 +160,6 @@ for i in range(len(EV) - 1):
         bm.faces.new([bot[k], bot[(k + 1) % 4], top[(k + 1) % 4], top[k]])
 finish(bm, o.data); print('IVIČNJAK', len(o.data.polygons))
 
+# 4) stari ivičnjaci i trotoari koji su ostali unutar novog asfalta (zaobljeni ugao starog kolovoza)
+for n in ('Trotoari uz ulicu', 'Betonski ivičnjaci', 'Zaobljeni ivičnjaci kod džamije'):
+    ob = D.objects[n]; bm = bmesh.new(); bm.from_mesh(ob.data); mw = ob.matrix_world
