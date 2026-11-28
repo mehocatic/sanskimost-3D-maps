@@ -282,3 +282,7 @@ pave(Vector((-187.635, -314.849)), U, 0.49, 0.345, 0.472, 0.328, {'yard'}, 10,
      'Kamene kocke oko džamije', 'Podloga kamenih kocki oko džamije', 'Džamija · podloga između kocaka')
 
 def near_walk(c):
+    x, z, _ = L(Vector((c.x, c.y, 0)))
+    return z > -33.5 and (x < xW(z) + 0.6 or z > zS(x) - 0.6)
+# darker, smaller sidewalk pavers
+small = []
