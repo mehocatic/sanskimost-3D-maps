@@ -113,3 +113,7 @@ def grid_fill(bm, P, zf, x0, x1, y0, y1, S, keep=lambda x, y: True):
                 for k in range(4):
                     a, cc = q[k], q[(k + 1) % 4]
                     if ins[k]: out.append(a)
+                    if ins[k] != ins[(k + 1) % 4]:
+                        lo, hi = (a, cc) if ins[k] else (cc, a)
+                        for _ in range(10):
+                            m = (lo + hi) / 2
