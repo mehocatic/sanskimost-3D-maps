@@ -9,3 +9,7 @@ def bvh(o):
 P=D.objects.get('Asfalt uličnog parkinga uz Plazu')
 if P is None:
     src=r'C:/Users/Administrator/OneDrive - Faculty of Information Technologies/Documents/ChatGPT/3D mapa Sanskog Mosta/blender/Centar.blend'
+    with D.libraries.load(src,link=False) as (fr,to): to.objects=['Asfalt uličnog parkinga uz Plazu']
+    P=to.objects[0]
+mw=P.matrix_world
+vs=[mw@v.co for v in P.data.vertices]
