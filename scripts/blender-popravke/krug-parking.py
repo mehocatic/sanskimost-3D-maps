@@ -71,3 +71,7 @@ for i in range(nb + 1):
     a = e + n * 0.15; b = e + n * 2.15
     quad([a - d * 0.05, a + d * 0.05, b + d * 0.05, b - d * 0.05], z)               # tick across the bay boundary
     quad([b - n * 0.05 - d * 0.35, b - n * 0.05 + d * 0.35, b + n * 0.05 + d * 0.35, b + n * 0.05 - d * 0.35], z)  # T head
+pb.normal_update()
+for f in pb.faces:
+    if f.normal.z < 0: f.normal_flip()
+me = D.meshes.new('Parking uz pijacu u Hamzibegovoj'); pb.to_mesh(me); pb.free(); me.materials.append(D.materials['Oznake · bijela prometna boja'])
