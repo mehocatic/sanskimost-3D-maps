@@ -188,3 +188,6 @@ bmesh.ops.subdivide_edges(gb, edges=gb.edges[:], cuts=3, use_grid_fill=True)
 grass_mat = D.materials.get('Trava · uz džamiju') or D.materials.new('Trava · uz džamiju')
 grass_mat.use_nodes = True
 bs = grass_mat.node_tree.nodes.get('Principled BSDF')
+bs.inputs['Base Color'].default_value = (0.13, 0.27, 0.055, 1); bs.inputs['Roughness'].default_value = 0.95
+new_obj('Trava uz džamiju', gb, [grass_mat])
+
