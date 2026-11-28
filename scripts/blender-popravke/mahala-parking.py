@@ -33,3 +33,7 @@ def hz(B, x, y):
 CL = [(-176.66, -346.98), (-176.52, -352.92), (-175.99, -364.06), (-174.19, -384.98), (-171.26, -399.31),
       (-166.9, -411.77), (-157.05, -433.26), (-144.71, -460.17)]
 Y_START, Y_END = -354.5, -455.0     # iza ulaza Hamzibegove kod džamije / do trake uz Plazu
+samples = []
+for (ax, ay), (bx, by) in zip(CL, CL[1:]):
+    a, b = Vector((ax, ay)), Vector((bx, by)); L = (b - a).length; d = (b - a) / L
+    n = Vector((-d.y, d.x))
