@@ -101,3 +101,7 @@ def obj(name,bm,mat):
         if f.normal.z<0 and abs(f.normal.z)>0.9: f.normal_flip()
     bm.to_mesh(me); bm.free(); me.materials.append(D.materials[mat])
     o=D.objects.new(name,me); col.objects.link(o); return o
+obj('Parking traka na kolovozu uz Plazu',lane,'Asfalt · lokalne ulice')
+obj('Oznake parkinga na kolovozu uz Plazu',paint,'Oznake · bijela prometna boja')
+obj('Ivičnjak uz šljunak Plaze',curb,'Trotoar · ivičnjak')
+for n in ('Asfalt uličnog parkinga uz Plazu','Bijele linije parkinga uz Plazu'):
