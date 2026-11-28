@@ -21,3 +21,7 @@ def inpoly(x,y,P=POLY):
 X0,X1,Y0,Y1=-216,-140,-350,-266
 def touches(o):
     if o.type!='MESH' or not o.data.polygons: return False
+    cs=[o.matrix_world@Vector(c) for c in o.bound_box]
+    return not (max(c.x for c in cs)<X0 or min(c.x for c in cs)>X1 or max(c.y for c in cs)<Y0 or min(c.y for c in cs)>Y1)
+def under(o,names):
+    p=o.parent
