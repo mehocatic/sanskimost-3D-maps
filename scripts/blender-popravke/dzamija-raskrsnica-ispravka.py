@@ -156,3 +156,7 @@ for i in range(len(EV) - 1):
     top = [bm.verts.new((p.x, p.y, zwalk(p.x, p.y) + 0.01)) for p in ring]
     bot = [bm.verts.new((p.x, p.y, zat(p.x, p.y) - 0.04)) for p in ring]
     bm.faces.new(top)
+    for k in range(4):
+        bm.faces.new([bot[k], bot[(k + 1) % 4], top[(k + 1) % 4], top[k]])
+finish(bm, o.data); print('IVIČNJAK', len(o.data.polygons))
+
