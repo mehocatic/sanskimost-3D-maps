@@ -347,3 +347,7 @@ stone.use_nodes = True; b = stone.node_tree.nodes.get('Principled BSDF')
 b.inputs['Base Color'].default_value = (0.50, 0.48, 0.43, 1); b.inputs['Roughness'].default_value = 0.96
 nb = bmesh.new()
 for k, (z, hgt, lean) in enumerate(((-9.0, 1.15, 0.03), (-8.05, 1.32, -0.02), (-7.1, 1.05, 0.05))):
+    x = (xW(z) + 0.24 + -9.56) / 2
+    before = set(nb.verts)
+    box(nb, x, z, 0.05, 0.16, 0.42, 0.62, 0.0, 0)                 # low base, long side across the row
+    box(nb, x, z, 0.21, hgt, 0.30, 0.19, 0.0, 0)                  # shaft (wide face toward the fence)
