@@ -154,3 +154,6 @@ def fence(x1, z1, x2, z2):
         if i % 9 == 0:
             box(fb, x, z, .55, 1.02, .37, .37, ang, 2); sphere(fb, x, z, 1.67, .19, 2)
         else:
+            box(fb, x, z, .66, .85, .12, .10, ang, 2)
+for line in (west_a, west_b, south):
+    for (x1, z1), (x2, z2) in zip(line, line[1:]): fence(x1, z1, x2, z2)
