@@ -90,3 +90,7 @@ def zwalk(x, y):
     return max((hz(UNDER, x, y) or -99) + 0.11, zat(e.x, e.y) + 0.12 - 0.04 * (Vector((x, y)) - e).length)
 
 
+def skirt(bm):
+    """Vanjski rub trotoara spušten do terena, da se ne vidi kroz pod gdje teren pada."""
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.001)
+    for ed in [e for e in bm.edges if e.is_boundary]:
