@@ -37,3 +37,6 @@ samples = []
 for (ax, ay), (bx, by) in zip(CL, CL[1:]):
     a, b = Vector((ax, ay)), Vector((bx, by)); L = (b - a).length; d = (b - a) / L
     n = Vector((-d.y, d.x))
+    if n.x < 0: n = -n                     # istočna strana
+    k = 0.0
+    while k < L:
