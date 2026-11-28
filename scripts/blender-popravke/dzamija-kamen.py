@@ -124,3 +124,7 @@ build('Podloga kamenih kocki oko džamije',bases,['Džamija · podloga između k
 # 3) drop generic sidewalk faces that now sit under the new paving
 for name in ('Trotoari uz ulicu',):
     o=D.objects[name]; bm=bmesh.new(); bm.from_mesh(o.data); mw=o.matrix_world
+    kill=[f for f in bm.faces if (lambda c:inpoly(c.x,c.y) and not RB.ray_cast(Vector((c.x,c.y,80)),DOWN)[0])(mw@f.calc_center_median())]
+    bmesh.ops.delete(bm,geom=kill,context='FACES'); bm.to_mesh(o.data); bm.free(); print("SIDEWALK FACES REMOVED",len(kill))
+bpy.ops.wm.save_mainfile()
+print("SAVED")
