@@ -52,3 +52,6 @@ def excluded(x,y):
     if YB.ray_cast(Vector((x,y,80)),DOWN)[0]: return True
     return False
 def covered(x,y):
+    h=CB.ray_cast(Vector((x,y,80)),DOWN)
+    return bool(h[0]) and h[0].z>tz(x,y)+2.5
+# grid aligned with courtyard pavers
