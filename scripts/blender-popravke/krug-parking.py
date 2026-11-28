@@ -102,3 +102,7 @@ for name, bm, mat in (('Asfaltni parking uz južnu fasadu Plaze', ab, 'Asfalt ·
     bm.normal_update()
     for f in bm.faces:
         if f.normal.z < 0: f.normal_flip()
+    me = D.meshes.new(name); bm.to_mesh(me); bm.free(); me.materials.append(D.materials[mat]); o = D.objects.new(name, me); col.objects.link(o)
+print('SOUTH lot depth', [round(t, 1) for _, t in rows])
+bpy.ops.outliner.orphans_purge(do_recursive=True)
+bpy.ops.wm.save_mainfile(); print('SAVED')
