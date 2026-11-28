@@ -64,3 +64,6 @@ def at(dist):
         if acc[i] <= dist <= acc[i + 1]:
             t = (dist - acc[i]) / ((acc[i + 1] - acc[i]) or 1)
             e = seg[i][0].lerp(seg[i + 1][0], t); return e, seg[i][1], seg[i][2]
+    return seg[-1]
+start = (total - nb * bay) / 2
+for i in range(nb + 1):
