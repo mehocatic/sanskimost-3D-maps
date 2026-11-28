@@ -75,3 +75,7 @@ pb.normal_update()
 for f in pb.faces:
     if f.normal.z < 0: f.normal_flip()
 me = D.meshes.new('Parking uz pijacu u Hamzibegovoj'); pb.to_mesh(me); pb.free(); me.materials.append(D.materials['Oznake · bijela prometna boja'])
+o = D.objects.new(me.name, me); col.objects.link(o); print('HAMZIBEGOVA bays', nb, 'over', round(total, 1), 'm')
+
+# 3) south facade of the Plaza: gravel strip + asphalt lot down to the road
+for o in [o for o in D.objects if o.name.startswith('Bijeli šljunak kraj južne fasade')]:
