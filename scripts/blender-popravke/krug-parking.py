@@ -40,3 +40,7 @@ for n in ('Bočna parking mjesta', 'Iscrtane granice parkinga'):
 CL = [(-139.62, -354.06), (-134.99, -372.86), (-129.19, -392.06), (-126.59, -399.66), (-122.53, -406.75), (-103.17, -441.4)]
 samples = []
 for (ax, ay), (bx, by) in zip(CL, CL[1:]):
+    a, b = Vector((ax, ay)), Vector((bx, by)); L = (b - a).length; d = (b - a) / L
+    n = Vector((-d.y, d.x))
+    if n.x > 0: n = -n                      # west side
+    k = 0.0
