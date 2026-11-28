@@ -10,3 +10,6 @@ D = bpy.data; DOWN = Vector((0, 0, -1))
 NAME = 'Parking u Mahali od džamije do Plaze'
 o = D.objects.get(NAME)
 if o: me = o.data; D.objects.remove(o, do_unlink=True); D.meshes.remove(me)
+
+
+def bvh_of(objs):
