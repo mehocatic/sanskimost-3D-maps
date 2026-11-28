@@ -13,3 +13,7 @@ random.seed(11)
 D = bpy.data
 DOWN = Vector((0, 0, -1))
 
+def drop(name):
+    o = D.objects.get(name)
+    if o:
+        me = o.data; D.objects.remove(o, do_unlink=True)
