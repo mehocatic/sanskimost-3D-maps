@@ -63,3 +63,7 @@ def world(i,j,a,b): # a,b local offsets within cell
 # index range covering bbox
 corners=[Vector((X0,Y0)),Vector((X1,Y0)),Vector((X0,Y1)),Vector((X1,Y1))]
 us=[(c-O).dot(U) for c in corners]; vs=[(c-O).dot(V) for c in corners]
+I0,I1=int(min(us)/PU)-2,int(max(us)/PU)+2; J0,J1=int(min(vs)/PV)-2,int(max(vs)/PV)+2
+cov={}
+cells=[]
+for j in range(J0,J1):
