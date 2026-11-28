@@ -14,3 +14,6 @@ ROAD=bvh_of([D.objects['Kolovoz · lokalne ulice']]); UNDER=bvh_of([D.objects['T
 def hz(B,p):
     h=B.ray_cast(Vector((p.x,p.y,80)),DOWN); return h[0].z if h[0] else None
 SEGS=[[(-139.62,-354.06),(-134.99,-372.86),(-129.19,-392.06),(-126.59,-399.66),(-122.53,-406.75),(-103.17,-441.4)],
+      [(-49.76,-536.39),(-28.82,-606.39)]]
+YR=[(-436,-356),(-578,-540)]
+bm=bmesh.new(); rows=[]
