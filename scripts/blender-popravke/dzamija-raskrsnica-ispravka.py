@@ -21,3 +21,7 @@ ROAD = bvh_of([D.objects['Kolovoz · lokalne ulice']])
 UNDER = bvh_of([D.objects['Teren i ulice'], D.objects['Ulične oznake']])
 # kuće uz raskrsnicu: sjeverna (Mesh_120-124), istočna (Mesh_125-128) i uz južni krak (Mesh_133-136)
 HOUSES = bvh_of([D.objects['Mesh_%d' % i] for i in (120, 121, 123, 124, 125, 126, 127, 128, 133, 134, 135, 136)])
+
+
+def hz(B, x, y):
+    h = B.ray_cast(Vector((x, y, 80)), DOWN); return h[0].z if h[0] else None
