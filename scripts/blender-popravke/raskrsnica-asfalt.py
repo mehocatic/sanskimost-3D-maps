@@ -9,3 +9,7 @@ def bvh_of(objs):
     return BVHTree.FromBMesh(bm)
 ROAD=bvh_of([D.objects['Kolovoz · lokalne ulice']]); UNDER=bvh_of([D.objects['Teren i ulice'],D.objects['Ulične oznake']])
 def hz(B,x,y):
+    h=B.ray_cast(Vector((x,y,80)),DOWN); return h[0].z if h[0] else None
+JP=[(-142.8,-322.0),(-129.0,-322.0),(-130.4,-333.0),(-136.0,-350.5),(-136.6,-353.8),(-139.6,-352.0),(-146.5,-341.0)]
+def inpoly(x,y,P):
+    h=False
