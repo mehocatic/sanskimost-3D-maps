@@ -233,3 +233,7 @@ def pave(origin, U, PU, PV, TU, TV, allowed, deep_r, mats, top, bottom, name, ba
             cov[(i, j)] = covered(c.x, c.y) if deep_r else False
     def deep(i, j):
         for dj in range(-deep_r, deep_r + 1):
+            for di in range(-deep_r - 1, deep_r + 2):
+                if not cov.get((i + di, j + dj), True): return False
+        return True
+    def clip(poly):
