@@ -29,3 +29,7 @@ def hz(B, x, y):
     h = B.ray_cast(Vector((x, y, 80)), DOWN); return h[0].z if h[0] else None
 
 
+# osovina Mahale iz OSM-a (public/data/city.json), od džamije prema Plazi
+CL = [(-176.66, -346.98), (-176.52, -352.92), (-175.99, -364.06), (-174.19, -384.98), (-171.26, -399.31),
+      (-166.9, -411.77), (-157.05, -433.26), (-144.71, -460.17)]
+Y_START, Y_END = -354.5, -455.0     # iza ulaza Hamzibegove kod džamije / do trake uz Plazu
