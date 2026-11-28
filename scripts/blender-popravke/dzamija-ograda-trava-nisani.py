@@ -328,3 +328,7 @@ for o in ARC_OBJS:
     u = best.normalized(); v = Vector((-u.y, u.x)); o2 = pts[0].xy
     P, T = 0.42, 0.40
     us = [(q.xy - o2).dot(u) for q in pts]; vs2 = [(q.xy - o2).dot(v) for q in pts]
+    def inside(q): return hit(B1, q.x, q.y) is not None
+    for i in range(int(min(us) / P) - 1, int(max(us) / P) + 2):
+        for j in range(int(min(vs2) / P) - 1, int(max(vs2) / P) + 2):
+            quad = [o2 + u * (i * P + a) + v * (j * P + b) for a, b in ((0.01, 0.01), (T + .01, 0.01), (T + .01, T + .01), (0.01, T + .01))]
