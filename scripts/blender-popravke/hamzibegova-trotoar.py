@@ -48,3 +48,7 @@ print("WALK rows",[len(r) for r in rows]); bpy.ops.wm.save_mainfile(); print("SA
 # remove the old, set-back sidewalk pieces that sat behind the removed bays
 quads=[]
 for run in rows:
+    for (e0,n0,_),(e1,n1,_) in zip(run,run[1:]):
+        quads.append([(e0+n0*0.2).xy,(e1+n1*0.2).xy,(e1+n1*5.5).xy,(e0+n0*5.5).xy])
+def inq(p,q):
+    h=False
