@@ -180,3 +180,7 @@ def zone(px, py):
 
 # ---------------- grass ----------------
 gb = bmesh.new(); vs = [gb.verts.new((0, 0, 0)) for _ in grass_poly]
+f = gb.faces.new(vs)
+bmesh.ops.triangulate(gb, faces=[f])
+for v, (x, z) in zip(vs, grass_poly):
+    p = W(x, z); v.co = (p.x, p.y, max(tz(p.x, p.y), M.translation.z) + 0.10)
