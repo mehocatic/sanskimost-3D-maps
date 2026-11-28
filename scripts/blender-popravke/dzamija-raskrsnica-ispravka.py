@@ -75,3 +75,7 @@ def zat(x, y):
             return max(u, r - g * s)
         s += 0.1
     return u
+
+
+def edge_point(x, y):
+    p = Vector((x, y)); best = None
