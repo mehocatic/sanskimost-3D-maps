@@ -82,3 +82,7 @@ def clip(poly):
     for k in range(n):
         a,b=poly[k],poly[(k+1)%n]
         ea,eb=excluded(a.x,a.y),excluded(b.x,b.y)
+        if not ea: out.append(a)
+        if ea!=eb:
+            lo,hi=(a,b) if not ea else (b,a)
+            for _ in range(12):
