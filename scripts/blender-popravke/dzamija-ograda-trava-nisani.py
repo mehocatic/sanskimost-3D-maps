@@ -169,3 +169,6 @@ def inpoly(x, y, P):
         (ax, ay), (bx, by) = P[i - 1], P[i]
         if (ay > y) != (by > y) and x < ax + (bx - ax) * (y - ay) / (by - ay): h = not h
     return h
+def zone(px, py):
+    x, z, _ = L(Vector((px, py, 0)))
+    if inpoly(x, z, grass_poly): return 'grass'
