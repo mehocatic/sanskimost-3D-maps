@@ -98,3 +98,6 @@ for side,(sel,ang) in SIDES.items():
 def obj(name,bm,mat):
     me=D.meshes.new(name); bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
     for f in bm.faces:
+        if f.normal.z<0 and abs(f.normal.z)>0.9: f.normal_flip()
+    bm.to_mesh(me); bm.free(); me.materials.append(D.materials[mat])
+    o=D.objects.new(name,me); col.objects.link(o); return o
