@@ -48,3 +48,7 @@ for side,(sel,ang) in SIDES.items():
         z=roadz(P2(s,a1+0.8))
         if z is None: z=roadz(P2(s,a1+1.5))
         return (z if z is not None else 1.3)
+    for s0,s1 in segs:
+        L=s1-s0; steps=max(1,int(L/2.0))
+        # asphalt lane, slightly under the road surface and tucked under it
+        for k in range(steps):
