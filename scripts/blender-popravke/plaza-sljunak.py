@@ -38,3 +38,7 @@ for (p0,p1) in ((Dp,A),(B,C)):
 col=D.objects['Kolovoz · lokalne ulice'].users_collection[0]
 for name,bm,mat in (('Šljunak uz fasade Plaze',gravel,'Plaza · sitni bijeli kamen'),('Asfalt prilaza garaži Plaze',asph,'Asfalt · lokalne ulice')):
     bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
+    for f in bm.faces:
+        if f.normal.z<0: f.normal_flip()
+    me=D.meshes.new(name); bm.to_mesh(me); bm.free(); me.materials.append(D.materials[mat]); o=D.objects.new(name,me); col.objects.link(o)
+bpy.ops.wm.save_mainfile(); print("SAVED")
