@@ -91,3 +91,6 @@ def zground(p):
 rows = []
 k = -0.6
 while k <= L + 5.6:
+    base = Dp + u * k; t = 0.0
+    while t < 25 and hz(ROAD, *(base + out * t)) is None: t += 0.1
+    rows.append((base, min(t, 25) + 0.3)); k += 1.0
