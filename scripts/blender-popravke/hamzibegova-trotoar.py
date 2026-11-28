@@ -56,3 +56,7 @@ def inq(p,q):
         (ax,ay),(bx,by)=q[i-1],q[i]
         if (ay>p.y)!=(by>p.y) and p.x<ax+(bx-ax)*(p.y-ay)/(by-ay): h=not h
     return h
+o=D.objects['Trotoari uz ulicu']; bmw=bmesh.new(); bmw.from_mesh(o.data); mw=o.matrix_world
+kill=[f for f in bmw.faces if (lambda c: any(inq(c,q) for q in quads))((mw@f.calc_center_median()).xy)]
+bmesh.ops.delete(bmw,geom=kill,context='FACES'); bmw.to_mesh(o.data); bmw.free(); print("OLD WALK removed",len(kill))
+bpy.ops.wm.save_mainfile(); print("SAVED2")
