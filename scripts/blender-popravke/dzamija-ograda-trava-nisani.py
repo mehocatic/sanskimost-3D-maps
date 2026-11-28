@@ -339,3 +339,7 @@ for o in ARC_OBJS:
             for f in fs: f.material_index = mi
             ntiles += 1
 new_obj('Pločice pod arkadama', tb, tile_mats)
+print('ARCADE TILES', ntiles)
+
+# ---------------- nišani ----------------
+stone = D.materials.get('Nišan · stari kamen') or D.materials.new('Nišan · stari kamen')
