@@ -32,3 +32,7 @@ def bvh_of(objs):
     bm = bmesh.new()
     for o in objs:
         t = bmesh.new(); t.from_mesh(o.data); t.transform(o.matrix_world)
+        me = D.meshes.new('_t'); t.to_mesh(me); t.free(); bm.from_mesh(me); D.meshes.remove(me)
+    return BVHTree.FromBMesh(bm)
+ROAD = bvh_of([D.objects['Kolovoz · lokalne ulice']] + [o for o in D.objects if o.name.startswith('Asfalt do')])
+TERR = bvh_of([D.objects['Teren i ulice']])
