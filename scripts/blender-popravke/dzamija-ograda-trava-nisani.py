@@ -97,3 +97,6 @@ def tri_filter(objname, test_del, test_move, delta):
             for v in f.verts:
                 if v.index not in moved: v.co += dl; moved.add(v.index)
     bm.verts.index_update()
+    bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(o.data); bm.free()
+    return len(kill), len(moved)
+def old_fence(x, z, y):
