@@ -60,3 +60,6 @@ WP = [tuple(p) for p in EV] + [tuple(p) for p in reversed(OUT)]
 
 
 def zat(x, y):
+    u = max(hz(UNDER, x + dx, y + dy) or -99 for dx, dy in ((0, 0), (.25, 0), (-.25, 0), (0, .25), (0, -.25))) + 0.015
+    r = hz(ROAD, x, y)
+    if r is not None:
