@@ -131,3 +131,7 @@ def sphere(bm, cx, cz, y, r, mat, sy=1.0):
     for f in {f for v in res['verts'] for f in v.link_faces}: f.material_index = mat
 def cyl(bm, cx, cz, y0, h, r, mat, seg=12):
     res = bmesh.ops.create_cone(bm, cap_ends=True, segments=seg, radius1=r, radius2=r, depth=h)
+    for v in res['verts']:
+        v.co = W(cx + v.co.x, cz - v.co.y, y0 + h / 2 + v.co.z)
+    for f in {f for v in res['verts'] for f in v.link_faces}: f.material_index = mat
+def new_obj(name, bm, mats, like='Kamene kocke dvorišta'):
