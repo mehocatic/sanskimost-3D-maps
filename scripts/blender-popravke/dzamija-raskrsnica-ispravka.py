@@ -25,3 +25,7 @@ HOUSES = bvh_of([D.objects['Mesh_%d' % i] for i in (120, 121, 123, 124, 125, 126
 
 def hz(B, x, y):
     h = B.ray_cast(Vector((x, y, 80)), DOWN); return h[0].z if h[0] else None
+
+
+def in_house(x, y):
+    return any(hz(HOUSES, x + dx, y + dy) is not None for dx, dy in ((0, 0), (.15, 0), (-.15, 0), (0, .15), (0, -.15)))
