@@ -52,3 +52,7 @@ for run in rows:
         quads.append([(e0+n0*0.2).xy,(e1+n1*0.2).xy,(e1+n1*5.5).xy,(e0+n0*5.5).xy])
 def inq(p,q):
     h=False
+    for i in range(4):
+        (ax,ay),(bx,by)=q[i-1],q[i]
+        if (ay>p.y)!=(by>p.y) and p.x<ax+(bx-ax)*(p.y-ay)/(by-ay): h=not h
+    return h
