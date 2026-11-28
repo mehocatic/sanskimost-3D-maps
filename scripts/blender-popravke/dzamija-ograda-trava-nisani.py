@@ -301,3 +301,7 @@ for k in range(4):
     small.append(m.name)
 dark_grout = D.materials.get('Džamija · fuga trotoara') or D.materials['Džamija · podloga između kocaka'].copy()
 dark_grout.name = 'Džamija · fuga trotoara'
+pave(Vector((-187.635, -314.849)), U, 0.25, 0.165, 0.235, 0.152, {'walk'}, 0, small, 0.15, 0.10,
+     'Sitne kocke trotoara oko džamije', 'Podloga sitnih kocki trotoara', dark_grout.name, pre=near_walk)
+
+# ---------------- arcade floor tiles ----------------
