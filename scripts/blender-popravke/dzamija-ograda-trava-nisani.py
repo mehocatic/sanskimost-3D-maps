@@ -355,3 +355,6 @@ for k, (z, hgt, lean) in enumerate(((-9.0, 1.15, 0.03), (-8.05, 1.32, -0.02), (-
     sphere(nb, x, z, 0.21 + hgt + 0.13, 0.17, 0, sy=0.75)         # turban
     piv = W(x, z, 0.05)
     rot = Matrix.Rotation(lean, 4, R3 @ Vector((0, 1, 0)))
+    for v in set(nb.verts) - before: v.co = piv + (rot @ (v.co - piv).to_4d()).to_3d()
+new_obj('Stari nišani', nb, [stone])
+
