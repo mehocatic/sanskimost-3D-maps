@@ -29,3 +29,6 @@ def box(bm,a,b,u,n,w,z0,z1):
     return out
 SIDES={'W':(lambda v:v.x<-100,115),'E':(lambda v:v.x>=-100,119)}
 for side,(sel,ang) in SIDES.items():
+    pts=[v for v in vs if sel(v)]
+    u=Vector((math.cos(math.radians(ang)),math.sin(math.radians(ang)),0)); n=Vector((-u.y,u.x,0))
+    c=sum(pts,Vector())/len(pts); c.z=0
