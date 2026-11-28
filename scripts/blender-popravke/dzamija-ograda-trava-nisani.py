@@ -55,3 +55,7 @@ def road_dist(x0, z0, dx, dz, lim=20):
         t += 0.1
     return lim
 def smooth(v):
+    return [ (v[max(i-1,0)] + v[i] + v[min(i+1,len(v)-1)]) / 3 for i in range(len(v)) ]
+zs = [-32 + 1.5 * i for i in range(int((SOUTH + 32) / 1.5) + 1)] + [SOUTH]
+offW = smooth([max(0.0, min(2.6, road_dist(EDGE, z, -1, 0) - 1.7)) for z in zs])
+gz = (GATE[0] + GATE[1]) / 2
