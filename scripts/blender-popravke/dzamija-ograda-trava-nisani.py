@@ -373,3 +373,7 @@ for gx in range(-147, -128):
             if ins[k]: out.append(a)
             if ins[k] != ins[(k + 1) % 4]:
                 lo, hi = (a, c) if ins[k] else (c, a)
+                for _ in range(10):
+                    m = (lo + hi) / 2
+                    if jex(m): hi = m
+                    else: lo = m
