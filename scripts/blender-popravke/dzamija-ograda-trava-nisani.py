@@ -112,3 +112,7 @@ if not E.get('ograda_pomjerena'):
     E['ograda_pomjerena'] = round(offG, 3)
 else:
     print('FENCE-OLD already moved by', E['ograda_pomjerena'])
+
+# ---------------- helpers ----------------
+def box(bm, cx, cz, y0, h, along, across, ang, mat):
+    """Box in mosque-local coordinates; 'along' follows direction ang (atan2(dx,dz))."""
