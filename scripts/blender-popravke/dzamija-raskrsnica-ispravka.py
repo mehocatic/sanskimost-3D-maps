@@ -63,3 +63,7 @@ def zat(x, y):
     u = max(hz(UNDER, x + dx, y + dy) or -99 for dx, dy in ((0, 0), (.25, 0), (-.25, 0), (0, .25), (0, -.25))) + 0.015
     r = hz(ROAD, x, y)
     if r is not None:
+        return min(u, r - 0.006) if r > u - 0.03 else u
+    # izvan starog kolovoza: nastavi nivo kolovoza s padom 3 % (teren ovdje pada prema Sani i do 15 %,
+    # pa bi asfalt po terenu napravio stepenik od 6-12 cm na staroj ivici)
+    s = 0.1
