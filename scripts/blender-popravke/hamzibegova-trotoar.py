@@ -10,3 +10,7 @@ def bvh_of(objs):
     for o in objs:
         t=bmesh.new(); t.from_mesh(o.data); t.transform(o.matrix_world); me=D.meshes.new('_t'); t.to_mesh(me); t.free(); bm.from_mesh(me); D.meshes.remove(me)
     return BVHTree.FromBMesh(bm)
+ROAD=bvh_of([D.objects['Kolovoz · lokalne ulice']]); UNDER=bvh_of([D.objects['Teren i ulice'],D.objects['Ulične oznake']]); WALK=bvh_of([D.objects['Trotoari uz ulicu']])
+def hz(B,p):
+    h=B.ray_cast(Vector((p.x,p.y,80)),DOWN); return h[0].z if h[0] else None
+SEGS=[[(-139.62,-354.06),(-134.99,-372.86),(-129.19,-392.06),(-126.59,-399.66),(-122.53,-406.75),(-103.17,-441.4)],
