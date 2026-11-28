@@ -120,3 +120,7 @@ def build(name,polys,mats,top,bottom,sides):
     col=D.objects['Kamene kocke dvorišta'].users_collection[0]; col.objects.link(ob)
     return ob
 build('Kamene kocke oko džamije',tiles,['Džamija · dvorišne kocke %d'%k for k in range(6)],0.16,0.10,True)
+build('Podloga kamenih kocki oko džamije',bases,['Džamija · podloga između kocaka'],0.10,0,False)
+# 3) drop generic sidewalk faces that now sit under the new paving
+for name in ('Trotoari uz ulicu',):
+    o=D.objects[name]; bm=bmesh.new(); bm.from_mesh(o.data); mw=o.matrix_world
