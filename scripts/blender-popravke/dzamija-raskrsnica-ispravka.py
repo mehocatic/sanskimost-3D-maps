@@ -83,3 +83,6 @@ def edge_point(x, y):
         ab = b - a; t = max(0.0, min(1.0, (p - a).dot(ab) / ab.length_squared)); q = a + ab * t
         if best is None or (q - p).length < (best - p).length: best = q
     return best
+
+
+def zwalk(x, y):
