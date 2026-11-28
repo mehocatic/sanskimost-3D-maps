@@ -78,3 +78,7 @@ def deep(i,j,r=10):
     return True
 def clip(poly):
     out=[]
+    n=len(poly)
+    for k in range(n):
+        a,b=poly[k],poly[(k+1)%n]
+        ea,eb=excluded(a.x,a.y),excluded(b.x,b.y)
