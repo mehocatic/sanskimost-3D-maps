@@ -21,3 +21,7 @@ def drop(name):
 for n in ('Kamene kocke oko džamije', 'Podloga kamenih kocki oko džamije', 'Sitne kocke trotoara oko džamije',
           'Podloga sitnih kocki trotoara', 'Pločice pod arkadama', 'Trava uz džamiju', 'Ograda džamije',
           'Stari nišani', 'Asfalt raskrsnice kod džamije', 'Ivičnjak raskrsnice kod džamije', 'Trotoar uz kuće kod raskrsnice'):
+    drop(n)
+
+E = D.objects['Hamzibegova džamija']; M = E.matrix_world.copy(); Mi = M.inverted(); R3 = M.to_3x3()
+def W(x, z, y=0.0): return M @ Vector((x, -z, y))
