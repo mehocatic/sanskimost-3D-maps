@@ -252,3 +252,7 @@ def pave(origin, U, PU, PV, TU, TV, allowed, deep_r, mats, top, bottom, name, ba
         return out
     tiles, bases = [], []
     g, h = (PU - TU) / 2, (PV - TV) / 2
+    for (i, j) in cells:
+        if deep_r and cov[(i, j)] and deep(i, j): continue
+        c = world(i, j, PU / 2, PV / 2)
+        cz = zone(c.x, c.y)
