@@ -74,3 +74,7 @@ def zS(x):
     x = min(max(x, xs[0]), xs[-1])
     for i in range(len(xs) - 1):
         if xs[i] <= x <= xs[i + 1]:
+            t = (x - xs[i]) / (xs[i + 1] - xs[i] or 1); return SOUTH + offS[i] + t * (offS[i + 1] - offS[i])
+    return SOUTH + offS[-1]
+kk = max(i for i, o in enumerate(offS) if o >= 2.5)
+xs, offS = xs[:kk + 1], offS[:kk + 1]
