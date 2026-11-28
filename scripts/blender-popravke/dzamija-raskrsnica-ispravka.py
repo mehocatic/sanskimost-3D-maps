@@ -137,3 +137,6 @@ def finish(bm, me):
 o = D.objects['Asfalt raskrsnice kod džamije']; bm = bmesh.new()
 grid_fill(bm, JP, zat, -148.0, -136.0, -355.0, -319.5, 0.5)
 finish(bm, o.data); print('ASFALT', len(o.data.polygons))
+
+# 2) trotoar uz kuće, bez tlocrta kuća i bez novog asfalta
+o = D.objects['Trotoar uz kuće kod raskrsnice']; bm = bmesh.new()
