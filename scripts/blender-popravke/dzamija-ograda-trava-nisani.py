@@ -305,3 +305,7 @@ pave(Vector((-187.635, -314.849)), U, 0.25, 0.165, 0.235, 0.152, {'walk'}, 0, sm
      'Sitne kocke trotoara oko džamije', 'Podloga sitnih kocki trotoara', dark_grout.name, pre=near_walk)
 
 # ---------------- arcade floor tiles ----------------
+tile_mats = []
+for k, col in enumerate(((0.52, 0.47, 0.40), (0.58, 0.53, 0.46), (0.47, 0.43, 0.37))):
+    m = D.materials.get('Džamija · pločice arkada %d' % k) or D.materials.new('Džamija · pločice arkada %d' % k)
+    m.use_nodes = True; b = m.node_tree.nodes.get('Principled BSDF')
