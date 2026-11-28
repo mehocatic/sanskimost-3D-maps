@@ -44,3 +44,7 @@ cover=[o for o in objs if not o.name.startswith(skip_prefix) and not under(o,{'V
 print("SETS",len(road),len(cover))
 RB,TB,YB,CB=bvh_of(road),bvh_of(terr),bvh_of(yard),bvh_of(cover)
 DOWN=Vector((0,0,-1))
+def tz(x,y):
+    h=TB.ray_cast(Vector((x,y,80)),DOWN); return h[0].z if h[0] else 3.7
+def excluded(x,y):
+    if not inpoly(x,y): return True
