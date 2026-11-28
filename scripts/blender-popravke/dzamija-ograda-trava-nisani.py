@@ -263,3 +263,7 @@ def pave(origin, U, PU, PV, TU, TV, allowed, deep_r, mats, top, bottom, name, ba
         if len(b) >= 3: bases.append(b)
     def build(nm, polys, mm, tp, bt, sides):
         bm = bmesh.new()
+        for p in polys:
+            zz = [tz(v.x, v.y) for v in p]
+            tv = [bm.verts.new((v.x, v.y, z + tp)) for v, z in zip(p, zz)]
+            f = bm.faces.new(tv); mi = random.randrange(len(mm)); f.material_index = mi
