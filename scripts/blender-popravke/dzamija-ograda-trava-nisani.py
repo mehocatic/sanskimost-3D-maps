@@ -165,3 +165,7 @@ grass_poly = [(xW(z) + 0.24, z) for z in [-14.38] + [z for z in zs if -14.38 < z
              (XRET - 0.24, 14.38), (-9.56, 14.38), (-9.56, -14.38)]
 def inpoly(x, y, P):
     h = False
+    for i in range(len(P)):
+        (ax, ay), (bx, by) = P[i - 1], P[i]
+        if (ay > y) != (by > y) and x < ax + (bx - ax) * (y - ay) / (by - ay): h = not h
+    return h
