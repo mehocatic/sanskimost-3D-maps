@@ -71,3 +71,7 @@ def zat(x, y):
         r = hz(ROAD, x - s, y)
         if r is not None:
             r2 = hz(ROAD, x - s - 0.6, y)          # nastavi poprečni nagib kolovoza (2-10 %)
+            g = min(0.10, max(0.02, ((r2 - r) / 0.6) if r2 is not None else 0.03))
+            return max(u, r - g * s)
+        s += 0.1
+    return u
