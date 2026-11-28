@@ -66,3 +66,7 @@ def xW(z):
     for i in range(len(zs) - 1):
         if zs[i] <= z <= zs[i + 1]:
             t = (z - zs[i]) / (zs[i + 1] - zs[i] or 1); return EDGE - (offW[i] + t * (offW[i + 1] - offW[i]))
+    return EDGE - offW[-1]
+xw_end = xW(SOUTH)
+xs = [xw_end + i * 1.5 for i in range(int((XEND - xw_end) / 1.5) + 1)] + [XEND]
+offS = smooth([max(0.0, min(4.0, road_dist(x, SOUTH, 0, 1) - 1.7)) for x in xs])
