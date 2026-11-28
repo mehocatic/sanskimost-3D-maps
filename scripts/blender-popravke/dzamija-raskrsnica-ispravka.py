@@ -102,3 +102,7 @@ def skirt(bm):
 
 def grid_fill(bm, P, zf, x0, x1, y0, y1, S, keep=lambda x, y: True):
     gx = x0
+    while gx < x1:
+        gy = y0
+        while gy < y1:
+            q = [Vector((gx, gy)), Vector((gx + S, gy)), Vector((gx + S, gy + S)), Vector((gx, gy + S))]
