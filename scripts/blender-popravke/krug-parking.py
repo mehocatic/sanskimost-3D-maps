@@ -21,3 +21,7 @@ def hz(B, x, y):
     h = B.ray_cast(Vector((x, y, 80)), DOWN); return h[0].z if h[0] else None
 col = D.objects['Kolovoz · lokalne ulice'].users_collection[0]
 
+# 1) recessed side bays on the loop
+for n in ('Bočna parking mjesta', 'Iscrtane granice parkinga'):
+    o = D.objects[n]; bm = bmesh.new(); bm.from_mesh(o.data); mw = o.matrix_world
+    faces = list(bm.faces); cl = []
