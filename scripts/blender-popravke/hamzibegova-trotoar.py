@@ -17,3 +17,7 @@ SEGS=[[(-139.62,-354.06),(-134.99,-372.86),(-129.19,-392.06),(-126.59,-399.66),(
       [(-49.76,-536.39),(-28.82,-606.39)]]
 YR=[(-436,-356),(-578,-540)]
 bm=bmesh.new(); rows=[]
+for seg,(y0,y1) in zip(SEGS,YR):
+    run=[]
+    for (ax,ay),(bx,by) in zip(seg,seg[1:]):
+        a,b=Vector((ax,ay)),Vector((bx,by)); L=(b-a).length; d=(b-a)/L; nrm=Vector((-d.y,d.x))
