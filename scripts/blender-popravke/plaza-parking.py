@@ -2,3 +2,7 @@ import bpy, bmesh, math
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 D=bpy.data
+for n in ('Parking traka na kolovozu uz Plazu','Oznake parkinga na kolovozu uz Plazu','Ivičnjak uz šljunak Plaze'):
+    if n in D.objects: me=D.objects[n].data; D.objects.remove(D.objects[n]); D.meshes.remove(me)
+def bvh(o):
+    bm=bmesh.new(); bm.from_mesh(o.data); bm.transform(o.matrix_world); return BVHTree.FromBMesh(bm)
