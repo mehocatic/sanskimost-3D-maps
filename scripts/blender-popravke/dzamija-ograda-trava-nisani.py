@@ -2,3 +2,7 @@
 - fence on the west and south sides moved outward (polyline keeps >=1.7 m sidewalk to the road)
 - grass between fence and mosque, three old Bosnian nišani between the minarets
 - sidewalk outside the fence in smaller, slightly darker pavers
+- arcade floors as square tiles
+- courtyard pavers regenerated around these zones
+- junction south-east of the mosque: grass wedge becomes asphalt up to the houses
+"""
