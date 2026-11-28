@@ -195,3 +195,7 @@ new_obj('Trava uz džamiju', gb, [grass_mat])
 POLY = [(-213,-280),(-180,-275),(-163,-271),(-157,-280),(-153,-300),(-149,-320),(-146,-336),(-152,-344),(-176,-346),(-183,-340),(-193,-320),(-203,-300)]
 X0, X1, Y0, Y1 = -216, -140, -350, -266
 skip_prefix = ('Teren','Kolovoz','Asfalt','Pješački','Ulične oznake','Isprekidana','Trotoari uz ulicu','Betonski ivičnjaci','Zaobljeni',
+               'Kamene kocke','Kamena podloga','Iscrtane','Bočna parking','Strelice','Sana','Natkriveni pod','Cvijeće','Ulične žardinjere',
+               'Ograda džamije','Trava uz džamiju','Parking traka','Oznake parkinga','Ivičnjak uz','Šljunak uz','Asfalt prilaza')
+def touches(o):
+    if o.type != 'MESH' or not o.data.polygons: return False
