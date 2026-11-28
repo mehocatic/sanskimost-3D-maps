@@ -256,3 +256,7 @@ def pave(origin, U, PU, PV, TU, TV, allowed, deep_r, mats, top, bottom, name, ba
         if deep_r and cov[(i, j)] and deep(i, j): continue
         c = world(i, j, PU / 2, PV / 2)
         cz = zone(c.x, c.y)
+        if cz not in allowed and all(excluded(world(i, j, a, b)) for a, b in ((0, 0), (PU, 0), (PU, PV), (0, PV))): continue
+        t = clip([world(i, j, g, h), world(i, j, PU - g, h), world(i, j, PU - g, PV - h), world(i, j, g, PV - h)])
+        b = clip([world(i, j, 0, 0), world(i, j, PU, 0), world(i, j, PU, PV), world(i, j, 0, PV)])
+        if len(t) >= 3: tiles.append(t)
