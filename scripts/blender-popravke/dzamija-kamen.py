@@ -36,3 +36,7 @@ def bvh_of(objs):
         me=D.meshes.new('_tmp'); t.to_mesh(me); t.free(); bm.from_mesh(me); D.meshes.remove(me)
     return BVHTree.FromBMesh(bm)
 objs=[o for o in D.objects if touches(o)]
+road=[o for o in objs if o.name.startswith(('Kolovoz','Asfalt do','Pješački prijelazi'))]
+terr=[D.objects['Teren i ulice']]
+yard=[D.objects['Kamena podloga dvorišta']]
+skip_prefix=('Teren','Kolovoz','Asfalt','Pješački','Ulične oznake','Isprekidana','Trotoari uz ulicu','Betonski ivičnjaci','Zaobljeni','Kamene kocke','Kamena podloga','Iscrtane','Bočna parking','Strelice','Sana','Natkriveni pod','Cvijeće','Ulične žardinjere')
