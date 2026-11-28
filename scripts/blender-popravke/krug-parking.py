@@ -67,3 +67,7 @@ def at(dist):
     return seg[-1]
 start = (total - nb * bay) / 2
 for i in range(nb + 1):
+    e, n, d = at(start + i * bay); z = zat(e + n * 1)
+    a = e + n * 0.15; b = e + n * 2.15
+    quad([a - d * 0.05, a + d * 0.05, b + d * 0.05, b - d * 0.05], z)               # tick across the bay boundary
+    quad([b - n * 0.05 - d * 0.35, b - n * 0.05 + d * 0.35, b + n * 0.05 + d * 0.35, b + n * 0.05 - d * 0.35], z)  # T head
