@@ -48,3 +48,7 @@ for (ax, ay), (bx, by) in zip(CL, CL[1:]):
         p = a + d * k; t = 0.0
         while t < 8 and hz(ROAD, *(p + n * t)) is not None: t += 0.05
         samples.append((p + n * (t - 0.05), -n, d))  # edge point, inward normal, direction (south)
+        k += 0.5
+# keep between y -360 and -428 (old market wall), measure arc length
+seg = [s for s in samples if -428 < s[0].y < -360]
+pb = bmesh.new()
