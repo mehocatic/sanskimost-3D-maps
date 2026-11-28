@@ -117,3 +117,7 @@ def grid_fill(bm, P, zf, x0, x1, y0, y1, S, keep=lambda x, y: True):
                         lo, hi = (a, cc) if ins[k] else (cc, a)
                         for _ in range(10):
                             m = (lo + hi) / 2
+                            if inpoly(m.x, m.y, P): lo = m
+                            else: hi = m
+                        out.append(lo)
+                if len(out) >= 3: bm.faces.new([bm.verts.new((p.x, p.y, zf(p.x, p.y))) for p in out])
