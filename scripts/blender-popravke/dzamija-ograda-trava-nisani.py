@@ -400,3 +400,7 @@ for (ax, ay), (bx, by) in zip(EDGEL, EDGEL[1:]):
         zz = [tz(p.x, p.y) for p in q]
         top = [bm.verts.new((p.x, p.y, z + h)) for p, z in zip(q, zz)]
         bot = [bm.verts.new((p.x, p.y, z - 0.03)) for p, z in zip(q, zz)]
+        bm.faces.new(top)
+        for k in range(4): bm.faces.new((bot[k], bot[(k + 1) % 4], top[(k + 1) % 4], top[k]))
+new_obj('Ivičnjak raskrsnice kod džamije', kb, ['Trotoar · ivičnjak'], like='Kolovoz · lokalne ulice')
+new_obj('Trotoar uz kuće kod raskrsnice', sb, ['Kamen · neutralne ploče'], like='Kolovoz · lokalne ulice')
