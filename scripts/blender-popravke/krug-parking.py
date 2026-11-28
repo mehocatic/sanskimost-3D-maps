@@ -56,3 +56,7 @@ def quad(pts, z):
     pb.faces.new([pb.verts.new((p.x, p.y, z)) for p in pts])
 def zat(p):
     r = hz(ROAD, p.x, p.y); return (r if r is not None else (hz(UNDER, p.x, p.y) or 2)) + 0.012
+acc = [0.0]
+for s0, s1 in zip(seg, seg[1:]): acc.append(acc[-1] + (s1[0] - s0[0]).length)
+total = acc[-1]; bay = 5.5; nb = int(total // bay)
+def at(dist):
