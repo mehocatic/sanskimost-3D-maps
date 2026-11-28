@@ -119,3 +119,7 @@ def box(bm, cx, cz, y0, h, along, across, ang, mat):
     ux, uz = math.sin(ang), math.cos(ang); vx, vz = uz, -ux
     pts = []
     for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+        pts.append((cx + ux * along / 2 * a + vx * across / 2 * b, cz + uz * along / 2 * a + vz * across / 2 * b))
+    bot = [bm.verts.new(W(x, z, y0)) for x, z in pts]; top = [bm.verts.new(W(x, z, y0 + h)) for x, z in pts]
+    fs = [bm.faces.new(top), bm.faces.new(bot[::-1])]
+    for i in range(4): fs.append(bm.faces.new((bot[i], bot[(i + 1) % 4], top[(i + 1) % 4], top[i])))
