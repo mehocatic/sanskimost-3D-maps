@@ -94,3 +94,7 @@ def skirt(bm):
     """Vanjski rub trotoara spušten do terena, da se ne vidi kroz pod gdje teren pada."""
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.001)
     for ed in [e for e in bm.edges if e.is_boundary]:
+        a, b = ed.verts
+        lo = [bm.verts.new((v.co.x, v.co.y, (hz(UNDER, v.co.x, v.co.y) or v.co.z - 0.3) - 0.05)) for v in (a, b)]
+        if a.co.z - lo[0].co.z > 0.02 or b.co.z - lo[1].co.z > 0.02:
+            bm.faces.new([a, b, lo[1], lo[0]])
