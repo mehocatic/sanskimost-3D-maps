@@ -25,3 +25,7 @@ col = D.objects['Kolovoz · lokalne ulice'].users_collection[0]
 for n in ('Bočna parking mjesta', 'Iscrtane granice parkinga'):
     o = D.objects[n]; bm = bmesh.new(); bm.from_mesh(o.data); mw = o.matrix_world
     faces = list(bm.faces); cl = []
+    for f in faces:
+        c = mw @ f.calc_center_median()
+        for g in cl:
+            if (g[0][1] - c).length < 9: g.append((f, c)); break
