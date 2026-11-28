@@ -34,3 +34,7 @@ for (p0,p1) in ((Dp,A),(B,C)):
             z=z+0.01 if r is None else min(z+0.01,r-0.01)
             return bm.verts.new((p.x,p.y,z))
         gravel.faces.new([V(gravel,b0,0),V(gravel,b1,0),V(gravel,b1,t1),V(gravel,b0,t0)])
+        asph.faces.new([V(asph,b0,-4.15),V(asph,b1,-4.15),V(asph,b1,0),V(asph,b0,0)])
+col=D.objects['Kolovoz · lokalne ulice'].users_collection[0]
+for name,bm,mat in (('Šljunak uz fasade Plaze',gravel,'Plaza · sitni bijeli kamen'),('Asfalt prilaza garaži Plaze',asph,'Asfalt · lokalne ulice')):
+    bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
