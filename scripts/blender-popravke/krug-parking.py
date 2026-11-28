@@ -83,3 +83,7 @@ for o in [o for o in D.objects if o.name.startswith('Bijeli šljunak kraj južne
 Dp, C = Vector((-96.44, -544.8)), Vector((-63.12, -527.94))
 u = (C - Dp).normalized(); out = Vector((u.y, -u.x))
 if out.y > 0: out = -out
+Dp, C = Dp - out * 8.0, C - out * 8.0   # the modelled south facade stands 8 m inside the OSM outline (market.ts: front = l/2 - 8)
+L = (C - Dp).length; ab = bmesh.new(); gb = bmesh.new()
+def zground(p):
+    r = hz(ROAD, p.x, p.y); g = (hz(UNDER, p.x, p.y) or 1.3) + 0.02
