@@ -93,3 +93,7 @@ def tri_filter(objname, test_del, test_move, delta):
     for f in bm.faces:
         c = mw @ f.calc_center_median(); x, z, y = L(c)
         if test_del(x, z, y): kill.append(f)
+        elif test_move(x, z, y):
+            for v in f.verts:
+                if v.index not in moved: v.co += dl; moved.add(v.index)
+    bm.verts.index_update()
