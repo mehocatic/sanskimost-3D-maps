@@ -161,3 +161,7 @@ new_obj('Ograda džamije', fb, ['Material_51', 'Material_42', 'Material_44'])
 
 # ---------------- zones ----------------
 grass_poly = [(xW(z) + 0.24, z) for z in [-14.38] + [z for z in zs if -14.38 < z < SOUTH]] + \
+             [(corner[0] + 0.24, corner[1] - 0.24)] + [(x, zS(x) - 0.24) for x in xs[1:-1]] + [(XRET - 0.24, zS(XRET) - 0.24),
+             (XRET - 0.24, 14.38), (-9.56, 14.38), (-9.56, -14.38)]
+def inpoly(x, y, P):
+    h = False
