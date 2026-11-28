@@ -37,3 +37,7 @@ for seg,(y0,y1) in zip(SEGS,YR):
 for run in rows:
     for (e0,n0,z0),(e1,n1,z1) in zip(run,run[1:]):
         q=[(e0,z0),(e1,z1),(e1+n1*1.6,z1),(e0+n0*1.6,z0)]
+        top=[bm.verts.new((p.x,p.y,z+0.003)) for p,z in q]; bot=[bm.verts.new((p.x,p.y,z-0.2)) for p,z in q]
+        bm.faces.new(top); bm.faces.new((bot[0],bot[1],top[1],top[0]))
+bm.normal_update()
+for f in bm.faces:
