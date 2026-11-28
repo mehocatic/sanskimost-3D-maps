@@ -127,3 +127,7 @@ def box(bm, cx, cz, y0, h, along, across, ang, mat):
 def sphere(bm, cx, cz, y, r, mat, sy=1.0):
     res = bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=r)
     for v in res['verts']:
+        v.co = W(cx + v.co.x, cz - v.co.y, y + v.co.z * sy)
+    for f in {f for v in res['verts'] for f in v.link_faces}: f.material_index = mat
+def cyl(bm, cx, cz, y0, h, r, mat, seg=12):
+    res = bmesh.ops.create_cone(bm, cap_ends=True, segments=seg, radius1=r, radius2=r, depth=h)
