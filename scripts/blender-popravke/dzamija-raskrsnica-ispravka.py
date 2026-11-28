@@ -140,3 +140,7 @@ finish(bm, o.data); print('ASFALT', len(o.data.polygons))
 
 # 2) trotoar uz kuće, bez tlocrta kuća i bez novog asfalta
 o = D.objects['Trotoar uz kuće kod raskrsnice']; bm = bmesh.new()
+grid_fill(bm, WP, zwalk, -144.0, -133.5, -356.0, -319.5, 0.25,
+          keep=lambda x, y: not in_house(x, y) and not inpoly(x, y, JP))
+skirt(bm)
+finish(bm, o.data); print('TROTOAR', len(o.data.polygons))
