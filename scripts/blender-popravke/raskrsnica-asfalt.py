@@ -31,3 +31,7 @@ while gx<-128:
         q=[Vector((gx,gy)),Vector((gx+S,gy)),Vector((gx+S,gy+S)),Vector((gx,gy+S))]
         ins=[inpoly(p.x,p.y,JP) for p in q]
         if any(ins):
+            out=[]
+            for k in range(4):
+                a,c=q[k],q[(k+1)%4]
+                if ins[k]: out.append(a)
