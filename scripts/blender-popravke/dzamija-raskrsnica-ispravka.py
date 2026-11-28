@@ -110,3 +110,6 @@ def grid_fill(bm, P, zf, x0, x1, y0, y1, S, keep=lambda x, y: True):
             ins = [inpoly(p.x, p.y, P) for p in q]
             if any(ins) and keep(c.x, c.y):
                 out = []
+                for k in range(4):
+                    a, cc = q[k], q[(k + 1) % 4]
+                    if ins[k]: out.append(a)
