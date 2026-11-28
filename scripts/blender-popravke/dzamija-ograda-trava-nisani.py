@@ -78,3 +78,6 @@ def zS(x):
     return SOUTH + offS[-1]
 kk = max(i for i, o in enumerate(offS) if o >= 2.5)
 xs, offS = xs[:kk + 1], offS[:kk + 1]
+XRET = xs[-1]
+corner = (xw_end, zS(xw_end))
+print('FENCE offG %.2f  offW %s  offS %s' % (offG, [round(o, 1) for o in offW], [round(o, 1) for o in offS]))
