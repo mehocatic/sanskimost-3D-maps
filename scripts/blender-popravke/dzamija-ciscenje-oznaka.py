@@ -7,3 +7,7 @@ def inpoly(x,y,P=POLY):
         if (ay>y)!=(by>y) and x<ax+(bx-ax)*(y-ay)/(by-ay): h=not h
     return h
 for n in ('Bočna parking mjesta','Iscrtane granice parkinga'):
+    o=bpy.data.objects[n]; bm=bmesh.new(); bm.from_mesh(o.data); mw=o.matrix_world
+    kill=[f for f in bm.faces if inpoly(*(mw@f.calc_center_median()).xy)]
+    bmesh.ops.delete(bm,geom=kill,context='FACES'); bm.to_mesh(o.data); bm.free(); print("CLEAN",n,len(kill))
+bpy.ops.wm.save_mainfile(); print("SAVED")
