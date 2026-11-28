@@ -313,3 +313,7 @@ for k, col in enumerate(((0.52, 0.47, 0.40), (0.58, 0.53, 0.46), (0.47, 0.43, 0.
     tile_mats.append(m)
 tb = bmesh.new(); ntiles = 0
 for o in ARC_OBJS:
+    me = o.data; mw = o.matrix_world
+    tops = [p for p in me.polygons if p.normal.z > 0.5]
+    B1 = bvh_of([o])
+    pts = [mw @ me.vertices[i].co for p in tops for i in p.vertices]
