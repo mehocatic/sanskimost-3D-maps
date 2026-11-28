@@ -41,3 +41,6 @@ for run in rows:
         bm.faces.new(top); bm.faces.new((bot[0],bot[1],top[1],top[0]))
 bm.normal_update()
 for f in bm.faces:
+    if f.normal.z<-0.5: f.normal_flip()
+me=D.meshes.new(n); bm.to_mesh(me); bm.free(); me.materials.append(D.materials['Kamen · neutralne ploče'])
+o=D.objects.new(n,me); D.objects['Kolovoz · lokalne ulice'].users_collection[0].objects.link(o)
