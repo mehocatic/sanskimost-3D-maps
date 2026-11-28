@@ -59,3 +59,7 @@ O=Vector((-187.635,-314.849)); U=Vector((0.843,0.537)).normalized(); V=Vector((-
 PU,PV,TU,TV=0.49,0.345,0.472,0.328
 def world(i,j,a,b): # a,b local offsets within cell
     off=0.5*PU if j%2 else 0
+    return O+U*(i*PU+off+a)+V*(j*PV+b)
+# index range covering bbox
+corners=[Vector((X0,Y0)),Vector((X1,Y0)),Vector((X0,Y1)),Vector((X1,Y1))]
+us=[(c-O).dot(U) for c in corners]; vs=[(c-O).dot(V) for c in corners]
