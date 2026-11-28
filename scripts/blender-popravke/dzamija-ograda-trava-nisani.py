@@ -392,3 +392,7 @@ jo = D.objects.new('Asfalt raskrsnice kod džamije', me); D.objects['Kolovoz · 
 # kerb + narrow sidewalk along the houses (red line)
 EDGEL = [(-129.0, -322.0), (-130.4, -333.0), (-136.0, -350.5), (-136.6, -353.8)]
 kb = bmesh.new(); sb = bmesh.new()
+for (ax, ay), (bx, by) in zip(EDGEL, EDGEL[1:]):
+    a, c = Vector((ax, ay)), Vector((bx, by)); d = (c - a).normalized(); n = Vector((d.y, -d.x))  # points away from road (east)
+    if n.x < 0: n = -n
+    for bm, w0, w1, h in ((kb, -0.05, 0.15, 0.12), (sb, 0.15, 1.45, 0.11)):
