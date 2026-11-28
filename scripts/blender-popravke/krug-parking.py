@@ -44,3 +44,7 @@ for (ax, ay), (bx, by) in zip(CL, CL[1:]):
     n = Vector((-d.y, d.x))
     if n.x > 0: n = -n                      # west side
     k = 0.0
+    while k < L:
+        p = a + d * k; t = 0.0
+        while t < 8 and hz(ROAD, *(p + n * t)) is not None: t += 0.05
+        samples.append((p + n * (t - 0.05), -n, d))  # edge point, inward normal, direction (south)
