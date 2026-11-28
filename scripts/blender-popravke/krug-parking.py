@@ -98,3 +98,7 @@ for (b0, t0), (b1, t1) in zip(rows, rows[1:]):
     for bm, w0a, w0b, w1a, w1b in ((gb, 0.0, 0.0, 1.2, 1.2), (ab, 1.2, 1.2, t0, t1)):
         q = [b0 + out * w0a, b1 + out * w0b, b1 + out * w1b, b0 + out * w1a]
         bm.faces.new([bm.verts.new((p.x, p.y, zground(p) + (0.03 if bm is gb else 0))) for p in q])
+for name, bm, mat in (('Asfaltni parking uz južnu fasadu Plaze', ab, 'Asfalt · lokalne ulice'), ('Šljunak uz južnu fasadu Plaze', gb, 'Plaza · sitni bijeli kamen')):
+    bm.normal_update()
+    for f in bm.faces:
+        if f.normal.z < 0: f.normal_flip()
