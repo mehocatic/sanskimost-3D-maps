@@ -28,3 +28,6 @@ gx=-147.0
 while gx<-128:
     gy=-355.0
     while gy<-321:
+        q=[Vector((gx,gy)),Vector((gx+S,gy)),Vector((gx+S,gy+S)),Vector((gx,gy+S))]
+        ins=[inpoly(p.x,p.y,JP) for p in q]
+        if any(ins):
