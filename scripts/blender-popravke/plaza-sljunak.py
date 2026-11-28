@@ -10,3 +10,7 @@ def bvh(objs):
         t=bmesh.new(); t.from_mesh(o.data); t.transform(o.matrix_world); me=D.meshes.new('_t'); t.to_mesh(me); t.free(); bm.from_mesh(me); D.meshes.remove(me)
     return BVHTree.FromBMesh(bm)
 R=bvh([D.objects['Kolovoz · lokalne ulice'],D.objects['Parking traka na kolovozu uz Plazu']])
+T=bvh([D.objects['Teren i ulice']])
+DOWN=Vector((0,0,-1))
+def hz(B,p):
+    h=B.ray_cast(Vector((p.x,p.y,60)),DOWN); return h[0].z if h[0] else None
