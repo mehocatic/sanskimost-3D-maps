@@ -377,3 +377,7 @@ for gx in range(-147, -128):
                     m = (lo + hi) / 2
                     if jex(m): hi = m
                     else: lo = m
+                out.append(lo)
+        if len(out) < 3: continue
+        vv = []
+        for p in out:
