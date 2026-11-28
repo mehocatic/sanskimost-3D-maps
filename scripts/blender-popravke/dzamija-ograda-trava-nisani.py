@@ -157,3 +157,7 @@ def fence(x1, z1, x2, z2):
             box(fb, x, z, .66, .85, .12, .10, ang, 2)
 for line in (west_a, west_b, south):
     for (x1, z1), (x2, z2) in zip(line, line[1:]): fence(x1, z1, x2, z2)
+new_obj('Ograda džamije', fb, ['Material_51', 'Material_42', 'Material_44'])
+
+# ---------------- zones ----------------
+grass_poly = [(xW(z) + 0.24, z) for z in [-14.38] + [z for z in zs if -14.38 < z < SOUTH]] + \
