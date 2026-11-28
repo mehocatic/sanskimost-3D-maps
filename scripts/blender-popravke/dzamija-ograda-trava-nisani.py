@@ -44,3 +44,6 @@ def tz(x, y):
     h = hit(TERR, x, y); return h.z if h else 3.7
 def is_road(x, y): return hit(ROAD, x, y) is not None
 
+# ---------------- fence polyline ----------------
+EDGE, SOUTH, XEND = -13.66, 16.38, 12.56
+GATE = (-22.78, -19.98)
