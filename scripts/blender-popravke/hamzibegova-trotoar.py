@@ -44,3 +44,7 @@ for f in bm.faces:
     if f.normal.z<-0.5: f.normal_flip()
 me=D.meshes.new(n); bm.to_mesh(me); bm.free(); me.materials.append(D.materials['Kamen · neutralne ploče'])
 o=D.objects.new(n,me); D.objects['Kolovoz · lokalne ulice'].users_collection[0].objects.link(o)
+print("WALK rows",[len(r) for r in rows]); bpy.ops.wm.save_mainfile(); print("SAVED")
+# remove the old, set-back sidewalk pieces that sat behind the removed bays
+quads=[]
+for run in rows:
