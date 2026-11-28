@@ -40,3 +40,7 @@ for side,(sel,ang) in SIDES.items():
     # split along-range into segments by gaps
     segs=[[al[0],al[0]]]
     for s in al[1:]:
+        if s-segs[-1][1]>3: segs.append([s,s])
+        else: segs[-1][1]=s
+    print("SIDE",side,"segs",[(round(a,1),round(b,1)) for a,b in segs],"across",round(a0,2),round(a1,2))
+    def P2(s,t): return c+u*s+n*t
