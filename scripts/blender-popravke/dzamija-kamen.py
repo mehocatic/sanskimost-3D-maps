@@ -105,3 +105,7 @@ def build(name,polys,mats,top,bottom,sides):
     me=D.meshes.new(name); bm=bmesh.new()
     for p in polys:
         zs=[tz(v.x,v.y) for v in p]
+        tv=[bm.verts.new((v.x,v.y,z+top)) for v,z in zip(p,zs)]
+        f=bm.faces.new(tv); mi=random.randrange(len(mats)); f.material_index=mi
+        if sides:
+            bv=[bm.verts.new((v.x,v.y,z+bottom)) for v,z in zip(p,zs)]
