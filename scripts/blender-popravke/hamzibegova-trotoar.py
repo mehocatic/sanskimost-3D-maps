@@ -33,3 +33,7 @@ for seg,(y0,y1) in zip(SEGS,YR):
                 z=max(zs) if zs else (hz(UNDER,e+nrm*0.8) or 1.5)+0.12
                 run.append((e,nrm,z))
             k+=1.0
+    rows.append(run)
+for run in rows:
+    for (e0,n0,z0),(e1,n1,z1) in zip(run,run[1:]):
+        q=[(e0,z0),(e1,z1),(e1+n1*1.6,z1),(e0+n0*1.6,z0)]
