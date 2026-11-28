@@ -48,3 +48,7 @@ BACK = [(-138.0, -354.5), (-139.5, -350.5), (-141.0, -347.0), (-144.5, -344.0), 
         (-144.6, -322.0), (-144.6, -320.0)]
 JP = EDGE + BACK
 
+# trotoar: 1,6 m od ivice prema istoku, produžen do trotoara u južnom kraku (y -355)
+EV = [Vector(p) for p in EDGE] + [Vector((-136.4, -355.6))]
+OUT = []
+for i, p in enumerate(EV):
