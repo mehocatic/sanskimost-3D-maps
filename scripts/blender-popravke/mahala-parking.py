@@ -94,3 +94,7 @@ for seg in runs:
         quad([a - d * 0.05, a + d * 0.05, b + d * 0.05, b - d * 0.05])
         quad([b - n * 0.05 - d * 0.35, b - n * 0.05 + d * 0.35, b + n * 0.05 + d * 0.35, b + n * 0.05 - d * 0.35])
     total_bays += nb
+pb.normal_update()
+for f in pb.faces:
+    if f.normal.z < 0: f.normal_flip()
+me = D.meshes.new(NAME); pb.to_mesh(me); pb.free(); me.materials.append(D.materials['Oznake · bijela prometna boja'])
