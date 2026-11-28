@@ -29,3 +29,7 @@ for n in ('Bočna parking mjesta', 'Iscrtane granice parkinga'):
         c = mw @ f.calc_center_median()
         for g in cl:
             if (g[0][1] - c).length < 9: g.append((f, c)); break
+        else: cl.append([(f, c)])
+    kill = []
+    for g in cl:
+        cx = sum(c.x for _, c in g) / len(g); cy = sum(c.y for _, c in g) / len(g)
