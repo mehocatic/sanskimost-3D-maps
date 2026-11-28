@@ -36,3 +36,7 @@ def inpoly(x, y, P):
     for i in range(len(P)):
         (ax, ay), (bx, by) = P[i - 1], P[i]
         if (ay > y) != (by > y) and x < ax + (bx - ax) * (y - ay) / (by - ay): h = not h
+    return h
+
+
+# nova istočna ivica kolovoza, od sjevera prema jugu
