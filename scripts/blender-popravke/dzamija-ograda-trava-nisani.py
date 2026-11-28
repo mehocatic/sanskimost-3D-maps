@@ -59,3 +59,6 @@ def smooth(v):
 zs = [-32 + 1.5 * i for i in range(int((SOUTH + 32) / 1.5) + 1)] + [SOUTH]
 offW = smooth([max(0.0, min(2.6, road_dist(EDGE, z, -1, 0) - 1.7)) for z in zs])
 gz = (GATE[0] + GATE[1]) / 2
+offG = min(o for z, o in zip(zs, offW) if abs(z - gz) < 2.5)
+offW = [offG if GATE[0] - 1.6 < z < GATE[1] + 1.6 else o for z, o in zip(zs, offW)]
+def xW(z):
