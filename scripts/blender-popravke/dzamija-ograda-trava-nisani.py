@@ -81,3 +81,7 @@ xs, offS = xs[:kk + 1], offS[:kk + 1]
 XRET = xs[-1]
 corner = (xw_end, zS(xw_end))
 print('FENCE offG %.2f  offW %s  offS %s' % (offG, [round(o, 1) for o in offW], [round(o, 1) for o in offS]))
+west_a = [(xW(z), z) for z in zs if z <= GATE[0]] + [(xW(GATE[0]), GATE[0])]
+west_b = [(xW(GATE[1]), GATE[1])] + [(xW(z), z) for z in zs if z > GATE[1] and z < SOUTH] + [corner]
+south = [corner] + [(x, zS(x)) for x in xs[1:]] + [(XRET, 14.6)]
+
