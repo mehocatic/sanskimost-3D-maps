@@ -86,3 +86,7 @@ for side,(sel,ang) in SIDES.items():
                     a=2*math.pi*k/seg; b=2*math.pi*(k+1)/seg
                     pts=[P2(cs+ (r-w)*math.cos(a),ct+(r-w)*math.sin(a)),P2(cs+r*math.cos(a),ct+r*math.sin(a)),P2(cs+r*math.cos(b),ct+r*math.sin(b)),P2(cs+(r-w)*math.cos(b),ct+(r-w)*math.sin(b))]
                     quad(paint,[(q.x,q.y,z) for q in pts])
+            def bar(sa,ta,sb,tb,w=0.1):
+                d=Vector((sb-sa,tb-ta)); d.normalize(); o=Vector((-d.y,d.x))*w/2
+                pts=[P2(sa+o.x,ta+o.y),P2(sb+o.x,tb+o.y),P2(sb-o.x,tb-o.y),P2(sa-o.x,ta-o.y)]
+                quad(paint,[(q.x,q.y,z) for q in pts])
