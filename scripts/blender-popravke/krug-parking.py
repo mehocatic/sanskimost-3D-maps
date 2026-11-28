@@ -60,3 +60,7 @@ acc = [0.0]
 for s0, s1 in zip(seg, seg[1:]): acc.append(acc[-1] + (s1[0] - s0[0]).length)
 total = acc[-1]; bay = 5.5; nb = int(total // bay)
 def at(dist):
+    for i in range(len(acc) - 1):
+        if acc[i] <= dist <= acc[i + 1]:
+            t = (dist - acc[i]) / ((acc[i + 1] - acc[i]) or 1)
+            e = seg[i][0].lerp(seg[i + 1][0], t); return e, seg[i][1], seg[i][2]
