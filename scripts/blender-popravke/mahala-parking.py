@@ -67,3 +67,7 @@ pb = bmesh.new()
 
 
 def quad(pts):                          # kolovoz ima poprečni nagib: visina po svakoj tački
+    pb.faces.new([pb.verts.new((p.x, p.y, zat(p))) for p in pts])
+
+
+def zat(p):
