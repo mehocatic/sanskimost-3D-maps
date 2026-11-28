@@ -17,3 +17,7 @@ def bvh_of(objs):
     return BVHTree.FromBMesh(bm)
 ROAD = bvh_of([D.objects['Kolovoz · lokalne ulice']])
 UNDER = bvh_of([D.objects['Teren i ulice'], D.objects['Ulične oznake']])
+def hz(B, x, y):
+    h = B.ray_cast(Vector((x, y, 80)), DOWN); return h[0].z if h[0] else None
+col = D.objects['Kolovoz · lokalne ulice'].users_collection[0]
+
