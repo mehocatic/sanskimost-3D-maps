@@ -98,3 +98,7 @@ pb.normal_update()
 for f in pb.faces:
     if f.normal.z < 0: f.normal_flip()
 me = D.meshes.new(NAME); pb.to_mesh(me); pb.free(); me.materials.append(D.materials['Oznake · bijela prometna boja'])
+col = D.objects['Parking uz pijacu u Hamzibegovoj'].users_collection[0]
+o = D.objects.new(NAME, me); col.objects.link(o)
+print('MAHALA rub od osovine', round(med, 2), 'dionice', [round(len(r) * 0.5, 1) for r in runs], 'mjesta', total_bays)
+bpy.ops.wm.save_mainfile(); print('SAVED')
