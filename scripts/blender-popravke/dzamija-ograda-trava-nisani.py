@@ -396,3 +396,7 @@ for (ax, ay), (bx, by) in zip(EDGEL, EDGEL[1:]):
     a, c = Vector((ax, ay)), Vector((bx, by)); d = (c - a).normalized(); n = Vector((d.y, -d.x))  # points away from road (east)
     if n.x < 0: n = -n
     for bm, w0, w1, h in ((kb, -0.05, 0.15, 0.12), (sb, 0.15, 1.45, 0.11)):
+        q = [a + n * w0, c + n * w0, c + n * w1, a + n * w1]
+        zz = [tz(p.x, p.y) for p in q]
+        top = [bm.verts.new((p.x, p.y, z + h)) for p, z in zip(q, zz)]
+        bot = [bm.verts.new((p.x, p.y, z - 0.03)) for p, z in zip(q, zz)]
