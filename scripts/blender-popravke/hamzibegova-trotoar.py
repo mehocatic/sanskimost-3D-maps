@@ -25,3 +25,7 @@ for seg,(y0,y1) in zip(SEGS,YR):
         k=0.0
         while k<L:
             p=a+d*k
+            if y0<p.y<y1:
+                t=0.0
+                while t<8 and hz(ROAD,p+nrm*t) is not None: t+=0.05
+                e=p+nrm*(t-0.1)
