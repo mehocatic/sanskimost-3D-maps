@@ -148,3 +148,7 @@ finish(bm, o.data); print('TROTOAR', len(o.data.polygons))
 # 3) ivičnjak 0,18 m uz novu ivicu
 o = D.objects['Ivičnjak raskrsnice kod džamije']; bm = bmesh.new()
 for i in range(len(EV) - 1):
+    a, b = EV[i], EV[i + 1]
+    if a.y > -322.0: continue                      # sjeverno od y -322 već postoji trotoar
+    d = (b - a).normalized(); n = Vector((-d.y, d.x))
+    if n.x < 0: n = -n
