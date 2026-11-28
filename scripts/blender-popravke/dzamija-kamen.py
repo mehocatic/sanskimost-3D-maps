@@ -40,3 +40,7 @@ road=[o for o in objs if o.name.startswith(('Kolovoz','Asfalt do','Pješački pr
 terr=[D.objects['Teren i ulice']]
 yard=[D.objects['Kamena podloga dvorišta']]
 skip_prefix=('Teren','Kolovoz','Asfalt','Pješački','Ulične oznake','Isprekidana','Trotoari uz ulicu','Betonski ivičnjaci','Zaobljeni','Kamene kocke','Kamena podloga','Iscrtane','Bočna parking','Strelice','Sana','Natkriveni pod','Cvijeće','Ulične žardinjere')
+cover=[o for o in objs if not o.name.startswith(skip_prefix) and not under(o,{'Vegetacija','Rasvjeta'})]
+print("SETS",len(road),len(cover))
+RB,TB,YB,CB=bvh_of(road),bvh_of(terr),bvh_of(yard),bvh_of(cover)
+DOWN=Vector((0,0,-1))
