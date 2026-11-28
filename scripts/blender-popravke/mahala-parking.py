@@ -40,3 +40,7 @@ for (ax, ay), (bx, by) in zip(CL, CL[1:]):
     if n.x < 0: n = -n                     # istočna strana
     k = 0.0
     while k < L:
+        p = a + d * k
+        if Y_END < p.y < Y_START:
+            t = 0.0
+            while t < 9 and hz(ROAD, *(p + n * t)) is not None: t += 0.05
