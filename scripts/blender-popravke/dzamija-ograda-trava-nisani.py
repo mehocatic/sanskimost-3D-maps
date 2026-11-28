@@ -381,3 +381,7 @@ for gx in range(-147, -128):
         if len(out) < 3: continue
         vv = []
         for p in out:
+            r = hit(ROAD, p.x, p.y); zt = tz(p.x, p.y) + 0.02
+            vv.append(jb.verts.new((p.x, p.y, min(zt, r.z - 0.008) if r else zt)))
+        jb.faces.new(vv)
+jb.normal_update()
