@@ -229,3 +229,7 @@ def pave(origin, U, PU, PV, TU, TV, allowed, deep_r, mats, top, bottom, name, ba
             if not (X0 < c.x < X1 and Y0 < c.y < Y1): continue
             if pre and not pre(c): continue
             if not inpoly(c.x, c.y, POLY): continue
+            cells.append((i, j))
+            cov[(i, j)] = covered(c.x, c.y) if deep_r else False
+    def deep(i, j):
+        for dj in range(-deep_r, deep_r + 1):
