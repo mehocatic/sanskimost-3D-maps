@@ -191,3 +191,7 @@ bs = grass_mat.node_tree.nodes.get('Principled BSDF')
 bs.inputs['Base Color'].default_value = (0.13, 0.27, 0.055, 1); bs.inputs['Roughness'].default_value = 0.95
 new_obj('Trava uz džamiju', gb, [grass_mat])
 
+# ---------------- pavers ----------------
+POLY = [(-213,-280),(-180,-275),(-163,-271),(-157,-280),(-153,-300),(-149,-320),(-146,-336),(-152,-344),(-176,-346),(-183,-340),(-193,-320),(-203,-300)]
+X0, X1, Y0, Y1 = -216, -140, -350, -266
+skip_prefix = ('Teren','Kolovoz','Asfalt','Pješački','Ulične oznake','Isprekidana','Trotoari uz ulicu','Betonski ivičnjaci','Zaobljeni',
