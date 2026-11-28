@@ -25,3 +25,7 @@ UNDER = bvh_of([D.objects['Teren i ulice'], D.objects['Ulične oznake']])
 ZEBRA = bvh_of([D.objects['Pješački prijelazi · zebra']])
 
 
+def hz(B, x, y):
+    h = B.ray_cast(Vector((x, y, 80)), DOWN); return h[0].z if h[0] else None
+
+
