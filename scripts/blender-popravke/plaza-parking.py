@@ -36,3 +36,7 @@ for side,(sel,ang) in SIDES.items():
     a0,a1=min(ac),max(ac)
     # orient so that +n points to the road
     probe=c+n*(a1+1.0)
+    if roadz(probe) is None: n=-n; a0,a1=-a1,-a0
+    # split along-range into segments by gaps
+    segs=[[al[0],al[0]]]
+    for s in al[1:]:
