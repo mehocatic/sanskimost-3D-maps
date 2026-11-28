@@ -150,3 +150,7 @@ def fence(x1, z1, x2, z2):
         box(fb, cx, cz, y, h, length, wide, ang, m)
     n = bays * 9
     for i in range(n + 1):
+        t = i / n; x, z = x1 + t * dx, z1 + t * dz
+        if i % 9 == 0:
+            box(fb, x, z, .55, 1.02, .37, .37, ang, 2); sphere(fb, x, z, 1.67, .19, 2)
+        else:
