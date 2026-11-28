@@ -56,3 +56,7 @@ for i, p in enumerate(EV):
     d = (b - a).normalized(); n = Vector((-d.y, d.x))
     if n.x < 0: n = -n
     OUT.append(p + n * 1.6)
+WP = [tuple(p) for p in EV] + [tuple(p) for p in reversed(OUT)]
+
+
+def zat(x, y):
