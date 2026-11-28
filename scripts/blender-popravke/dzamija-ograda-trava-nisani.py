@@ -108,3 +108,7 @@ def old_fence(x, z, y):
 def gate(x, z, y): return abs(x - EDGE) < 0.8 and GATE[0] - 0.45 < z < GATE[1] + 0.45 and y < 3.4
 if not E.get('ograda_pomjerena'):
     for n in ('Mesh_189', 'Mesh_191', 'Mesh_198'):
+        print('FENCE-OLD', n, tri_filter(n, old_fence, gate, Vector((-offG, 0, 0))))
+    E['ograda_pomjerena'] = round(offG, 3)
+else:
+    print('FENCE-OLD already moved by', E['ograda_pomjerena'])
