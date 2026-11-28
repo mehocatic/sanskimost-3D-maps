@@ -89,3 +89,7 @@ south = [corner] + [(x, zS(x)) for x in xs[1:]] + [(XRET, 14.6)]
 def tri_filter(objname, test_del, test_move, delta):
     o = D.objects[objname]; bm = bmesh.new(); bm.from_mesh(o.data)
     mw = o.matrix_world; mwi = mw.inverted(); dl = mwi.to_3x3() @ (R3 @ delta)
+    kill, moved = [], set()
+    for f in bm.faces:
+        c = mw @ f.calc_center_median(); x, z, y = L(c)
+        if test_del(x, z, y): kill.append(f)
