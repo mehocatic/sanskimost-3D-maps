@@ -48,3 +48,7 @@ def tz(x,y):
     h=TB.ray_cast(Vector((x,y,80)),DOWN); return h[0].z if h[0] else 3.7
 def excluded(x,y):
     if not inpoly(x,y): return True
+    if RB.ray_cast(Vector((x,y,80)),DOWN)[0]: return True
+    if YB.ray_cast(Vector((x,y,80)),DOWN)[0]: return True
+    return False
+def covered(x,y):
