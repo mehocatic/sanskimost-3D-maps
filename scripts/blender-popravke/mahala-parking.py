@@ -60,3 +60,6 @@ def ok(s):
 runs, cur = [], []
 for s in samples:
     if ok(s): cur.append(s)
+    elif cur: runs.append(cur); cur = []
+if cur: runs.append(cur)
+
