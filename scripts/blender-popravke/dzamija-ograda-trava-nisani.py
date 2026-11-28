@@ -290,3 +290,7 @@ for k in range(4):
     src = D.materials['Džamija · dvorišne kocke %d' % k]
     m = D.materials.get('Džamija · sitna kocka trotoara %d' % k) or src.copy()
     m.name = 'Džamija · sitna kocka trotoara %d' % k
+    for n in m.node_tree.nodes:
+        if n.type == 'BSDF_PRINCIPLED' and not n.inputs['Base Color'].is_linked:
+            c = src.node_tree.nodes[n.name].inputs['Base Color'].default_value
+            n.inputs['Base Color'].default_value = (c[0] * .74, c[1] * .74, c[2] * .76, 1)
