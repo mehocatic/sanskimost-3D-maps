@@ -366,3 +366,7 @@ for gx in range(-147, -128):
     for gy in range(-355, -321):
         q = [Vector((gx, gy)), Vector((gx + 1, gy)), Vector((gx + 1, gy + 1)), Vector((gx, gy + 1))]
         ins = [not jex(p) for p in q]
+        if not any(ins): continue
+        out = []
+        for k in range(4):
+            a, c = q[k], q[(k + 1) % 4]
