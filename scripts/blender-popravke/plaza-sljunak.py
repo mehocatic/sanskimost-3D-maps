@@ -14,3 +14,7 @@ T=bvh([D.objects['Teren i ulice']])
 DOWN=Vector((0,0,-1))
 def hz(B,p):
     h=B.ray_cast(Vector((p.x,p.y,60)),DOWN); return h[0].z if h[0] else None
+A=Vector((-143.38,-451.96,0));B=Vector((-110.07,-435.12,0));C=Vector((-63.12,-527.94,0));Dp=Vector((-96.44,-544.8,0))
+gravel=bmesh.new(); asph=bmesh.new()
+for (p0,p1) in ((Dp,A),(B,C)):
+    u=(p1-p0).normalized(); out=Vector((u.y,-u.x,0))
