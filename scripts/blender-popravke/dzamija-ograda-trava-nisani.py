@@ -411,3 +411,7 @@ for n in ('Trotoari uz ulicu', 'Betonski ivičnjaci', 'Zaobljeni ivičnjaci kod 
     bm = bmesh.new(); bm.from_mesh(o.data); mw = o.matrix_world
     kill = [f for f in bm.faces if inpoly(*(mw @ f.calc_center_median()).xy, JP)]
     bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(o.data); bm.free(); print('JUNCTION removed', n, len(kill))
+# trees standing in the new asphalt
+for o in list(D.objects):
+    if o.parent and o.parent.name == 'Vegetacija' and inpoly(o.matrix_world.translation.x, o.matrix_world.translation.y, JP):
+        print('JUNCTION tree removed', o.name); D.objects.remove(o, do_unlink=True)
