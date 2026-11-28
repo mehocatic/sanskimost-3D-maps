@@ -298,3 +298,6 @@ for k in range(4):
             sn = src.node_tree.nodes[n.name]
             for e, se in zip(n.color_ramp.elements, sn.color_ramp.elements):
                 c = se.color; e.color = (c[0] * .74, c[1] * .74, c[2] * .76, c[3])
+    small.append(m.name)
+dark_grout = D.materials.get('Džamija · fuga trotoara') or D.materials['Džamija · podloga između kocaka'].copy()
+dark_grout.name = 'Džamija · fuga trotoara'
