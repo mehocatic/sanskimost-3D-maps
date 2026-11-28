@@ -167,3 +167,7 @@ for n in ('Trotoari uz ulicu', 'Betonski ivičnjaci', 'Zaobljeni ivičnjaci kod 
     for f in bm.faces:
         c = mw @ f.calc_center_median()
         if c.y < -322.5 and inpoly(c.x, c.y, JP): kill.append(f)
+        elif -136.0 < c.x < -133.4 and -354.9 < c.y < -349.0: kill.append(f)   # zaostali komad u travi kod kuće
+    bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(ob.data); bm.free(); print('OČIŠĆENO', n, len(kill))
+
+# provjera: nijedno lice asfalta ne smije biti u tlocrtu kuće
