@@ -17,3 +17,7 @@ R=bvh(D.objects['Kolovoz · lokalne ulice'])
 DOWN=Vector((0,0,-1))
 def roadz(p):
     h=R.ray_cast(Vector((p.x,p.y,60)),DOWN); return h[0].z if h[0] else None
+col=D.objects['Kolovoz · lokalne ulice'].users_collection[0]
+lane=bmesh.new(); paint=bmesh.new(); curb=bmesh.new()
+def quad(bm,pts):
+    return bm.faces.new([bm.verts.new(p) for p in pts])
