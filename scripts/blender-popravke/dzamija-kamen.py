@@ -17,3 +17,7 @@ def inpoly(x,y,P=POLY):
     for i in range(len(P)):
         (ax,ay),(bx,by)=P[i-1],P[i]
         if (ay>y)!=(by>y) and x<ax+(bx-ax)*(y-ay)/(by-ay): h=not h
+    return h
+X0,X1,Y0,Y1=-216,-140,-350,-266
+def touches(o):
+    if o.type!='MESH' or not o.data.polygons: return False
