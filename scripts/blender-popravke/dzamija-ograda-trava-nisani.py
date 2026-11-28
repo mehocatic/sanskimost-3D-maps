@@ -404,3 +404,7 @@ for (ax, ay), (bx, by) in zip(EDGEL, EDGEL[1:]):
         for k in range(4): bm.faces.new((bot[k], bot[(k + 1) % 4], top[(k + 1) % 4], top[k]))
 new_obj('Ivičnjak raskrsnice kod džamije', kb, ['Trotoar · ivičnjak'], like='Kolovoz · lokalne ulice')
 new_obj('Trotoar uz kuće kod raskrsnice', sb, ['Kamen · neutralne ploče'], like='Kolovoz · lokalne ulice')
+# old sidewalk / kerb faces inside the new asphalt
+for n in ('Trotoari uz ulicu', 'Betonski ivičnjaci', 'Zaobljeni ivičnjaci kod džamije'):
+    o = D.objects.get(n)
+    if not o: continue
