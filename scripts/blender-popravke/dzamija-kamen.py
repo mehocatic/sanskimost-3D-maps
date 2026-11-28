@@ -86,3 +86,7 @@ def clip(poly):
         if ea!=eb:
             lo,hi=(a,b) if not ea else (b,a)
             for _ in range(12):
+                m=(lo+hi)/2
+                if excluded(m.x,m.y): hi=m
+                else: lo=m
+            out.append(lo)
