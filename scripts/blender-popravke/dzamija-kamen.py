@@ -109,3 +109,7 @@ def build(name,polys,mats,top,bottom,sides):
         f=bm.faces.new(tv); mi=random.randrange(len(mats)); f.material_index=mi
         if sides:
             bv=[bm.verts.new((v.x,v.y,z+bottom)) for v,z in zip(p,zs)]
+            n=len(p)
+            for k in range(n):
+                s=bm.faces.new((bv[k],bv[(k+1)%n],tv[(k+1)%n],tv[k])); s.material_index=mi
+    bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
