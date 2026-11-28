@@ -55,3 +55,7 @@ for side,(sel,ang) in SIDES.items():
             sa=s0+L*k/steps; sb=s0+L*(k+1)/steps
             za,zb=zat(sa,0)-0.004,zat(sb,0)-0.004
             pa,pb=P2(sa,a0),P2(sb,a0); qa,qb=P2(sa,a1+0.35),P2(sb,a1+0.35)
+            quad(lane,[(pa.x,pa.y,za),(pb.x,pb.y,zb),(qb.x,qb.y,zb),(qa.x,qa.y,za)])
+        # kerb between gravel and the lane
+        for k in range(steps):
+            sa=s0+L*k/steps; sb=s0+L*(k+1)/steps
