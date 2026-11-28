@@ -226,3 +226,6 @@ def pave(origin, U, PU, PV, TU, TV, allowed, deep_r, mats, top, bottom, name, ba
     for j in range(J0, J1):
         for i in range(I0, I1):
             c = world(i, j, PU / 2, PV / 2)
+            if not (X0 < c.x < X1 and Y0 < c.y < Y1): continue
+            if pre and not pre(c): continue
+            if not inpoly(c.x, c.y, POLY): continue
