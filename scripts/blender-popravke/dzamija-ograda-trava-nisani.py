@@ -85,3 +85,7 @@ west_a = [(xW(z), z) for z in zs if z <= GATE[0]] + [(xW(GATE[0]), GATE[0])]
 west_b = [(xW(GATE[1]), GATE[1])] + [(xW(z), z) for z in zs if z > GATE[1] and z < SOUTH] + [corner]
 south = [corner] + [(x, zS(x)) for x in xs[1:]] + [(XRET, 14.6)]
 
+# ---------------- remove old fence, shift the gate ----------------
+def tri_filter(objname, test_del, test_move, delta):
+    o = D.objects[objname]; bm = bmesh.new(); bm.from_mesh(o.data)
+    mw = o.matrix_world; mwi = mw.inverted(); dl = mwi.to_3x3() @ (R3 @ delta)
