@@ -83,3 +83,7 @@ for seg in runs:
 
     def at(dist):
         for i in range(len(acc) - 1):
+            if acc[i] <= dist <= acc[i + 1]:
+                t = (dist - acc[i]) / ((acc[i + 1] - acc[i]) or 1)
+                return seg[i][0].lerp(seg[i + 1][0], t), seg[i][1], seg[i][2]
+        return seg[-1][:3]
