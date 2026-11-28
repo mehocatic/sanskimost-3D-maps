@@ -14,3 +14,7 @@ def near_road(c):
         if R.ray_cast(Vector((c.x+dx,c.y+dy,80)),Vector((0,0,-1)))[0]: return True
     return False
 for n in ('Zaobljeni ivičnjaci kod džamije','Betonski ivičnjaci'):
+    o=bpy.data.objects[n]; bm=bmesh.new(); bm.from_mesh(o.data); mw=o.matrix_world
+    kill=[f for f in bm.faces if (lambda c: inpoly(c.x,c.y) and not near_road(c))(mw@f.calc_center_median())]
+    bmesh.ops.delete(bm,geom=kill,context='FACES'); bm.to_mesh(o.data); bm.free(); print("CLEAN",n,len(kill))
+bpy.ops.wm.save_mainfile(); print("SAVED")
