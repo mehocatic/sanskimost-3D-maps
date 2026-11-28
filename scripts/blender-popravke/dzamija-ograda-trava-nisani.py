@@ -172,3 +172,7 @@ def inpoly(x, y, P):
 def zone(px, py):
     x, z, _ = L(Vector((px, py, 0)))
     if inpoly(x, z, grass_poly): return 'grass'
+    if z > -33 and x < xW(z) - 0.22 and z < zS(x) + 0.22 or z > zS(x) + 0.22 and x > xw_end - 6: return 'walk'
+    if z > -33 and x < xW(z) + 0.24 and z < zS(x) + 0.24 or z > zS(x) - 0.24 and x > xw_end - 6 and x < XRET + 0.3: return 'band'
+    if abs(x - XRET) < 0.24 and 14.3 < z < zS(x) + 0.24: return 'band'
+    if hit(ARC, px, py): return 'arcade'
