@@ -78,3 +78,7 @@ for side,(sel,ang) in SIDES.items():
             p=[P2(s,lane_out-0.06),P2(e,lane_out-0.06),P2(e,lane_out+0.06),P2(s,lane_out+0.06)]
             quad(paint,[(p[0].x,p[0].y,z0),(p[1].x,p[1].y,z1),(p[2].x,p[2].y,z1),(p[3].x,p[3].y,z0)])
             s+=2.0
+        # disabled bay pictogram on Mahala: northern bay of the southern segment, next to the green entrance
+        if side=='W' and s0<0<s1 or (side=='W' and s0==segs[0][0] and len(segs)==1):
+            sc=s1-0.25-bay*0.5; tc=(lane_in+lane_out)/2; z=zat(sc,0)+0.013
+            def ring(cs,ct,r,w,seg=20):
