@@ -21,3 +21,7 @@ col=D.objects['Kolovoz · lokalne ulice'].users_collection[0]
 lane=bmesh.new(); paint=bmesh.new(); curb=bmesh.new()
 def quad(bm,pts):
     return bm.faces.new([bm.verts.new(p) for p in pts])
+def box(bm,a,b,u,n,w,z0,z1):
+    # strip from point a to b (2D along), width w centred, heights at endpoints
+    out=[]
+    for p,zz in ((a,z0),(b,z1)):
