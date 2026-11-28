@@ -86,3 +86,7 @@ def edge_point(x, y):
 
 
 def zwalk(x, y):
+    e = edge_point(x, y)
+    return max((hz(UNDER, x, y) or -99) + 0.11, zat(e.x, e.y) + 0.12 - 0.04 * (Vector((x, y)) - e).length)
+
+
