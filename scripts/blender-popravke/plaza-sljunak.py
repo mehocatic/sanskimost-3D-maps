@@ -22,3 +22,7 @@ for (p0,p1) in ((Dp,A),(B,C)):
     if (mid+out*3-(A+C)/2).length<(mid-out*3-(A+C)/2).length: out=-out
     L=(p1-p0).length; n=int(L/2)+1
     rows=[]
+    for k in range(n+1):
+        s=L*k/n; base=p0+u*s
+        t=0.0
+        while t<15 and hz(R,base+out*t) is None: t+=0.1
