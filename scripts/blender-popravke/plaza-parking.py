@@ -94,3 +94,7 @@ for side,(sel,ang) in SIDES.items():
             bar(sc-0.05,tc+0.55,sc-0.05,tc-0.05)      # back
             bar(sc-0.05,tc-0.05,sc+0.45,tc-0.05)      # seat
             bar(sc+0.45,tc-0.05,sc+0.5,tc-0.55)       # leg
+            ring(sc-0.05,tc+0.78,0.13,0.13,10)        # head
+def obj(name,bm,mat):
+    me=D.meshes.new(name); bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
+    for f in bm.faces:
