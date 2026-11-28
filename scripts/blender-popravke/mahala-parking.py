@@ -79,3 +79,7 @@ for seg in runs:
     acc = [0.0]
     for s0, s1 in zip(seg, seg[1:]): acc.append(acc[-1] + (s1[0] - s0[0]).length)
     nb = int(acc[-1] // BAY)
+    if nb < 1: continue
+
+    def at(dist):
+        for i in range(len(acc) - 1):
