@@ -35,3 +35,7 @@ while gx<-128:
             for k in range(4):
                 a,c=q[k],q[(k+1)%4]
                 if ins[k]: out.append(a)
+                if ins[k]!=ins[(k+1)%4]:
+                    lo,hi=(a,c) if ins[k] else (c,a)
+                    for _ in range(10):
+                        m=(lo+hi)/2
