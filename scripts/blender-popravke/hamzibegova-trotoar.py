@@ -21,3 +21,7 @@ for seg,(y0,y1) in zip(SEGS,YR):
     run=[]
     for (ax,ay),(bx,by) in zip(seg,seg[1:]):
         a,b=Vector((ax,ay)),Vector((bx,by)); L=(b-a).length; d=(b-a)/L; nrm=Vector((-d.y,d.x))
+        if nrm.x<0: nrm=-nrm
+        k=0.0
+        while k<L:
+            p=a+d*k
