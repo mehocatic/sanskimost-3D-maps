@@ -6,3 +6,7 @@ poprečna crta na granici mjesta i T-glava 2 m od ivice.
 import bpy, bmesh
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+D = bpy.data; DOWN = Vector((0, 0, -1))
+NAME = 'Parking u Mahali od džamije do Plaze'
+o = D.objects.get(NAME)
+if o: me = o.data; D.objects.remove(o, do_unlink=True); D.meshes.remove(me)
