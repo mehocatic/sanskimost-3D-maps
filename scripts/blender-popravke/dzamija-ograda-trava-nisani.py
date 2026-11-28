@@ -184,3 +184,7 @@ f = gb.faces.new(vs)
 bmesh.ops.triangulate(gb, faces=[f])
 for v, (x, z) in zip(vs, grass_poly):
     p = W(x, z); v.co = (p.x, p.y, max(tz(p.x, p.y), M.translation.z) + 0.10)
+bmesh.ops.subdivide_edges(gb, edges=gb.edges[:], cuts=3, use_grid_fill=True)
+grass_mat = D.materials.get('Trava · uz džamiju') or D.materials.new('Trava · uz džamiju')
+grass_mat.use_nodes = True
+bs = grass_mat.node_tree.nodes.get('Principled BSDF')
