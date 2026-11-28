@@ -117,3 +117,6 @@ def build(name,polys,mats,top,bottom,sides):
     for m in mats: me.materials.append(D.materials[m])
     for p in me.polygons: p.use_smooth=False
     ob=D.objects.new(name,me)
+    col=D.objects['Kamene kocke dvorišta'].users_collection[0]; col.objects.link(ob)
+    return ob
+build('Kamene kocke oko džamije',tiles,['Džamija · dvorišne kocke %d'%k for k in range(6)],0.16,0.10,True)
