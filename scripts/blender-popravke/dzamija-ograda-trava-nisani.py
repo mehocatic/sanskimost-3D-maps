@@ -362,3 +362,7 @@ new_obj('Stari nišani', nb, [stone])
 JP = [(-142.8, -322.0), (-129.0, -322.0), (-130.4, -333.0), (-136.0, -350.5), (-136.6, -353.8), (-139.6, -352.0), (-146.5, -341.0)]
 def jex(p): return not inpoly(p.x, p.y, JP)
 jb = bmesh.new()
+for gx in range(-147, -128):
+    for gy in range(-355, -321):
+        q = [Vector((gx, gy)), Vector((gx + 1, gy)), Vector((gx + 1, gy + 1)), Vector((gx, gy + 1))]
+        ins = [not jex(p) for p in q]
