@@ -6,3 +6,7 @@ do južnog kraka, a ivičnjak i trotoar idu uz tu ivicu i ne ulaze u tlocrte ku�
 import bpy, bmesh
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+D = bpy.data; DOWN = Vector((0, 0, -1))
+
+
+def bvh_of(objs):
