@@ -101,3 +101,7 @@ for (i,j) in cells:
     if len(t)>=3: tiles.append(t)
     if len(b)>=3: bases.append(b)
 print("TILES",len(tiles),"BASES",len(bases),"CELLS",len(cells))
+def build(name,polys,mats,top,bottom,sides):
+    me=D.meshes.new(name); bm=bmesh.new()
+    for p in polys:
+        zs=[tz(v.x,v.y) for v in p]
