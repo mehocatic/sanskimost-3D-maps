@@ -1,0 +1,4 @@
+"""Second pass on Hamzibegova džamija surroundings (run in background Blender on the new .blend).
+- fence on the west and south sides moved outward (polyline keeps >=1.7 m sidewalk to the road)
+- grass between fence and mosque, three old Bosnian nišani between the minarets
+- sidewalk outside the fence in smaller, slightly darker pavers
