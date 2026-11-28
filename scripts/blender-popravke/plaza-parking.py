@@ -32,3 +32,7 @@ for side,(sel,ang) in SIDES.items():
     pts=[v for v in vs if sel(v)]
     u=Vector((math.cos(math.radians(ang)),math.sin(math.radians(ang)),0)); n=Vector((-u.y,u.x,0))
     c=sum(pts,Vector())/len(pts); c.z=0
+    al=sorted((p-c).dot(u) for p in pts); ac=[(p-c).dot(n) for p in pts]
+    a0,a1=min(ac),max(ac)
+    # orient so that +n points to the road
+    probe=c+n*(a1+1.0)
