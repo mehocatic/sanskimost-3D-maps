@@ -28,3 +28,7 @@ def W(x, z, y=0.0): return M @ Vector((x, -z, y))
 def L(p):
     q = Mi @ p; return q.x, -q.y, q.z
 
+def bvh_of(objs):
+    bm = bmesh.new()
+    for o in objs:
+        t = bmesh.new(); t.from_mesh(o.data); t.transform(o.matrix_world)
