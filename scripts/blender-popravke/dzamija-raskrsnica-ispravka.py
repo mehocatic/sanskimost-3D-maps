@@ -98,3 +98,7 @@ def skirt(bm):
         lo = [bm.verts.new((v.co.x, v.co.y, (hz(UNDER, v.co.x, v.co.y) or v.co.z - 0.3) - 0.05)) for v in (a, b)]
         if a.co.z - lo[0].co.z > 0.02 or b.co.z - lo[1].co.z > 0.02:
             bm.faces.new([a, b, lo[1], lo[0]])
+
+
+def grid_fill(bm, P, zf, x0, x1, y0, y1, S, keep=lambda x, y: True):
+    gx = x0
