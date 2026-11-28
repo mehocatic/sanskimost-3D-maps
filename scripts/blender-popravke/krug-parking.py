@@ -87,3 +87,7 @@ Dp, C = Dp - out * 8.0, C - out * 8.0   # the modelled south facade stands 8 m i
 L = (C - Dp).length; ab = bmesh.new(); gb = bmesh.new()
 def zground(p):
     r = hz(ROAD, p.x, p.y); g = (hz(UNDER, p.x, p.y) or 1.3) + 0.02
+    return g if r is None or r < g + 0.004 else r - 0.006
+rows = []
+k = -0.6
+while k <= L + 5.6:
