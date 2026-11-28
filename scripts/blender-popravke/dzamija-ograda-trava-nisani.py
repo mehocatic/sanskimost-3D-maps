@@ -358,3 +358,7 @@ for k, (z, hgt, lean) in enumerate(((-9.0, 1.15, 0.03), (-8.05, 1.32, -0.02), (-
     for v in set(nb.verts) - before: v.co = piv + (rot @ (v.co - piv).to_4d()).to_3d()
 new_obj('Stari nišani', nb, [stone])
 
+# ---------------- junction south-east of the mosque ----------------
+JP = [(-142.8, -322.0), (-129.0, -322.0), (-130.4, -333.0), (-136.0, -350.5), (-136.6, -353.8), (-139.6, -352.0), (-146.5, -341.0)]
+def jex(p): return not inpoly(p.x, p.y, JP)
+jb = bmesh.new()
