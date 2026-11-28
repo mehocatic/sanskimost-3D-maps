@@ -152,3 +152,7 @@ for i in range(len(EV) - 1):
     if a.y > -322.0: continue                      # sjeverno od y -322 već postoji trotoar
     d = (b - a).normalized(); n = Vector((-d.y, d.x))
     if n.x < 0: n = -n
+    ring = [a, b, b + n * 0.18, a + n * 0.18]
+    top = [bm.verts.new((p.x, p.y, zwalk(p.x, p.y) + 0.01)) for p in ring]
+    bot = [bm.verts.new((p.x, p.y, zat(p.x, p.y) - 0.04)) for p in ring]
+    bm.faces.new(top)
