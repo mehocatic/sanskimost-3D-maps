@@ -113,3 +113,7 @@ def build(name,polys,mats,top,bottom,sides):
             for k in range(n):
                 s=bm.faces.new((bv[k],bv[(k+1)%n],tv[(k+1)%n],tv[k])); s.material_index=mi
     bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
+    bm.to_mesh(me); bm.free()
+    for m in mats: me.materials.append(D.materials[m])
+    for p in me.polygons: p.use_smooth=False
+    ob=D.objects.new(name,me)
