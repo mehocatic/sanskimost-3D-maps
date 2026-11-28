@@ -21,3 +21,7 @@ def bvh_of(objs):
 
 
 ROAD = bvh_of([D.objects['Kolovoz · lokalne ulice']])
+UNDER = bvh_of([D.objects['Teren i ulice'], D.objects['Ulične oznake']])
+ZEBRA = bvh_of([D.objects['Pješački prijelazi · zebra']])
+
+
