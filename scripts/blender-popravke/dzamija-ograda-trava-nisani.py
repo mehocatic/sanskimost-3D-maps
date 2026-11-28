@@ -389,3 +389,6 @@ for f in jb.faces:
     if f.normal.z < 0: f.normal_flip()
 me = D.meshes.new('Asfalt raskrsnice kod džamije'); jb.to_mesh(me); jb.free(); me.materials.append(D.materials['Asfalt · lokalne ulice'])
 jo = D.objects.new('Asfalt raskrsnice kod džamije', me); D.objects['Kolovoz · lokalne ulice'].users_collection[0].objects.link(jo)
+# kerb + narrow sidewalk along the houses (red line)
+EDGEL = [(-129.0, -322.0), (-130.4, -333.0), (-136.0, -350.5), (-136.6, -353.8)]
+kb = bmesh.new(); sb = bmesh.new()
