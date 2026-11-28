@@ -67,3 +67,7 @@ for side,(sel,ang) in SIDES.items():
             for i in range(4): curb.faces.new((bot[i],bot[(i+1)%4],top[(i+1)%4],top[i]))
         # bay ticks every 5.5 m and dashed lane edge
         lane_in=a0+0.12; lane_out=min(a1,lane_in+2.2)
+        nb=max(1,round((L-0.5)/5.5)); bay=(L-0.5)/nb
+        for i in range(nb+1):
+            s=s0+0.25+i*bay; z=zat(s,0)+0.012
+            p=[P2(s-0.06,lane_in),P2(s+0.06,lane_in),P2(s+0.06,lane_out),P2(s-0.06,lane_out)]
