@@ -26,3 +26,7 @@ for (p0,p1) in ((Dp,A),(B,C)):
         s=L*k/n; base=p0+u*s
         t=0.0
         while t<15 and hz(R,base+out*t) is None: t+=0.1
+        rows.append((base,min(t,15)+0.3))
+    for k in range(n):
+        (b0,t0),(b1,t1)=rows[k],rows[k+1]
+        def V(bm,b,t):
