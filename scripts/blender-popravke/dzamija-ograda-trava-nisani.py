@@ -6,3 +6,6 @@
 - courtyard pavers regenerated around these zones
 - junction south-east of the mosque: grass wedge becomes asphalt up to the houses
 """
+import bpy, bmesh, math, random
+from mathutils import Vector, Matrix
+from mathutils.bvhtree import BVHTree
