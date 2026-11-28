@@ -39,3 +39,7 @@ while gx<-128:
                     lo,hi=(a,c) if ins[k] else (c,a)
                     for _ in range(10):
                         m=(lo+hi)/2
+                        if inpoly(m.x,m.y,JP): lo=m
+                        else: hi=m
+                    out.append(lo)
+            if len(out)>=3: bm.faces.new([bm.verts.new((p.x,p.y,zat(p.x,p.y))) for p in out])
