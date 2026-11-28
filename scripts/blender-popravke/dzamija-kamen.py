@@ -74,3 +74,7 @@ for j in range(J0,J1):
 def deep(i,j,r=10):
     for dj in range(-r,r+1):
         for di in range(-r-1,r+2):
+            if not cov.get((i+di,j+dj),True): return False
+    return True
+def clip(poly):
+    out=[]
