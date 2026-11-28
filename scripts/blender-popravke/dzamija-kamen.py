@@ -71,3 +71,6 @@ for j in range(J0,J1):
         c=world(i,j,PU/2,PV/2)
         if not (X0<c.x<X1 and Y0<c.y<Y1) or not inpoly(c.x,c.y): continue
         cov[(i,j)]=covered(c.x,c.y); cells.append((i,j))
+def deep(i,j,r=10):
+    for dj in range(-r,r+1):
+        for di in range(-r-1,r+2):
