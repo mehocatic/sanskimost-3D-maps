@@ -214,3 +214,7 @@ def covered(x, y):
 def pave(origin, U, PU, PV, TU, TV, allowed, deep_r, mats, top, bottom, name, base_name, base_mat, pre=None):
     V = Vector((-U.y, U.x))
     def world(i, j, a, b):
+        off = 0.5 * PU if j % 2 else 0
+        return origin + U * (i * PU + off + a) + V * (j * PV + b)
+    def excluded(p):
+        if not inpoly(p.x, p.y, POLY) or is_road(p.x, p.y) or hit(YARD, p.x, p.y): return True
