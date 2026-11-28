@@ -9,3 +9,7 @@
 import bpy, bmesh, math, random
 from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
+random.seed(11)
+D = bpy.data
+DOWN = Vector((0, 0, -1))
+
