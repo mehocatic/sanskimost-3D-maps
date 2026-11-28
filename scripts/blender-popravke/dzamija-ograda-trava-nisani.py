@@ -138,3 +138,7 @@ def new_obj(name, bm, mats, like='Kamene kocke dvorišta'):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     me = D.meshes.new(name); bm.to_mesh(me); bm.free()
     for m in mats: me.materials.append(D.materials[m] if isinstance(m, str) else m)
+    o = D.objects.new(name, me); D.objects[like].users_collection[0].objects.link(o); return o
+
+# ---------------- new fence (port of createHamzaMosque fence) ----------------
+fb = bmesh.new()  # mats: 0 pavers plinth, 1 ledge, 2 plaster
