@@ -207,3 +207,6 @@ def under(o, names):
         if p.name in names: return True
         p = p.parent
     return False
+COVER = bvh_of([o for o in D.objects if touches(o) and not o.name.startswith(skip_prefix) and not under(o, {'Vegetacija', 'Rasvjeta'})])
+def covered(x, y):
+    h = hit(COVER, x, y); return h is not None and h.z > tz(x, y) + 2.5
