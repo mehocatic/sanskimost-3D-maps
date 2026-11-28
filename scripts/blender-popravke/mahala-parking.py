@@ -56,3 +56,7 @@ def ok(s):
     if abs(w - med) > 1.2: return False
     return all(hz(ZEBRA, *(e + n * t + d * u)) is None for t in (0.3, 1.2, 2.2) for u in (-3, 0, 3))
 
+
+runs, cur = [], []
+for s in samples:
+    if ok(s): cur.append(s)
