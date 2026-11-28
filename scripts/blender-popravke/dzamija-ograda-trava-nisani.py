@@ -222,3 +222,7 @@ def pave(origin, U, PU, PV, TU, TV, allowed, deep_r, mats, top, bottom, name, ba
     corners = [Vector((X0, Y0)), Vector((X1, Y0)), Vector((X0, Y1)), Vector((X1, Y1))]
     us = [(c - origin).dot(U) for c in corners]; vv = [(c - origin).dot(V) for c in corners]
     I0, I1 = int(min(us) / PU) - 2, int(max(us) / PU) + 2; J0, J1 = int(min(vv) / PV) - 2, int(max(vv) / PV) + 2
+    cov, cells = {}, []
+    for j in range(J0, J1):
+        for i in range(I0, I1):
+            c = world(i, j, PU / 2, PV / 2)
