@@ -79,3 +79,7 @@ def zat(x, y):
 
 def edge_point(x, y):
     p = Vector((x, y)); best = None
+    for a, b in zip(EV, EV[1:]):
+        ab = b - a; t = max(0.0, min(1.0, (p - a).dot(ab) / ab.length_squared)); q = a + ab * t
+        if best is None or (q - p).length < (best - p).length: best = q
+    return best
