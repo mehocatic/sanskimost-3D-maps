@@ -146,3 +146,7 @@ def fence(x1, z1, x2, z2):
     dx, dz = x2 - x1, z2 - z1; length = math.hypot(dx, dz)
     if length < 0.05: return
     ang = math.atan2(dx, dz); bays = max(1, math.ceil(length / 3)); cx, cz = (x1 + x2) / 2, (z1 + z2) / 2
+    for y, h, wide, m in ((.06, .51, .38, 0), (.57, .10, .43, 1), (.71, .09, .12, 2), (1.39, .09, .12, 2)):
+        box(fb, cx, cz, y, h, length, wide, ang, m)
+    n = bays * 9
+    for i in range(n + 1):
