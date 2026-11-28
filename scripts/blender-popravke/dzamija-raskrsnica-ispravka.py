@@ -171,3 +171,7 @@ for n in ('Trotoari uz ulicu', 'Betonski ivičnjaci', 'Zaobljeni ivičnjaci kod 
     bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(ob.data); bm.free(); print('OČIŠĆENO', n, len(kill))
 
 # provjera: nijedno lice asfalta ne smije biti u tlocrtu kuće
+me = D.objects['Asfalt raskrsnice kod džamije'].data
+bad = sum(1 for p in me.polygons if in_house(*p.center.xy))
+print('ASFALT U KUĆAMA', bad)
+bpy.ops.wm.save_mainfile(); print('SAVED')
