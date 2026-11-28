@@ -176,3 +176,7 @@ def zone(px, py):
     if z > -33 and x < xW(z) + 0.24 and z < zS(x) + 0.24 or z > zS(x) - 0.24 and x > xw_end - 6 and x < XRET + 0.3: return 'band'
     if abs(x - XRET) < 0.24 and 14.3 < z < zS(x) + 0.24: return 'band'
     if hit(ARC, px, py): return 'arcade'
+    return 'yard'
+
+# ---------------- grass ----------------
+gb = bmesh.new(); vs = [gb.verts.new((0, 0, 0)) for _ in grass_poly]
