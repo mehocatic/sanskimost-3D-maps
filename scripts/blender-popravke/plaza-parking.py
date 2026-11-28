@@ -82,3 +82,7 @@ for side,(sel,ang) in SIDES.items():
         if side=='W' and s0<0<s1 or (side=='W' and s0==segs[0][0] and len(segs)==1):
             sc=s1-0.25-bay*0.5; tc=(lane_in+lane_out)/2; z=zat(sc,0)+0.013
             def ring(cs,ct,r,w,seg=20):
+                for k in range(seg):
+                    a=2*math.pi*k/seg; b=2*math.pi*(k+1)/seg
+                    pts=[P2(cs+ (r-w)*math.cos(a),ct+(r-w)*math.sin(a)),P2(cs+r*math.cos(a),ct+r*math.sin(a)),P2(cs+r*math.cos(b),ct+r*math.sin(b)),P2(cs+(r-w)*math.cos(b),ct+(r-w)*math.sin(b))]
+                    quad(paint,[(q.x,q.y,z) for q in pts])
