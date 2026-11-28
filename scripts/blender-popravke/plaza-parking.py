@@ -13,3 +13,7 @@ if P is None:
     P=to.objects[0]
 mw=P.matrix_world
 vs=[mw@v.co for v in P.data.vertices]
+R=bvh(D.objects['Kolovoz · lokalne ulice'])
+DOWN=Vector((0,0,-1))
+def roadz(p):
+    h=R.ray_cast(Vector((p.x,p.y,60)),DOWN); return h[0].z if h[0] else None
