@@ -18,3 +18,7 @@ A=Vector((-143.38,-451.96,0));B=Vector((-110.07,-435.12,0));C=Vector((-63.12,-52
 gravel=bmesh.new(); asph=bmesh.new()
 for (p0,p1) in ((Dp,A),(B,C)):
     u=(p1-p0).normalized(); out=Vector((u.y,-u.x,0))
+    mid=(p0+p1)/2
+    if (mid+out*3-(A+C)/2).length<(mid-out*3-(A+C)/2).length: out=-out
+    L=(p1-p0).length; n=int(L/2)+1
+    rows=[]
