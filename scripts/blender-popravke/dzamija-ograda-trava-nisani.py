@@ -385,3 +385,7 @@ for gx in range(-147, -128):
             vv.append(jb.verts.new((p.x, p.y, min(zt, r.z - 0.008) if r else zt)))
         jb.faces.new(vv)
 jb.normal_update()
+for f in jb.faces:
+    if f.normal.z < 0: f.normal_flip()
+me = D.meshes.new('Asfalt raskrsnice kod džamije'); jb.to_mesh(me); jb.free(); me.materials.append(D.materials['Asfalt · lokalne ulice'])
+jo = D.objects.new('Asfalt raskrsnice kod džamije', me); D.objects['Kolovoz · lokalne ulice'].users_collection[0].objects.link(jo)
