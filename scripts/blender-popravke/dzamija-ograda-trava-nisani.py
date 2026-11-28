@@ -210,3 +210,7 @@ def under(o, names):
 COVER = bvh_of([o for o in D.objects if touches(o) and not o.name.startswith(skip_prefix) and not under(o, {'Vegetacija', 'Rasvjeta'})])
 def covered(x, y):
     h = hit(COVER, x, y); return h is not None and h.z > tz(x, y) + 2.5
+
+def pave(origin, U, PU, PV, TU, TV, allowed, deep_r, mats, top, bottom, name, base_name, base_mat, pre=None):
+    V = Vector((-U.y, U.x))
+    def world(i, j, a, b):
