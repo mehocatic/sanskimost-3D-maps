@@ -286,3 +286,7 @@ def near_walk(c):
     return z > -33.5 and (x < xW(z) + 0.6 or z > zS(x) - 0.6)
 # darker, smaller sidewalk pavers
 small = []
+for k in range(4):
+    src = D.materials['Džamija · dvorišne kocke %d' % k]
+    m = D.materials.get('Džamija · sitna kocka trotoara %d' % k) or src.copy()
+    m.name = 'Džamija · sitna kocka trotoara %d' % k
