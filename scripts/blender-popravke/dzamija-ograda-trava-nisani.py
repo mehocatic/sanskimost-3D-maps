@@ -51,3 +51,7 @@ def road_dist(x0, z0, dx, dz, lim=20):
     t = 0.0
     while t < lim:
         p = W(x0 + dx * t, z0 + dz * t)
+        if is_road(p.x, p.y): return t
+        t += 0.1
+    return lim
+def smooth(v):
