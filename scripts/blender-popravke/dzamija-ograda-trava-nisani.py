@@ -123,3 +123,7 @@ def box(bm, cx, cz, y0, h, along, across, ang, mat):
     bot = [bm.verts.new(W(x, z, y0)) for x, z in pts]; top = [bm.verts.new(W(x, z, y0 + h)) for x, z in pts]
     fs = [bm.faces.new(top), bm.faces.new(bot[::-1])]
     for i in range(4): fs.append(bm.faces.new((bot[i], bot[(i + 1) % 4], top[(i + 1) % 4], top[i])))
+    for f in fs: f.material_index = mat
+def sphere(bm, cx, cz, y, r, mat, sy=1.0):
+    res = bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=r)
+    for v in res['verts']:
