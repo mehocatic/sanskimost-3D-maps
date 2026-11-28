@@ -29,3 +29,6 @@ def under(o,names):
         if p.name in names: return True
         p=p.parent
     return False
+def bvh_of(objs):
+    bm=bmesh.new()
+    for o in objs:
