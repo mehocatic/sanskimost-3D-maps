@@ -415,3 +415,7 @@ for n in ('Trotoari uz ulicu', 'Betonski ivičnjaci', 'Zaobljeni ivičnjaci kod 
 for o in list(D.objects):
     if o.parent and o.parent.name == 'Vegetacija' and inpoly(o.matrix_world.translation.x, o.matrix_world.translation.y, JP):
         print('JUNCTION tree removed', o.name); D.objects.remove(o, do_unlink=True)
+
+bpy.ops.outliner.orphans_purge(do_recursive=True)
+bpy.ops.wm.save_mainfile()
+print('SAVED')
