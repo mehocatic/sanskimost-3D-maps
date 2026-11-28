@@ -75,3 +75,6 @@ for side,(sel,ang) in SIDES.items():
         s=s0+0.25
         while s<s1-0.25:
             e=min(s+1.0,s1-0.25); z0,z1=zat(s,0)+0.012,zat(e,0)+0.012
+            p=[P2(s,lane_out-0.06),P2(e,lane_out-0.06),P2(e,lane_out+0.06),P2(s,lane_out+0.06)]
+            quad(paint,[(p[0].x,p[0].y,z0),(p[1].x,p[1].y,z1),(p[2].x,p[2].y,z1),(p[3].x,p[3].y,z0)])
+            s+=2.0
