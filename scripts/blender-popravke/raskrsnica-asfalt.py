@@ -20,3 +20,7 @@ def inpoly(x,y,P):
 o=D.objects['Asfalt raskrsnice kod džamije']; me=o.data
 bm=bmesh.new()
 S=0.5
+def zat(x,y):
+    u=max(hz(UNDER,x+dx,y+dy) or -99 for dx,dy in ((0,0),(.25,0),(-.25,0),(0,.25),(0,-.25)))+0.015
+    r=hz(ROAD,x,y)
+    return min(u, r-0.006) if r is not None and r>u-0.03 else max(u, (r or -99)+0.0)
