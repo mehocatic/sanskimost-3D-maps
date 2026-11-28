@@ -260,3 +260,6 @@ def pave(origin, U, PU, PV, TU, TV, allowed, deep_r, mats, top, bottom, name, ba
         t = clip([world(i, j, g, h), world(i, j, PU - g, h), world(i, j, PU - g, PV - h), world(i, j, g, PV - h)])
         b = clip([world(i, j, 0, 0), world(i, j, PU, 0), world(i, j, PU, PV), world(i, j, 0, PV)])
         if len(t) >= 3: tiles.append(t)
+        if len(b) >= 3: bases.append(b)
+    def build(nm, polys, mm, tp, bt, sides):
+        bm = bmesh.new()
