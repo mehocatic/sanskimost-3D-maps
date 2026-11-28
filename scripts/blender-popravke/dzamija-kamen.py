@@ -67,3 +67,7 @@ I0,I1=int(min(us)/PU)-2,int(max(us)/PU)+2; J0,J1=int(min(vs)/PV)-2,int(max(vs)/P
 cov={}
 cells=[]
 for j in range(J0,J1):
+    for i in range(I0,I1):
+        c=world(i,j,PU/2,PV/2)
+        if not (X0<c.x<X1 and Y0<c.y<Y1) or not inpoly(c.x,c.y): continue
+        cov[(i,j)]=covered(c.x,c.y); cells.append((i,j))
