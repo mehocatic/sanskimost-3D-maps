@@ -271,3 +271,7 @@ def pave(origin, U, PU, PV, TU, TV, allowed, deep_r, mats, top, bottom, name, ba
                 bv = [bm.verts.new((v.x, v.y, z + bt)) for v, z in zip(p, zz)]
                 for k in range(len(p)):
                     s = bm.faces.new((bv[k], bv[(k + 1) % len(p)], tv[(k + 1) % len(p)], tv[k])); s.material_index = mi
+        return new_obj(nm, bm, mm)
+    build(name, tiles, mats, top, bottom, True)
+    build(base_name, bases, [base_mat], bottom, 0, False)
+    print('PAVE', name, len(tiles))
