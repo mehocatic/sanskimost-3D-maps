@@ -44,3 +44,7 @@ for (ax, ay), (bx, by) in zip(CL, CL[1:]):
         if Y_END < p.y < Y_START:
             t = 0.0
             while t < 9 and hz(ROAD, *(p + n * t)) is not None: t += 0.05
+            samples.append((p + n * (t - 0.05), -n, d, t))   # rub, normala prema osovini, smjer, udaljenost ruba
+        k += 0.5
+
+# odbaci mjesta gdje se kolovoz širi na istok (ulazi, bočne ulice) ili gdje je zebra
