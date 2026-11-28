@@ -121,3 +121,7 @@ def grid_fill(bm, P, zf, x0, x1, y0, y1, S, keep=lambda x, y: True):
                             else: hi = m
                         out.append(lo)
                 if len(out) >= 3: bm.faces.new([bm.verts.new((p.x, p.y, zf(p.x, p.y))) for p in out])
+            gy += S
+        gx += S
+
+
