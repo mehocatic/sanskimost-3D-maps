@@ -43,3 +43,6 @@ while gx<-128:
                         else: hi=m
                     out.append(lo)
             if len(out)>=3: bm.faces.new([bm.verts.new((p.x,p.y,zat(p.x,p.y))) for p in out])
+        gy+=S
+    gx+=S
+bm.normal_update()
