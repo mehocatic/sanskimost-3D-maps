@@ -248,3 +248,7 @@ def pave(origin, U, PU, PV, TU, TV, allowed, deep_r, mats, top, bottom, name, ba
                     m = (lo + hi) / 2
                     if excluded(m): hi = m
                     else: lo = m
+                out.append(lo)
+        return out
+    tiles, bases = [], []
+    g, h = (PU - TU) / 2, (PV - TV) / 2
