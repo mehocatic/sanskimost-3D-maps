@@ -125,3 +125,7 @@ def grid_fill(bm, P, zf, x0, x1, y0, y1, S, keep=lambda x, y: True):
         gx += S
 
 
+def finish(bm, me):
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.001)
+    bm.normal_update()
+    for f in bm.faces:
