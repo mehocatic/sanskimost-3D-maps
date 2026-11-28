@@ -320,3 +320,7 @@ for o in ARC_OBJS:
     ztop = max(p.z for p in pts)
     # orientation from the longest top edge
     best = None
+    for p in tops:
+        vv = [mw @ me.vertices[i].co for i in p.vertices]
+        for a, b in zip(vv, vv[1:] + vv[:1]):
+            d = (b - a).xy
