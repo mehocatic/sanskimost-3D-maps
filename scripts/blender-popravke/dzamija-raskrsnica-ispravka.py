@@ -144,3 +144,7 @@ grid_fill(bm, WP, zwalk, -144.0, -133.5, -356.0, -319.5, 0.25,
           keep=lambda x, y: not in_house(x, y) and not inpoly(x, y, JP))
 skirt(bm)
 finish(bm, o.data); print('TROTOAR', len(o.data.polygons))
+
+# 3) ivičnjak 0,18 m uz novu ivicu
+o = D.objects['Ivičnjak raskrsnice kod džamije']; bm = bmesh.new()
+for i in range(len(EV) - 1):
