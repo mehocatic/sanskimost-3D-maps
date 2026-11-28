@@ -332,3 +332,7 @@ for o in ARC_OBJS:
     for i in range(int(min(us) / P) - 1, int(max(us) / P) + 2):
         for j in range(int(min(vs2) / P) - 1, int(max(vs2) / P) + 2):
             quad = [o2 + u * (i * P + a) + v * (j * P + b) for a, b in ((0.01, 0.01), (T + .01, 0.01), (T + .01, T + .01), (0.01, T + .01))]
+            if not all(inside(q) for q in quad): continue
+            top = [tb.verts.new((q.x, q.y, ztop + 0.025)) for q in quad]; bot = [tb.verts.new((q.x, q.y, ztop - 0.01)) for q in quad]
+            mi = random.randrange(3); fs = [tb.faces.new(top)]
+            for k in range(4): fs.append(tb.faces.new((bot[k], bot[(k + 1) % 4], top[(k + 1) % 4], top[k])))
