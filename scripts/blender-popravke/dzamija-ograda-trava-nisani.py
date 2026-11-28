@@ -309,3 +309,7 @@ tile_mats = []
 for k, col in enumerate(((0.52, 0.47, 0.40), (0.58, 0.53, 0.46), (0.47, 0.43, 0.37))):
     m = D.materials.get('Džamija · pločice arkada %d' % k) or D.materials.new('Džamija · pločice arkada %d' % k)
     m.use_nodes = True; b = m.node_tree.nodes.get('Principled BSDF')
+    b.inputs['Base Color'].default_value = (*col, 1); b.inputs['Roughness'].default_value = 0.55
+    tile_mats.append(m)
+tb = bmesh.new(); ntiles = 0
+for o in ARC_OBJS:
