@@ -33,3 +33,7 @@ for n in ('Bočna parking mjesta', 'Iscrtane granice parkinga'):
     kill = []
     for g in cl:
         cx = sum(c.x for _, c in g) / len(g); cy = sum(c.y for _, c in g) / len(g)
+        if -160 < cx < -25 and cy > -575: kill += [f for f, _ in g]
+    bmesh.ops.delete(bm, geom=list(set(kill)), context='FACES'); bm.to_mesh(o.data); bm.free(); print('REMOVED', n, len(set(kill)))
+
+# 2) Hamzibegova: painted parallel bays along the west (market) edge
