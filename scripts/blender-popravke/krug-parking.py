@@ -13,3 +13,7 @@ for n in ('Parking uz pijacu u Hamzibegovoj', 'Asfaltni parking uz južnu fasadu
 def bvh_of(objs):
     bm = bmesh.new()
     for o in objs:
+        t = bmesh.new(); t.from_mesh(o.data); t.transform(o.matrix_world); me = D.meshes.new('_t'); t.to_mesh(me); t.free(); bm.from_mesh(me); D.meshes.remove(me)
+    return BVHTree.FromBMesh(bm)
+ROAD = bvh_of([D.objects['Kolovoz · lokalne ulice']])
+UNDER = bvh_of([D.objects['Teren i ulice'], D.objects['Ulične oznake']])
