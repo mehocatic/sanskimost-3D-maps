@@ -10,3 +10,7 @@ def inpoly(x,y,P=POLY):
     return h
 r=bpy.data.objects['Kolovoz · lokalne ulice']; bm=bmesh.new(); bm.from_mesh(r.data); bm.transform(r.matrix_world); R=BVHTree.FromBMesh(bm)
 def near_road(c):
+    for dx,dy in ((0,0),(.7,0),(-.7,0),(0,.7),(0,-.7),(.5,.5),(-.5,-.5),(.5,-.5),(-.5,.5)):
+        if R.ray_cast(Vector((c.x+dx,c.y+dy,80)),Vector((0,0,-1)))[0]: return True
+    return False
+for n in ('Zaobljeni ivičnjaci kod džamije','Betonski ivičnjaci'):
