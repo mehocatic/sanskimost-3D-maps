@@ -87,3 +87,6 @@ for seg in runs:
                 t = (dist - acc[i]) / ((acc[i + 1] - acc[i]) or 1)
                 return seg[i][0].lerp(seg[i + 1][0], t), seg[i][1], seg[i][2]
         return seg[-1][:3]
+    start = (acc[-1] - nb * BAY) / 2
+    for i in range(nb + 1):
+        e, n, d = at(start + i * BAY)
