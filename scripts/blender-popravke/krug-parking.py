@@ -6,3 +6,7 @@
 import bpy, bmesh, math
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+D = bpy.data; DOWN = Vector((0, 0, -1))
+for n in ('Parking uz pijacu u Hamzibegovoj', 'Asfaltni parking uz južnu fasadu Plaze', 'Šljunak uz južnu fasadu Plaze'):
+    o = D.objects.get(n)
+    if o: me = o.data; D.objects.remove(o, do_unlink=True); D.meshes.remove(me)
