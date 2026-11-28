@@ -6,3 +6,7 @@ def inpoly(x,y,P=POLY):
     h=False
     for i in range(len(P)):
         (ax,ay),(bx,by)=P[i-1],P[i]
+        if (ay>y)!=(by>y) and x<ax+(bx-ax)*(y-ay)/(by-ay): h=not h
+    return h
+r=bpy.data.objects['Kolovoz · lokalne ulice']; bm=bmesh.new(); bm.from_mesh(r.data); bm.transform(r.matrix_world); R=BVHTree.FromBMesh(bm)
+def near_road(c):
