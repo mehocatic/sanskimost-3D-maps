@@ -71,3 +71,7 @@ def quad(pts):                          # kolovoz ima poprečni nagib: visina po
 
 
 def zat(p):
+    r = hz(ROAD, p.x, p.y); return (r if r is not None else (hz(UNDER, p.x, p.y) or 2)) + 0.012
+
+
+BAY = 5.5; total_bays = 0
