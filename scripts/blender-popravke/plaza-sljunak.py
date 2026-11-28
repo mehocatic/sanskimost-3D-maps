@@ -30,3 +30,7 @@ for (p0,p1) in ((Dp,A),(B,C)):
     for k in range(n):
         (b0,t0),(b1,t1)=rows[k],rows[k+1]
         def V(bm,b,t):
+            p=b+out*t; z=hz(T,p) or 1.3; r=hz(R,p)
+            z=z+0.01 if r is None else min(z+0.01,r-0.01)
+            return bm.verts.new((p.x,p.y,z))
+        gravel.faces.new([V(gravel,b0,0),V(gravel,b1,0),V(gravel,b1,t1),V(gravel,b0,t0)])
