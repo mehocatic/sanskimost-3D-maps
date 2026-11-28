@@ -44,3 +44,7 @@ for side,(sel,ang) in SIDES.items():
         else: segs[-1][1]=s
     print("SIDE",side,"segs",[(round(a,1),round(b,1)) for a,b in segs],"across",round(a0,2),round(a1,2))
     def P2(s,t): return c+u*s+n*t
+    def zat(s,t):
+        z=roadz(P2(s,a1+0.8))
+        if z is None: z=roadz(P2(s,a1+1.5))
+        return (z if z is not None else 1.3)
