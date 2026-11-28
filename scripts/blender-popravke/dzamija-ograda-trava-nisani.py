@@ -135,3 +135,6 @@ def cyl(bm, cx, cz, y0, h, r, mat, seg=12):
         v.co = W(cx + v.co.x, cz - v.co.y, y0 + h / 2 + v.co.z)
     for f in {f for v in res['verts'] for f in v.link_faces}: f.material_index = mat
 def new_obj(name, bm, mats, like='Kamene kocke dvorišta'):
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = D.meshes.new(name); bm.to_mesh(me); bm.free()
+    for m in mats: me.materials.append(D.materials[m] if isinstance(m, str) else m)
