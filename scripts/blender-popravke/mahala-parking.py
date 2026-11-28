@@ -90,3 +90,7 @@ for seg in runs:
     start = (acc[-1] - nb * BAY) / 2
     for i in range(nb + 1):
         e, n, d = at(start + i * BAY)
+        a = e + n * 0.15; b = e + n * 2.15
+        quad([a - d * 0.05, a + d * 0.05, b + d * 0.05, b - d * 0.05])
+        quad([b - n * 0.05 - d * 0.35, b - n * 0.05 + d * 0.35, b + n * 0.05 + d * 0.35, b + n * 0.05 - d * 0.35])
+    total_bays += nb
