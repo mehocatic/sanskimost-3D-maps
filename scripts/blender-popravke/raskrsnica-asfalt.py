@@ -46,3 +46,7 @@ while gx<-128:
         gy+=S
     gx+=S
 bm.normal_update()
+for f in bm.faces:
+    if f.normal.z<0: f.normal_flip()
+bm.to_mesh(me); bm.free(); print("JUNCTION faces",len(me.polygons))
+bpy.ops.wm.save_mainfile(); print("SAVED")
