@@ -94,3 +94,6 @@ def clip(poly):
 tiles=[];bases=[]
 for (i,j) in cells:
     if cov[(i,j)] and deep(i,j): continue
+    g=(PU-TU)/2; h=(PV-TV)/2
+    t=[world(i,j,g,h),world(i,j,PU-g,h),world(i,j,PU-g,PV-h),world(i,j,g,PV-h)]
+    b=[world(i,j,0,0),world(i,j,PU,0),world(i,j,PU,PV),world(i,j,0,PV)]
