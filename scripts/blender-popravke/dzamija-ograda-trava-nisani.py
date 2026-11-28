@@ -241,3 +241,7 @@ def pave(origin, U, PU, PV, TU, TV, allowed, deep_r, mats, top, bottom, name, ba
         for k in range(len(poly)):
             a, b = poly[k], poly[(k + 1) % len(poly)]
             ea, eb = excluded(a), excluded(b)
+            if not ea: out.append(a)
+            if ea != eb:
+                lo, hi = (a, b) if not ea else (b, a)
+                for _ in range(10):
