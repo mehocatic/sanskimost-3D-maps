@@ -245,3 +245,6 @@ def pave(origin, U, PU, PV, TU, TV, allowed, deep_r, mats, top, bottom, name, ba
             if ea != eb:
                 lo, hi = (a, b) if not ea else (b, a)
                 for _ in range(10):
+                    m = (lo + hi) / 2
+                    if excluded(m): hi = m
+                    else: lo = m
