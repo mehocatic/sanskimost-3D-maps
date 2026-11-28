@@ -294,3 +294,7 @@ for k in range(4):
         if n.type == 'BSDF_PRINCIPLED' and not n.inputs['Base Color'].is_linked:
             c = src.node_tree.nodes[n.name].inputs['Base Color'].default_value
             n.inputs['Base Color'].default_value = (c[0] * .74, c[1] * .74, c[2] * .76, 1)
+        if n.type == 'VALTORGB':
+            sn = src.node_tree.nodes[n.name]
+            for e, se in zip(n.color_ramp.elements, sn.color_ramp.elements):
+                c = se.color; e.color = (c[0] * .74, c[1] * .74, c[2] * .76, c[3])
