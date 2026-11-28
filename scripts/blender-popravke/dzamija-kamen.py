@@ -90,3 +90,7 @@ def clip(poly):
                 if excluded(m.x,m.y): hi=m
                 else: lo=m
             out.append(lo)
+    return out
+tiles=[];bases=[]
+for (i,j) in cells:
+    if cov[(i,j)] and deep(i,j): continue
