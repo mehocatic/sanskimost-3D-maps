@@ -52,3 +52,7 @@ JP = EDGE + BACK
 EV = [Vector(p) for p in EDGE] + [Vector((-136.4, -355.6))]
 OUT = []
 for i, p in enumerate(EV):
+    a, b = EV[max(i - 1, 0)], EV[min(i + 1, len(EV) - 1)]
+    d = (b - a).normalized(); n = Vector((-d.y, d.x))
+    if n.x < 0: n = -n
+    OUT.append(p + n * 1.6)
