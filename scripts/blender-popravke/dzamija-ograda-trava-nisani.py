@@ -70,3 +70,7 @@ def xW(z):
 xw_end = xW(SOUTH)
 xs = [xw_end + i * 1.5 for i in range(int((XEND - xw_end) / 1.5) + 1)] + [XEND]
 offS = smooth([max(0.0, min(4.0, road_dist(x, SOUTH, 0, 1) - 1.7)) for x in xs])
+def zS(x):
+    x = min(max(x, xs[0]), xs[-1])
+    for i in range(len(xs) - 1):
+        if xs[i] <= x <= xs[i + 1]:
