@@ -37,3 +37,6 @@ for n in ('Bočna parking mjesta', 'Iscrtane granice parkinga'):
     bmesh.ops.delete(bm, geom=list(set(kill)), context='FACES'); bm.to_mesh(o.data); bm.free(); print('REMOVED', n, len(set(kill)))
 
 # 2) Hamzibegova: painted parallel bays along the west (market) edge
+CL = [(-139.62, -354.06), (-134.99, -372.86), (-129.19, -392.06), (-126.59, -399.66), (-122.53, -406.75), (-103.17, -441.4)]
+samples = []
+for (ax, ay), (bx, by) in zip(CL, CL[1:]):
