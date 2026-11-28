@@ -105,3 +105,7 @@ obj('Parking traka na kolovozu uz Plazu',lane,'Asfalt · lokalne ulice')
 obj('Oznake parkinga na kolovozu uz Plazu',paint,'Oznake · bijela prometna boja')
 obj('Ivičnjak uz šljunak Plaze',curb,'Trotoar · ivičnjak')
 for n in ('Asfalt uličnog parkinga uz Plazu','Bijele linije parkinga uz Plazu'):
+    o=D.objects.get(n)
+    if o: D.objects.remove(o,do_unlink=True); print("REMOVED",n)
+bpy.ops.outliner.orphans_purge(do_recursive=True)
+bpy.ops.wm.save_mainfile(); print("SAVED")
