@@ -97,3 +97,7 @@ for (i,j) in cells:
     g=(PU-TU)/2; h=(PV-TV)/2
     t=[world(i,j,g,h),world(i,j,PU-g,h),world(i,j,PU-g,PV-h),world(i,j,g,PV-h)]
     b=[world(i,j,0,0),world(i,j,PU,0),world(i,j,PU,PV),world(i,j,0,PV)]
+    t=clip(t); b=clip(b)
+    if len(t)>=3: tiles.append(t)
+    if len(b)>=3: bases.append(b)
+print("TILES",len(tiles),"BASES",len(bases),"CELLS",len(cells))
