@@ -48,3 +48,7 @@ for (ax, ay), (bx, by) in zip(CL, CL[1:]):
         k += 0.5
 
 # odbaci mjesta gdje se kolovoz širi na istok (ulazi, bočne ulice) ili gdje je zebra
+widths = sorted(w for *_, w in samples); med = widths[len(widths) // 2]
+
+
+def ok(s):
