@@ -67,3 +67,7 @@ def zat(x, y):
     # izvan starog kolovoza: nastavi nivo kolovoza s padom 3 % (teren ovdje pada prema Sani i do 15 %,
     # pa bi asfalt po terenu napravio stepenik od 6-12 cm na staroj ivici)
     s = 0.1
+    while s < 10:
+        r = hz(ROAD, x - s, y)
+        if r is not None:
+            r2 = hz(ROAD, x - s - 0.6, y)          # nastavi poprečni nagib kolovoza (2-10 %)
