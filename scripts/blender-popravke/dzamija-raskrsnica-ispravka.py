@@ -106,3 +106,7 @@ def grid_fill(bm, P, zf, x0, x1, y0, y1, S, keep=lambda x, y: True):
         gy = y0
         while gy < y1:
             q = [Vector((gx, gy)), Vector((gx + S, gy)), Vector((gx + S, gy + S)), Vector((gx, gy + S))]
+            c = (q[0] + q[2]) / 2
+            ins = [inpoly(p.x, p.y, P) for p in q]
+            if any(ins) and keep(c.x, c.y):
+                out = []
