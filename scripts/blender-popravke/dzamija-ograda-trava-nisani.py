@@ -40,3 +40,7 @@ YARD = bvh_of([D.objects['Kamena podloga dvorišta']])
 ARC_OBJS = [o for o in D.objects if o.name.startswith('Natkriveni pod arkada')]
 ARC = bvh_of(ARC_OBJS)
 def hit(B, x, y): return B.ray_cast(Vector((x, y, 80)), DOWN)[0]
+def tz(x, y):
+    h = hit(TERR, x, y); return h.z if h else 3.7
+def is_road(x, y): return hit(ROAD, x, y) is not None
+
