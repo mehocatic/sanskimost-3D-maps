@@ -10,3 +10,6 @@ D = bpy.data; DOWN = Vector((0, 0, -1))
 for n in ('Parking uz pijacu u Hamzibegovoj', 'Asfaltni parking uz južnu fasadu Plaze', 'Šljunak uz južnu fasadu Plaze'):
     o = D.objects.get(n)
     if o: me = o.data; D.objects.remove(o, do_unlink=True); D.meshes.remove(me)
+def bvh_of(objs):
+    bm = bmesh.new()
+    for o in objs:
