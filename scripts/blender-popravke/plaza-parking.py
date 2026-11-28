@@ -25,3 +25,7 @@ def box(bm,a,b,u,n,w,z0,z1):
     # strip from point a to b (2D along), width w centred, heights at endpoints
     out=[]
     for p,zz in ((a,z0),(b,z1)):
+        out.append((p+n*w/2,zz)); out.append((p-n*w/2,zz))
+    return out
+SIDES={'W':(lambda v:v.x<-100,115),'E':(lambda v:v.x>=-100,119)}
+for side,(sel,ang) in SIDES.items():
