@@ -116,3 +116,6 @@ else:
 # ---------------- helpers ----------------
 def box(bm, cx, cz, y0, h, along, across, ang, mat):
     """Box in mosque-local coordinates; 'along' follows direction ang (atan2(dx,dz))."""
+    ux, uz = math.sin(ang), math.cos(ang); vx, vz = uz, -ux
+    pts = []
+    for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
