@@ -104,3 +104,7 @@ def old_fence(x, z, y):
     near_gate = abs(z - GATE[0]) < 0.42 or abs(z - GATE[1]) < 0.42
     if abs(x - EDGE) < 0.33 and -32.4 < z < SOUTH + 0.35 and not near_gate: return True
     if abs(z - SOUTH) < 0.33 and EDGE - 0.35 < x < XEND + 0.35: return True
+    return False
+def gate(x, z, y): return abs(x - EDGE) < 0.8 and GATE[0] - 0.45 < z < GATE[1] + 0.45 and y < 3.4
+if not E.get('ograda_pomjerena'):
+    for n in ('Mesh_189', 'Mesh_191', 'Mesh_198'):
