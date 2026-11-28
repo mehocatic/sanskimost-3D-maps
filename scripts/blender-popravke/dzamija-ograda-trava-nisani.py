@@ -317,3 +317,6 @@ for o in ARC_OBJS:
     tops = [p for p in me.polygons if p.normal.z > 0.5]
     B1 = bvh_of([o])
     pts = [mw @ me.vertices[i].co for p in tops for i in p.vertices]
+    ztop = max(p.z for p in pts)
+    # orientation from the longest top edge
+    best = None
