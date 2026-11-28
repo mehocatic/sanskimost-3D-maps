@@ -351,3 +351,7 @@ for k, (z, hgt, lean) in enumerate(((-9.0, 1.15, 0.03), (-8.05, 1.32, -0.02), (-
     before = set(nb.verts)
     box(nb, x, z, 0.05, 0.16, 0.42, 0.62, 0.0, 0)                 # low base, long side across the row
     box(nb, x, z, 0.21, hgt, 0.30, 0.19, 0.0, 0)                  # shaft (wide face toward the fence)
+    cyl(nb, x, z, 0.21 + hgt, 0.10, 0.15, 0)                      # turban band
+    sphere(nb, x, z, 0.21 + hgt + 0.13, 0.17, 0, sy=0.75)         # turban
+    piv = W(x, z, 0.05)
+    rot = Matrix.Rotation(lean, 4, R3 @ Vector((0, 1, 0)))
