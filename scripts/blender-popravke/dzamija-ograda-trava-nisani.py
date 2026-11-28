@@ -100,3 +100,7 @@ def tri_filter(objname, test_del, test_move, delta):
     bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(o.data); bm.free()
     return len(kill), len(moved)
 def old_fence(x, z, y):
+    if y > 1.95: return False
+    near_gate = abs(z - GATE[0]) < 0.42 or abs(z - GATE[1]) < 0.42
+    if abs(x - EDGE) < 0.33 and -32.4 < z < SOUTH + 0.35 and not near_gate: return True
+    if abs(z - SOUTH) < 0.33 and EDGE - 0.35 < x < XEND + 0.35: return True
