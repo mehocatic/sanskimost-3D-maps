@@ -1,0 +1,4 @@
+"""Raskrsnica istočno od džamije (Hamzibegova) prema satelitskom snimku.
+Prethodni poligon asfalta je išao do x -129 i prekrivao južni dio kuće sjeverno od raskrsnice
+i zapadni dio kuće uz južni krak. Ovdje asfalt prati ravnu istočnu ivicu od sjevernog kraka
+do južnog kraka, a ivičnjak i trotoar idu uz tu ivicu i ne ulaze u tlocrte kuća.
