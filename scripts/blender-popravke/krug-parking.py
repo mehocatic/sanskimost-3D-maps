@@ -79,3 +79,7 @@ o = D.objects.new(me.name, me); col.objects.link(o); print('HAMZIBEGOVA bays', n
 
 # 3) south facade of the Plaza: gravel strip + asphalt lot down to the road
 for o in [o for o in D.objects if o.name.startswith('Bijeli šljunak kraj južne fasade')]:
+    D.objects.remove(o, do_unlink=True)
+Dp, C = Vector((-96.44, -544.8)), Vector((-63.12, -527.94))
+u = (C - Dp).normalized(); out = Vector((u.y, -u.x))
+if out.y > 0: out = -out
