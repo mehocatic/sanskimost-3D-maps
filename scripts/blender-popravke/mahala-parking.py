@@ -63,3 +63,7 @@ for s in samples:
     elif cur: runs.append(cur); cur = []
 if cur: runs.append(cur)
 
+pb = bmesh.new()
+
+
+def quad(pts):                          # kolovoz ima poprečni nagib: visina po svakoj tački
