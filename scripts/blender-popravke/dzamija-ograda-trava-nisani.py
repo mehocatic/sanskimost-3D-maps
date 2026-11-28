@@ -47,3 +47,7 @@ def is_road(x, y): return hit(ROAD, x, y) is not None
 # ---------------- fence polyline ----------------
 EDGE, SOUTH, XEND = -13.66, 16.38, 12.56
 GATE = (-22.78, -19.98)
+def road_dist(x0, z0, dx, dz, lim=20):
+    t = 0.0
+    while t < lim:
+        p = W(x0 + dx * t, z0 + dz * t)
