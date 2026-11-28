@@ -59,3 +59,7 @@ for side,(sel,ang) in SIDES.items():
         # kerb between gravel and the lane
         for k in range(steps):
             sa=s0+L*k/steps; sb=s0+L*(k+1)/steps
+            za,zb=zat(sa,0),zat(sb,0)
+            q=[P2(sa,a0-0.06),P2(sb,a0-0.06),P2(sb,a0+0.12),P2(sa,a0+0.12)]
+            zz=[za,zb,zb,za]
+            top=[curb.verts.new((p.x,p.y,z+0.12)) for p,z in zip(q,zz)]; bot=[curb.verts.new((p.x,p.y,z-0.02)) for p,z in zip(q,zz)]
