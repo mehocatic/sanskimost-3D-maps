@@ -17,3 +17,7 @@ def drop(name):
     o = D.objects.get(name)
     if o:
         me = o.data; D.objects.remove(o, do_unlink=True)
+        if me and me.users == 0: D.meshes.remove(me)
+for n in ('Kamene kocke oko džamije', 'Podloga kamenih kocki oko džamije', 'Sitne kocke trotoara oko džamije',
+          'Podloga sitnih kocki trotoara', 'Pločice pod arkadama', 'Trava uz džamiju', 'Ograda džamije',
+          'Stari nišani', 'Asfalt raskrsnice kod džamije', 'Ivičnjak raskrsnice kod džamije', 'Trotoar uz kuće kod raskrsnice'):
