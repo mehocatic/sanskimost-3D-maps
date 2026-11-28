@@ -25,3 +25,6 @@ for n in ('Kamene kocke oko džamije', 'Podloga kamenih kocki oko džamije', 'Si
 
 E = D.objects['Hamzibegova džamija']; M = E.matrix_world.copy(); Mi = M.inverted(); R3 = M.to_3x3()
 def W(x, z, y=0.0): return M @ Vector((x, -z, y))
+def L(p):
+    q = Mi @ p; return q.x, -q.y, q.z
+
