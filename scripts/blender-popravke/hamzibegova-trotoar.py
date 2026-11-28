@@ -2,3 +2,7 @@
 import bpy, bmesh
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+D=bpy.data; DOWN=Vector((0,0,-1))
+n='Trotoar istočno u Hamzibegovoj'
+if n in D.objects: me=D.objects[n].data; D.objects.remove(D.objects[n]); D.meshes.remove(me)
+def bvh_of(objs):
