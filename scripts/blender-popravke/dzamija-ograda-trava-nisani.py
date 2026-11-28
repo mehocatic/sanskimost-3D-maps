@@ -324,3 +324,7 @@ for o in ARC_OBJS:
         vv = [mw @ me.vertices[i].co for i in p.vertices]
         for a, b in zip(vv, vv[1:] + vv[:1]):
             d = (b - a).xy
+            if best is None or d.length > best.length: best = d
+    u = best.normalized(); v = Vector((-u.y, u.x)); o2 = pts[0].xy
+    P, T = 0.42, 0.40
+    us = [(q.xy - o2).dot(u) for q in pts]; vs2 = [(q.xy - o2).dot(v) for q in pts]
