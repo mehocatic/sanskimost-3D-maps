@@ -25,3 +25,7 @@ def touches(o):
     return not (max(c.x for c in cs)<X0 or min(c.x for c in cs)>X1 or max(c.y for c in cs)<Y0 or min(c.y for c in cs)>Y1)
 def under(o,names):
     p=o.parent
+    while p:
+        if p.name in names: return True
+        p=p.parent
+    return False
