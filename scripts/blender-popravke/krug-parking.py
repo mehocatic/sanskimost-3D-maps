@@ -52,3 +52,7 @@ for (ax, ay), (bx, by) in zip(CL, CL[1:]):
 # keep between y -360 and -428 (old market wall), measure arc length
 seg = [s for s in samples if -428 < s[0].y < -360]
 pb = bmesh.new()
+def quad(pts, z):
+    pb.faces.new([pb.verts.new((p.x, p.y, z)) for p in pts])
+def zat(p):
+    r = hz(ROAD, p.x, p.y); return (r if r is not None else (hz(UNDER, p.x, p.y) or 2)) + 0.012
