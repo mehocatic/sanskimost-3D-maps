@@ -336,3 +336,6 @@ for o in ARC_OBJS:
             top = [tb.verts.new((q.x, q.y, ztop + 0.025)) for q in quad]; bot = [tb.verts.new((q.x, q.y, ztop - 0.01)) for q in quad]
             mi = random.randrange(3); fs = [tb.faces.new(top)]
             for k in range(4): fs.append(tb.faces.new((bot[k], bot[(k + 1) % 4], top[(k + 1) % 4], top[k])))
+            for f in fs: f.material_index = mi
+            ntiles += 1
+new_obj('Pločice pod arkadama', tb, tile_mats)
