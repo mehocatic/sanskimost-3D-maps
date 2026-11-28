@@ -343,3 +343,7 @@ print('ARCADE TILES', ntiles)
 
 # ---------------- nišani ----------------
 stone = D.materials.get('Nišan · stari kamen') or D.materials.new('Nišan · stari kamen')
+stone.use_nodes = True; b = stone.node_tree.nodes.get('Principled BSDF')
+b.inputs['Base Color'].default_value = (0.50, 0.48, 0.43, 1); b.inputs['Roughness'].default_value = 0.96
+nb = bmesh.new()
+for k, (z, hgt, lean) in enumerate(((-9.0, 1.15, 0.03), (-8.05, 1.32, -0.02), (-7.1, 1.05, 0.05))):
