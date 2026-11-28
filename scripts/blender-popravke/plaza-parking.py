@@ -90,3 +90,7 @@ for side,(sel,ang) in SIDES.items():
                 d=Vector((sb-sa,tb-ta)); d.normalize(); o=Vector((-d.y,d.x))*w/2
                 pts=[P2(sa+o.x,ta+o.y),P2(sb+o.x,tb+o.y),P2(sb-o.x,tb-o.y),P2(sa-o.x,ta-o.y)]
                 quad(paint,[(q.x,q.y,z) for q in pts])
+            ring(sc-0.15,tc-0.15,0.42,0.09)          # wheel
+            bar(sc-0.05,tc+0.55,sc-0.05,tc-0.05)      # back
+            bar(sc-0.05,tc-0.05,sc+0.45,tc-0.05)      # seat
+            bar(sc+0.45,tc-0.05,sc+0.5,tc-0.55)       # leg
