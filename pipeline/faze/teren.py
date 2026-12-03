@@ -146,3 +146,18 @@ for por in T.get('poravnanja', []):
     m = maska(a['points']); dd = ndimage.distance_transform_edt(~m) * S
     w = 1 - np.clip(dd / por.get('ivica', 1.0), 0, 1)
     H = H + (por['kota'] - H) * w
+# profili cesta se ponovo čitaju s konačnog terena (da cesta tačno leži na tlu)
+for c in ceste:
+    if c['most']: continue
+    a = np.array(c['tacke']); a[:, 2] = gl((a[:, 0], a[:, 1])); c['tacke'] = a.round(3).tolist()
+
+# zgrade u pokrivaču (za drveće i provjere)
+for b in pod['buildings']:
+    C[maska(b['points'])] = KLASE['zgrada']
+
+np.savez_compressed(izlaz(o['ime'], 'teren.npz'), H=H.astype(np.float32), C=C, x0=x0, z0=z0, korak=S,
+                    nivo_vode=W, klase=json.dumps(KLASE))
+pisi(izlaz(o['ime'], 'ceste.json'), ceste)
+err = [round(float(gl(([x], [z]))[0] - h), 2) for x, z, h, _ in tlo]
+log('mreža', H.shape, '| visine', round(float(H.min()), 1), '-', round(float(H.max()), 1), 'm n. v.',
+    '| greška na kontrolnim tačkama', err, '| cesta', len(ceste))
