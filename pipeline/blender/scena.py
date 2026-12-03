@@ -99,28 +99,50 @@ C_VOD = kolekcija('Voda'); C_VOD.objects.link(D.objects.new('Sana', mv))
 C_CES = kolekcija('Ceste')
 REDOSLIJED = {'primary': 7, 'secondary': 6, 'tertiary': 5, 'primary_link': 4, 'tertiary_link': 4, 'residential': 3,
               'living_street': 3, 'service': 2, 'track': 1, 'footway': 0, 'path': 0}
+IZC = k['teren'].get('iz_centra') if 'iz_centra' in k.get('znamenitosti', {}).get('moduli', []) else None
+POD = [(x, -z) for x, z in IZC['podrucje']] if IZC else []
+def u_podrucju(x, y):
+    h = False
+    for i in range(len(POD)):
+        (ax, ay), (bx, by) = POD[i - 1], POD[i]
+        if (ay > y) != (by > y) and x < ax + (bx - ax) * (y - ay) / (by - ay): h = not h
+    return h
+def van_podrucja(pts):
+    """dijelovi polilinije izvan područja zapadne obale (tamo su ceste iz Centar.blend)"""
+    if not POD: return [pts]
+    dij, cur = [], []
+    for i, p in enumerate(pts):
+        if u_podrucju(p[0], p[1]):
+            if cur: cur.append(p); dij.append(cur); cur = []
+        else:
+            if not cur and i > 0: cur.append(pts[i - 1])
+            cur.append(p)
+    if cur: dij.append(cur)
+    return [d for d in dij if len(d) > 1]
 cm = kit.Mreza('Kolovoz'); tm = kit.Mreza('Trotoari'); sm = kit.Mreza('Staze'); om = kit.Mreza('Oznake')
 for n_, c in enumerate(sorted(ceste, key=lambda c: REDOSLIJED.get(c['vrsta'], 1))):
-    pts = [(p[0], -p[1], p[2] - ZR) for p in c['tacke']]
-    if c['vrsta'] in ('footway', 'path'):
-        kit.traka(sm, pts, c['sirina'], 0.05, kit.boja('staza'), pratiteren=True); continue
-    if c['vrsta'] == 'track':
-        kit.traka(sm, pts, c['sirina'], 0.04, kit.boja('makadam'), pratiteren=True); continue
-    eps = 0.06 + REDOSLIJED.get(c['vrsta'], 1) * 0.004
-    if c['most']: eps = 0.06
-    kit.traka(cm, pts, c['sirina'], eps, kit.boja('asfalt'))
-    if c['trotoar'] > 0 and not c['most']:
-        for s in (-1, 1):
-            kit.traka(tm, pts, c['trotoar'], 0.17, kit.boja('trotoar'), pomak=s * (c['sirina'] + c['trotoar']) / 2, debljina=0.3)
-    if c['vrsta'] in ('primary', 'secondary', 'tertiary') and len(pts) > 1:
-        kit.isprekidana(om, pts, eps + 0.012)
+    for pts in van_podrucja([(p[0], -p[1], p[2] - ZR) for p in c['tacke']]):
+        if c['vrsta'] in ('footway', 'path'):
+            kit.traka(sm, pts, c['sirina'], 0.05, kit.boja('staza'), pratiteren=True); continue
+        if c['vrsta'] == 'track':
+            kit.traka(sm, pts, c['sirina'], 0.04, kit.boja('makadam'), pratiteren=True); continue
+        eps = 0.06 + REDOSLIJED.get(c['vrsta'], 1) * 0.004
+        if c['most']:
+            if k['most'].get('iz_centra'): continue          # most iz Centar.blend ima svoj kolovoz
+            eps = 0.06
+        kit.traka(cm, pts, c['sirina'], eps, kit.boja('asfalt'))
+        if c['trotoar'] > 0 and not c['most']:
+            for s in (-1, 1):
+                kit.traka(tm, pts, c['trotoar'], 0.17, kit.boja('trotoar'), pomak=s * (c['sirina'] + c['trotoar']) / 2, debljina=0.3)
+        if c['vrsta'] in ('primary', 'secondary', 'tertiary') and len(pts) > 1:
+            kit.isprekidana(om, pts, eps + 0.012)
 for m_ in (cm, tm, sm, om):
     m_.objekat(C_CES, kit.mat_atribut('Ceste · ' + m_.ime, 0.85))
 
 # --- most ---------------------------------------------------------------------------------------
 C_MOS = kolekcija('Gradski most')
 mb = [c for c in ceste if c['most']]
-if mb:
+if mb and not k['most'].get('iz_centra'):   # inače detaljni most dolazi iz Centar.blend (znamenitosti)
     kit.most(C_MOS, [(p[0], -p[1], k['most']['kota'] - ZR) for p in mb[0]['tacke']], k['most']['sirina'], WZ)
 
 # --- zgrade -------------------------------------------------------------------------------------
@@ -128,7 +150,11 @@ C_ZGR = kolekcija('Zgrade')
 glavne = [np.array(c['tacke'])[:, :2] for c in ceste if c['vrsta'] in ('primary', 'secondary', 'tertiary')]
 zd = o['zona_detalja']
 zn = k.get('znamenitosti', {})
-stat = ZG.izgradi(pod['buildings'], C_ZGR, h_at, glavne, zd, set(zn.get('zamjenjuju_osm', {})), zn.get('boje', {}))
+preskoci = set(zn.get('zamjenjuju_osm', {}))
+pc = izlaz(o['ime'], 'centar_znamenitosti.json')
+if 'iz_centra' in zn.get('moduli', []) and os.path.exists(pc):   # zgrade ručno rađene u Centar.blend
+    preskoci |= {e['osm'] for e in citaj(pc) if e.get('osm')}
+stat = ZG.izgradi(pod['buildings'], C_ZGR, h_at, glavne, zd, preskoci, zn.get('boje', {}))
 log('zgrade', stat)
 
 # --- stabla i rasvjeta (instance) ----------------------------------------------------------------
