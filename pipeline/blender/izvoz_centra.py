@@ -12,14 +12,18 @@ from mathutils.bvhtree import BVHTree
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'faze'))
 from zajedno import konfig, okvir, izlaz, log
 
-k = konfig(); o = okvir(k); S = k['teren']['korak']
+k = konfig(); o = okvir(k); S = o.get('korak', k['teren']['korak'])
 D = bpy.data
 ter = D.objects['Teren i ulice']
 bm = bmesh.new(); bm.from_mesh(ter.data); bm.transform(ter.matrix_world); TB = BVHTree.FromBMesh(bm)
 xs = np.arange(o['x'][0], o['x'][1] + S / 2, S); zs = np.arange(o['z'][0], o['z'][1] + S / 2, S)
 Hc = np.full((len(zs), len(xs)), np.nan, np.float32)
+bb = [ter.matrix_world @ Vector(c) for c in ter.bound_box]          # zrake samo unutar starog terena
+bx0, bx1 = min(p.x for p in bb), max(p.x for p in bb); by0, by1 = min(p.y for p in bb), max(p.y for p in bb)
 for i, z in enumerate(zs):
+    if not (by0 <= -z <= by1): continue
     for j, x in enumerate(xs):
+        if not (bx0 <= x <= bx1): continue
         h = TB.ray_cast(Vector((x, -z, 200)), Vector((0, 0, -1)))
         if h[0]: Hc[i, j] = h[0].z
 np.savez_compressed(izlaz(o['ime'], 'centar_teren.npz'), Hc=Hc, x0=xs[0], z0=zs[0], korak=S)
