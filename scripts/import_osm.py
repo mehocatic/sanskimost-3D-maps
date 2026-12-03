@@ -50,7 +50,7 @@ def dedupe(points):
 
 
 def clip_polygon(points):
-    """Sutherland–Hodgman clipping to the 3 km scene rectangle."""
+    """Sutherland–Hodgman clipping to the scene rectangle."""
     result = points
     for axis, sign in ((0, 1), (0, -1), (1, 1), (1, -1)):
         if not result:
