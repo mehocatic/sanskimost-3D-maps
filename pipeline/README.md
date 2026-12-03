@@ -57,7 +57,12 @@ veličina i razmak prozora, balkoni, crijep).
 
 - Prvi krug radi od početka do kraja (~20 s): 800 zgrada, 128 cesta, 685 stabala, 113 svjetiljki; testovi prolaze.
 - Teren pogađa Street View tačke na ±0,3 m.
-- 797 od 800 visina zgrada su procjene (OSM nema etaže) - ispravke idu u podatke, ne u scenu.
+- Većina visina zgrada su procjene (OSM nema etaže). Ispravke idu u podatke, ne u scenu (`visine` u konfiguraciji,
+  primjenjuje faza `podaci`):
+  - `etaze_rucno`: etaže provjerene na Street Viewu, po OSM id-u (3 zgrade uz Trg Ljiljana, 4 etaže);
+  - `blokovi`: izduženi stambeni blokovi u krugu 1,1 km od centra (250–1600 m², širina 9–17 m) dobijaju 4 etaže
+    umjesto visine kuće; trgovine, škole, hoteli i garaže se preskaču po imenu. Cijeli grad: 46 blokova.
+  - izvor svake visine (`izvori_visina` u `podaci.json`) ispisuje se u logu.
 - Faza `znamenitosti` gradi Trg Ljiljana: ostrvo s ljiljanom i stelom, Hotel Sanus s terasom, stepenicama
   i kioscima, Poštu sa stubom, blok s muralima, rotondu ZiraatBank, Ključku 6, Općinu, park sa žardinjerama
   i portalom, parking s potpornim zidom. OSM zgrade koje one zamjenjuju generator preskače
