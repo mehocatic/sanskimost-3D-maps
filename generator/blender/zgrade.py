@@ -84,7 +84,7 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
             planes += [lambda p: (p.dot(u) - amin) / run, lambda p: (amax - p.dot(u)) / run]
         top = lambda p: eave + rise * max(0.0, min(f(p) for f in planes))
         st['ukupno'] += 1; st['ravni' if flat else ('cetverovodni' if hip else 'dvije_vode')] += 1
-        kuca = hgt < 10 and not flat
+        kuca = hgt < 10 and not flat and not hala
         opeka = kuca and r.random() < 0.12; st['opeka'] += opeka
         fas = BLOK_OPEKA if opeka else r.choice(FASADE)
         fas = tuple(min(1, c * r.uniform(0.95, 1.04)) for c in fas)
