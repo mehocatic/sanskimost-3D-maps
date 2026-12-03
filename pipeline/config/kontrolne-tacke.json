@@ -1,0 +1,19 @@
+{
+  "opis": "Nadmorske visine kamere Google Street Viewa (avgust 2024), zaokružene na 1 m. Tlo = visina - 2,5 m. vrsta: 'tlo' ispravlja teren, 'most' je na ploči mosta.",
+  "tacke": [
+    { "lat": 44.7655341, "lon": 16.664593,  "a": 160, "vrsta": "tlo",  "panorama": "RzihM87W2KYZAePeiECWRA", "opis": "Alajbegovića sokak, zapadna obala" },
+    { "lat": 44.7648749, "lon": 16.6652028, "a": 164, "vrsta": "tlo",  "panorama": "RB5NZLm1Qgcx39jnniqjwg", "opis": "zapadni prilaz mostu (nasip)" },
+    { "lat": 44.7649567, "lon": 16.6658259, "a": 164, "vrsta": "most", "panorama": "NCCukeqAqb6lTRzAn_HntQ", "opis": "Gradski most" },
+    { "lat": 44.7649724, "lon": 16.6659402, "a": 164, "vrsta": "most", "panorama": "1AwO5y8lxXCbjkaHUIy2nw", "opis": "Gradski most" },
+    { "lat": 44.7650241, "lon": 16.6663054, "a": 164, "vrsta": "tlo",  "panorama": "7JA1nW5R6PpaR7j9bOG1iA", "opis": "kraj mosta, uz Hotel Sanus" },
+    { "lat": 44.7650384, "lon": 16.6664266, "a": 164, "vrsta": "tlo",  "panorama": "8dH_WIFlt4q4YMwg9LJO0g", "opis": "pješački prelaz na kraju mosta" },
+    { "lat": 44.7650297, "lon": 16.6665527, "a": 163, "vrsta": "tlo",  "panorama": "ZuR-0RdRSQ_3prOrf3YKiA", "opis": "silazak s mosta" },
+    { "lat": 44.7649389, "lon": 16.6667621, "a": 162, "vrsta": "tlo",  "panorama": "VWceEANFNt_qOMPdxIv50w", "opis": "zapadni ulaz u kružni tok" },
+    { "lat": 44.7650413, "lon": 16.6669103, "a": 162, "vrsta": "tlo",  "panorama": "4d4cz22K1Sc4ZRF2R_j-4w", "opis": "sjeverozapadno od ostrva" },
+    { "lat": 44.7648291, "lon": 16.6672507, "a": 161, "vrsta": "tlo",  "panorama": "LHs0eMtDd-X-p53PL4z49A", "opis": "južna strana kružnog toka (Square)" },
+    { "lat": 44.764537,  "lon": 16.6671019, "a": 161, "vrsta": "tlo",  "panorama": "kQ9oiheJ6tCmzpEixW0tow", "opis": "Ključka" },
+    { "lat": 44.765308,  "lon": 16.667601,  "a": 160, "vrsta": "tlo",  "panorama": "CPnhDfpWPRRCyQ8feeQBQw", "opis": "Titova uz park i Poštu" },
+    { "lat": 44.7656672, "lon": 16.6676869, "a": 160, "vrsta": "tlo",  "panorama": "NqvpKNjoxIfHVEVjB81g1Q", "opis": "Titova kod Općine" },
+    { "lat": 44.7646538, "lon": 16.66822,   "a": 160, "vrsta": "tlo",  "panorama": "s5vXX8C_RchgxtgsYd5D3A", "opis": "Muse Ćazima Ćatića, istok" }
+  ]
+}
