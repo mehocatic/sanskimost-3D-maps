@@ -37,7 +37,7 @@ def project(lat, lon):
 
 
 def in_map(point):
-    return abs(point[0]) <= EDGE and abs(point[1]) <= EDGE
+    return BOUNDS[0] <= point[0] <= BOUNDS[2] and BOUNDS[1] <= point[1] <= BOUNDS[3]
 
 
 def dedupe(points):
