@@ -67,5 +67,9 @@ veličina i razmak prozora, balkoni, crijep).
   Konzum, banke, staru pijacu, Plazu, Cvijet Srebrenice, Šehidsko spomen-obilježje i detaljni Gradski most (ploča poravnata
   na 2,6 m). Na zapadnoj obali teren i ceste dolaze iz `Centar.blend` (`teren.iz_centra`).
 - Izgled kao karta Sarajeva: koso toplo sunce (`sunce`), zasićena paleta; `plocice` + `dzi` daju kartu za `/mapa`.
+- Okvir `grad` (cijeli 3 × 3 km iz `city.json`, mreža 3 m): 5023 generisane zgrade + 35 znamenitosti, 629 cesta,
+  ~22 300 stabala (u zoni detalja kao objekti, izvan nje kao Geometry Nodes instance), 392 svjetiljke; cijela izgradnja
+  ~2 min, testovi prolaze. Prozori i balkoni samo u zoni detalja (650 m oko centra).
+- Nivo vode je jedan za cijelu Sanu (155,6 m); za duže okvire treba pad rijeke duž toka.
 - Izvor OSM-a je za sada `public/data/city.json` (3 × 3 km); za Blihe i Korčanicu `faze/podaci.py`
   treba čitati regionalni OSM izvoz (Geofabrik).
