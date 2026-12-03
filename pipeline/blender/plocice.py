@@ -24,7 +24,7 @@ cx = sum(p.x for p in ugl) / 8; cy = sum(p.y for p in ugl) / 8; cz = sum(p.z for
 C = Vector((cx, cy, cz))
 u = [(p - C).dot(desno) for p in ugl]; v = [(p - C).dot(gore) for p in ugl]
 W = max(u) - min(u); Hh = max(v) - min(v)
-res = K['m_po_pikselu']; T = K['plocica']
+res = o.get('m_po_pikselu', K['m_po_pikselu']); T = K['plocica']
 nx = math.ceil(W / (res * T)); ny = math.ceil(Hh / (res * T))
 u0 = (max(u) + min(u)) / 2 - nx * res * T / 2; v1 = (max(v) + min(v)) / 2 + ny * res * T / 2   # gornji lijevi ugao
 cam = bpy.data.cameras.new('Karta'); cam.type = 'ORTHO'; cam.ortho_scale = res * T; cam.clip_end = 5000
