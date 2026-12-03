@@ -37,3 +37,32 @@ def _dseg(p, a, b):
     d = b - a; L = d.length_squared
     t = 0 if L == 0 else max(0, min(1, (p - a).dot(d) / L)); return (p - a - d * t).length
 
+def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
+    """preskoci: OSM id-ovi koje gradi faza znamenitosti; boje: {id: {'fasada': rgb, 'krov': rgb}}"""
+    boje = boje or {}
+    zid = kit.Mreza('Zgrade · zidovi'); krov = kit.Mreza('Zgrade · krovovi'); pro = kit.Mreza('Zgrade · prozori')
+    okv = kit.Mreza('Zgrade · okviri'); bal = kit.Mreza('Zgrade · balkoni'); dim = kit.Mreza('Zgrade · dimnjaci')
+    glavne_xy = [[Vector((p[0], -p[1])) for p in g] for g in glavne]
+    zc = Vector((zona['centar'][0], -zona['centar'][1])); zr = zona['radijus']
+    st = {'ukupno': 0, 'ravni': 0, 'dvije_vode': 0, 'cetverovodni': 0, 'radnje': 0, 'balkoni': 0, 'opeka': 0, 'preskoceno': 0}
+    for b in zgrade:
+        if b['id'] in preskoci: st['znamenitost'] = st.get('znamenitost', 0) + 1; continue
+        ring = _cisti([(x, -z) for x, z in b['points']])
+        if len(ring) < 3 or abs(_povrsina(ring)) < 4: st['preskoceno'] += 1; continue
+        if _povrsina(ring) < 0: ring.reverse()
+        r = random.Random(int(hashlib.md5(b['id'].encode()).hexdigest()[:8], 16))
+        P = [Vector(p) for p in ring]; n = len(P)
+        cx = sum(p.x for p in P) / n; cy = sum(p.y for p in P) / n
+        base = h_at(cx, -cy); low = min(h_at(p.x, -p.y) for p in P) - 0.4
+        hgt = float(b.get('height') or 6.0); tags = b.get('tags', {})
+        # najmanji opisani pravougaonik -> smjer sljemena
+        best = None
+        for i in range(n):
+            a_, b_ = P[i], P[(i + 1) % n]; d = b_ - a_
+            if d.length < 0.2: continue
+            u = d.normalized(); v = Vector((-u.y, u.x))
+            al = [p.dot(u) for p in P]; ac = [p.dot(v) for p in P]
+            w, h = max(al) - min(al), max(ac) - min(ac)
+            if best is None or w * h < best[0]:
+                best = (w * h, u, v, al, ac, w, h)
+        area, u, v, al, ac, w, h = best
