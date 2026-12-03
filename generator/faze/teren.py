@@ -155,7 +155,11 @@ for r in pod['roads']:
     n = max(2, int(L / 2) + 1); s = np.linspace(0, L, n); cs = np.r_[0, np.cumsum(seg)]
     px = np.interp(s, cs, pts[:, 0]); pz = np.interp(s, cs, pts[:, 1])
     if r.get('bridge'):
-        h = np.full(n, most['kota'])
+        # mostovi preko Sane drže kotu ploče; mostovi preko potoka spajaju tlo na krajevima
+        ij = [(min(H.shape[0] - 1, max(0, int(round((z - z0) / S)))), min(H.shape[1] - 1, max(0, int(round((x - x0) / S))))) for x, z in zip(px, pz)]
+        krajevi = gl((px[[0, -1]], pz[[0, -1]]))
+        if any(sana[i, j] for i, j in ij) and krajevi.max() < most['kota'] + 4: h = np.full(n, most['kota'])
+        else: h = np.linspace(krajevi[0], krajevi[1], n)
     else:
         h = gl((px, pz)); win = min(5, n)
         h = np.convolve(np.r_[[h[0]] * (win // 2), h, [h[-1]] * (win // 2)], np.ones(win) / win, 'valid')[:n]
