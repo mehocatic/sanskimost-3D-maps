@@ -1,7 +1,7 @@
 """Faza 1 - podaci: izdvaja OSM slojeve koji dodiruju aktivni okvir.
 
 Ulaz:  public/data/city.json (OSM, već u lokalnim koordinatama; pokriva 3 x 3 km)
-Izlaz: pipeline/build/<okvir>/podaci.json  (zgrade, ceste, površine, voda, drveće, rasvjeta)
+Izlaz: generator/build/<okvir>/podaci.json  (zgrade, ceste, površine, voda, drveće, rasvjeta)
 
 Kad okvir izađe iz 3 x 3 km (Blihe, Korčanica), ovdje se umjesto city.json čita regionalni
 OSM izvoz (Geofabrik) - ostale faze se ne mijenjaju.
