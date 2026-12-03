@@ -200,3 +200,27 @@ def svjetlo(sc, sunce):
                       ('shadow_step_count', 8), ('use_raytracing', True)):
         try: setattr(sc.eevee, attr, val)
         except Exception: pass
+
+def instance_na_tackama(kol, ime, tacke, proto):
+    """mnogo kopija jednog prototipa preko Geometry Nodes (tačke s atributima velicina i rot);
+    za stabla izvan zone detalja, gdje bi hiljade zasebnih objekata usporile Blender"""
+    if not tacke: return None
+    me = D.meshes.new(ime); me.from_pydata([(x, y, z) for x, y, z, s, r in tacke], [], []); me.update()
+    for n, i in (('velicina', 3), ('rot', 4)):
+        a = me.attributes.new(n, 'FLOAT', 'POINT'); a.data.foreach_set('value', [t[i] for t in tacke])
+    ng = D.node_groups.new(ime, 'GeometryNodeTree')
+    ng.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry')
+    ng.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    N = ng.nodes; L = ng.links
+    ul = N.new('NodeGroupInput'); iz = N.new('NodeGroupOutput')
+    iop = N.new('GeometryNodeInstanceOnPoints')
+    ci = N.new('GeometryNodeCollectionInfo'); ci.inputs['Collection'].default_value = proto
+    vel = N.new('GeometryNodeInputNamedAttribute'); vel.data_type = 'FLOAT'; vel.inputs['Name'].default_value = 'velicina'
+    rot = N.new('GeometryNodeInputNamedAttribute'); rot.data_type = 'FLOAT'; rot.inputs['Name'].default_value = 'rot'
+    xyz = N.new('ShaderNodeCombineXYZ')
+    L.new(ul.outputs['Geometry'], iop.inputs['Points']); L.new(ci.outputs[0], iop.inputs['Instance'])
+    L.new(vel.outputs['Attribute'], iop.inputs['Scale']); L.new(rot.outputs['Attribute'], xyz.inputs['Z'])
+    L.new(xyz.outputs['Vector'], iop.inputs['Rotation']); L.new(iop.outputs['Instances'], iz.inputs['Geometry'])
+    o = D.objects.new(ime, me); kol.objects.link(o)
+    m = o.modifiers.new('Instance', 'NODES'); m.node_group = ng
+    return o
