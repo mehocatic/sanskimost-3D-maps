@@ -27,3 +27,14 @@ WZ = float(t['nivo_vode']) - ZR
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene; sc.name = 'Sanski Most'
 D = bpy.data
+def kolekcija(ime, roditelj=None):
+    c = D.collections.new(ime); (roditelj or sc.collection).children.link(c); return c
+
+def h_at(x, z):
+    """visina terena (Blender Z) u lokalnim koordinatama, bilinearno"""
+    fx = (x - x0) / S; fz = (z - z0) / S
+    j = min(max(int(fx), 0), H.shape[1] - 2); i = min(max(int(fz), 0), H.shape[0] - 2)
+    u = min(max(fx - j, 0), 1); v = min(max(fz - i, 0), 1)
+    return (H[i, j] * (1 - u) * (1 - v) + H[i, j + 1] * u * (1 - v) + H[i + 1, j] * (1 - u) * v + H[i + 1, j + 1] * u * v)
+kit.h_at = h_at
+
