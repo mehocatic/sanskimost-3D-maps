@@ -74,6 +74,9 @@ async function pokreni() {
   el('kt-dom').onclick = () => viewer.viewport.goHome();
   const dugme = el('kt-oznake');
   dugme.onclick = () => { pokazi = !pokazi; dugme.setAttribute('aria-pressed', String(pokazi)); osvjezi(); };
+  const ld = el('kt-lista-dugme'), side = document.querySelector('.kt-side')!;
+  ld.onclick = () => { const o = side.classList.toggle('otvoreno'); ld.setAttribute('aria-expanded', String(o)); };
+  lista.addEventListener('click', () => { side.classList.remove('otvoreno'); ld.setAttribute('aria-expanded', 'false'); });
   el<HTMLInputElement>('kt-trazi').oninput = (e) => {
     const q = (e.target as HTMLInputElement).value.trim().toLowerCase();
     lista.innerHTML = '';
