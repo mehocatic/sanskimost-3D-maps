@@ -99,3 +99,36 @@ def isprekidana(m, pts, eps, crta=3.0, razmak=6.0, sir=0.13):
                     (p1.x + n.x, p1.y + n.y, p1.z + eps), (p0.x + n.x, p0.y + n.y, p0.z + eps)], boja('oznaka'))
             nxt += crta + razmak
         s += L
+
+def most(kol, pts, sirina, wz):
+    """ploča mosta, pješačke staze, ograda i stubovi u rijeci"""
+    m = Mreza('Gradski most · konstrukcija'); og = Mreza('Gradski most · ograda')
+    traka(m, pts, sirina + 3.0, -0.05, boja('beton'), debljina=1.1)
+    for s in (-1, 1):
+        traka(m, pts, 1.6, 0.20, boja('trotoar'), pomak=s * (sirina / 2 + 0.6), debljina=0.25)
+    N = _normale(pts); P = [Vector(p) for p in pts]
+    L = sum((P[i + 1] - P[i]).length for i in range(len(P) - 1))
+    for s in (-1, 1):
+        # stubići ograde svakih 2 m i rukohvat
+        acc = 0.0
+        for i in range(len(P) - 1):
+            a, b = P[i], P[i + 1]; d = b - a; l = d.length; n = (N[i] + N[i + 1]) / 2
+            ang = math.atan2(d.y, d.x); off = n * s * (sirina / 2 + 1.35)
+            c = (a + b) / 2 + Vector((off.x, off.y, 0))
+            og.kutija(c.x, c.y, c.z + 1.05, l, 0.07, 0.07, ang, boja('ograda'))
+            og.kutija(c.x, c.y, c.z + 0.55, l, 0.04, 0.04, ang, boja('ograda'))
+            t = 0.0
+            while t < l:
+                q = a + d * (t / l) + Vector((off.x, off.y, 0))
+                og.kutija(q.x, q.y, q.z + 0.2, 0.06, 0.06, 0.9, ang, boja('ograda'))
+                t += 2.0
+    # stubovi u rijeci
+    acc = 0.0; sljedeci = 22.0
+    for i in range(len(P) - 1):
+        a, b = P[i], P[i + 1]; d = b - a; l = d.length
+        while sljedeci <= acc + l and sljedeci < L - 10:
+            q = a + d * ((sljedeci - acc) / l)
+            m.kutija(q.x, q.y, wz - 2.5, 1.4, sirina - 1.0, q.z - 1.1 - (wz - 2.5), math.atan2(d.y, d.x), boja('beton'))
+            sljedeci += 24.0
+        acc += l
+    m.objekat(kol, mat_atribut('Most · beton', 0.8)); og.objekat(kol, mat_atribut('Most · ograda', 0.4))
