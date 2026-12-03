@@ -1,4 +1,4 @@
-// Stranica /mapa: samo karta preko cijelog ekrana. Pločice po uglovima pogleda daje cjevovod (pipeline/).
+// Stranica /mapa: samo karta preko cijelog ekrana. Pločice po uglovima pogleda daje generator (generator/).
 import OpenSeadragon from 'openseadragon';
 import '@fontsource-variable/dm-sans/wght.css';
 import './mapa.css';
