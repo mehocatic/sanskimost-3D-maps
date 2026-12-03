@@ -15,6 +15,7 @@ Izlazi su u `pipeline/build/<okvir>/` (nisu u gitu, uvijek se mogu ponovo izgrad
 
 | Faza | Skripta | Šta radi | Izlaz |
 |---|---|---|---|
+| centar | `blender/izvoz_centra.py` | jednom: stari teren i popis ručnih znamenitosti iz `blender/Centar.blend` (ponovo: `--centar`) | `centar_teren.npz`, `centar_znamenitosti.json` |
 | podaci | `faze/podaci.py` | OSM slojevi koji dodiruju okvir | `podaci.json` |
 | teren | `faze/teren.py` | golo tlo iz DEM-a, ispravke iz Street Viewa, rijeka, poravnanje ispod cesta | `teren.npz`, `ceste.json` |
 | okolina | `faze/okolina.py` | stabla (krošnje sa Sentinel-2 snimka + parkovi) i rasvjeta | `okolina.json` |
@@ -23,6 +24,13 @@ Izlazi su u `pipeline/build/<okvir>/` (nisu u gitu, uvijek se mogu ponovo izgrad
 | znamenitosti | `blender/znamenitosti.py` | ručno modelirana mjesta iz `blender/znamenitosti/` (redoslijed u konfiguraciji) | `scena.blend` |
 | testovi | `blender/provjere.py` | krovovi gore, stabla ne u zgradama/vodi, zidovi na tlu, kopno iznad vode | izlazni kod |
 | render | `blender/render.py` | probni renderi sa imenovanih kamera | `renderi/*.png` |
+| plocice | `blender/plocice.py` | izometrijska karta (ortografska kamera iz `karta`) u pločicama od 1024 px, bez šavova | `plocice/*.png`, `projekcija.json` |
+| dzi | `faze/dzi.py` | spajanje i Deep Zoom piramida (webp) + oznake u pikselima karte | `public/mapa/<okvir>.dzi`, `_files/`, `.json` |
+
+## Stranica /mapa
+
+`mapa/index.html` + `src/mapa/` (OpenSeadragon 5.0.1): čita `public/mapa/<okvir>.dzi` i `<okvir>.json`.
+Lokalno: `npm run dev -- --port 5174`, pa `http://localhost:5174/mapa/`. Drugi okvir: `/mapa/?okvir=ime`.
 
 ## Konfiguracija
 
@@ -55,6 +63,9 @@ veličina i razmak prozora, balkoni, crijep).
   i portalom, parking s potpornim zidom. OSM zgrade koje one zamjenjuju generator preskače
   (`znamenitosti.zamjenjuju_osm`), a boje provjerene na Street Viewu su u `znamenitosti.boje`.
 - Parking uz Sanu je poravnat u fazi teren (`teren.poravnanja`).
-- Džamija, Gradski most (detaljni), Mahala, Plaza i Konzum su još generički - sljedeće za prenos.
+- Faza `znamenitosti` prenosi i ručno rađene znamenitosti iz `Centar.blend` (`iz_centra`): džamiju s dvorištem, Mahalu,
+  Konzum, banke, staru pijacu, Plazu, Cvijet Srebrenice, Šehidsko spomen-obilježje i detaljni Gradski most (ploča poravnata
+  na 2,6 m). Na zapadnoj obali teren i ceste dolaze iz `Centar.blend` (`teren.iz_centra`).
+- Izgled kao karta Sarajeva: koso toplo sunce (`sunce`), zasićena paleta; `plocice` + `dzi` daju kartu za `/mapa`.
 - Izvor OSM-a je za sada `public/data/city.json` (3 × 3 km); za Blihe i Korčanicu `faze/podaci.py`
   treba čitati regionalni OSM izvoz (Geofabrik).
