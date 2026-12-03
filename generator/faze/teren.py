@@ -9,6 +9,7 @@
 
 Izlaz: generator/build/<okvir>/teren.npz (H u m n. v., klase pokrivača) i ceste.json (profili).
 """
+import heapq, math
 import numpy as np
 from scipy import ndimage
 from matplotlib.path import Path
@@ -147,6 +148,40 @@ SIR = {'primary': 9, 'secondary': 8, 'tertiary': 6.5, 'residential': 5.6, 'livin
 TROT = {'primary': 2.2, 'secondary': 2.0, 'tertiary': 2.0, 'residential': 1.5, 'living_street': 0, 'service': 0}
 ceste = []; most = k['most']
 Hc = H.copy(); Wc = np.zeros_like(H); Hn = np.zeros_like(H)
+# prilazi mostovima: ceste povezane s mostom se po udaljenosti (cestom) od njegovog kraja glatko
+# dižu do kote ploče, pa ploča i cesta čine jednu cjelinu
+RM = k.get('rampe_mostova', {}).get('mostovi', {})
+kljuc = lambda p: (round(float(p[0]), 1), round(float(p[1]), 1))
+graf = {}
+for r in pod['roads']:
+    if r['id'] in RM or r['kind'] in ('footway', 'path'): continue
+    for a_, b_ in zip(r['points'][:-1], r['points'][1:]):
+        d_ = math.hypot(b_[0] - a_[0], b_[1] - a_[1])
+        graf.setdefault(kljuc(a_), []).append((kljuc(b_), d_)); graf.setdefault(kljuc(b_), []).append((kljuc(a_), d_))
+def udaljenosti(poceci, najdalje):
+    dist = {}; red = [(0.0, p) for p in poceci]; heapq.heapify(red)
+    while red:
+        d_, p = heapq.heappop(red)
+        if p in dist or d_ > najdalje: continue
+        dist[p] = d_
+        for q, l in graf.get(p, []):
+            if q not in dist: heapq.heappush(red, (d_ + l, q))
+    return dist
+DIST = {r['id']: udaljenosti([kljuc(r['points'][0]), kljuc(r['points'][-1])], RM[r['id']]['duzina']) for r in pod['roads'] if r['id'] in RM}
+def digni(pts, cs, s, h):
+    """visina ceste uz most prelazi u kotu ploče; vraća i udio (1 na mostu, 0 daleko od njega)"""
+    naj = np.zeros(len(s))
+    for i, d_ in DIST.items():
+        di = np.array([d_.get(kljuc(p), np.inf) for p in pts])
+        if not np.isfinite(di).any(): continue
+        d = np.min(di[None, :] + np.abs(s[:, None] - cs[None, :]), axis=1)
+        w = np.clip(1 - d / RM[i]['duzina'], 0, 1); w = w * w * (3 - 2 * w)
+        h = h + (RM[i]['kota'] - h) * w; naj = np.maximum(naj, w)
+    return h, naj
+H_prije = H.copy(); Wr = np.zeros_like(H); uz_nasip = np.zeros(H.shape, bool)
+zgrade_m = np.zeros(H.shape, bool)
+for b in pod['buildings']: zgrade_m |= maska(b['points'])
+zgrade_m = ndimage.binary_dilation(zgrade_m)           # nasip ne smije zatrpati kuće
 for r in pod['roads']:
     pts = np.array(r['points'], dtype=float)
     if len(pts) < 2: continue
@@ -154,7 +189,11 @@ for r in pod['roads']:
     if L < 1: continue
     n = max(2, int(L / 2) + 1); s = np.linspace(0, L, n); cs = np.r_[0, np.cumsum(seg)]
     px = np.interp(s, cs, pts[:, 0]); pz = np.interp(s, cs, pts[:, 1])
-    if r.get('bridge'):
+    wr = np.zeros(n)
+    sir = r.get('width') or SIR.get(r['kind'], 4); tro = TROT.get(r['kind'], 0) if r['kind'] not in ('footway', 'path', 'track') else 0
+    if r['id'] in RM:                                   # visoki mostovi: kota i širina iz konfiguracije
+        h = np.full(n, RM[r['id']]['kota']); sir = RM[r['id']]['sirina']; tro = RM[r['id']]['trotoar']
+    elif r.get('bridge'):
         # mostovi preko Sane drže kotu ploče; mostovi preko potoka spajaju tlo na krajevima
         ij = [(min(H.shape[0] - 1, max(0, int(round((z - z0) / S)))), min(H.shape[1] - 1, max(0, int(round((x - x0) / S))))) for x, z in zip(px, pz)]
         krajevi = gl((px[[0, -1]], pz[[0, -1]]))
@@ -163,27 +202,33 @@ for r in pod['roads']:
     else:
         h = gl((px, pz)); win = min(5, n)
         h = np.convolve(np.r_[[h[0]] * (win // 2), h, [h[-1]] * (win // 2)], np.ones(win) / win, 'valid')[:n]
-    sir = r.get('width') or SIR.get(r['kind'], 4); tro = TROT.get(r['kind'], 0) if r['kind'] not in ('footway', 'path', 'track') else 0
-    ceste.append({'id': r['id'], 'vrsta': r['kind'], 'ime': r.get('name'), 'most': bool(r.get('bridge')),
-                  'sirina': sir, 'trotoar': tro, 'tacke': np.c_[px, pz, h].round(3).tolist()})
+        if r['kind'] not in ('footway', 'path'): h, wr = digni(pts, cs, s, h)
+    c_ = {'id': r['id'], 'vrsta': r['kind'], 'ime': r.get('name'), 'most': bool(r.get('bridge')),
+          'sirina': sir, 'trotoar': tro, 'tacke': np.c_[px, pz, h].round(3).tolist()}
+    if r['id'] in RM: c_['visoki_most'] = True
+    if wr.max() > 0.01: c_['rampa'] = True
+    ceste.append(c_)
     if r.get('bridge') or r['kind'] in ('footway', 'path'): continue
-    half = sir / 2 + tro + 0.5; band = 3.0
+    half = sir / 2 + tro + 0.5; band = 7.0 if wr.max() > 0.05 else 3.0   # širi nasip uz mostove
     xa, xb = px.min() - half - band, px.max() + half + band; za, zb = pz.min() - half - band, pz.max() + half + band
     i0, i1 = max(0, int((za - z0) / S)), min(H.shape[0], int((zb - z0) / S) + 2)
     j0, j1 = max(0, int((xa - x0) / S)), min(H.shape[1], int((xb - x0) / S) + 2)
     if i0 >= i1 or j0 >= j1: continue
     sx, sz = X[i0:i1, j0:j1], Z[i0:i1, j0:j1]
-    best = np.full(sx.shape, 1e9); bh = np.zeros(sx.shape)
+    best = np.full(sx.shape, 1e9); bh = np.zeros(sx.shape); bw = np.zeros(sx.shape)
     for q in range(n - 1):
         ax, az, bx, bz = px[q], pz[q], px[q + 1], pz[q + 1]; dx, dz = bx - ax, bz - az; LL = max(1e-6, dx * dx + dz * dz)
         t = np.clip(((sx - ax) * dx + (sz - az) * dz) / LL, 0, 1)
         dd = np.hypot(sx - ax - t * dx, sz - az - t * dz)
-        m = dd < best; best[m] = dd[m]; bh[m] = (h[q] + (h[q + 1] - h[q]) * t)[m]
+        m = dd < best; best[m] = dd[m]; bh[m] = (h[q] + (h[q + 1] - h[q]) * t)[m]; bw[m] = (wr[q] + (wr[q + 1] - wr[q]) * t)[m]
     w = 1 - np.clip((best - half) / band, 0, 1); w = w * w * (3 - 2 * w)
     upd = w > Wc[i0:i1, j0:j1]
     Wc[i0:i1, j0:j1][upd] = w[upd]; Hn[i0:i1, j0:j1][upd] = bh[upd]
     C[i0:i1, j0:j1][(best < sir / 2) & (C[i0:i1, j0:j1] != KLASE['voda'])] = KLASE['cesta']
+    Wr[i0:i1, j0:j1] = np.maximum(Wr[i0:i1, j0:j1], np.where(best < half + 1.0, bw, 0))
+    uz_nasip[i0:i1, j0:j1] |= (best < half + band) & (wr.max() > 0.05)
 H = H + (Hn - H) * Wc
+H = np.where(zgrade_m & uz_nasip, H_prije, H)
 H = ispravi(H, 30.0)                            # završno: tačke iz Street Viewa su na cestama
 H = np.where(voda, dno, np.maximum(H, W + 0.3))
 # poravnanja iz konfiguracije (npr. parking ispod ceste, s oštrom ivicom = potporni zid)
@@ -205,10 +250,21 @@ if izc and os.path.exists(put_c):
     w = np.clip(dd / izc.get('prelaz', 20.0), 0, 1); w = w * w * (3 - 2 * w)
     H = np.where(ok_, H + (np.nan_to_num(Hc) - H) * w, H)
     log('stari teren preuzet na', int(ok_.sum()), 'ćelija (prelaz', izc.get('prelaz', 20.0), 'm)')
-# profili cesta se ponovo čitaju s konačnog terena (da cesta tačno leži na tlu)
+# pod prilazima mostovima teren je malo niži od ceste, da trava ne viri preko kolovoza
+H = np.where((C == KLASE['cesta']) & (Wr > 0.05), H - 0.35 * Wr, H)
+# ni ispod same ploče mosta teren ne smije do kolovoza
+for r in pod['roads']:
+    if r['id'] in RM:
+        m_ = RM[r['id']]
+        for a_, b_ in zip(r['points'][:-1], r['points'][1:]):
+            H = np.where(traka_vode(a_, b_, m_['sirina'] / 2 + m_['trotoar'] + 1.5), np.minimum(H, m_['kota'] - 1.1), H)
+# profili cesta se ponovo čitaju s konačnog terena (da cesta tačno leži na tlu); prilazi mostovima
+# zadržavaju izračunati glatki profil
 for c in ceste:
-    if c['most']: continue
-    a = np.array(c['tacke']); a[:, 2] = gl((a[:, 0], a[:, 1])); c['tacke'] = a.round(3).tolist()
+    if c['most'] or c.get('rampa'): continue
+    a = np.array(c['tacke']); a[:, 2] = gl((a[:, 0], a[:, 1]))
+    if c['vrsta'] in ('footway', 'path'): a[:, 2] += 0.3 * (gl((a[:, 0], a[:, 1]), Wr) > 0.02)   # staze preko nasipa malo iznad kosine
+    c['tacke'] = a.round(3).tolist()
 
 # zgrade u pokrivaču (za drveće i provjere)
 for b in pod['buildings']:
