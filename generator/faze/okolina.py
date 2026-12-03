@@ -77,6 +77,18 @@ for x, z in pod['trees']:                     # OSM stabla prolaze iste provjere
 nema = k.get('uklonjena_stabla', {}).get('mjesta', [])
 stabla = [s for s in stabla if not any(math.hypot(s[0] - x, s[1] - z) < r for x, z, r in nema)]
 
+# veliki okvir: dalje od centra svako drugo stablo, ali veće, da pokrivenost ostane slična
+PR = k.get('prorijedi_stabla')
+if PR:
+    cx_, cz_ = PR['centar']; r2 = random.Random(7)
+    nova = []
+    for s in stabla:
+        if math.hypot(s[0] - cx_, s[1] - cz_) <= PR['od']: nova.append(s)
+        elif r2.random() < PR['udio']: nova.append([s[0], s[1], s[2], round(s[3] * PR['uvecaj'], 2), s[4]])
+    stabla = nova
+# stabla provjerena na fotografijama, kojih nema u OSM-u ni na satelitu
+stabla += [s for s in k.get('dodana_stabla', {}).get('mjesta', []) if xa < s[0] < xb and za < s[1] < zb]
+
 rasvjeta = [[x, z] for x, z in pod['lamps']]
 for c in ceste:
     if c['vrsta'] not in ('primary', 'secondary', 'tertiary') or c['most']: continue
