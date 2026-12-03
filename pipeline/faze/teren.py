@@ -139,3 +139,10 @@ for r in pod['roads']:
 H = H + (Hn - H) * Wc
 H = ispravi(H, 30.0)                            # završno: tačke iz Street Viewa su na cestama
 H = np.where(voda, W - T['dubina_korita'], np.maximum(H, W + 0.3))
+# poravnanja iz konfiguracije (npr. parking ispod ceste, s oštrom ivicom = potporni zid)
+for por in T.get('poravnanja', []):
+    a = next((a for a in pod['areas'] if a['id'] == por['osm']), None)
+    if not a: log('nema površine', por['osm']); continue
+    m = maska(a['points']); dd = ndimage.distance_transform_edt(~m) * S
+    w = 1 - np.clip(dd / por.get('ivica', 1.0), 0, 1)
+    H = H + (por['kota'] - H) * w
