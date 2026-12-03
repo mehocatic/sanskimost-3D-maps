@@ -251,5 +251,17 @@
         "opis": "lososova, istok"
       }
     }
+  },
+  "karta": {
+    "opis": "izometrijska karta za /mapa (pločice, kao sarajevo.mapa.ba)",
+    "azimut": 225,
+    "elevacija": 38,
+    "m_po_pikselu": 0.18,
+    "plocica": 1024,
+    "dzi_plocica": 510,
+    "dzi_preklop": 1,
+    "format": "webp",
+    "kvalitet": 82,
+    "izlaz": "public/mapa"
   }
 }
