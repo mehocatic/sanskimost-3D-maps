@@ -1,0 +1,50 @@
+"""Zajedničke stvari za faze cjevovoda: konfiguracija, putanje, koordinate."""
+import json, math, os, sys
+
+KORIJEN = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+KONFIG = os.path.join(KORIJEN, 'pipeline', 'config', 'sanski-most.json')
+R_ZEMLJE = 6371008.8
+
+
+def konfig():
+    with open(KONFIG, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def okvir(k=None, ime=None):
+    k = k or konfig()
+    ime = ime or os.environ.get('OKVIR') or k['aktivni_okvir']
+    o = dict(k['okviri'][ime]); o['ime'] = ime
+    return o
+
+
+def izlaz(ime_okvira, *dijelovi):
+    p = os.path.join(KORIJEN, 'pipeline', 'build', ime_okvira, *dijelovi)
+    os.makedirs(os.path.dirname(p) if os.path.splitext(p)[1] else p, exist_ok=True)
+    return p
+
+
+def putanja(rel):
+    return os.path.join(KORIJEN, rel)
+
+
+def u_lokalno(k, lat, lon):
+    """lat/lon -> lokalno (x istok, z jug), ista projekcija kao city.json."""
+    la0 = math.radians(k['sidro']['lat']); lo0 = math.radians(k['sidro']['lon'])
+    x = (math.radians(lon) - lo0) * math.cos(la0) * R_ZEMLJE
+    z = -(math.radians(lat) - la0) * R_ZEMLJE
+    return x, z
+
+
+def citaj(p):
+    with open(p, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def pisi(p, d):
+    with open(p, 'w', encoding='utf-8') as f:
+        json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
+
+
+def log(*a):
+    print('[%s]' % os.path.basename(sys.argv[0]).replace('.py', ''), *a, flush=True)
