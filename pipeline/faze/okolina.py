@@ -1,0 +1,89 @@
+"""Faza 3 - okolina: gdje stoje stabla i rasvjeta.
+
+Stabla: OSM ih ima vrlo malo, pa se krošnje traže na Sentinel-2 snimku (10 m, Copernicus,
+slobodan za objavu): piksel je krošnja ako je tamnozelen. Stabla se ne stavljaju na zgrade,
+ceste ni vodu, i drže razmak od zgrada. U šumi i parkovima gušće, uz OSM stabla.
+Rasvjeta: OSM svjetiljke + svjetiljke duž glavnih ulica svakih ~30 m, naizmjenično.
+Izlaz: pipeline/build/<okvir>/okolina.json
+"""
+import numpy as np, random, hashlib
+from PIL import Image
+from scipy import ndimage
+from zajedno import *
+
+k = konfig(); o = okvir(k)
+pod = citaj(izlaz(o['ime'], 'podaci.json')); ceste = citaj(izlaz(o['ime'], 'ceste.json'))
+t = np.load(izlaz(o['ime'], 'teren.npz')); C = t['C']; S = float(t['korak']); x0 = float(t['x0']); z0 = float(t['z0'])
+KL = json.loads(str(t['klase']))
+g = citaj(putanja(k['izvori']['satelit']))
+img = np.asarray(Image.open(os.path.join(os.path.dirname(putanja(k['izvori']['satelit'])), g['file'])).convert('RGB')).astype(float)
+bx0, bz0, bx1, bz1 = g['boundsXZ']; px_m = (bx1 - bx0) / img.shape[1]
+rnd = random.Random(20261203)
+
+def klasa(x, z):
+    i = int(round((z - z0) / S)); j = int(round((x - x0) / S))
+    if 0 <= i < C.shape[0] and 0 <= j < C.shape[1]: return int(C[i, j])
+    return -1
+# udaljenost od zgrada / cesta / vode (u metrima) na mreži terena
+blok = (C == KL['zgrada']) | (C == KL['cesta']) | (C == KL['voda']) | (C == KL['asfalt'])
+dist_blok = ndimage.distance_transform_edt(~blok) * S
+dist_zgr = ndimage.distance_transform_edt(C != KL['zgrada']) * S
+def d_at(A, x, z):
+    i = int(round((z - z0) / S)); j = int(round((x - x0) / S))
+    return float(A[i, j]) if 0 <= i < A.shape[0] and 0 <= j < A.shape[1] else 0.0
+
+def zelenilo(x, z):
+    c = int((x - bx0) / px_m); r = int((z - bz0) / px_m)
+    if not (0 <= r < img.shape[0] and 0 <= c < img.shape[1]): return 0.0
+    R_, G_, B_ = img[r, c]
+    return (G_ - max(R_, B_)) / 40.0 + (0.6 if G_ < 110 else 0.0)   # tamnozeleno = krošnja
+
+stabla = []
+xa, xb = o['x']; za, zb = o['z']
+korak = 6.0
+for x in np.arange(xa + 2, xb, korak):
+    for z in np.arange(za + 2, zb, korak):
+        jx = x + rnd.uniform(-2.2, 2.2); jz = z + rnd.uniform(-2.2, 2.2)
+        kl = klasa(jx, jz)
+        if kl in (-1, KL['zgrada'], KL['cesta'], KL['voda'], KL['asfalt'], KL['igraliste']): continue
+        if d_at(dist_blok, jx, jz) < 2.5 or d_at(dist_zgr, jx, jz) < 3.5: continue
+        zel = zelenilo(jx, jz)
+        prag = {KL['suma']: 0.15, KL['park']: 0.55, KL['groblje']: 0.9}.get(kl, 1.05)
+        if zel + rnd.uniform(-0.25, 0.25) > prag:
+            vrsta = 'cetinar' if (kl == KL['suma'] and rnd.random() < 0.35) or rnd.random() < 0.08 else 'listopadno'
+            stabla.append([round(jx, 2), round(jz, 2), vrsta, round(rnd.uniform(0.75, 1.3), 2), rnd.randrange(3)])
+# parkovi: gusto staro drveće i kad ga satelit od 10 m ne razluči, ali ne na stazama
+staze = [np.array(r['points'], float) for r in pod['roads'] if r['kind'] in ('footway', 'path')]
+def d_staza(x, z):
+    m = 1e9
+    for a in staze:
+        for (ax, az), (bx, bz) in zip(a[:-1], a[1:]):
+            dx, dz = bx - ax, bz - az; L = max(1e-6, dx * dx + dz * dz)
+            tt = min(1, max(0, ((x - ax) * dx + (z - az) * dz) / L)); m = min(m, math.hypot(x - ax - tt * dx, z - az - tt * dz))
+    return m
+blizu = lambda x, z: any(math.hypot(x - s[0], z - s[1]) < 5.0 for s in stabla[-400:])
+for x in np.arange(xa + 2, xb, 7.0):
+    for z in np.arange(za + 2, zb, 7.0):
+        jx = x + rnd.uniform(-2.5, 2.5); jz = z + rnd.uniform(-2.5, 2.5)
+        if klasa(jx, jz) != KL['park'] or rnd.random() > 0.8: continue
+        if d_at(dist_blok, jx, jz) < 3.0 or d_staza(jx, jz) < 2.5 or blizu(jx, jz): continue
+        stabla.append([round(jx, 2), round(jz, 2), 'cetinar' if rnd.random() < 0.18 else 'listopadno',
+                       round(rnd.uniform(1.1, 1.45), 2), rnd.randrange(3)])
+for x, z in pod['trees']:
+    stabla.append([x, z, 'listopadno', 1.0, rnd.randrange(3)])
+
+rasvjeta = [[x, z] for x, z in pod['lamps']]
+for c in ceste:
+    if c['vrsta'] not in ('primary', 'secondary', 'tertiary') or c['most']: continue
+    a = np.array(c['tacke']); seg = np.hypot(*np.diff(a[:, :2], axis=0).T); cs = np.r_[0, np.cumsum(seg)]
+    off = c['sirina'] / 2 + c['trotoar'] * 0.75 + 0.2
+    for k_, s in enumerate(np.arange(8, cs[-1] - 4, 30)):
+        i = min(len(seg) - 1, np.searchsorted(cs, s) - 1); tt = (s - cs[i]) / max(1e-6, seg[i])
+        p = a[i, :2] + (a[i + 1, :2] - a[i, :2]) * tt; d = (a[i + 1, :2] - a[i, :2]) / max(1e-6, seg[i])
+        n = np.array([d[1], -d[0]]) * (1 if k_ % 2 else -1)
+        q = p + n * off
+        if klasa(*q) in (KL['zgrada'], KL['voda']): continue
+        rasvjeta.append([round(float(q[0]), 2), round(float(q[1]), 2)])
+
+pisi(izlaz(o['ime'], 'okolina.json'), {'stabla': stabla, 'rasvjeta': rasvjeta})
+log('stabala', len(stabla), '| svjetiljki', len(rasvjeta))
