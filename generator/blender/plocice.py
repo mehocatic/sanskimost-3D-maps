@@ -33,7 +33,7 @@ for azimut in K['azimuti']:
     res = o.get('m_po_pikselu', K['m_po_pikselu']); T = K['plocica']
     nx = math.ceil(W / (res * T)); ny = math.ceil(Hh / (res * T))
     u0 = (max(u) + min(u)) / 2 - nx * res * T / 2; v1 = (max(v) + min(v)) / 2 + ny * res * T / 2   # gornji lijevi ugao
-    cam = bpy.data.cameras.new('Karta'); cam.type = 'ORTHO'; cam.ortho_scale = res * T; cam.clip_end = 5000
+    cam = bpy.data.cameras.new('Karta'); cam.type = 'ORTHO'; cam.ortho_scale = res * T; cam.clip_end = 20000
     co = bpy.data.objects.new('Kamera karta', cam); sc.collection.objects.link(co); sc.camera = co
     co.rotation_euler = pogled.to_track_quat('-Z', 'Y').to_euler()
     sc.render.resolution_x = T; sc.render.resolution_y = T; sc.render.resolution_percentage = 100
