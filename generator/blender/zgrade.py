@@ -184,7 +184,12 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
                     okv.poly([(p0.x, p0.y, z0 - 0.12), (p1.x, p1.y, z0 - 0.12), (p1.x, p1.y, z1 + 0.09), (p0.x, p0.y, z1 + 0.09)], OKVIR)
                     p0 = c - ud * s + out * 0.06; p1 = c + ud * s + out * 0.06
                     pro.poly([(p0.x, p0.y, z0), (p1.x, p1.y, z0), (p1.x, p1.y, z1), (p0.x, p0.y, z1)], STAKLO)
-                    if balkoni and i == najduza and f >= 1 and (j % 2 == 0):
+                    t_ = (j + 0.5) / br
+                    u_pojasu = panel and L >= 14 and (0.08 < t_ < 0.38 or 0.62 < t_ < 0.92)
+                    if u_pojasu and f >= 1:
+                        st['balkoni'] += 1; q = c + out * 0.4
+                        bal.kutija(q.x, q.y, zb + 0.02, sir_p + 1.0, 0.8, 1.0, math.atan2(ud.y, ud.x), PANEL_OKER)
+                    elif balkoni and not panel and i == najduza and f >= 1 and (j % 2 == 0):
                         st['balkoni'] += 1; ang = math.atan2(ud.y, ud.x); q = c + out * 0.55
                         bal.kutija(q.x, q.y, zb + 0.02, sir_p + 1.3, 1.1, 0.16, ang, (0.86, 0.85, 0.82))
                         qq = c + out * 1.07
