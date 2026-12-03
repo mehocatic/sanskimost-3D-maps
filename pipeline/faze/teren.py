@@ -38,3 +38,28 @@ def dem_at(x, z):
     fx = (np.asarray(x) - dem['x0']) / dem['step']; fz = (np.asarray(z) - dem['z0']) / dem['step']
     return ndimage.map_coordinates(Hd, [fz, fx], order=1, mode='nearest')
 H = dem_at(X, Z)
+
+# --- 2. kontrolne tačke -------------------------------------------------------------------------
+kt = citaj(putanja(k['izvori']['kontrolne_tacke']))['tacke']
+tlo = []
+for t in kt:
+    if t['vrsta'] != 'tlo': continue
+    x, z = u_lokalno(k, t['lat'], t['lon']); tlo.append((x, z, t['a'] - T['visina_kamere_street_view'], t['opis']))
+tx = np.array([p[0] for p in tlo]); tz = np.array([p[1] for p in tlo]); th = np.array([p[2] for p in tlo])
+pomak = float(np.median(dem_at(tx, tz) - th))
+H -= pomak
+R = T['radijus_ispravke']
+def gl(z, A=None):   # bilinearno iz mreže
+    A = H if A is None else A
+    return ndimage.map_coordinates(A, [(np.asarray(z[1]) - z0) / S, (np.asarray(z[0]) - x0) / S], order=1, mode='nearest')
+def ispravi(A, R, krug=4):
+    """Gaussova ispravka prema kontrolnim tačkama, ponovljena dok greška ne spadne."""
+    for _ in range(krug):
+        r_ = th - gl((tx, tz), A)
+        num = np.zeros_like(A); den = np.full_like(A, 0.15)
+        for x, z, r in zip(tx, tz, r_):
+            w = np.exp(-((X - x) ** 2 + (Z - z) ** 2) / R ** 2); num += w * r; den += w
+        A = A + num / den
+    return A
+res = th - gl((tx, tz))
+log('DEM pomak prema tlu (krovovi/krošnje)', round(pomak, 2), 'm | odstupanje DEM-a na tačkama', np.round(res, 2).tolist())
