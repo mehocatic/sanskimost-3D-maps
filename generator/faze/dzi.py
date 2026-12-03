@@ -1,7 +1,7 @@
 """Faza dzi: za svaki ugao pogleda spaja renderovane pločice u jednu sliku i pravi Deep Zoom
 (DZI) piramidu za OpenSeadragon (kao sarajevo.mapa.ba).
 
-Ulaz:  pipeline/build/<okvir>/plocice/a<azimut>/*.png i projekcija.json, teren.npz
+Ulaz:  generator/build/<okvir>/plocice/a<azimut>/*.png i projekcija.json, teren.npz
 Izlaz: public/mapa/<okvir>-<azimut>.dzi, <okvir>-<azimut>_files/<nivo>/<kolona>_<red>.webp,
        public/mapa/<okvir>.json (pogledi s projekcijom, granica zuma)
 """
