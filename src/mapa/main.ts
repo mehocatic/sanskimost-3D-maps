@@ -18,6 +18,8 @@ async function pokreni() {
   }
   if (!karta) throw new Error('nema podataka karte');
   el('kt-atribucija').textContent = karta.atribucija;
+  const pod = document.querySelector('.kt-edition');
+  if (pod) pod.textContent = 'Minijatura grada · ' + (OKVIR === 'grad' ? 'cijeli grad (3 × 3 km)' : 'okvir ' + OKVIR);
   const viewer = OpenSeadragon({
     element: el('kt-karta'),
     tileSources: `./${OKVIR}.dzi`,
@@ -58,9 +60,11 @@ async function pokreni() {
   }
   let pokazi = true;
   function osvjezi() {
+    // uvećanje u odnosu na početni prikaz: znamenitosti od ~2x, ostale tačke tek izbliza
+    const rel = viewer.viewport.getZoom(true) / viewer.viewport.getHomeZoom();
     const z = viewer.viewport.viewportToImageZoom(viewer.viewport.getZoom(true));
     for (const { o, d } of elementi) {
-      const vidljiva = pokazi && (o.vrsta === 'znamenitost' ? z > 0.12 : z > 0.55);
+      const vidljiva = pokazi && (o.vrsta === 'znamenitost' ? rel > 1.8 || z > 0.12 : z > 0.55);
       d.classList.toggle('kt-skriven', !vidljiva);   // OpenSeadragon sam postavlja display, pa skrivamo klasom
     }
   }
