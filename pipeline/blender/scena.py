@@ -147,3 +147,18 @@ for i, (x, z) in enumerate(ok['rasvjeta']):
     e = D.objects.new('Svjetiljka %d' % i, None); e.instance_type = 'COLLECTION'; e.instance_collection = proto['svjetiljka']
     e.location = (x, -z, h_at(x, z)); C_RAS.objects.link(e); e.parent = R_RAS
 
+# --- svjetlo, nebo, kamere ------------------------------------------------------------------------
+kit.svjetlo(sc, k['sunce'])
+C_KAM = kolekcija('Kamere')
+for ime, kc in k['kamere'].items():
+    cam = D.cameras.new(ime); co_ = D.objects.new('Kamera ' + ime, cam); C_KAM.objects.link(co_)
+    co_.location = kc['lokacija']; d = Vector(kc['cilj']) - Vector(kc['lokacija'])
+    co_.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    if 'orto' in kc: cam.type = 'ORTHO'; cam.ortho_scale = kc['orto']
+    else: cam.lens = kc['objektiv']
+    cam.clip_end = 5000
+sc.camera = D.objects['Kamera ' + next(iter(k['kamere']))]
+sc['okvir'] = o['ime']
+put = izlaz(o['ime'], 'scena.blend')
+bpy.ops.wm.save_as_mainfile(filepath=put, compress=True)
+log('spremljeno', put, '| stabala', len(ok['stabla']), '| svjetiljki', len(ok['rasvjeta']))
