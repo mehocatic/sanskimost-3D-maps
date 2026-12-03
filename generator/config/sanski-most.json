@@ -110,7 +110,7 @@
     "osm": "public/data/city.json",
     "dem": "public/data/terrain.json",
     "satelit": "public/data/ground.json",
-    "kontrolne_tacke": "pipeline/config/kontrolne-tacke.json",
+    "kontrolne_tacke": "generator/config/kontrolne-tacke.json",
     "centar": "blender/Centar.blend"
   },
   "sunce": {
@@ -193,7 +193,7 @@
     }
   },
   "znamenitosti": {
-    "opis": "OSM zgrade koje generator preskače jer ih gradi faza znamenitosti (pipeline/blender/znamenitosti/)",
+    "opis": "OSM zgrade koje generator preskače jer ih gradi faza znamenitosti (generator/blender/znamenitosti/)",
     "moduli": [
       "iz_centra",
       "trg_kruzni_tok",
@@ -208,7 +208,14 @@
       "w1080811905": "blok uz parking",
       "w1080811874": "ZiraatBank rotonda",
       "w1080811906": "Ključka 6",
-      "w225587201": "Općina Sanski Most"
+      "w225587201": "Općina Sanski Most",
+      "w346178044": "Hamzibegova džamija (ručni model iz Centar.blend)",
+      "w225470278": "dvorište džamije s arkadama (ručni model iz Centar.blend)",
+      "w346178046": "munara (ručni model)",
+      "w346178047": "munara (ručni model)",
+      "w346178048": "munara (ručni model)",
+      "w346178049": "munara (ručni model)",
+      "w1081336449": "natkrivena tržnica (ručni model)"
     },
     "boje": {
       "w1080811875": {
