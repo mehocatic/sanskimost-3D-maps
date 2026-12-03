@@ -14,35 +14,41 @@ from zajedno import konfig, okvir, izlaz, log
 
 k = konfig(); o = okvir(k); K = k['karta']; sc = bpy.context.scene; ZR = k['z_ref']
 t = np.load(izlaz(o['ime'], 'teren.npz')); hmin = float(t['H'].min()) - ZR; hmax = float(t['H'].max()) - ZR + 25
-az = math.radians(K['azimut']); el = math.radians(K['elevacija'])
-# smjer gledanja: kamera je na azimutu az (od sjevera, +Y) i gleda prema centru okvira
-pogled = -Vector((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el))).normalized()
-desno = pogled.cross(Vector((0, 0, 1))).normalized(); gore = desno.cross(pogled).normalized()
-xa, xb = o['x']; za, zb = o['z']
-ugl = [Vector((x, -z, h)) for x in (xa, xb) for z in (za, zb) for h in (hmin, hmax)]
-cx = sum(p.x for p in ugl) / 8; cy = sum(p.y for p in ugl) / 8; cz = sum(p.z for p in ugl) / 8
-C = Vector((cx, cy, cz))
-u = [(p - C).dot(desno) for p in ugl]; v = [(p - C).dot(gore) for p in ugl]
-W = max(u) - min(u); Hh = max(v) - min(v)
-res = o.get('m_po_pikselu', K['m_po_pikselu']); T = K['plocica']
-nx = math.ceil(W / (res * T)); ny = math.ceil(Hh / (res * T))
-u0 = (max(u) + min(u)) / 2 - nx * res * T / 2; v1 = (max(v) + min(v)) / 2 + ny * res * T / 2   # gornji lijevi ugao
-cam = bpy.data.cameras.new('Karta'); cam.type = 'ORTHO'; cam.ortho_scale = res * T; cam.clip_end = 5000
-co = bpy.data.objects.new('Kamera karta', cam); sc.collection.objects.link(co); sc.camera = co
-co.rotation_euler = pogled.to_track_quat('-Z', 'Y').to_euler()
-sc.render.resolution_x = T; sc.render.resolution_y = T; sc.render.resolution_percentage = 100
-sc.render.film_transparent = True              # pozadina oko makete je providna (boja stranice)
-sc.render.image_settings.color_mode = 'RGBA'
-dist = 1500.0
-for r in range(ny):
-    for c in range(nx):
-        su = u0 + (c + 0.5) * res * T; sv = v1 - (r + 0.5) * res * T
-        co.location = C + desno * su + gore * sv - pogled * dist
-        sc.render.filepath = izlaz(o['ime'], 'plocice', 'r%02d_k%02d.png' % (r, c))
-        bpy.ops.render.render(write_still=True)
-    log('red', r + 1, '/', ny)
-proj = {'okvir': o['ime'], 'sirina_px': nx * T, 'visina_px': ny * T, 'plocica': T, 'redova': ny, 'kolona': nx,
-        'm_po_pikselu': res, 'centar': list(C), 'desno': list(desno), 'gore': list(gore), 'u0': u0, 'v1': v1,
-        'z_ref': ZR, 'napomena': 'piksel = ((p-centar)·desno - u0, v1 - (p-centar)·gore) / m_po_pikselu; p = (x, -z, visina - z_ref)'}
-with open(izlaz(o['ime'], 'projekcija.json'), 'w', encoding='utf-8') as f: json.dump(proj, f, indent=1)
-log('pločica', nx, 'x', ny, '=', nx * ny, '| slika', nx * T, 'x', ny * T, 'px |', res, 'm/px')
+el = math.radians(K['elevacija'])
+sunce = bpy.data.objects['Sunce']; sunce_rot = sunce.rotation_euler.copy()
+
+for azimut in K['azimuti']:
+    az = math.radians(azimut)
+    # sunce se okreće s kamerom, da svaki pogled ima isti odnos svijetle i sjenovite strane
+    sunce.rotation_euler = sunce_rot; sunce.rotation_euler.z -= math.radians(azimut - K['azimuti'][0])
+    # smjer gledanja: kamera je na azimutu az (od sjevera, +Y) i gleda prema centru okvira
+    pogled = -Vector((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el))).normalized()
+    desno = pogled.cross(Vector((0, 0, 1))).normalized(); gore = desno.cross(pogled).normalized()
+    xa, xb = o['x']; za, zb = o['z']
+    ugl = [Vector((x, -z, h)) for x in (xa, xb) for z in (za, zb) for h in (hmin, hmax)]
+    cx = sum(p.x for p in ugl) / 8; cy = sum(p.y for p in ugl) / 8; cz = sum(p.z for p in ugl) / 8
+    C = Vector((cx, cy, cz))
+    u = [(p - C).dot(desno) for p in ugl]; v = [(p - C).dot(gore) for p in ugl]
+    W = max(u) - min(u); Hh = max(v) - min(v)
+    res = o.get('m_po_pikselu', K['m_po_pikselu']); T = K['plocica']
+    nx = math.ceil(W / (res * T)); ny = math.ceil(Hh / (res * T))
+    u0 = (max(u) + min(u)) / 2 - nx * res * T / 2; v1 = (max(v) + min(v)) / 2 + ny * res * T / 2   # gornji lijevi ugao
+    cam = bpy.data.cameras.new('Karta'); cam.type = 'ORTHO'; cam.ortho_scale = res * T; cam.clip_end = 5000
+    co = bpy.data.objects.new('Kamera karta', cam); sc.collection.objects.link(co); sc.camera = co
+    co.rotation_euler = pogled.to_track_quat('-Z', 'Y').to_euler()
+    sc.render.resolution_x = T; sc.render.resolution_y = T; sc.render.resolution_percentage = 100
+    sc.render.film_transparent = True              # pozadina oko makete je providna (boja stranice)
+    sc.render.image_settings.color_mode = 'RGBA'
+    dist = 1500.0
+    for r in range(ny):
+        for c in range(nx):
+            su = u0 + (c + 0.5) * res * T; sv = v1 - (r + 0.5) * res * T
+            co.location = C + desno * su + gore * sv - pogled * dist
+            sc.render.filepath = izlaz(o['ime'], 'plocice', 'a%03d' % azimut, 'r%02d_k%02d.png' % (r, c))
+            bpy.ops.render.render(write_still=True)
+        log('red', r + 1, '/', ny)
+    proj = {'okvir': o['ime'], 'azimut': azimut, 'sirina_px': nx * T, 'visina_px': ny * T, 'plocica': T, 'redova': ny, 'kolona': nx,
+            'm_po_pikselu': res, 'centar': list(C), 'desno': list(desno), 'gore': list(gore), 'u0': u0, 'v1': v1,
+            'z_ref': ZR, 'napomena': 'piksel = ((p-centar)·desno - u0, v1 - (p-centar)·gore) / m_po_pikselu; p = (x, -z, visina - z_ref)'}
+    with open(izlaz(o['ime'], 'plocice', 'a%03d' % azimut, 'projekcija.json'), 'w', encoding='utf-8') as f: json.dump(proj, f, indent=1)
+    log('azimut', azimut, '| pločica', nx, 'x', ny, '=', nx * ny, '| slika', nx * T, 'x', ny * T, 'px |', res, 'm/px')
