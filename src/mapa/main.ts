@@ -6,11 +6,17 @@ import './mapa.css';
 type Oznaka = { ime: string; vrsta: string | null; px: number; py: number };
 type Karta = { okvir: string; sirina: number; visina: number; m_po_pikselu: number; atribucija: string; oznake: Oznaka[] };
 
-const OKVIR = new URLSearchParams(location.search).get('okvir') || 'proba-trg-ljiljana';
+const TRAZENI = new URLSearchParams(location.search).get('okvir');
+const REDOSLIJED = TRAZENI ? [TRAZENI] : ['grad', 'proba-trg-ljiljana'];   // cijeli grad, ako je izgrađen
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 async function pokreni() {
-  const karta: Karta = await (await fetch(`./${OKVIR}.json`)).json();
+  let OKVIR = '', karta: Karta | null = null;
+  for (const ime of REDOSLIJED) {
+    const r = await fetch(`./${ime}.json`);
+    if (r.ok && (r.headers.get('content-type') || '').includes('json')) { OKVIR = ime; karta = await r.json(); break; }
+  }
+  if (!karta) throw new Error('nema podataka karte');
   el('kt-atribucija').textContent = karta.atribucija;
   const viewer = OpenSeadragon({
     element: el('kt-karta'),
