@@ -41,7 +41,41 @@
         "kota": 158.7,
         "ivica": 0.8
       }
-    ]
+    ],
+    "iz_centra": {
+      "opis": "zapadna obala: teren iz blender/Centar.blend, u koji su uklopljene ručne znamenitosti",
+      "prelaz": 20.0,
+      "podrucje": [
+        [
+          -340,
+          150
+        ],
+        [
+          -95,
+          150
+        ],
+        [
+          -80,
+          250
+        ],
+        [
+          -70,
+          330
+        ],
+        [
+          -60,
+          440
+        ],
+        [
+          -55,
+          560
+        ],
+        [
+          -340,
+          560
+        ]
+      ]
+    }
   },
   "most": {
     "osm": "w56396323",
@@ -52,7 +86,8 @@
     "osm": "public/data/city.json",
     "dem": "public/data/terrain.json",
     "satelit": "public/data/ground.json",
-    "kontrolne_tacke": "pipeline/config/kontrolne-tacke.json"
+    "kontrolne_tacke": "pipeline/config/kontrolne-tacke.json",
+    "centar": "blender/Centar.blend"
   },
   "sunce": {
     "elevacija": 42,
