@@ -12,7 +12,7 @@ import numpy as np
 from mathutils import Vector, Matrix
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'faze'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from zajedno import konfig, okvir, izlaz, citaj, log
+from zajedno import konfig, okvir, izlaz, citaj, log, putanja
 import zgrade as ZG
 import kit
 
