@@ -164,11 +164,17 @@ C_STA = kolekcija('Stabla'); C_RAS = kolekcija('Rasvjeta')
 # roditelji kao u starom modelu, da skripte znamenitosti mogu ukloniti generičke objekte na svom mjestu
 R_VEG = D.objects.new('Vegetacija', None); C_STA.objects.link(R_VEG)
 R_RAS = D.objects.new('Rasvjeta', None); C_RAS.objects.link(R_RAS)
+zc_ = Vector((zd['centar'][0], -zd['centar'][1])); grupe = {}
 for i, (x, z, vrsta, vel, var) in enumerate(ok['stabla']):
     pc = proto['cetinar'] if vrsta == 'cetinar' else proto['listopadno'][var % len(proto['listopadno'])]
+    rz = (i * 2.399) % 6.283
+    if (Vector((x, -z)) - zc_).length > zd['radijus']:      # izvan zone detalja: Geometry Nodes instance
+        grupe.setdefault(pc.name, (pc, []))[1].append((x, -z, h_at(x, z) - 0.1, vel, rz)); continue
     e = D.objects.new('Stablo %d' % i, None); e.instance_type = 'COLLECTION'; e.instance_collection = pc
-    e.location = (x, -z, h_at(x, z) - 0.1); e.scale = (vel, vel, vel); e.rotation_euler = (0, 0, (i * 2.399) % 6.283)
+    e.location = (x, -z, h_at(x, z) - 0.1); e.scale = (vel, vel, vel); e.rotation_euler = (0, 0, rz)
     C_STA.objects.link(e); e.parent = R_VEG
+for ime_g, (pc, tacke) in grupe.items():
+    kit.instance_na_tackama(C_STA, 'Stabla · ' + ime_g.replace('Proto · ', ''), tacke, pc)
 for i, (x, z) in enumerate(ok['rasvjeta']):
     e = D.objects.new('Svjetiljka %d' % i, None); e.instance_type = 'COLLECTION'; e.instance_collection = proto['svjetiljka']
     e.location = (x, -z, h_at(x, z)); C_RAS.objects.link(e); e.parent = R_RAS
