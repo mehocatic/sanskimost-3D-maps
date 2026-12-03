@@ -13,6 +13,17 @@ npm run dev -- --port 5174
 
 Za produkciju pokreni `npm run build`. Na statički hosting prenesi **sadržaj direktorija dist** u korijen domene. Sačuvaj direktorije assets, art, data i licenses. Za ugradnju pod drugom putanjom koristi Viteovu opciju `--base /ime-putanje/` pri izgradnji. Potreban je preglednik s WebGL 2. Podaci se isporučuju preko HTTP-a ili HTTPS-a.
 
+## Izometrijska karta (/mapa)
+
+Pored 3D atlasa projekt ima i stranicu `/mapa`: unaprijed renderovanu izometrijsku minijaturu grada u stilu karte Sarajeva (Deep Zoom pločice, OpenSeadragon). Karta se gradi iz podataka u Blenderu, cjevovodom u [pipeline](pipeline/README.md):
+
+```sh
+python pipeline/run.py                     # probni okvir oko Trga Ljiljana
+OKVIR=grad python pipeline/run.py          # cijeli grad (3 × 3 km)
+```
+
+Faza `dzi` upisuje pločice u `public/mapa/`, pa ih `npm run build` objavljuje zajedno s atlasom. Ručno rađene znamenitosti iz `blender/Centar.blend` i provjerene reference (`reference/`) cjevovod uključuje automatski.
+
 ## Geografski izvori
 
 - Stvarni tlocrti, ceste, obale, otoci i imenovane lokacije potiču iz OpenStreetMapa. Priloženi izvoz dopunjen je na sjevernom i južnom rubu. Lokalni izvorni snimci i metodologija su u [data/osm](data/osm/README.md). Bazu možeš ponovo izgraditi naredbom `python scripts/import_osm.py`. © OpenStreetMap contributors, ODbL 1.0.
