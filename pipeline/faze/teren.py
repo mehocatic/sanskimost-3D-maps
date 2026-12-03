@@ -16,7 +16,7 @@ from zajedno import *
 
 k = konfig(); o = okvir(k); T = k['teren']
 pod = citaj(izlaz(o['ime'], 'podaci.json'))
-S = T['korak']; x0, x1 = o['x']; z0, z1 = o['z']
+S = o.get('korak', T['korak']); x0, x1 = o['x']; z0, z1 = o['z']   # veći okviri imaju grublju mrežu
 xs = np.arange(x0, x1 + S / 2, S); zs = np.arange(z0, z1 + S / 2, S)
 X, Z = np.meshgrid(xs, zs)            # [red = z, kolona = x]
 
