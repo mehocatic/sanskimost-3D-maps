@@ -23,7 +23,30 @@ for sloj in ('trees', 'lamps'):
     van[sloj] = [p for p in d[sloj] if x0 - M < p[0] < x1 + M and z0 - M < p[1] < z1 + M]
 van['pois'] = [p for p in d['pois'] if x0 - M < p['x'] < x1 + M and z0 - M < p['z'] < z1 + M]
 
-# izvor visine po zgradi (za izvještaj): osm visina / etaže / procjena
+# visine: 1) ručno provjerene etaže (Street View, autor) po OSM id-u, 2) pravilo za izdužene stambene
+# blokove u gradu (OSM nema etaže, a procjena od 6-10 m ih prikazuje kao kuće), 3) ostalo kao u city.json
+V = k.get('visine', {}); rucno = V.get('etaze_rucno', {}); bl = V.get('blokovi')
+import math
+def _pov(p): return abs(sum(p[i - 1][0] * p[i][1] - p[i][0] * p[i - 1][1] for i in range(len(p))) / 2)
+def _sirina(p):   # najmanja širina opisanog pravougaonika
+    best = 1e9
+    for i in range(len(p)):
+        (ax, az), (bx, bz) = p[i - 1], p[i]; L = math.hypot(bx - ax, bz - az)
+        if L < 0.5: continue
+        ux, uz = (bx - ax) / L, (bz - az) / L
+        ac = [-(x - ax) * uz + (z - az) * ux for x, z in p]; best = min(best, max(ac) - min(ac))
+    return best
+for b in van['buildings']:
+    if b['id'] in rucno:
+        e = rucno[b['id']]; b['height'] = round(e['etaze'] * V.get('visina_etaze', 3.0) + 1.2, 1); b['heightSource'] = 'ručno: ' + e.get('izvor', '')
+        continue
+    if not bl or b.get('heightSource') != 'estimate' or b['kind'] not in bl['vrste']: continue
+    if any(r in (b.get('name') or '').lower() for r in bl['iskljuci_ime']): continue
+    a = _pov(b['points']); w = _sirina(b['points'])
+    cx = sum(p[0] for p in b['points']) / len(b['points']); cz = sum(p[1] for p in b['points']) / len(b['points'])
+    if bl['povrsina'][0] <= a <= bl['povrsina'][1] and bl['sirina'][0] <= w <= bl['sirina'][1] and math.hypot(cx, cz) <= bl['radijus']             and a / (w * w) >= bl['izduzenost']:
+        b['height'] = round(bl['etaze'] * V.get('visina_etaze', 3.0) + 1.2, 1); b['heightSource'] = 'pravilo: stambeni blok'
+# izvor visine po zgradi (za izvještaj): osm visina / etaže / procjena / ručno / pravilo
 izv = {}
 for b in van['buildings']:
     s = b.get('heightSource', 'estimate'); izv[s] = izv.get(s, 0) + 1
