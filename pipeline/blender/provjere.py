@@ -27,9 +27,11 @@ else:
     log('krovova (poligona)', len(kr.data.polygons), '| okrenutih nadolje', dole)
 
 zl = 0
-stabla = [o for o in bpy.data.collections['Stabla'].objects if o.instance_type == 'COLLECTION']
-for o in stabla:
-    c = kl(o.location.x, o.location.y)
+stabla = [o.location for o in bpy.data.collections['Stabla'].objects if o.instance_type == 'COLLECTION']
+for o in bpy.data.collections['Stabla'].objects:        # i stabla kao Geometry Nodes tačke
+    if o.type == 'MESH' and o.modifiers: stabla += [v.co for v in o.data.vertices]
+for p in stabla:
+    c = kl(p.x, p.y)
     if c in (KL['zgrada'], KL['voda'], KL['cesta']): zl += 1
 if zl: greske.append('%d stabala stoji u zgradi, na cesti ili u vodi' % zl)
 log('stabala', len(stabla), '| na pogrešnom mjestu', zl)
