@@ -15,3 +15,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from zajedno import konfig, okvir, izlaz, citaj, log
 import zgrade as ZG
 import kit
+
+k = konfig(); o = okvir(k); ZR = k['z_ref']
+pod = citaj(izlaz(o['ime'], 'podaci.json')); ceste = citaj(izlaz(o['ime'], 'ceste.json'))
+ok = citaj(izlaz(o['ime'], 'okolina.json'))
+t = np.load(izlaz(o['ime'], 'teren.npz')); H = t['H'].astype(float) - ZR; C = t['C']
+S = float(t['korak']); x0 = float(t['x0']); z0 = float(t['z0']); KL = json.loads(str(t['klase']))
+WZ = float(t['nivo_vode']) - ZR
+
+# --- prazna scena ---------------------------------------------------------------------------
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc = bpy.context.scene; sc.name = 'Sanski Most'
+D = bpy.data
