@@ -58,9 +58,9 @@ def clip_polygon(points):
         previous = result[-1]
         new_ring = []
         for current in result:
-            inside = current[axis] * sign <= EDGE
-            if inside != (previous[axis] * sign <= EDGE):
-                fraction = (EDGE * sign - previous[axis]) / (current[axis] - previous[axis])
+            inside = current[axis] * sign <= limit * sign
+            if inside != (previous[axis] * sign <= limit * sign):
+                fraction = (limit - previous[axis]) / (current[axis] - previous[axis])
                 new_ring.append(tuple(a + fraction * (b - a) for a, b in zip(previous, current)))
             if inside:
                 new_ring.append(current)
