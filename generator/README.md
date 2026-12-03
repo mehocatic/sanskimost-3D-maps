@@ -65,6 +65,14 @@ Potoci i jezera prate svoj teren (dalje od centra, `teren.potoci_prate_teren`), 
 nema poligon korita širi se na `sirina_glavne_rijeke`. Mostovi preko potoka spajaju tlo na krajevima. Dalje od centra
 stabala je manje (`prorijedi_stabla`). Hale u Zdeni (`hale`) i CNC LAB (`cnc_lab`, mjere su procjena) su moduli.
 
+## Prilazi mostovima i mjesta po satelitu
+
+`rampe_mostova`: ceste uz navedene mostove dižu se do kote ploče, a teren pod pločom se spušta. `dodane_zgrade`: tlocrti
+kojih u OSM-u nema ili trebaju više krila (škola, vrtić, novogradnja u 17. VKB). Moduli `hifa`, `skola_vrtic` i
+`novogradnja_17vkb` modelirani su po fotografijama, satelitu i Street Viewu. Sve ceste su asfalt iste boje sa srednjom
+linijom; visoki mostovi imaju vlastitu ploču ispod iste trake kolovoza, a zadnji modul `asfalt` izjednačava boju s
+gradskim ulicama i Gradskim mostom.
+
 ## Zgrade (`blender/zgrade.py`)
 
 Svaka zgrada se slaže iz dijelova na svom pravom OSM tlocrtu: zidovi sa zabatima, krov (ravan, na dvije vode,
