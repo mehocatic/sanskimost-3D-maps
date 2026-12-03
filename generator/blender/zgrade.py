@@ -93,6 +93,7 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
             fas = tuple(boje[b['id']].get('fasada', fas)); krov_b = tuple(boje[b['id']].get('krov', krov_b))
         if panel: fas = PANEL_SIVA; krov_b = (0.62, 0.61, 0.58)
         if hala: fas = (0.76, 0.77, 0.76); krov_b = (0.70, 0.72, 0.73)
+        fas = tuple(b.get('fasada', fas)); krov_b = tuple(b.get('krov', krov_b))
         # --- zidovi (zabati prate krov) ---
         for i in range(n):
             a_, b_ = P[i], P[(i + 1) % n]
@@ -153,11 +154,12 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
         ukupna = (base + hgt - rise) - base
         etaze = max(1, int(round(ukupna / VISINA_ETAZE))); fh = ukupna / etaze
         c2 = Vector((cx, cy))
-        detalj = not hala and (panel or (c2 - zc).length <= zr)     # prozori, vrata i balkoni samo u zoni detalja (izvan nje radi brzine)
+        detalj = not hala and (panel or b.get('detalj') or (c2 - zc).length <= zr)     # prozori, vrata i balkoni samo u zoni detalja (izvan nje radi brzine)
         uz_cestu = any(_dseg(c2, g[i], g[i + 1]) < 16 for g in glavne_xy for i in range(len(g) - 1))
         radnja = not panel and uz_cestu and hgt >= 6 and r.random() < 0.7; st['radnje'] += radnja
         sir_p = r.choice([1.0, 1.15, 1.3, 1.5]); vis_p = r.choice([1.3, 1.45, 1.6]); korak_p = r.uniform(2.7, 3.4)
-        balkoni = (etaze >= 3 and not kuca and r.random() < 0.55) or (kuca and etaze >= 2 and r.random() < 0.35)
+        staklo = tuple(b.get('staklo', STAKLO))
+        balkoni = not b.get('detalj') and (etaze >= 3 and not kuca and r.random() < 0.55) or (kuca and etaze >= 2 and r.random() < 0.35)
         najduza = max(range(n), key=lambda i: (P[(i + 1) % n] - P[i]).length)
         vrata_ok = False
         for i in range(n if detalj else 0):
@@ -183,7 +185,7 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
                     p0 = c - ud * (s + 0.09) + out * 0.03; p1 = c + ud * (s + 0.09) + out * 0.03
                     okv.poly([(p0.x, p0.y, z0 - 0.12), (p1.x, p1.y, z0 - 0.12), (p1.x, p1.y, z1 + 0.09), (p0.x, p0.y, z1 + 0.09)], OKVIR)
                     p0 = c - ud * s + out * 0.06; p1 = c + ud * s + out * 0.06
-                    pro.poly([(p0.x, p0.y, z0), (p1.x, p1.y, z0), (p1.x, p1.y, z1), (p0.x, p0.y, z1)], STAKLO)
+                    pro.poly([(p0.x, p0.y, z0), (p1.x, p1.y, z0), (p1.x, p1.y, z1), (p0.x, p0.y, z1)], staklo)
                     t_ = (j + 0.5) / br
                     u_pojasu = panel and L >= 14 and (0.08 < t_ < 0.38 or 0.62 < t_ < 0.92)
                     if u_pojasu and f >= 1:
