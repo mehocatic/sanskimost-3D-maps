@@ -12,6 +12,20 @@ Podaci © OpenStreetMap contributors. Baza i njen izvedeni skup `public/data/cit
 
 Izvori su komprimirani OSM XML sa sačuvanim identifikatorima i verzijama objekata. Uklonjeni su metapodaci o korisnicima i oznake s telefonskim brojevima i adresama e-pošte. Preklapajuće verzije istog objekta spajaju se prema numeričkoj oznaci verzije.
 
+## Proširenje za kartu `/mapa`
+
+Generator karte koristi veći obuhvat. Dodatni snimci su u `prosirenje/` (zasebna mapa, da ih podrazumijevana obnova
+`city.json` ne uključi), preuzeti 3. 12. 2026. s OpenStreetMap API-ja, očišćeni na isti način:
+
+| Datoteka | Obuhvat (zapad, jug, istok, sjever) | Porijeklo |
+| --- | --- | --- |
+| `prosirenje/zapad.osm.gz` | 16.62140, 44.74060, 16.64290, 44.78000 | [OpenStreetMap API](https://api.openstreetmap.org/api/0.6/map?bbox=16.6214,44.7406,16.6429,44.7800) |
+| `prosirenje/jug.osm.gz` | 16.64290, 44.74060, 16.68600, 44.75410 | [OpenStreetMap API](https://api.openstreetmap.org/api/0.6/map?bbox=16.6429,44.7406,16.6860,44.7541) |
+
+```sh
+python scripts/import_osm.py data/osm/central.osm.gz data/osm/north.osm.gz data/osm/south.osm.gz data/osm/prosirenje/zapad.osm.gz data/osm/prosirenje/jug.osm.gz --bounds -3600 -1500 1500 2900 --output data/osm/prosirenje/karta.json
+```
+
 ## Obnova
 
 Iz korijena projekta pokrenuti:
