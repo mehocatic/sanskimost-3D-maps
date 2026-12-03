@@ -74,6 +74,7 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
         hala = b.get('stil') == 'hala'
         flat = panel or tags.get('roof:shape') == 'flat' or hgt >= 15 or (area > 800 and not hala) or b.get('holes')
         rise = 0.0 if flat else min(half * 0.48, 4.5, hgt * 0.4)
+        if hala and rise: rise = min(rise, half * 0.18, 2.2)
         eave = base + hgt - rise
         hip = (not flat) and n <= 6 and (tags.get('roof:shape') == 'hipped' or (not tags.get('roof:shape') and r.random() < 0.54))
         mjera = lambda p: p.dot(v) - mid
