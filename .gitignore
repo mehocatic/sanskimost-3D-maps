@@ -5,3 +5,6 @@ __pycache__/
 *.blend1
 *.blend@
 /blender/Centar - Mahala.blend
+
+# izlazi cjevovoda (grade se iz podataka)
+/pipeline/build/
