@@ -110,7 +110,7 @@
     "iz_centra": true
   },
   "izvori": {
-    "osm": "public/data/city.json",
+    "osm": "data/osm/prosirenje/karta.json",
     "dem": "public/data/terrain.json",
     "satelit": "public/data/ground.json",
     "kontrolne_tacke": "generator/config/kontrolne-tacke.json",
