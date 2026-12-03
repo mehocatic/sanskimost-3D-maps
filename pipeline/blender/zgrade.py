@@ -157,3 +157,26 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
                     continue
                 for j in range(br):
                     c = a_ + ud * (kor * (j + 0.5))
+                    if f == 0 and not vrata_ok and i == najduza and j == br // 2 and not radnja:
+                        vrata_ok = True; p0 = c - ud * 0.55 + out * 0.05; p1 = c + ud * 0.55 + out * 0.05
+                        pro.poly([(p0.x, p0.y, zb + 0.05), (p1.x, p1.y, zb + 0.05), (p1.x, p1.y, zb + 2.15), (p0.x, p0.y, zb + 2.15)], VRATA)
+                        continue
+                    z0 = zb + 0.95; z1 = z0 + vis_p
+                    if z1 > min(top(a_), top(b_)) - 0.15: continue
+                    s = sir_p / 2
+                    p0 = c - ud * (s + 0.09) + out * 0.03; p1 = c + ud * (s + 0.09) + out * 0.03
+                    okv.poly([(p0.x, p0.y, z0 - 0.12), (p1.x, p1.y, z0 - 0.12), (p1.x, p1.y, z1 + 0.09), (p0.x, p0.y, z1 + 0.09)], OKVIR)
+                    p0 = c - ud * s + out * 0.06; p1 = c + ud * s + out * 0.06
+                    pro.poly([(p0.x, p0.y, z0), (p1.x, p1.y, z0), (p1.x, p1.y, z1), (p0.x, p0.y, z1)], STAKLO)
+                    if balkoni and i == najduza and f >= 1 and (j % 2 == 0):
+                        st['balkoni'] += 1; ang = math.atan2(ud.y, ud.x); q = c + out * 0.55
+                        bal.kutija(q.x, q.y, zb + 0.02, sir_p + 1.3, 1.1, 0.16, ang, (0.86, 0.85, 0.82))
+                        qq = c + out * 1.07
+                        bal.kutija(qq.x, qq.y, zb + 0.18, sir_p + 1.3, 0.05, 0.95, ang, OGRADA, dno=False)
+        # --- dimnjak ---
+        if not flat and area < 350 and r.random() < 0.65:
+            p = (c2 + P[0]) / 2; zt = top(p)
+            dim.kutija(p.x, p.y, zt - 0.6, 0.55, 0.75, 1.6, math.atan2(u.y, u.x), DIMNJAK)
+    for m_ in (zid, krov, pro, okv, bal, dim):
+        m_.objekat(kol, kit.mat_atribut(m_.ime, 0.35 if m_ is pro else 0.85))
+    return st
