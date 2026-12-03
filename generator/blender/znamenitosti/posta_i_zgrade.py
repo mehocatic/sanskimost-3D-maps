@@ -1,5 +1,5 @@
-# Faza znamenitosti (cjevovod). Preneseno iz scripts/blender-popravke/trg-ljiljana-zgrade.py;
-# radi na sceni koju gradi pipeline/blender/scena.py (teren je objekat "Teren").
+# Faza znamenitosti (generator). Preneseno iz scripts/blender-popravke/trg-ljiljana-zgrade.py;
+# radi na sceni koju gradi generator/blender/scena.py (teren je objekat "Teren").
 # Zgrade oko Trga Ljiljana prema Street Viewu (avgust 2024) i fotografijama 04, 08, 10:
 # - BH Pošta (w207968016): bijela modernistička zgrada na 3 etaže s trakastim tamnim prozorima,
 #   blok od žute fasadne opeke i na njemu veliki rešetkasti telekomunikacijski stub
@@ -266,5 +266,5 @@ for i in range(4):
 kt = kz + 3.6 + 4 * FHk + 0.4
 prism('Ključka 6 · krov', offset(KP, 0.4), kt, kt + 0.35, M_KROV)
 
-# boje okolnih zgrada su u pipeline/config/sanski-most.json (znamenitosti.boje)
+# boje okolnih zgrada su u generator/config/sanski-most.json (znamenitosti.boje)
 print('SAVED')
