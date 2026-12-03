@@ -117,3 +117,17 @@ for n_, c in enumerate(sorted(ceste, key=lambda c: REDOSLIJED.get(c['vrsta'], 1)
 for m_ in (cm, tm, sm, om):
     m_.objekat(C_CES, kit.mat_atribut('Ceste · ' + m_.ime, 0.85))
 
+# --- most ---------------------------------------------------------------------------------------
+C_MOS = kolekcija('Gradski most')
+mb = [c for c in ceste if c['most']]
+if mb:
+    kit.most(C_MOS, [(p[0], -p[1], k['most']['kota'] - ZR) for p in mb[0]['tacke']], k['most']['sirina'], WZ)
+
+# --- zgrade -------------------------------------------------------------------------------------
+C_ZGR = kolekcija('Zgrade')
+glavne = [np.array(c['tacke'])[:, :2] for c in ceste if c['vrsta'] in ('primary', 'secondary', 'tertiary')]
+zd = o['zona_detalja']
+zn = k.get('znamenitosti', {})
+stat = ZG.izgradi(pod['buildings'], C_ZGR, h_at, glavne, zd, set(zn.get('zamjenjuju_osm', {})), zn.get('boje', {}))
+log('zgrade', stat)
+
