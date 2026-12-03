@@ -1,5 +1,5 @@
-# Faza znamenitosti (cjevovod). Prenesено iz scripts/blender-popravke/trg-ljiljana-sjever-opcina.py (samo Općina);
-# radi na sceni koju gradi pipeline/blender/scena.py (teren je objekat "Teren").
+# Faza znamenitosti (generator). Prenesено iz scripts/blender-popravke/trg-ljiljana-sjever-opcina.py (samo Općina);
+# radi na sceni koju gradi generator/blender/scena.py (teren je objekat "Teren").
 import bpy, bmesh, math
 from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
