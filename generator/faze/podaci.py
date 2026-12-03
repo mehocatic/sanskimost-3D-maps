@@ -61,6 +61,15 @@ for b in van['buildings'] if PN else []:
 HL = {e['id'] for e in k.get('hale', {}).get('zgrade', [])} | set(k.get('stil_hala', {}).get('zgrade', []))
 for b in van['buildings']:
     if b['id'] in HL: b['stil'] = 'hala'; b['height'] = max(float(b.get('height') or 0), 8.0)
+# zgrade po satelitu i Street Viewu (konfiguracija dodane_zgrade): ulaze u podatke kao OSM zgrade
+OBLIK = {'cetverovodni': 'hipped', 'dvije_vode': 'gabled', 'ravan': 'flat'}
+for e in k.get('dodane_zgrade', {}).get('zgrade', []):
+    if not dodiruje(e['tlocrt']): continue
+    b = {'id': e['id'], 'kind': 'yes', 'points': e['tlocrt'], 'height': e['visina'], 'heightSource': 'ručno: satelit i Street View',
+         'tags': {'building': 'yes', 'roof:shape': OBLIK[e.get('krov_oblik', 'cetverovodni')]}, 'detalj': True}
+    for kljuc in ('fasada', 'krov', 'staklo'):
+        if kljuc in e: b[kljuc] = e[kljuc]
+    van['buildings'].append(b)
 # izvor visine po zgradi (za izvještaj): osm visina / etaže / procjena / ručno / pravilo
 izv = {}
 for b in van['buildings']:
