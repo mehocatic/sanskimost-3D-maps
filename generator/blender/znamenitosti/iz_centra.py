@@ -1,4 +1,4 @@
-# Faza znamenitosti (cjevovod): ručno rađene znamenitosti iz blender/Centar.blend.
+# Faza znamenitosti (generator): ručno rađene znamenitosti iz blender/Centar.blend.
 # Džamija s dvorištem, Mahala (kuće u džematu, pekara, ugaone zgrade), Konzum, banke, stara
 # pijaca, Plaza, Cvijet Srebrenice, parkinzi kod Konzuma, Šehidsko spomen-obilježje i
 # Gradski most. Popis pravi faza centar (centar_znamenitosti.json); generator zgrada preskače
@@ -83,7 +83,7 @@ for cn in [e['ime'] for e in izbor if e['vrsta'] == 'kolekcija']:
         d = pomak_grupe([ob])
         if abs(d) > 0.02: ob.matrix_world = Matrix.Translation((0, 0, d)) @ ob.matrix_world
 # stare mreže cesta (cijeli grad u jednom objektu): zadrži samo dio na zapadnoj obali, gdje su
-# usklađene s parkinzima i oznakama; ostatak karte ima ceste iz cjevovoda
+# usklađene s parkinzima i oznakama; ostatak karte ima ceste iz generatora
 STARE_CESTE = ('Kolovoz · glavni pravci', 'Trotoari uz ulicu', 'Betonski ivičnjaci', 'Kolovoz · lokalne ulice',
                'Isprekidana središnja linija', 'Pješački prijelazi · zebra')
 POD = [(x, -z) for x, z in k['teren']['iz_centra']['podrucje']]
