@@ -43,7 +43,7 @@ xa, xb = o['x']; za, zb = o['z']
 korak = 6.0
 for x in np.arange(xa + 2, xb, korak):
     for z in np.arange(za + 2, zb, korak):
-        jx = x + rnd.uniform(-2.2, 2.2); jz = z + rnd.uniform(-2.2, 2.2)
+        jx = round(x + rnd.uniform(-2.2, 2.2), 2); jz = round(z + rnd.uniform(-2.2, 2.2), 2)   # provjera na spremljenim koordinatama
         kl = klasa(jx, jz)
         if kl in (-1, KL['zgrada'], KL['cesta'], KL['voda'], KL['asfalt'], KL['igraliste']): continue
         if d_at(dist_blok, jx, jz) < 2.5 or d_at(dist_zgr, jx, jz) < 3.5: continue
@@ -64,12 +64,13 @@ def d_staza(x, z):
 blizu = lambda x, z: any(math.hypot(x - s[0], z - s[1]) < 5.0 for s in stabla[-400:])
 for x in np.arange(xa + 2, xb, 7.0):
     for z in np.arange(za + 2, zb, 7.0):
-        jx = x + rnd.uniform(-2.5, 2.5); jz = z + rnd.uniform(-2.5, 2.5)
+        jx = round(x + rnd.uniform(-2.5, 2.5), 2); jz = round(z + rnd.uniform(-2.5, 2.5), 2)
         if klasa(jx, jz) != KL['park'] or rnd.random() > 0.8: continue
         if d_at(dist_blok, jx, jz) < 3.0 or d_staza(jx, jz) < 2.5 or blizu(jx, jz): continue
         stabla.append([round(jx, 2), round(jz, 2), 'cetinar' if rnd.random() < 0.18 else 'listopadno',
                        round(rnd.uniform(1.1, 1.45), 2), rnd.randrange(3)])
-for x, z in pod['trees']:
+for x, z in pod['trees']:                     # OSM stabla prolaze iste provjere
+    if klasa(x, z) in (KL['zgrada'], KL['cesta'], KL['voda']) or d_at(dist_blok, x, z) < 1.5: continue
     stabla.append([x, z, 'listopadno', 1.0, rnd.randrange(3)])
 
 rasvjeta = [[x, z] for x, z in pod['lamps']]
