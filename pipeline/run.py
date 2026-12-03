@@ -1,6 +1,6 @@
 """Pokreće faze cjevovoda redom (ili samo navedene).
 
-python pipeline/run.py                 # sve: podaci teren okolina provjera scena znamenitosti testovi render
+python pipeline/run.py                 # sve: centar podaci teren okolina provjera scena znamenitosti testovi render plocice dzi
 python pipeline/run.py scena render    # samo te faze
 OKVIR=proba-trg-ljiljana python pipeline/run.py
 Blender se traži u BLENDER (varijabla okruženja) ili na uobičajenoj putanji.
@@ -12,9 +12,9 @@ BLENDER = os.environ.get('BLENDER', r'C:\Program Files\Blender Foundation\Blende
 sys.path.insert(0, os.path.join(KOR, 'pipeline', 'faze'))
 from zajedno import okvir, izlaz
 
-FAZE = ['centar', 'podaci', 'teren', 'okolina', 'provjera', 'scena', 'znamenitosti', 'testovi', 'render']
+FAZE = ['centar', 'podaci', 'teren', 'okolina', 'provjera', 'scena', 'znamenitosti', 'testovi', 'render', 'plocice', 'dzi']
 def pokreni(faza):
-    if faza in ('podaci', 'teren', 'okolina', 'provjera'):
+    if faza in ('podaci', 'teren', 'okolina', 'provjera', 'dzi'):
         cmd = [sys.executable, os.path.join(KOR, 'pipeline', 'faze', faza + '.py')]
     elif faza == 'centar':   # jednom: stari teren i popis znamenitosti iz Centar.blend (preskače se ako postoji)
         if os.path.exists(izlaz(okvir()['ime'], 'centar_teren.npz')) and '--centar' not in sys.argv:
@@ -24,7 +24,7 @@ def pokreni(faza):
         cmd = [BLENDER, '-b', '--python-exit-code', '1', '--python', os.path.join(KOR, 'pipeline', 'blender', 'scena.py')]
     else:
         scena = izlaz(okvir()['ime'], 'scena.blend')
-        skripta = {'testovi': 'provjere.py', 'render': 'render.py', 'znamenitosti': 'znamenitosti.py'}[faza]
+        skripta = {'testovi': 'provjere.py', 'render': 'render.py', 'znamenitosti': 'znamenitosti.py', 'plocice': 'plocice.py'}[faza]
         cmd = [BLENDER, '-b', scena, '--python-exit-code', '1', '--python', os.path.join(KOR, 'pipeline', 'blender', skripta)]
     t = time.time(); print('==>', faza, flush=True)
     r = subprocess.run(cmd, cwd=KOR, capture_output=True, text=True, encoding='utf-8', errors='replace')
