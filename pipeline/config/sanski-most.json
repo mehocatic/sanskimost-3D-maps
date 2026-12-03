@@ -95,7 +95,10 @@
           560
         ]
       ]
-    }
+    },
+    "pad_rijeke": 1.2,
+    "z_nivoa": 190.0,
+    "napomena_vode": "nivo_vode vrijedi kod Gradskog mosta (z_nivoa); pad_rijeke u m/km niz tok (Sana teče prema sjeveru, -z)"
   },
   "most": {
     "osm": "w56396323",
