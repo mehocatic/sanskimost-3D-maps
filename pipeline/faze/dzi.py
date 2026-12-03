@@ -5,32 +5,44 @@ Ulaz:  pipeline/build/<okvir>/plocice/*.png, projekcija.json, podaci.json
 Izlaz: public/mapa/<okvir>.dzi, public/mapa/<okvir>_files/<nivo>/<kolona>_<red>.webp,
        public/mapa/<okvir>.json (veličina, projekcija, oznake)
 """
-import math, glob, shutil
+import math, glob, shutil, gc
 from PIL import Image
 from zajedno import *
 
 k = konfig(); o = okvir(k); K = k['karta']
 pr = citaj(izlaz(o['ime'], 'projekcija.json')); T = pr['plocica']
 W, H = pr['sirina_px'], pr['visina_px']
-slika = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+import numpy as np
+# mozaik u memorijski mapiranom nizu (slika cijelog grada ne stane u RAM kao PIL slika)
+mozaik = np.lib.format.open_memmap(izlaz(o['ime'], 'mozaik.npy'), mode='w+', dtype=np.uint8, shape=(H, W, 4))
 for r in range(pr['redova']):
     for c in range(pr['kolona']):
-        slika.paste(Image.open(izlaz(o['ime'], 'plocice', 'r%02d_k%02d.png' % (r, c))).convert('RGBA'), (c * T, r * T))
+        mozaik[r * T:(r + 1) * T, c * T:(c + 1) * T] = np.asarray(Image.open(izlaz(o['ime'], 'plocice', 'r%02d_k%02d.png' % (r, c))).convert('RGBA'))
 cilj = putanja(K['izlaz']); os.makedirs(cilj, exist_ok=True)
 ime = o['ime']; fdir = os.path.join(cilj, ime + '_files')
 if os.path.exists(fdir): shutil.rmtree(fdir)
 TS = K['dzi_plocica']; OV = K['dzi_preklop']; FMT = K['format']; Q = K['kvalitet']
 maxn = math.ceil(math.log2(max(W, H))); n_plocica = 0
+nivo_img = mozaik
 for nivo in range(maxn, -1, -1):
-    s = 2 ** (maxn - nivo); w = max(1, math.ceil(W / s)); h = max(1, math.ceil(H / s))
-    img = slika if s == 1 else slika.resize((w, h), Image.LANCZOS)
+    h, w = nivo_img.shape[:2]
     d = os.path.join(fdir, str(nivo)); os.makedirs(d)
     for kx in range(math.ceil(w / TS)):
         for ky in range(math.ceil(h / TS)):
             x0 = kx * TS - (OV if kx else 0); y0 = ky * TS - (OV if ky else 0)
             x1 = min(w, (kx + 1) * TS + OV); y1 = min(h, (ky + 1) * TS + OV)
-            img.crop((x0, y0, x1, y1)).save(os.path.join(d, '%d_%d.%s' % (kx, ky, FMT)), quality=Q)
+            Image.fromarray(np.ascontiguousarray(nivo_img[y0:y1, x0:x1])).save(os.path.join(d, '%d_%d.%s' % (kx, ky, FMT)), quality=Q)
             n_plocica += 1
+    if nivo == 0: break
+    # sljedeći nivo: pola veličine, prosjek 2 x 2 piksela, u trakama od 512 redova
+    h2, w2 = math.ceil(h / 2), math.ceil(w / 2)
+    manji = np.lib.format.open_memmap(izlaz(o['ime'], 'nivo_%d.npy' % (nivo - 1)), mode='w+', dtype=np.uint8, shape=(h2, w2, 4))         if h2 * w2 > 4e6 else np.zeros((h2, w2, 4), np.uint8)
+    for y in range(0, h, 1024):
+        traka = np.asarray(nivo_img[y:y + 1024], dtype=np.float32)
+        if traka.shape[0] % 2: traka = np.concatenate([traka, traka[-1:]], 0)
+        if traka.shape[1] % 2: traka = np.concatenate([traka, traka[:, -1:]], 1)
+        manji[y // 2:y // 2 + traka.shape[0] // 2] = traka.reshape(traka.shape[0] // 2, 2, traka.shape[1] // 2, 2, 4).mean((1, 3)).round().astype(np.uint8)
+    nivo_img = manji
 with open(os.path.join(cilj, ime + '.dzi'), 'w', encoding='utf-8') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<Image xmlns="http://schemas.microsoft.com/deepzoom/2008" '
             'Format="%s" Overlap="%d" TileSize="%d"><Size Width="%d" Height="%d"/></Image>\n' % (FMT, OV, TS, W, H))
