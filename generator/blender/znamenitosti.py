@@ -1,8 +1,8 @@
 """Faza znamenitosti: na izgrađenu scenu dodaje ručno modelirana mjesta (Trg Ljiljana: ostrvo
 kružnog toka, Hotel Sanus, Pošta i okolne zgrade, Općina, park i parking).
 
-blender -b pipeline/build/<okvir>/scena.blend --python-exit-code 1 --python pipeline/blender/znamenitosti.py
-Moduli su u pipeline/blender/znamenitosti/, redoslijed i zgrade koje zamjenjuju u konfiguraciji
+blender -b generator/build/<okvir>/scena.blend --python-exit-code 1 --python generator/blender/znamenitosti.py
+Moduli su u generator/blender/znamenitosti/, redoslijed i zgrade koje zamjenjuju u konfiguraciji
 (znamenitosti.moduli, znamenitosti.zamjenjuju_osm). Generator zgrada te OSM zgrade preskače.
 """
 import bpy, os, sys, runpy, time
