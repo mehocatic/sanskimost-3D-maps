@@ -84,3 +84,14 @@ vm = (C == KL['voda'])
 for _ in range(2):   # proširi masku za 2 ćelije (voda ide malo pod obalu)
     g = vm.copy(); g[1:] |= vm[:-1]; g[:-1] |= vm[1:]; g[:, 1:] |= vm[:, :-1]; g[:, :-1] |= vm[:, 1:]; vm = g
 bm = bmesh.new(); vid = {}
+def vv(i, j):
+    if (i, j) not in vid: vid[(i, j)] = bm.verts.new((x0 + j * S, -(z0 + i * S), WZ))
+    return vid[(i, j)]
+for i, j in zip(*np.nonzero(vm[:-1, :-1])):
+    bm.faces.new((vv(i, j), vv(i + 1, j), vv(i + 1, j + 1), vv(i, j + 1)))
+bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+for f in bm.faces:
+    if f.normal.z < 0: f.normal_flip()
+mv = D.meshes.new('Sana'); bm.to_mesh(mv); bm.free(); mv.materials.append(kit.mat_voda())
+C_VOD = kolekcija('Voda'); C_VOD.objects.link(D.objects.new('Sana', mv))
+
