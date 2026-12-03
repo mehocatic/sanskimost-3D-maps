@@ -203,7 +203,12 @@
       "hotel_sanus",
       "posta_i_zgrade",
       "opcina",
-      "park_parking"
+      "park_parking",
+      "mostovi_modeli",
+      "kozara",
+      "sap",
+      "cnc_lab",
+      "hale"
     ],
     "zamjenjuju_osm": {
       "w225587198": "Hotel Sanus",
