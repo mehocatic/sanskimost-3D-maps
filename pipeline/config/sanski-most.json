@@ -80,7 +80,8 @@
   "most": {
     "osm": "w56396323",
     "kota": 161.5,
-    "sirina": 12.0
+    "sirina": 12.0,
+    "iz_centra": true
   },
   "izvori": {
     "osm": "public/data/city.json",
@@ -163,6 +164,7 @@
   "znamenitosti": {
     "opis": "OSM zgrade koje generator preskače jer ih gradi faza znamenitosti (pipeline/blender/znamenitosti/)",
     "moduli": [
+      "iz_centra",
       "trg_kruzni_tok",
       "hotel_sanus",
       "posta_i_zgrade",
