@@ -68,3 +68,34 @@ def _normale(pts):
         n.append(nn)
     return n
 
+def traka(m, pts, sirina, eps, rgb, pomak=0.0, debljina=0.0, pratiteren=False):
+    """traka duž polilinije pts [(X, Y, Z)]: kolovoz, trotoar, staza"""
+    if len(pts) < 2: return
+    N = _normale(pts); w = sirina / 2
+    L = []; R = []
+    for p, n in zip(pts, N):
+        c = Vector(p[:2]) + n * pomak
+        z = (h_at(c.x, -c.y) if pratiteren else p[2]) + eps
+        L.append((*(c + n * w), z)); R.append((*(c - n * w), z))
+    for i in range(len(pts) - 1):
+        m.poly([R[i], R[i + 1], L[i + 1], L[i]], rgb)
+        if debljina > 0:
+            for A, B in ((L, -1), (R, 1)):
+                a0 = A[i]; a1 = A[i + 1]
+                q = [(a0[0], a0[1], a0[2] - debljina), (a1[0], a1[1], a1[2] - debljina), a1, a0]
+                m.poly(q if B > 0 else q[::-1], rgb)
+
+def isprekidana(m, pts, eps, crta=3.0, razmak=6.0, sir=0.13):
+    seg = []
+    for a, b in zip(pts[:-1], pts[1:]):
+        seg.append((Vector(a), Vector(b)))
+    s = 0.0; nxt = 2.0
+    for a, b in seg:
+        d = b - a; L = Vector(d[:2]).length
+        while nxt + crta <= s + L:
+            t0 = (nxt - s) / L; t1 = (nxt + crta - s) / L
+            p0 = a + d * t0; p1 = a + d * t1; dd = Vector((p1 - p0)[:2]).normalized(); n = Vector((-dd.y, dd.x)) * sir / 2
+            m.poly([(p0.x - n.x, p0.y - n.y, p0.z + eps), (p1.x - n.x, p1.y - n.y, p1.z + eps),
+                    (p1.x + n.x, p1.y + n.y, p1.z + eps), (p0.x + n.x, p0.y + n.y, p0.z + eps)], boja('oznaka'))
+            nxt += crta + razmak
+        s += L
