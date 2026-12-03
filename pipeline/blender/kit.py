@@ -55,3 +55,16 @@ class Mreza:
         ca.data.foreach_set('color', [x for c in cols for x in c])
         me.materials.append(mat)
         o = D.objects.new(s.ime, me); kol.objects.link(o); return o
+
+def _normale(pts):
+    n = []
+    for i in range(len(pts)):
+        a = Vector(pts[max(0, i - 1)][:2]); b = Vector(pts[min(len(pts) - 1, i + 1)][:2])
+        d = (b - a); d = d.normalized() if d.length > 1e-6 else Vector((1, 0))
+        nn = Vector((-d.y, d.x))
+        if 0 < i < len(pts) - 1:   # ugao: mitre, ograničen
+            d1 = (Vector(pts[i][:2]) - Vector(pts[i - 1][:2])).normalized()
+            n1 = Vector((-d1.y, d1.x)); dot = max(0.45, nn.dot(n1)); nn = nn / dot
+        n.append(nn)
+    return n
+
