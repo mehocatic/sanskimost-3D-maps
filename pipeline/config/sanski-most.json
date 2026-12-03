@@ -24,6 +24,26 @@
         ],
         "radijus": 260
       }
+    },
+    "grad": {
+      "opis": "cijeli grad iz city.json (3 x 3 km); detalji (prozori, balkoni, stabla kao objekti) u zoni oko centra",
+      "x": [
+        -1480,
+        1480
+      ],
+      "z": [
+        -1480,
+        1480
+      ],
+      "korak": 3.0,
+      "zona_detalja": {
+        "centar": [
+          -60,
+          230
+        ],
+        "radijus": 650
+      },
+      "m_po_pikselu": 0.25
     }
   },
   "aktivni_okvir": "proba-trg-ljiljana",
