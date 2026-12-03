@@ -121,8 +121,18 @@ for w in pod['waterways']:               # potoci kao trake
 # --- 3. rijeka i obala ----------------------------------------------------------------------------
 # nivo vode: Sana teče prema sjeveru, pa nivo opada niz tok ('pad_rijeke' m/km duž z, 0 na mostu)
 W0 = T['nivo_vode']; nagib = T.get('pad_rijeke', 0.0) / 1000.0; zm = T.get('z_nivoa', 190.0)
-W = W0 + nagib * (Z - zm)
-dist = ndimage.distance_transform_edt(~voda) * S
+W_sane = W0 + nagib * (Z - zm)
+# potoci i jezera leže na svom terenu (Zdena i Bliha su uzvodno i 20 m iznad Sane)
+nisko = ndimage.minimum_filter(H, size=max(3, int(24 / S) | 1))
+nisko = ndimage.gaussian_filter(nisko, 18 / S)
+# kod centra su kontrolne tačke potvrdile da su i potoci na nivou Sane (DEM tu mjeri krovove i krošnje)
+cx_, cz_, od_, do_ = T['potoci_prate_teren']
+udio = np.clip((np.hypot(X - cx_, Z - cz_) - od_) / (do_ - od_), 0, 1)
+nivo = np.where(sana, W_sane, W_sane + udio * np.maximum(0, nisko - 0.8 - W_sane))
+dist, (ii, jj) = ndimage.distance_transform_edt(~voda, return_indices=True)
+dist = dist * S
+W = np.where(dist < 30, nivo[ii, jj], W_sane)   # nivo najbliže vode; dalje od voda vrijedi nivo Sane
+dno = W - np.where(sana[ii, jj], T['dubina_korita'], 0.8)
 ss = np.clip(dist / T['sirina_obale'], 0, 1); ss = ss * ss * (3 - 2 * ss)
 H = (W + 0.4) + (H - (W + 0.4)) * ss            # obala se spušta do 0,4 m iznad vode
 H = np.maximum(H, W + 0.3)                      # kopno nikad ispod vode (DEM uz rijeku zna biti nizak)
