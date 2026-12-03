@@ -1,4 +1,4 @@
-// Provjera stranice /mapa (izometrijska karta iz cjevovoda): učitavanje pločica, oznake,
+// Provjera stranice /mapa (izometrijska karta iz generatora): učitavanje pločica, oznake,
 // lista znamenitosti, traženje i skok na znamenitost; bez grešaka u konzoli i vanjskih zahtjeva.
 // Uz pokrenut `npm run dev -- --port 5174`: node scripts/verify-mapa.mjs
 // Drugi okvir: MAPA_OKVIR=grad node scripts/verify-mapa.mjs
