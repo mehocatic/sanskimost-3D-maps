@@ -49,6 +49,22 @@ Z = nadmorska visina − 158,9 m (ploča mosta = 2,6 m, isto kao u `Centar - Trg
 
 Drveće kojeg više nema, a OSM ili satelit ga i dalje pokazuju, briše se unosom u `uklonjena_stabla` (konfiguracija).
 
+## Panelni blokovi i preuzeti modeli
+
+Konfiguracija `paneli` bira izdužene tlocrte u zadanim krugovima i daje im izgled panelnog bloka (oker pojasevi s balkonima).
+`mostovi_modeli` postavlja preuzete modele mostova iz mape `modeli/`. Ta mapa ne ide u git (licenca ne dozvoljava dijeljenje
+fajlova), pa se na drugom računaru mostovi preskaču dok se ne kopira.
+
+Plaža Kožara (`kozara`) i stolarija SAP (`sap`, varijanta `po_slici` ili `mini_office`) su moduli znamenitosti
+modelirani po fotografijama; postavke su u konfiguraciji.
+
+## Veliki okvir (oko 5,1 × 4,4 km)
+
+Okvir `grad` seže do industrijske zone Zdena i Čapljanskog mosta; podaci su u `data/osm/prosirenje/karta.json`.
+Potoci i jezera prate svoj teren (dalje od centra, `teren.potoci_prate_teren`), Sana drži nivo s padom, a gdje joj OSM
+nema poligon korita širi se na `sirina_glavne_rijeke`. Mostovi preko potoka spajaju tlo na krajevima. Dalje od centra
+stabala je manje (`prorijedi_stabla`). Hale u Zdeni (`hale`) i CNC LAB (`cnc_lab`, mjere su procjena) su moduli.
+
 ## Zgrade (`blender/zgrade.py`)
 
 Svaka zgrada se slaže iz dijelova na svom pravom OSM tlocrtu: zidovi sa zabatima, krov (ravan, na dvije vode,
