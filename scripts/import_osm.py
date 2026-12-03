@@ -305,7 +305,7 @@ def build(paths):
             data['trees'].append(point)
         add_poi('n'+key,t,point,next((t[k] for k in ('amenity','leisure','tourism','historic','shop','place','office','natural') if k in t),'place'))
     data['meta'] = {
-        'center': CENTER, 'bounds': [-EDGE,-EDGE,EDGE,EDGE],
+        'center': CENTER, 'bounds': list(BOUNDS),
         'projection':'Local equirectangular; X east, Z south, metres; Earth radius 6371008.8 m',
         'osmAttribution':'© OpenStreetMap contributors', 'license':'ODbL 1.0',
         'licenseUrl':'https://www.openstreetmap.org/copyright',
