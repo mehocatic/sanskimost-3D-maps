@@ -1,5 +1,5 @@
-# Faza znamenitosti (cjevovod). Preneseno iz scripts/blender-popravke/trg-ljiljana-hotel-sanus.py;
-# radi na sceni koju gradi pipeline/blender/scena.py (teren je objekat "Teren").
+# Faza znamenitosti (generator). Preneseno iz scripts/blender-popravke/trg-ljiljana-hotel-sanus.py;
+# radi na sceni koju gradi generator/blender/scena.py (teren je objekat "Teren").
 # Hotel Sanus (OSM w225587198) prema Street Viewu s Gradskog mosta (avgust 2024):
 # - južno krilo uz most ima 2 nivoa: donja etaža u nivou parka (lososova fasada, lučni prozori
 #   prema Sani), a na nivou mosta stakleni paviljon s narandžastim vijencem i natpisom
