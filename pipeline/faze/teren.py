@@ -96,7 +96,10 @@ for w in pod['waterways']:               # potoci kao trake
         voda |= np.hypot(X - ax - t * dx, Z - az - t * dz) < wd / 2
 
 # --- 3. rijeka i obala ----------------------------------------------------------------------------
-W = T['nivo_vode']; dist = ndimage.distance_transform_edt(~voda) * S
+# nivo vode: Sana teče prema sjeveru, pa nivo opada niz tok ('pad_rijeke' m/km duž z, 0 na mostu)
+W0 = T['nivo_vode']; nagib = T.get('pad_rijeke', 0.0) / 1000.0; zm = T.get('z_nivoa', 190.0)
+W = W0 + nagib * (Z - zm)
+dist = ndimage.distance_transform_edt(~voda) * S
 ss = np.clip(dist / T['sirina_obale'], 0, 1); ss = ss * ss * (3 - 2 * ss)
 H = (W + 0.4) + (H - (W + 0.4)) * ss            # obala se spušta do 0,4 m iznad vode
 H = np.maximum(H, W + 0.3)                      # kopno nikad ispod vode (DEM uz rijeku zna biti nizak)
@@ -175,7 +178,7 @@ for b in pod['buildings']:
     C[maska(b['points']) & ~voda] = KLASE['zgrada']      # korito ostaje voda i kad tlocrt zalazi u rijeku
 
 np.savez_compressed(izlaz(o['ime'], 'teren.npz'), H=H.astype(np.float32), C=C, x0=x0, z0=z0, korak=S,
-                    nivo_vode=W, klase=json.dumps(KLASE))
+                    nivo_vode=W0, W=W.astype(np.float32), klase=json.dumps(KLASE))
 pisi(izlaz(o['ime'], 'ceste.json'), ceste)
 err = [round(float(gl(([x], [z]))[0] - h), 2) for x, z, h, _ in tlo]
 log('mreža', H.shape, '| visine', round(float(H.min()), 1), '-', round(float(H.max()), 1), 'm n. v.',
