@@ -6,7 +6,7 @@ D = bpy.data
 h_at = None   # postavlja scena.py
 
 PALETA = {
-    'asfalt': (0.27, 0.27, 0.28), 'trotoar': (0.70, 0.68, 0.64), 'staza': (0.80, 0.76, 0.66),
+    'asfalt': (0.30, 0.30, 0.31), 'trotoar': (0.66, 0.64, 0.60), 'staza': (0.80, 0.76, 0.66),
     'makadam': (0.66, 0.60, 0.48), 'oznaka': (0.93, 0.93, 0.90), 'beton': (0.74, 0.73, 0.70),
     'ograda': (0.80, 0.81, 0.82),
 }
@@ -180,19 +180,20 @@ def prototipovi(kol):
     return out
 
 def svjetlo(sc, sunce):
-    s = D.lights.new('Sunce', 'SUN'); s.energy = 3.6; s.angle = math.radians(2.5)
+    s = D.lights.new('Sunce', 'SUN'); s.energy = sunce.get('jacina', 4.2); s.angle = math.radians(1.5)
+    s.color = tuple(sunce.get('boja', (1.0, 0.95, 0.86)))          # toplo kasno-popodnevno sunce
     o = D.objects.new('Sunce', s); sc.collection.objects.link(o)
     el = math.radians(sunce['elevacija']); az = math.radians(sunce['azimut'])
     d = Vector((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el)))   # azimut od sjevera (+Y)
     o.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
     w = D.worlds.new('Nebo'); sc.world = w; w.use_nodes = True
-    bg = w.node_tree.nodes.get('Background'); bg.inputs['Color'].default_value = (0.62, 0.74, 0.88, 1); bg.inputs['Strength'].default_value = 0.9
+    bg = w.node_tree.nodes.get('Background'); bg.inputs['Color'].default_value = (0.60, 0.70, 0.85, 1); bg.inputs['Strength'].default_value = sunce.get('nebo', 0.55)
     try:
         sc.render.engine = 'BLENDER_EEVEE'
     except Exception:
         pass
     # 'Standard' čuva boje palete (AgX ih ispere); malo kontrasta kao karta Sarajeva
-    for attr, val in (('view_transform', 'Standard'), ('look', 'Medium High Contrast'), ('exposure', -0.35)):
+    for attr, val in (('view_transform', 'Standard'), ('look', 'Medium High Contrast'), ('exposure', -0.2)):
         try: setattr(sc.view_settings, attr, val)
         except Exception: pass
     for attr, val in (('use_gtao', True), ('gtao_distance', 2.0), ('use_shadows', True), ('shadow_ray_count', 2),
