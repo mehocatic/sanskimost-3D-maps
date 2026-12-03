@@ -22,6 +22,7 @@ ok = citaj(izlaz(o['ime'], 'okolina.json'))
 t = np.load(izlaz(o['ime'], 'teren.npz')); H = t['H'].astype(float) - ZR; C = t['C']
 S = float(t['korak']); x0 = float(t['x0']); z0 = float(t['z0']); KL = json.loads(str(t['klase']))
 WZ = float(t['nivo_vode']) - ZR
+WG = (t['W'] - ZR) if 'W' in t.files else np.full(H.shape, WZ)   # nivo vode po ćeliji (pad rijeke)
 
 # --- prazna scena ---------------------------------------------------------------------------
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -85,7 +86,7 @@ for _ in range(2):   # proširi masku za 2 ćelije (voda ide malo pod obalu)
     g = vm.copy(); g[1:] |= vm[:-1]; g[:-1] |= vm[1:]; g[:, 1:] |= vm[:, :-1]; g[:, :-1] |= vm[:, 1:]; vm = g
 bm = bmesh.new(); vid = {}
 def vv(i, j):
-    if (i, j) not in vid: vid[(i, j)] = bm.verts.new((x0 + j * S, -(z0 + i * S), WZ))
+    if (i, j) not in vid: vid[(i, j)] = bm.verts.new((x0 + j * S, -(z0 + i * S), float(WG[min(i, WG.shape[0] - 1), min(j, WG.shape[1] - 1)])))
     return vid[(i, j)]
 for i, j in zip(*np.nonzero(vm[:-1, :-1])):
     bm.faces.new((vv(i, j), vv(i + 1, j), vv(i + 1, j + 1), vv(i, j + 1)))
