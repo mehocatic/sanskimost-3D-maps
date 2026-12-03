@@ -89,3 +89,25 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
             fas = tuple(boje[b['id']].get('fasada', fas)); krov_b = tuple(boje[b['id']].get('krov', krov_b))
         # --- zidovi (zabati prate krov) ---
         for i in range(n):
+            a_, b_ = P[i], P[(i + 1) % n]
+            dijelovi = [a_, b_]
+            if rise and mjera(a_) * mjera(b_) < 0:
+                t = mjera(a_) / (mjera(a_) - mjera(b_)); dijelovi = [a_, a_ + (b_ - a_) * t, b_]
+            for p, q in zip(dijelovi[:-1], dijelovi[1:]):
+                zid.poly([(p.x, p.y, low), (q.x, q.y, low), (q.x, q.y, top(q)), (p.x, p.y, top(p))], fas)
+        # --- krov ---
+        tris = geometry.tessellate_polygon([[Vector((p.x, p.y, 0)) for p in P]])
+        def emit(poly):
+            if len(poly) < 3: return
+            if _povrsina([(p.x, p.y) for p in poly]) < 0: poly = poly[::-1]
+            krov.poly([(p.x, p.y, top(p) + 0.02) for p in poly], krov_b)
+        for tri in tris:
+            pts = [P[i] for i in tri]
+            if hip:
+                for pl in planes:
+                    poly = pts
+                    for ot in planes:
+                        if ot is pl or not poly: continue
+                        nxt = []
+                        for j, a_ in enumerate(poly):
+                            b_ = poly[(j + 1) % len(poly)]; da = pl(a_) - ot(a_); db = pl(b_) - ot(b_)
