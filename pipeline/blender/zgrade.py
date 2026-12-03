@@ -66,3 +66,26 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
             if best is None or w * h < best[0]:
                 best = (w * h, u, v, al, ac, w, h)
         area, u, v, al, ac, w, h = best
+        if w < h: u, v = v, Vector((-v.y, v.x)) * -1; al, ac = [p.dot(u) for p in P], [p.dot(v) for p in P]
+        mid = (max(ac) + min(ac)) / 2; half = max(1.0, (max(ac) - min(ac)) / 2)
+        amin, amax = min(al), max(al)
+        flat = tags.get('roof:shape') == 'flat' or hgt >= 15 or area > 800 or b.get('holes')
+        rise = 0.0 if flat else min(half * 0.48, 4.5, hgt * 0.4)
+        eave = base + hgt - rise
+        hip = (not flat) and n <= 6 and (tags.get('roof:shape') == 'hipped' or (not tags.get('roof:shape') and r.random() < 0.54))
+        mjera = lambda p: p.dot(v) - mid
+        planes = [lambda p: 1 - mjera(p) / half, lambda p: 1 + mjera(p) / half]
+        if hip:
+            run = max(0.5, min(half * 0.85, (amax - amin) * 0.39))
+            planes += [lambda p: (p.dot(u) - amin) / run, lambda p: (amax - p.dot(u)) / run]
+        top = lambda p: eave + rise * max(0.0, min(f(p) for f in planes))
+        st['ukupno'] += 1; st['ravni' if flat else ('cetverovodni' if hip else 'dvije_vode')] += 1
+        kuca = hgt < 10 and not flat
+        opeka = kuca and r.random() < 0.12; st['opeka'] += opeka
+        fas = BLOK_OPEKA if opeka else r.choice(FASADE)
+        fas = tuple(min(1, c * r.uniform(0.95, 1.04)) for c in fas)
+        krov_b = r.choice(RAVNI) if flat else r.choice(CRIJEP)
+        if b['id'] in boje:   # boje provjerene na Street Viewu
+            fas = tuple(boje[b['id']].get('fasada', fas)); krov_b = tuple(boje[b['id']].get('krov', krov_b))
+        # --- zidovi (zabati prate krov) ---
+        for i in range(n):
