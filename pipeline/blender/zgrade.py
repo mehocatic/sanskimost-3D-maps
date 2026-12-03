@@ -111,3 +111,26 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
                         nxt = []
                         for j, a_ in enumerate(poly):
                             b_ = poly[(j + 1) % len(poly)]; da = pl(a_) - ot(a_); db = pl(b_) - ot(b_)
+                            if da <= 0: nxt.append(a_)
+                            if da * db < 0: kk = da / (da - db); nxt.append(a_ + (b_ - a_) * kk)
+                        poly = nxt
+                    emit(poly)
+            elif not rise or all(mjera(p) <= 0 for p in pts) or all(mjera(p) >= 0 for p in pts):
+                emit(pts)
+            else:
+                for sgn in (-1, 1):
+                    side = []
+                    for j, a_ in enumerate(pts):
+                        b_ = pts[(j + 1) % 3]
+                        if mjera(a_) * sgn >= 0: side.append(a_)
+                        if mjera(a_) * mjera(b_) < 0: tt = mjera(a_) / (mjera(a_) - mjera(b_)); side.append(a_ + (b_ - a_) * tt)
+                    emit(side)
+        # --- atika na ravnom krovu ---
+        if flat:
+            for i in range(n):
+                a_, b_ = P[i], P[(i + 1) % n]; d = b_ - a_
+                if d.length < 0.3: continue
+                c = (a_ + b_) / 2; nn = Vector((d.y, -d.x)).normalized() * -0.12
+                zid.kutija(c.x + nn.x, c.y + nn.y, eave, d.length + 0.2, 0.25, 0.45, math.atan2(d.y, d.x), (0.82, 0.81, 0.78), dno=False)
+            if area > 120 and r.random() < 0.6:   # kućica na krovu
+                zid.kutija(cx, cy, eave, min(5, w * 0.25), min(4, h * 0.25), 2.4, math.atan2(u.y, u.x), (0.78, 0.77, 0.74), dno=False)
