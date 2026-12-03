@@ -304,6 +304,122 @@
     "zum_m_po_pikselu": 0.4,
     "izlaz": "public/mapa"
   },
+  "kozara": {
+    "opis": "plaža Kožara (44.75740, 16.67380): ležaljke duž obale; smjer = niz obalu u lokalnim x, z",
+    "centar": [537, 1034],
+    "smjer": [0.869, 0.495],
+    "klupe": 4,
+    "razmak": 8.0,
+    "mjerilo": 1.8
+  },
+  "sap": {
+    "opis": "stolarija SAP (44.75897, 16.65683); ulaz = tačka uz cestu prema kojoj gleda pročelje",
+    "hala": "w1418513564",
+    "ulaz": [-815, 878],
+    "plato": 14.0,
+    "varijanta": "po_slici",
+    "model": "modeli/Mini+Office.blend"
+  },
+  "dodana_stabla": {
+    "opis": "stabla koja postoje, a OSM i satelit ih ne pokazuju: [x, z, vrsta, veličina, varijanta]",
+    "mjesta": [
+      [516.4, 1025.7, "listopadno", 1.2, 0],
+      [531.0, 1024.0, "listopadno", 1.0, 2],
+      [554.6, 1047.5, "listopadno", 1.25, 1]
+    ]
+  },
+  "mjesta_za_dodati": {
+    "opis": "koordinate koje je korisnik poslao (lat, lon); postavljene 3. 12. 2026. nakon proširenja okvira",
+    "capljanski_most": [44.74304898712897, 16.682744028888866, "betonski vijadukt (modeli/RoadwayBridge_Blend)"],
+    "cnc_lab": [44.750586595753916, 16.67490396685147, "siva i crvena hala; iza nje velika hala (modeli/2.blend)"],
+    "megacentar_skladiste": [44.76552145014405, 16.630532288690702, "industrijska zona Zdena, hale"],
+    "hik": [44.76756034815919, 16.62566314380426, "industrijska zona Zdena"],
+    "istracom": [44.76672116839737, 16.625211708990562, "industrijska zona Zdena"]
+  },
+  "hale": {
+    "opis": "industrijska zona Zdena: model Warehouse 11 ponovljen duž OSM tlocrta; boje zidova i krova",
+    "model": "modeli/WSE_11.blend",
+    "objekat": "WSE_11_LOD0",
+    "zid": [0.74, 0.75, 0.74],
+    "krov": [0.66, 0.67, 0.68],
+    "zgrade": [
+      {"id": "w722554620", "ime": "Megacentar skladište", "krov": [0.86, 0.87, 0.85]},
+      {"id": "w722554624", "ime": "velika hala", "krov": [0.84, 0.85, 0.83]},
+      {"id": "w1088476607", "ime": "Istracom", "krov": [0.8, 0.81, 0.8]},
+      {"id": "w1088476613", "ime": "HIK", "krov": [0.46, 0.48, 0.52]},
+      {"id": "w722554621", "ime": "Zdena 1"},
+      {"id": "w722554623", "ime": "Zdena 2"},
+      {"id": "w722554625", "ime": "Zdena 3", "krov": [0.8, 0.81, 0.8]},
+      {"id": "w722554626", "ime": "Zdena 4"},
+      {"id": "w722554627", "ime": "Zdena 5"},
+      {"id": "w1088476606", "ime": "Zdena 6"},
+      {"id": "w1088476612", "ime": "Zdena 7"},
+      {"id": "w1088476614", "ime": "Zdena 8"}
+    ]
+  },
+  "stil_hala": {
+    "opis": "zgrade koje generator crta kao industrijske hale (velika hala iza CNC LAB-a)",
+    "zgrade": ["w1082298679", "w1082298678", "w1082298676", "w1082298675"]
+  },
+  "cnc_lab": {
+    "opis": "CNC LAB (44.75059, 16.67490); nema ga u OSM-u, mjere su procjena. x/z lokalno, ograda_x = ograda uz cestu",
+    "x": [616, 645],
+    "z": [1752, 1806],
+    "visina": 10.0,
+    "ograda_x": 609.5
+  },
+  "prorijedi_stabla": {
+    "opis": "dalje od centra stabala je manje a veća su (brži render velikog okvira)",
+    "centar": [-60, 230],
+    "od": 1700,
+    "udio": 0.5,
+    "uvecaj": 1.3
+  },
+  "paneli": {
+    "opis": "panelni stambeni blokovi (izgled po modelu balkanskog bloka): svi izduženi tlocrti u krugu [x, z, radijus]",
+    "mjesta": [
+      [-940, -260, 330]
+    ],
+    "povrsina": [200, 2500],
+    "sirina": [8, 20],
+    "izduzenost": 1.8,
+    "etaze": 4
+  },
+  "mostovi_modeli": [
+    {
+      "ime": "Mašinski most",
+      "osm": "w77938267",
+      "fajl": "modeli/river+bridge+vietnam.blend",
+      "objekat": "railway bridge 76m",
+      "sirina": 7.4,
+      "kolovoz_modela": 1.0,
+      "boja": [0.9, 0.62, 0.03]
+    },
+    {
+      "ime": "Karića most",
+      "osm": "w77938269",
+      "fajl": "modeli/RoadwayBridge_Blend/Roadway Bridge.blend",
+      "objekti": ["Bridge_Deck", "Bridge_Columns", "Bridge_Beams", "Bridge_LightPoles"],
+      "isjecak": [-75, 95],
+      "poravnaj": "Bridge_Deck",
+      "sirina": 12.5,
+      "kolovoz_modela": 6.9,
+      "dno": -5.5,
+      "boja": [0.62, 0.61, 0.57]
+    },
+    {
+      "ime": "Čapljanski most",
+      "osm": "w165012206",
+      "fajl": "modeli/RoadwayBridge_Blend/Roadway Bridge.blend",
+      "objekti": ["Bridge_Deck", "Bridge_Columns", "Bridge_Beams", "Bridge_LightPoles"],
+      "isjecak": [-75, 95],
+      "poravnaj": "Bridge_Deck",
+      "sirina": 11.0,
+      "kolovoz_modela": 6.9,
+      "dno": -2.6,
+      "boja": [0.66, 0.66, 0.63]
+    }
+  ],
   "uklonjena_stabla": {
     "opis": "mjesta na kojima OSM ili satelit pokazuju drvo kojeg više nema: [x, z, radijus u m]",
     "mjesta": [
