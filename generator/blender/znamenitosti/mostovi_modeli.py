@@ -1,4 +1,4 @@
-# Faza znamenitosti (generator): mostovi iz preuzetih modela (mapa modeli/, nije u gitu jer licenca
+# Faza znamenitosti (generator): visoki mostovi iz preuzetih modela (mapa modeli/, nije u gitu jer licenca
 # ne dozvoljava dijeljenje fajlova). Model se razvuče od kraja do kraja OSM mosta, kolovoz modela
 # legne tik ispod ceste, a cijeli se boji jednom bojom, kao ostatak karte. Bez fajla se preskače.
 import bpy, bmesh, os, sys, math
@@ -40,18 +40,34 @@ for m in k.get('mostovi_modeli', []):
                 bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, y, 0),
                                        plane_no=normala, clear_outer=True)
             bm.to_mesh(me); bm.free()
-    # poravnaj: model ima luk; visine se rastegnu tako da gornja ploča bude ravna, a dno ostane na nuli
+    # poravnaj: model ima luk; svaki presjek se podigne za koliko mu je gornja ploča niža od najviše,
+    # pa kolovoz ostaje jednako ispod ivičnjaka i na krajevima, a dno stubova ostaje na nuli
     if 'poravnaj' in m:
         ploca = next(me for ime_, me in dijelovi if ime_.startswith(m['poravnaj']))
+        # profil se čita samo s ploha kolovoza (ivičnjaci i donja strana imaju tačke na drugim mjestima)
+        kolovoz = {i for p in ploca.polygons if (ploca.materials[p.material_index] and ploca.materials[p.material_index].name.startswith('Road')) for i in p.vertices}
         vrh = {}
-        for v in ploca.vertices:
-            i = round(v.co.y / 12); vrh[i] = max(vrh.get(i, -1e9), v.co.z)
-        kljucevi = sorted(vrh); ys = [i * 12 for i in kljucevi]; zs = [vrh[i] for i in kljucevi]
-        najvise = max(zs)
+        for i in kolovoz or range(len(ploca.vertices)):
+            c = ploca.vertices[i].co; y = round(c.y); vrh[y] = max(vrh.get(y, -1e9), c.z)
+        ys = sorted(vrh); zs = np.array([vrh[y] for y in ys]); najvise = float(zs.max())
+        # luk samo raste prema sredini: bez udubljenja na spojevima segmenata
+        sredina_ = int(zs.argmax())
+        zs[:sredina_ + 1] = np.maximum.accumulate(zs[:sredina_ + 1])
+        zs[sredina_:] = np.maximum.accumulate(zs[sredina_:][::-1])[::-1]
         for _, me in dijelovi:
-            for v in me.vertices:
-                v.co.z *= najvise / float(np.interp(v.co.y, ys, zs))
+            cesta_ = {i for p in me.polygons if (me.materials[p.material_index] and me.materials[p.material_index].name.startswith('Road')) for i in p.vertices}
+            for i, v in enumerate(me.vertices):
+                if i in cesta_: v.co.z = najvise; continue          # kolovoz je potpuno ravan
+                gore = float(np.interp(v.co.y, ys, zs))
+                v.co.z += (najvise - gore) * min(1.0, max(0.0, v.co.z / max(0.5, gore - 2.2)))
     # model: dužina po Y, širina po X; sredina u ishodište
+    # ploča i kolovoz modela se ne koriste: ploču crtamo ispod iste trake asfalta koja ide cestom
+    dijelovi = [(i_, me) for i_, me in dijelovi if i_ not in m.get('bez', [])]
+    if 'ukloni_ispod' in m:                             # jedan objekat: obriši donju ploču, ostaje rešetka
+        for _, me in dijelovi:
+            bm = bmesh.new(); bm.from_mesh(me)
+            bmesh.ops.delete(bm, geom=[f for f in bm.faces if max(v.co.z for v in f.verts) <= m['ukloni_ispod']], context='FACES')
+            bm.to_mesh(me); bm.free()
     sve = [v.co for _, me in dijelovi for v in me.vertices]
     xs = [c.x for c in sve]; ys = [c.y for c in sve]; zmin = min(c.z for c in sve)
     pomak = Matrix.Translation((-(min(xs) + max(xs)) / 2, -(min(ys) + max(ys)) / 2, 0))
@@ -78,4 +94,26 @@ for m in k.get('mostovi_modeli', []):
         novi.location = (sredina.x, sredina.y, vrh_ceste - m['kolovoz_modela'] * sz)
         novi.rotation_euler = (0, 0, math.atan2(smjer.y, smjer.x) - math.pi / 2)
         kol.objects.link(novi)
+    # vlastita ploča: betonski nosač, ograda s obje strane i po potrebi stubovi
+    rm = k['rampe_mostova']['mostovi'][m['osm']]
+    pts = [(p[0], -p[1], p[2] - k['z_ref']) for p in t]
+    sirina = rm['sirina'] + 2 * rm['trotoar'] + 0.8
+    ploca = kit.Mreza(m['ime'] + ' · ploča'); beton = (0.60, 0.59, 0.55); ograda = (0.78, 0.79, 0.80)
+    kit.traka(ploca, pts, sirina, -0.05, beton, debljina=0.9)
+    norm = kit._normale(pts)
+    for st in (-1, 1):
+        rub = [Vector(p) + Vector((nn.x, nn.y, 0)) * (st * (sirina / 2 - 0.15)) for p, nn in zip(pts, norm)]
+        for p, q in zip(rub[:-1], rub[1:]):
+            dd = q - p; ang = math.atan2(dd.y, dd.x); c = (p + q) / 2
+            ploca.kutija(c.x, c.y, c.z + 1.05, dd.length, 0.14, 0.14, ang, ograda)
+            ploca.kutija(c.x, c.y, c.z - 0.05, dd.length, 0.30, 0.35, ang, beton)
+            ploca.kutija(p.x, p.y, p.z + 0.2, 0.16, 0.16, 0.9, ang, ograda)
+    nosaci = m.get('stubovi', 0)
+    if nosaci:                                          # rešetkasti most: upornjaci na krajevima i stubovi između
+        dno = k['teren']['nivo_vode'] - k['z_ref'] - 2.5
+        for i_ in range(nosaci):
+            u_ = 0.04 + 0.92 * i_ / max(1, nosaci - 1)
+            p = a.lerp(b, u_)
+            ploca.kutija(p.x, p.y, dno, 2.2, sirina - 1.2, (kota - 0.9) - dno, math.atan2(smjer.y, smjer.x), beton)
+    ploca.objekat(kol, kit.mat_atribut('Most · ploča', 0.8))
     log('most', m['ime'], 'dužina %.1f m' % smjer.length, '| kota %.2f' % kota)
