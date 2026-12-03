@@ -73,7 +73,14 @@ POVRSINE = {'park': 'park', 'grass': 'park', 'forest': 'suma', 'parking': 'asfal
 P = np.c_[X.ravel(), Z.ravel()]
 C = np.full(X.shape, KLASE['trava'], dtype=np.uint8)
 def maska(poly):
-    return Path(poly).contains_points(P).reshape(X.shape)
+    """tačke mreže unutar poligona; računa se samo u obuhvatu poligona (5000+ zgrada na velikoj mreži)"""
+    a = np.asarray(poly, float); m = np.zeros(X.shape, bool)
+    j0 = max(0, int((a[:, 0].min() - x0) / S)); j1 = min(X.shape[1], int((a[:, 0].max() - x0) / S) + 2)
+    i0 = max(0, int((a[:, 1].min() - z0) / S)); i1 = min(X.shape[0], int((a[:, 1].max() - z0) / S) + 2)
+    if i0 >= i1 or j0 >= j1: return m
+    sub = np.c_[X[i0:i1, j0:j1].ravel(), Z[i0:i1, j0:j1].ravel()]
+    m[i0:i1, j0:j1] = Path(a).contains_points(sub).reshape(i1 - i0, j1 - j0)
+    return m
 red = ['residential', 'commercial', 'industrial', 'farmland', 'orchard', 'forest', 'cemetery', 'grass', 'park', 'pitch', 'sand', 'paved', 'parking']
 for vrsta in red:
     for a in pod['areas']:
