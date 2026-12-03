@@ -185,7 +185,7 @@ for r in pod['roads']:
     C[i0:i1, j0:j1][(best < sir / 2) & (C[i0:i1, j0:j1] != KLASE['voda'])] = KLASE['cesta']
 H = H + (Hn - H) * Wc
 H = ispravi(H, 30.0)                            # završno: tačke iz Street Viewa su na cestama
-H = np.where(voda, W - T['dubina_korita'], np.maximum(H, W + 0.3))
+H = np.where(voda, dno, np.maximum(H, W + 0.3))
 # poravnanja iz konfiguracije (npr. parking ispod ceste, s oštrom ivicom = potporni zid)
 for por in T.get('poravnanja', []):
     a = next((a for a in pod['areas'] if a['id'] == por['osm']), None)
