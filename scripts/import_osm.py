@@ -82,7 +82,7 @@ def clip_line(points):
             if delta:
                 limits = sorted(((BOUNDS[axis]-a[axis])/delta, (BOUNDS[axis+2]-a[axis])/delta))
                 lower, upper = max(lower, limits[0]), min(upper, limits[1])
-            elif abs(a[axis]) > EDGE:
+            elif not BOUNDS[axis] <= a[axis] <= BOUNDS[axis+2]:
                 upper = -1
         if upper <= lower:
             continue
