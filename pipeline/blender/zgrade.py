@@ -22,3 +22,18 @@ RAVNI = [(0.73, 0.72, 0.68), (0.66, 0.64, 0.59), (0.57, 0.58, 0.55), (0.85, 0.84
 STAKLO = (0.16, 0.20, 0.24); OKVIR = (0.95, 0.94, 0.91); VRATA = (0.34, 0.24, 0.17); IZLOG = (0.20, 0.27, 0.31)
 ATIKA = (0.80, 0.79, 0.76); DIMNJAK = (0.60, 0.42, 0.32); OGRADA = (0.85, 0.85, 0.85)
 VISINA_ETAZE = 3.0
+
+def _povrsina(r):
+    return sum(r[i - 1][0] * r[i][1] - r[i][0] * r[i - 1][1] for i in range(len(r))) / 2
+
+def _cisti(pts):
+    r = []
+    for p in pts:
+        if not r or math.hypot(p[0] - r[-1][0], p[1] - r[-1][1]) > 0.05: r.append(p)
+    if len(r) > 2 and math.hypot(r[0][0] - r[-1][0], r[0][1] - r[-1][1]) < 0.05: r.pop()
+    return r
+
+def _dseg(p, a, b):
+    d = b - a; L = d.length_squared
+    t = 0 if L == 0 else max(0, min(1, (p - a).dot(d) / L)); return (p - a - d * t).length
+
