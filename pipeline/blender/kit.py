@@ -178,3 +178,24 @@ def prototipovi(kol):
          [0] * nf + [1] * (len(bm.faces) - nf))
     out['svjetiljka'] = c
     return out
+
+def svjetlo(sc, sunce):
+    s = D.lights.new('Sunce', 'SUN'); s.energy = 3.6; s.angle = math.radians(2.5)
+    o = D.objects.new('Sunce', s); sc.collection.objects.link(o)
+    el = math.radians(sunce['elevacija']); az = math.radians(sunce['azimut'])
+    d = Vector((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el)))   # azimut od sjevera (+Y)
+    o.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
+    w = D.worlds.new('Nebo'); sc.world = w; w.use_nodes = True
+    bg = w.node_tree.nodes.get('Background'); bg.inputs['Color'].default_value = (0.62, 0.74, 0.88, 1); bg.inputs['Strength'].default_value = 0.9
+    try:
+        sc.render.engine = 'BLENDER_EEVEE'
+    except Exception:
+        pass
+    # 'Standard' čuva boje palete (AgX ih ispere); malo kontrasta kao karta Sarajeva
+    for attr, val in (('view_transform', 'Standard'), ('look', 'Medium High Contrast'), ('exposure', -0.35)):
+        try: setattr(sc.view_settings, attr, val)
+        except Exception: pass
+    for attr, val in (('use_gtao', True), ('gtao_distance', 2.0), ('use_shadows', True), ('shadow_ray_count', 2),
+                      ('shadow_step_count', 8), ('use_raytracing', True)):
+        try: setattr(sc.eevee, attr, val)
+        except Exception: pass
