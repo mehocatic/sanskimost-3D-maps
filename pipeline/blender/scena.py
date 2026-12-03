@@ -38,3 +38,20 @@ def h_at(x, z):
     return (H[i, j] * (1 - u) * (1 - v) + H[i, j + 1] * u * (1 - v) + H[i + 1, j] * (1 - u) * v + H[i + 1, j + 1] * u * v)
 kit.h_at = h_at
 
+# --- teren --------------------------------------------------------------------------------------
+BOJE_TLA = {'trava': (0.50, 0.63, 0.32), 'voda': (0.30, 0.38, 0.33), 'park': (0.44, 0.63, 0.29),
+            'suma': (0.31, 0.47, 0.22), 'asfalt': (0.45, 0.45, 0.45), 'njiva': (0.68, 0.67, 0.40),
+            'groblje': (0.55, 0.62, 0.44), 'igraliste': (0.40, 0.60, 0.33), 'cesta': (0.42, 0.42, 0.42),
+            'zgrada': (0.58, 0.57, 0.52), 'naselje': (0.56, 0.64, 0.38), 'pijesak': (0.82, 0.77, 0.60)}
+inv = {v: kk for kk, v in KL.items()}
+ny, nx = H.shape
+rnd = np.random.default_rng(5)
+xs = x0 + np.arange(nx) * S; zs = z0 + np.arange(ny) * S
+co = np.zeros((ny, nx, 3), np.float32)
+co[..., 0] = xs[None, :]; co[..., 1] = -zs[:, None]; co[..., 2] = H
+quad = []
+idx = np.arange(nx * ny).reshape(ny, nx)
+a = idx[:-1, :-1].ravel(); b = idx[:-1, 1:].ravel(); c_ = idx[1:, 1:].ravel(); d_ = idx[1:, :-1].ravel()
+me = D.meshes.new('Teren')
+me.vertices.add(nx * ny); me.vertices.foreach_set('co', co.ravel())
+nq = len(a)
