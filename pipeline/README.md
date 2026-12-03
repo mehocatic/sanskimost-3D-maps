@@ -1,0 +1,60 @@
+# Cjevovod: karta Sanskog Mosta iz podataka
+
+Scena se svaki put gradi iznova iz podataka, bez ručnog krpljenja `.blend` fajla
+(po uzoru na [vodič za Rim](https://gizmo-labs.com/guides/claude-code-blender-city/)).
+
+```sh
+python pipeline/run.py                  # sve faze
+python pipeline/run.py scena render     # samo neke
+```
+
+Blender se traži u varijabli `BLENDER` ili na `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`.
+Izlazi su u `pipeline/build/<okvir>/` (nisu u gitu, uvijek se mogu ponovo izgraditi).
+
+## Faze
+
+| Faza | Skripta | Šta radi | Izlaz |
+|---|---|---|---|
+| podaci | `faze/podaci.py` | OSM slojevi koji dodiruju okvir | `podaci.json` |
+| teren | `faze/teren.py` | golo tlo iz DEM-a, ispravke iz Street Viewa, rijeka, poravnanje ispod cesta | `teren.npz`, `ceste.json` |
+| okolina | `faze/okolina.py` | stabla (krošnje sa Sentinel-2 snimka + parkovi) i rasvjeta | `okolina.json` |
+| provjera | `faze/provjera.py` | kontrolna mapa prije Blendera | `provjera.png` |
+| scena | `blender/scena.py` | teren, voda, ceste, most, zgrade, instance, svjetlo, kamere | `scena.blend` |
+| znamenitosti | `blender/znamenitosti.py` | ručno modelirana mjesta iz `blender/znamenitosti/` (redoslijed u konfiguraciji) | `scena.blend` |
+| testovi | `blender/provjere.py` | krovovi gore, stabla ne u zgradama/vodi, zidovi na tlu, kopno iznad vode | izlazni kod |
+| render | `blender/render.py` | probni renderi sa imenovanih kamera | `renderi/*.png` |
+
+## Konfiguracija
+
+Reference (Street View, fotografije) za Trg Ljiljana: `reference/trg-ljiljana/`.
+
+- `config/sanski-most.json`: sidro, okviri (aktivni: `proba-trg-ljiljana`, 700 × 700 m), zona detalja,
+  nivo vode, most, sunce, imenovane kamere. Za veći okvir dodaj novi unos u `okviri` i postavi `aktivni_okvir`
+  (ili `OKVIR=ime`).
+- `config/kontrolne-tacke.json`: nadmorske visine Street View panorama (tlo = visina − 2,5 m). Nove tačke
+  ovdje odmah ispravljaju teren pri sljedećoj izgradnji.
+
+Koordinate: lokalno x istok, z jug (kao `public/data/city.json`); u Blenderu X = x, Y = −z,
+Z = nadmorska visina − 158,9 m (ploča mosta = 2,6 m, isto kao u `Centar - Trg Ljiljana v2`).
+
+## Zgrade (`blender/zgrade.py`)
+
+Svaka zgrada se slaže iz dijelova na svom pravom OSM tlocrtu: zidovi sa zabatima, krov (ravan, na dvije vode,
+četverovodni; algoritam iz `src/buildings.ts`), prozori s okvirima, vrata, izlozi radnji uz glavne ulice,
+balkoni, dimnjaci, atika na ravnim krovovima. Sjeme iz OSM id-a: ista zgrada je ista pri svakoj izgradnji,
+susjedne se razlikuju (boja fasade iz palete, 12 % malih kuća s nedovršenom fasadom od blok-opeke,
+veličina i razmak prozora, balkoni, crijep).
+
+## Stanje (2026-12-03)
+
+- Prvi krug radi od početka do kraja (~20 s): 800 zgrada, 128 cesta, 685 stabala, 113 svjetiljki; testovi prolaze.
+- Teren pogađa Street View tačke na ±0,3 m.
+- 797 od 800 visina zgrada su procjene (OSM nema etaže) - ispravke idu u podatke, ne u scenu.
+- Faza `znamenitosti` gradi Trg Ljiljana: ostrvo s ljiljanom i stelom, Hotel Sanus s terasom, stepenicama
+  i kioscima, Poštu sa stubom, blok s muralima, rotondu ZiraatBank, Ključku 6, Općinu, park sa žardinjerama
+  i portalom, parking s potpornim zidom. OSM zgrade koje one zamjenjuju generator preskače
+  (`znamenitosti.zamjenjuju_osm`), a boje provjerene na Street Viewu su u `znamenitosti.boje`.
+- Parking uz Sanu je poravnat u fazi teren (`teren.poravnanja`).
+- Džamija, Gradski most (detaljni), Mahala, Plaza i Konzum su još generički - sljedeće za prenos.
+- Izvor OSM-a je za sada `public/data/city.json` (3 × 3 km); za Blihe i Korčanicu `faze/podaci.py`
+  treba čitati regionalni OSM izvoz (Geofabrik).
