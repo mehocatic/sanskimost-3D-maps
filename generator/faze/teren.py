@@ -86,6 +86,8 @@ for vrsta in red:
     for a in pod['areas']:
         if a['kind'] == vrsta and a['kind'] in POVRSINE: C[maska(a['points'])] = KLASE[POVRSINE[a['kind']]]
 voda = np.zeros(X.shape, bool)
+sana = np.zeros(X.shape, bool)           # glavna rijeka: drži nivo s padom; ostale vode prate teren
+tacke_sane = np.array([p for w in pod['waterways'] if w.get('name') == T.get('glavna_rijeka') for p in w['points']] or [[1e9, 1e9]])
 for a in pod['areas']:
     if a['kind'] == 'water': voda |= maska(a['points'])
 for w in pod['waterways']:               # potoci kao trake
