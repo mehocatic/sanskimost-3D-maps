@@ -1,7 +1,7 @@
 """Faza 6 - probni renderi sa svih imenovanih kamera (iste kamere za svako poređenje).
 
-blender -b pipeline/build/<okvir>/scena.blend --python-exit-code 1 --python pipeline/blender/render.py -- [kamera ...] [--sirina 1600]
-Izlaz: pipeline/build/<okvir>/renderi/<kamera>.png
+blender -b generator/build/<okvir>/scena.blend --python-exit-code 1 --python generator/blender/render.py -- [kamera ...] [--sirina 1600]
+Izlaz: generator/build/<okvir>/renderi/<kamera>.png
 """
 import bpy, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'faze'))
