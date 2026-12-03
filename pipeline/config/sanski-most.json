@@ -1,0 +1,210 @@
+{
+  "ime": "Sanski Most",
+  "napomena": "Lokalne koordinate kao u public/data/city.json: x istok, z jug, metri od sidra. U Blenderu X = x, Y = -z, Z = nadmorska visina - z_ref.",
+  "sidro": {
+    "lat": 44.7667,
+    "lon": 16.667
+  },
+  "z_ref": 158.9,
+  "okviri": {
+    "proba-trg-ljiljana": {
+      "opis": "Probni okvir 700 x 700 m oko Trga Ljiljana (uključuje most, Mahalu i džamiju)",
+      "x": [
+        -332,
+        368
+      ],
+      "z": [
+        -156,
+        544
+      ],
+      "zona_detalja": {
+        "centar": [
+          18,
+          194
+        ],
+        "radijus": 260
+      }
+    }
+  },
+  "aktivni_okvir": "proba-trg-ljiljana",
+  "teren": {
+    "korak": 2.0,
+    "visina_kamere_street_view": 2.5,
+    "radijus_ispravke": 90,
+    "nivo_vode": 155.6,
+    "dubina_korita": 1.6,
+    "sirina_obale": 9.0,
+    "poravnanja": [
+      {
+        "osm": "w41416263",
+        "opis": "parking uz Sanu, ~2 m ispod ceste na izlazu s mosta (fotografija 08)",
+        "kota": 158.7,
+        "ivica": 0.8
+      }
+    ]
+  },
+  "most": {
+    "osm": "w56396323",
+    "kota": 161.5,
+    "sirina": 12.0
+  },
+  "izvori": {
+    "osm": "public/data/city.json",
+    "dem": "public/data/terrain.json",
+    "satelit": "public/data/ground.json",
+    "kontrolne_tacke": "pipeline/config/kontrolne-tacke.json"
+  },
+  "sunce": {
+    "elevacija": 42,
+    "azimut": 150
+  },
+  "kamere": {
+    "pregled": {
+      "lokacija": [
+        -260,
+        -470,
+        260
+      ],
+      "cilj": [
+        20,
+        -200,
+        0
+      ],
+      "objektiv": 32
+    },
+    "trg-ljiljana": {
+      "lokacija": [
+        -110,
+        -290,
+        80
+      ],
+      "cilj": [
+        10,
+        -170,
+        0
+      ],
+      "objektiv": 28
+    },
+    "s-mosta": {
+      "lokacija": [
+        -82,
+        -188,
+        5.1
+      ],
+      "cilj": [
+        -10,
+        -180,
+        2
+      ],
+      "objektiv": 26
+    },
+    "mahala": {
+      "lokacija": [
+        -60,
+        -420,
+        90
+      ],
+      "cilj": [
+        -170,
+        -310,
+        0
+      ],
+      "objektiv": 30
+    },
+    "izometrija": {
+      "orto": 520,
+      "lokacija": [
+        -280,
+        -480,
+        330
+      ],
+      "cilj": [
+        20,
+        -190,
+        0
+      ]
+    }
+  },
+  "znamenitosti": {
+    "opis": "OSM zgrade koje generator preskače jer ih gradi faza znamenitosti (pipeline/blender/znamenitosti/)",
+    "moduli": [
+      "trg_kruzni_tok",
+      "hotel_sanus",
+      "posta_i_zgrade",
+      "opcina",
+      "park_parking"
+    ],
+    "zamjenjuju_osm": {
+      "w225587198": "Hotel Sanus",
+      "w207968016": "BH Pošta",
+      "w1080811905": "blok uz parking",
+      "w1080811874": "ZiraatBank rotonda",
+      "w1080811906": "Ključka 6",
+      "w225587201": "Općina Sanski Most"
+    },
+    "boje": {
+      "w1080811875": {
+        "fasada": [
+          0.95,
+          0.82,
+          0.4
+        ],
+        "krov": [
+          0.3,
+          0.31,
+          0.33
+        ],
+        "opis": "Square, žuta"
+      },
+      "w1080811873": {
+        "fasada": [
+          0.9,
+          0.86,
+          0.78
+        ],
+        "krov": [
+          0.3,
+          0.31,
+          0.33
+        ]
+      },
+      "w1080811882": {
+        "fasada": [
+          0.92,
+          0.89,
+          0.8
+        ],
+        "krov": [
+          0.3,
+          0.31,
+          0.33
+        ]
+      },
+      "w1080814779": {
+        "fasada": [
+          0.92,
+          0.9,
+          0.84
+        ],
+        "krov": [
+          0.3,
+          0.31,
+          0.33
+        ]
+      },
+      "w226968683": {
+        "fasada": [
+          0.92,
+          0.6,
+          0.5
+        ],
+        "krov": [
+          0.55,
+          0.55,
+          0.55
+        ],
+        "opis": "lososova, istok"
+      }
+    }
+  }
+}
