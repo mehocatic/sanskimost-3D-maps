@@ -89,7 +89,24 @@ voda = np.zeros(X.shape, bool)
 sana = np.zeros(X.shape, bool)           # glavna rijeka: drži nivo s padom; ostale vode prate teren
 tacke_sane = np.array([p for w in pod['waterways'] if w.get('name') == T.get('glavna_rijeka') for p in w['points']] or [[1e9, 1e9]])
 for a in pod['areas']:
-    if a['kind'] == 'water': voda |= maska(a['points'])
+    if a['kind'] != 'water': continue
+    m = maska(a['points'])
+    for rupa in a.get('holes', []): m &= ~maska(rupa)        # ostrva i sprudovi ostaju kopno
+    voda |= m
+    q = np.array(a['points'], float)
+    povrsina = abs(np.dot(q[:, 0], np.roll(q[:, 1], 1)) - np.dot(q[:, 1], np.roll(q[:, 0], 1))) / 2
+    if povrsina > 100000 or Path(q).contains_points(tacke_sane).any(): sana |= m
+poligoni_sane = ndimage.distance_transform_edt(~sana) * S if sana.any() else np.full(X.shape, 1e9)
+def traka_vode(a, b, pola):
+    """ćelije bliže od 'pola' metara dužini a-b (računa se samo u obuhvatu dužine)"""
+    m = np.zeros(X.shape, bool)
+    j0 = max(0, int((min(a[0], b[0]) - pola - x0) / S)); j1 = min(X.shape[1], int((max(a[0], b[0]) + pola - x0) / S) + 2)
+    i0 = max(0, int((min(a[1], b[1]) - pola - z0) / S)); i1 = min(X.shape[0], int((max(a[1], b[1]) + pola - z0) / S) + 2)
+    if i0 >= i1 or j0 >= j1: return m
+    sx, sz = X[i0:i1, j0:j1], Z[i0:i1, j0:j1]; dx, dz = b[0] - a[0], b[1] - a[1]; L = max(1e-6, dx * dx + dz * dz)
+    t = np.clip(((sx - a[0]) * dx + (sz - a[1]) * dz) / L, 0, 1)
+    m[i0:i1, j0:j1] = np.hypot(sx - a[0] - t * dx, sz - a[1] - t * dz) < pola
+    return m
 for w in pod['waterways']:               # potoci kao trake
     pts = np.array(w['points']); wd = max(2.0, w.get('width', 3))
     for (ax, az), (bx, bz) in zip(pts[:-1], pts[1:]):
