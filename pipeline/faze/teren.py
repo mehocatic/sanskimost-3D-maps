@@ -72,3 +72,29 @@ POVRSINE = {'park': 'park', 'grass': 'park', 'forest': 'suma', 'parking': 'asfal
             'residential': 'naselje', 'commercial': 'naselje', 'industrial': 'asfalt', 'sand': 'pijesak'}
 P = np.c_[X.ravel(), Z.ravel()]
 C = np.full(X.shape, KLASE['trava'], dtype=np.uint8)
+def maska(poly):
+    return Path(poly).contains_points(P).reshape(X.shape)
+red = ['residential', 'commercial', 'industrial', 'farmland', 'orchard', 'forest', 'cemetery', 'grass', 'park', 'pitch', 'sand', 'paved', 'parking']
+for vrsta in red:
+    for a in pod['areas']:
+        if a['kind'] == vrsta and a['kind'] in POVRSINE: C[maska(a['points'])] = KLASE[POVRSINE[a['kind']]]
+voda = np.zeros(X.shape, bool)
+for a in pod['areas']:
+    if a['kind'] == 'water': voda |= maska(a['points'])
+for w in pod['waterways']:               # potoci kao trake
+    pts = np.array(w['points']); wd = max(2.0, w.get('width', 3))
+    for (ax, az), (bx, bz) in zip(pts[:-1], pts[1:]):
+        dx, dz = bx - ax, bz - az; L = max(1e-6, dx * dx + dz * dz)
+        t = np.clip(((X - ax) * dx + (Z - az) * dz) / L, 0, 1)
+        voda |= np.hypot(X - ax - t * dx, Z - az - t * dz) < wd / 2
+
+# --- 3. rijeka i obala ----------------------------------------------------------------------------
+W = T['nivo_vode']; dist = ndimage.distance_transform_edt(~voda) * S
+ss = np.clip(dist / T['sirina_obale'], 0, 1); ss = ss * ss * (3 - 2 * ss)
+H = (W + 0.4) + (H - (W + 0.4)) * ss            # obala se spušta do 0,4 m iznad vode
+H = np.maximum(H, W + 0.3)                      # kopno nikad ispod vode (DEM uz rijeku zna biti nizak)
+H = np.where(voda, W - T['dubina_korita'], H)
+H = ispravi(H, R)                               # kontrolne tačke imaju prednost nad obalom
+H = np.where(voda, W - T['dubina_korita'], H)
+C[voda] = KLASE['voda']
+
