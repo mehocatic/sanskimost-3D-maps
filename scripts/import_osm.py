@@ -15,6 +15,7 @@ CENTER = (44.7667, 16.667)
 METRES_PER_DEGREE = math.pi * 6371008.8 / 180
 LON_SCALE = METRES_PER_DEGREE * math.cos(math.radians(CENTER[0]))
 EDGE = 1500
+BOUNDS = [-EDGE, -EDGE, EDGE, EDGE]   # x0, z0, x1, z1; veći okvir se zadaje s --bounds
 ATTRIBUTES = set("""
 building building:part building:levels building:material building:colour height
 roof:shape roof:colour roof:material roof:height roof:levels addr:street
