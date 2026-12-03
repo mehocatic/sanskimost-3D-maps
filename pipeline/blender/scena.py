@@ -69,3 +69,18 @@ ca = me.color_attributes.new('Boja', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_se
 for p in me.polygons: p.use_smooth = True
 C_TER = kolekcija('Teren')
 ter = D.objects.new('Teren', me); C_TER.objects.link(ter); ter.data.materials.append(kit.mat_atribut('Teren · pokrivač', 0.95))
+# ivica makete
+bm = bmesh.new(); dno = float(H.min()) - 6
+rubovi = [[(x, z0) for x in xs], [(x1, z) for x1 in [xs[-1]] for z in zs], [(x, zs[-1]) for x in xs[::-1]], [(xs[0], z) for z in zs[::-1]]]
+for r in rubovi:
+    for (ax, az), (bx, bz) in zip(r[:-1], r[1:]):
+        v = [bm.verts.new((ax, -az, dno)), bm.verts.new((bx, -bz, dno)), bm.verts.new((bx, -bz, h_at(bx, bz))), bm.verts.new((ax, -az, h_at(ax, az)))]
+        bm.faces.new(v)
+mr = D.meshes.new('Ivica makete'); bm.to_mesh(mr); bm.free(); mr.materials.append(kit.mat_boja('Ivica makete', (0.42, 0.33, 0.24)))
+o_iv = D.objects.new('Ivica makete', mr); C_TER.objects.link(o_iv)
+
+# --- voda ---------------------------------------------------------------------------------------
+vm = (C == KL['voda'])
+for _ in range(2):   # proširi masku za 2 ćelije (voda ide malo pod obalu)
+    g = vm.copy(); g[1:] |= vm[:-1]; g[:-1] |= vm[1:]; g[:, 1:] |= vm[:, :-1]; g[:, :-1] |= vm[:, 1:]; vm = g
+bm = bmesh.new(); vid = {}
