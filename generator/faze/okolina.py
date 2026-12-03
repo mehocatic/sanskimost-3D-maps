@@ -73,6 +73,10 @@ for x, z in pod['trees']:                     # OSM stabla prolaze iste provjere
     if klasa(x, z) in (KL['zgrada'], KL['cesta'], KL['voda']) or d_at(dist_blok, x, z) < 1.5: continue
     stabla.append([x, z, 'listopadno', 1.0, rnd.randrange(3)])
 
+# drveće kojeg u stvarnosti više nema (provjereno na terenu)
+nema = k.get('uklonjena_stabla', {}).get('mjesta', [])
+stabla = [s for s in stabla if not any(math.hypot(s[0] - x, s[1] - z) < r for x, z, r in nema)]
+
 rasvjeta = [[x, z] for x, z in pod['lamps']]
 for c in ceste:
     if c['vrsta'] not in ('primary', 'secondary', 'tertiary') or c['most']: continue
