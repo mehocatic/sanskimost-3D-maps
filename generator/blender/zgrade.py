@@ -101,6 +101,15 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
                 t = mjera(a_) / (mjera(a_) - mjera(b_)); dijelovi = [a_, a_ + (b_ - a_) * t, b_]
             for p, q in zip(dijelovi[:-1], dijelovi[1:]):
                 zid.poly([(p.x, p.y, low), (q.x, q.y, low), (q.x, q.y, top(q)), (p.x, p.y, top(p))], fas)
+        # --- panel: dva oker pojasa s balkonima na dugim fasadama, siva sredina i krajevi ---
+        if panel:
+            for i in range(n):
+                a_, b_ = P[i], P[(i + 1) % n]; d = b_ - a_; L = d.length
+                if L < 14: continue
+                ud = d / L; out = Vector((ud.y, -ud.x))
+                for od, do in ((0.08, 0.38), (0.62, 0.92)):
+                    p0 = a_ + d * od + out * 0.015; p1 = a_ + d * do + out * 0.015
+                    bal.poly([(p0.x, p0.y, base + 1.0), (p1.x, p1.y, base + 1.0), (p1.x, p1.y, eave), (p0.x, p0.y, eave)], PANEL_OKER)
         # --- krov ---
         tris = geometry.tessellate_polygon([[Vector((p.x, p.y, 0)) for p in P]])
         def emit(poly):
