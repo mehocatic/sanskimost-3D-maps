@@ -2,7 +2,7 @@
 
 Sjenčeni teren, zgrade obojene po visini, ceste, voda, stabla, svjetiljke i kontrolne tačke.
 Hvata pogrešan okvir, sloj koji fali ili srušene visine dok je ispravka jeftina.
-Izlaz: pipeline/build/<okvir>/provjera.png
+Izlaz: generator/build/<okvir>/provjera.png
 """
 import numpy as np, matplotlib
 matplotlib.use('Agg')
