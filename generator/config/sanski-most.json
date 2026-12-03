@@ -208,7 +208,11 @@
       "kozara",
       "sap",
       "cnc_lab",
-      "hale"
+      "hale",
+      "hifa",
+      "skola_vrtic",
+      "novogradnja_17vkb",
+      "asfalt"
     ],
     "zamjenjuju_osm": {
       "w225587198": "Hotel Sanus",
@@ -223,6 +227,12 @@
       "w346178047": "munara (ručni model)",
       "w346178048": "munara (ručni model)",
       "w346178049": "munara (ručni model)",
+      "w225589783": "OŠ 5. oktobar (dva krila u dodane_zgrade)",
+      "w225589787": "vrtić Krajiška radost (dodane_zgrade)",
+      "w331582679": "pumpa HIFA",
+      "w686408399": "pumpa HIFA, garaža",
+      "w713617074": "dio novogradnje u 17. VKB",
+      "dodana-novogradnja": "novogradnja 17. VKB (modul)",
       "w1418513564": "stolarija SAP",
       "w1081336449": "natkrivena tržnica (ručni model)"
     },
@@ -375,6 +385,49 @@
     "udio": 0.5,
     "uvecaj": 1.3
   },
+  "rampe_mostova": {
+    "opis": "visoki mostovi: kota ploče (m n. v.), duljina uspona cestom, širina kolovoza i trotoara (kao prilazi)",
+    "mostovi": {
+      "w77938269": {"kota": 164.2, "duzina": 130.0, "sirina": 7.5, "trotoar": 2.0},
+      "w77938267": {"kota": 164.4, "duzina": 130.0, "sirina": 6.5, "trotoar": 2.0},
+      "w165012206": {"kota": 165.6, "duzina": 120.0, "sirina": 8.0, "trotoar": 2.2}
+    }
+  },
+  "dodane_zgrade": {
+    "opis": "zgrade kojih u OSM-u nema ili su ondje jedan nepravilan tlocrt, a krov mora biti iz više krila (po satelitu i Street Viewu)",
+    "zgrade": [
+      {"id": "dodana-skola-sjever", "tlocrt": [[-905, -281], [-884, -280], [-886, -254], [-906, -255]], "visina": 13.0, "krov_oblik": "cetverovodni", "fasada": [0.88, 0.89, 0.86], "krov": [0.36, 0.11, 0.08], "staklo": [0.1, 0.28, 0.28]},
+      {"id": "dodana-skola-jug", "tlocrt": [[-918, -239], [-866, -235], [-864, -256], [-916, -255]], "visina": 13.0, "krov_oblik": "cetverovodni", "fasada": [0.88, 0.89, 0.86], "krov": [0.36, 0.11, 0.08], "staklo": [0.1, 0.28, 0.28]},
+      {"id": "dodana-vrtic-1", "tlocrt": [[-1006, -286], [-993, -286], [-993, -271], [-1006, -272]], "visina": 5.0, "krov_oblik": "dvije_vode", "fasada": [0.78, 0.46, 0.38], "krov": [0.42, 0.43, 0.44]},
+      {"id": "dodana-vrtic-2", "tlocrt": [[-993, -285], [-973, -284], [-975, -253], [-993, -253]], "visina": 5.2, "krov_oblik": "dvije_vode", "fasada": [0.78, 0.46, 0.38], "krov": [0.42, 0.43, 0.44]},
+      {"id": "dodana-vrtic-3", "tlocrt": [[-1008, -258], [-993, -257], [-993, -247], [-1008, -248]], "visina": 4.8, "krov_oblik": "dvije_vode", "fasada": [0.78, 0.46, 0.38], "krov": [0.42, 0.43, 0.44]},
+      {"id": "dodana-vrtic-4", "tlocrt": [[-1000, -253], [-960, -252], [-960, -238], [-1000, -241]], "visina": 5.0, "krov_oblik": "dvije_vode", "fasada": [0.78, 0.46, 0.38], "krov": [0.42, 0.43, 0.44]},
+      {"id": "dodana-novogradnja", "tlocrt": [[-887, -214], [-802, -210], [-800, -182], [-870, -184], [-860, -177], [-852, -137], [-872, -134], [-884, -179], [-886, -198]], "visina": 20.4, "krov_oblik": "ravan"}
+    ]
+  },
+  "hifa": {
+    "opis": "HIFA Petrol (Bulevar 7. korpusa); smjer = niz cestu, prema_cesti = okomito na cestu, lokalne koordinate",
+    "model": "modeli/Gas+station+with+SRT/Gas station with SRT/gasstation001.FBX",
+    "smjer": [0.576, 0.817],
+    "prema_cesti": [-0.817, 0.576],
+    "nadstresnica": {"centar": [305.0, -242.8], "duzina": 15.8, "sirina": 11.2},
+    "kuca": {"centar": [310.4, -252.4], "duzina": 9.0, "sirina": 8.4},
+    "garaza": {"centar": [306.8, -262.6], "sirina": 12.5, "dubina": 8.0},
+    "stub": [296.0, -251.5]
+  },
+  "skola_vrtic": {
+    "igraliste": {"x": [-912, -860], "z": [-314, -286]},
+    "vrtic_ograda": {"x": [-1014, -956], "z": [-290, -228]},
+    "sprave": [[-1004, -233], [-996, -232], [-964, -276], [-964, -262]],
+    "natpis": {"mjesto": [-863.8, -246.0], "normala": [1.0, 0.07]}
+  },
+  "novogradnja_17vkb": {
+    "zgrada": "dodana-novogradnja",
+    "etaze": 6,
+    "paneli": [[-880, -206], [-808, -203]],
+    "ulaz": [-846, -212.2],
+    "parking": {"x": [-846, -814], "z": [-180, -142]}
+  },
   "paneli": {
     "opis": "panelni stambeni blokovi (izgled po modelu balkanskog bloka): svi izduženi tlocrti u krugu [x, z, radijus]",
     "mjesta": [
@@ -391,18 +444,20 @@
       "osm": "w77938267",
       "fajl": "modeli/river+bridge+vietnam.blend",
       "objekat": "railway bridge 76m",
-      "sirina": 7.4,
+      "sirina": 11.8,
       "kolovoz_modela": 1.0,
+      "ukloni_ispod": 1.55,
+      "stubovi": 3,
       "boja": [0.9, 0.62, 0.03]
     },
     {
       "ime": "Karića most",
       "osm": "w77938269",
       "fajl": "modeli/RoadwayBridge_Blend/Roadway Bridge.blend",
-      "objekti": ["Bridge_Deck", "Bridge_Columns", "Bridge_Beams", "Bridge_LightPoles"],
+      "objekti": ["Bridge_Deck", "Bridge_Columns", "Bridge_Beams", "Bridge_LightPoles"], "bez": ["Bridge_Deck"],
       "isjecak": [-75, 95],
       "poravnaj": "Bridge_Deck",
-      "sirina": 12.5,
+      "sirina": 11.0,
       "kolovoz_modela": 6.9,
       "dno": -5.5,
       "boja": [0.62, 0.61, 0.57]
@@ -411,10 +466,10 @@
       "ime": "Čapljanski most",
       "osm": "w165012206",
       "fajl": "modeli/RoadwayBridge_Blend/Roadway Bridge.blend",
-      "objekti": ["Bridge_Deck", "Bridge_Columns", "Bridge_Beams", "Bridge_LightPoles"],
+      "objekti": ["Bridge_Deck", "Bridge_Columns", "Bridge_Beams", "Bridge_LightPoles"], "bez": ["Bridge_Deck"],
       "isjecak": [-75, 95],
       "poravnaj": "Bridge_Deck",
-      "sirina": 11.0,
+      "sirina": 11.8,
       "kolovoz_modela": 6.9,
       "dno": -2.6,
       "boja": [0.66, 0.66, 0.63]
@@ -423,7 +478,13 @@
   "uklonjena_stabla": {
     "opis": "mjesta na kojima OSM ili satelit pokazuju drvo kojeg više nema: [x, z, radijus u m]",
     "mjesta": [
-      [-188.3, 299.4, 4.0]
+      [-188.3, 299.4, 4.0],
+      [303.0, -246.0, 20.0],
+      [-886.0, -300.0, 30.0],
+      [-842.0, -160.0, 26.0],
+      [-898.0, -178.0, 28.0],
+      [-922.0, -200.0, 22.0],
+      [-820.0, -140.0, 18.0]
     ]
   },
   "visine": {
