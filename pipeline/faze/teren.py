@@ -172,7 +172,7 @@ for c in ceste:
 
 # zgrade u pokrivaču (za drveće i provjere)
 for b in pod['buildings']:
-    C[maska(b['points'])] = KLASE['zgrada']
+    C[maska(b['points']) & ~voda] = KLASE['zgrada']      # korito ostaje voda i kad tlocrt zalazi u rijeku
 
 np.savez_compressed(izlaz(o['ime'], 'teren.npz'), H=H.astype(np.float32), C=C, x0=x0, z0=z0, korak=S,
                     nivo_vode=W, klase=json.dumps(KLASE))
