@@ -1,6 +1,7 @@
 """Faza 1 - podaci: izdvaja OSM slojeve koji dodiruju aktivni okvir.
 
-Ulaz:  public/data/city.json (OSM, već u lokalnim koordinatama; pokriva 3 x 3 km)
+Ulaz:  izvori.osm iz konfiguracije (data/osm/prosirenje/karta.json: OSM u lokalnim koordinatama, oko 5,1 x 4,4 km;
+       gradi ga scripts/import_osm.py s --bounds, vidi data/osm/README.md)
 Izlaz: generator/build/<okvir>/podaci.json  (zgrade, ceste, površine, voda, drveće, rasvjeta)
 
 Kad okvir izađe iz 3 x 3 km (Blihe, Korčanica), ovdje se umjesto city.json čita regionalni
