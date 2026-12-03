@@ -63,3 +63,12 @@ def ispravi(A, R, krug=4):
     return A
 res = th - gl((tx, tz))
 log('DEM pomak prema tlu (krovovi/krošnje)', round(pomak, 2), 'm | odstupanje DEM-a na tačkama', np.round(res, 2).tolist())
+
+# --- pokrivač tla -------------------------------------------------------------------------------
+KLASE = {'trava': 0, 'voda': 1, 'park': 2, 'suma': 3, 'asfalt': 4, 'njiva': 5, 'groblje': 6,
+         'igraliste': 7, 'cesta': 8, 'zgrada': 9, 'naselje': 10, 'pijesak': 11}
+POVRSINE = {'park': 'park', 'grass': 'park', 'forest': 'suma', 'parking': 'asfalt', 'paved': 'asfalt',
+            'farmland': 'njiva', 'orchard': 'njiva', 'cemetery': 'groblje', 'pitch': 'igraliste',
+            'residential': 'naselje', 'commercial': 'naselje', 'industrial': 'asfalt', 'sand': 'pijesak'}
+P = np.c_[X.ravel(), Z.ravel()]
+C = np.full(X.shape, KLASE['trava'], dtype=np.uint8)
