@@ -136,7 +136,7 @@ dno = W - np.where(sana[ii, jj], T['dubina_korita'], 0.8)
 ss = np.clip(dist / T['sirina_obale'], 0, 1); ss = ss * ss * (3 - 2 * ss)
 H = (W + 0.4) + (H - (W + 0.4)) * ss            # obala se spušta do 0,4 m iznad vode
 H = np.maximum(H, W + 0.3)                      # kopno nikad ispod vode (DEM uz rijeku zna biti nizak)
-H = np.where(voda, W - T['dubina_korita'], H)
+H = np.where(voda, dno, H)
 H = ispravi(H, R)                               # kontrolne tačke imaju prednost nad obalom
 H = np.where(voda, W - T['dubina_korita'], H)
 C[voda] = KLASE['voda']
