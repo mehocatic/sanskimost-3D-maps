@@ -8,3 +8,6 @@ __pycache__/
 
 # izlazi generatora (grade se iz podataka)
 /generator/build/
+
+# preuzeti 3D modeli: licenca ne dozvoljava dijeljenje fajlova
+/modeli/
