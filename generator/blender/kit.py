@@ -6,8 +6,8 @@ D = bpy.data
 h_at = None   # postavlja scena.py
 
 PALETA = {
-    'asfalt': (0.30, 0.30, 0.31), 'trotoar': (0.66, 0.64, 0.60), 'staza': (0.80, 0.76, 0.66),
-    'makadam': (0.66, 0.60, 0.48), 'oznaka': (0.93, 0.93, 0.90), 'beton': (0.74, 0.73, 0.70),
+    'asfalt': (0.085, 0.087, 0.092), 'trotoar': (0.52, 0.48, 0.41), 'staza': (0.80, 0.76, 0.66),
+    'makadam': (0.66, 0.60, 0.48), 'oznaka': (0.83, 0.81, 0.71), 'beton': (0.74, 0.73, 0.70),
     'ograda': (0.80, 0.81, 0.82),
 }
 def boja(ime): return PALETA[ime]
