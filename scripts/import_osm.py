@@ -319,6 +319,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('inputs', nargs='*', type=Path, help='OSM XML or .osm.gz exports; defaults to bundled snapshots')
     parser.add_argument('--output', type=Path, default=ROOT/'public/data/city.json')
+    parser.add_argument('--bounds', type=float, nargs=4, metavar=('X0', 'Z0', 'X1', 'Z1'), help='scene rectangle in local metres')
     args = parser.parse_args()
     scene = build(args.inputs or sorted((ROOT/'data/osm').glob('*.osm.gz')))
     if not scene['buildings'] or not scene['roads'] or not any(a['kind']=='water' for a in scene['areas']):
