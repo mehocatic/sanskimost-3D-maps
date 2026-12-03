@@ -15,14 +15,14 @@ Za produkciju pokreni `npm run build`. Na statički hosting prenesi **sadržaj d
 
 ## Izometrijska karta (/mapa)
 
-Pored 3D atlasa projekt ima i stranicu `/mapa`: unaprijed renderovanu izometrijsku minijaturu grada u stilu karte Sarajeva (Deep Zoom pločice, OpenSeadragon). Karta se gradi iz podataka u Blenderu, cjevovodom u [pipeline](pipeline/README.md):
+Pored 3D atlasa projekt ima i stranicu `/mapa`: unaprijed renderovanu izometrijsku minijaturu grada u stilu karte Sarajeva (Deep Zoom pločice, OpenSeadragon). Karta se gradi iz podataka u Blenderu, generatorom u [generator](generator/README.md):
 
 ```sh
-python pipeline/run.py                     # probni okvir oko Trga Ljiljana
-OKVIR=grad python pipeline/run.py          # cijeli grad (3 × 3 km)
+python generator/run.py                     # probni okvir oko Trga Ljiljana
+OKVIR=grad python generator/run.py          # cijeli grad (3 × 3 km)
 ```
 
-Faza `dzi` upisuje pločice u `public/mapa/`, pa ih `npm run build` objavljuje zajedno s atlasom. Ručno rađene znamenitosti iz `blender/Centar.blend` i provjerene reference (`reference/`) cjevovod uključuje automatski.
+Faza `dzi` upisuje pločice u `public/mapa/`, pa ih `npm run build` objavljuje zajedno s atlasom. Ručno rađene znamenitosti iz `blender/Centar.blend` i provjerene reference (`reference/`) generator uključuje automatski.
 
 ## Geografski izvori
 
