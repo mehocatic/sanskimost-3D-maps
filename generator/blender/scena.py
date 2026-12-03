@@ -155,6 +155,9 @@ preskoci = set(zn.get('zamjenjuju_osm', {}))
 pc = izlaz(o['ime'], 'centar_znamenitosti.json')
 if 'iz_centra' in zn.get('moduli', []) and os.path.exists(pc):   # zgrade ručno rađene u Centar.blend
     preskoci |= {e['osm'] for e in citaj(pc) if e.get('osm')}
+hl = k.get('hale')
+if hl and 'hale' in zn.get('moduli', []) and os.path.exists(putanja(hl['model'])):   # hale od modela
+    preskoci |= {e['id'] for e in hl['zgrade']}
 stat = ZG.izgradi(pod['buildings'], C_ZGR, h_at, glavne, zd, preskoci, zn.get('boje', {}))
 log('zgrade', stat)
 
