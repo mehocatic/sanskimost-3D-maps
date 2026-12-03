@@ -148,3 +148,33 @@ def _obj(kol, ime, bm, mats, mi_faces=None):
         for p, mi in zip(me.polygons, mi_faces): p.material_index = mi
     o = D.objects.new(ime, me); kol.objects.link(o); return o
 
+def prototipovi(kol):
+    """jedan model stabla / svjetiljke, crtan na stotinama mjesta kao instanca"""
+    out = {'listopadno': []}
+    deb = mat_boja('Stablo · deblo', (0.33, 0.23, 0.15))
+    zel = [mat_boja('Stablo · krošnja %d' % i, c) for i, c in enumerate([(0.22, 0.42, 0.15), (0.30, 0.50, 0.18), (0.18, 0.36, 0.13)])]
+    for v, (r, h, n) in enumerate([(2.6, 3.0, 3), (3.1, 3.4, 2), (2.2, 2.6, 4)]):
+        c = D.collections.new('Proto · listopadno %d' % v); kol.children.link(c)
+        bm = bmesh.new(); _cyl(bm, (0, 0, 0), 0.22, h + 1.0)
+        nf = len(bm.faces)
+        import random as _r; rr = _r.Random(v)
+        for j in range(n):
+            _ico(bm, (rr.uniform(-1, 1), rr.uniform(-1, 1), h + r * 0.55 + rr.uniform(-0.4, 0.6)), r * rr.uniform(0.75, 1.0))
+        mi = [0] * nf + [1] * (len(bm.faces) - nf)
+        _obj(c, 'Proto · listopadno %d' % v, bm, [deb, zel[v]], mi)
+        out['listopadno'].append(c)
+    c = D.collections.new('Proto · četinar'); kol.children.link(c)
+    bm = bmesh.new(); _cyl(bm, (0, 0, 0), 0.2, 1.6); nf = len(bm.faces)
+    for j, (r, z, hh) in enumerate([(2.3, 1.2, 3.4), (1.8, 3.2, 3.0), (1.2, 5.0, 2.6)]):
+        _cyl(bm, (0, 0, z), r, hh, 8, 0.15)
+    _obj(c, 'Proto · četinar', bm, [deb, mat_boja('Stablo · četinar', (0.12, 0.29, 0.15))], [0] * nf + [1] * (len(bm.faces) - nf))
+    out['cetinar'] = c
+    c = D.collections.new('Proto · svjetiljka'); kol.children.link(c)
+    bm = bmesh.new(); _cyl(bm, (0, 0, 0), 0.09, 6.0, 8, 0.06)
+    g = bmesh.ops.create_cube(bm, size=1.0); bmesh.ops.scale(bm, vec=(1.4, 0.08, 0.08), verts=g['verts']); bmesh.ops.translate(bm, vec=(0.65, 0, 5.9), verts=g['verts'])
+    nf = len(bm.faces)
+    _cyl(bm, (1.3, 0, 5.7), 0.32, 0.18, 12, 0.18)
+    _obj(c, 'Proto · svjetiljka', bm, [mat_boja('Rasvjeta · stub', (0.45, 0.47, 0.49), 0.4, 0.6), mat_boja('Rasvjeta · glava', (0.95, 0.92, 0.82), 0.3, 0, 1.5)],
+         [0] * nf + [1] * (len(bm.faces) - nf))
+    out['svjetiljka'] = c
+    return out
