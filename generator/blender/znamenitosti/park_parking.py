@@ -1,5 +1,5 @@
-# Faza znamenitosti (cjevovod). Preneseno iz scripts/blender-popravke/trg-ljiljana-park-parking.py;
-# radi na sceni koju gradi pipeline/blender/scena.py (teren je objekat "Teren").
+# Faza znamenitosti (generator). Preneseno iz scripts/blender-popravke/trg-ljiljana-park-parking.py;
+# radi na sceni koju gradi generator/blender/scena.py (teren je objekat "Teren").
 # Park Generala Mehmeda Alagića, fontana kod BH Pošte i parking uz Sanu (OSM w41416263).
 # Prema Street Viewu (avgust 2024) i fotografijama 08-10:
 # - park je u nivou Titove; prema kružnom toku ga dijele dugačke niske bijele betonske žardinjere
