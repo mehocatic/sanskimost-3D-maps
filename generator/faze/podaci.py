@@ -4,8 +4,7 @@ Ulaz:  izvori.osm iz konfiguracije (data/osm/prosirenje/karta.json: OSM u lokaln
        gradi ga scripts/import_osm.py s --bounds, vidi data/osm/README.md)
 Izlaz: generator/build/<okvir>/podaci.json  (zgrade, ceste, površine, voda, drveće, rasvjeta)
 
-Kad okvir izađe iz 3 x 3 km (Blihe, Korčanica), ovdje se umjesto city.json čita regionalni
-OSM izvoz (Geofabrik) - ostale faze se ne mijenjaju.
+Za još veći okvir (Blihe, Korčanica) potreban je regionalni OSM izvoz - ostale faze se ne mijenjaju.
 """
 from zajedno import *
 
