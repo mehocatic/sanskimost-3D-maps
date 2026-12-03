@@ -132,3 +132,19 @@ def most(kol, pts, sirina, wz):
             sljedeci += 24.0
         acc += l
     m.objekat(kol, mat_atribut('Most · beton', 0.8)); og.objekat(kol, mat_atribut('Most · ograda', 0.4))
+
+def _ico(bm, c, r, sz=0.9, sub=1):
+    g = bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=r)
+    bmesh.ops.scale(bm, vec=(1, 1, sz), verts=g['verts']); bmesh.ops.translate(bm, vec=c, verts=g['verts']); return g
+
+def _cyl(bm, c, r, h, seg=7, r2=None):
+    g = bmesh.ops.create_cone(bm, cap_ends=True, segments=seg, radius1=r, radius2=r if r2 is None else r2, depth=h)
+    bmesh.ops.translate(bm, vec=(c[0], c[1], c[2] + h / 2), verts=g['verts']); return g
+
+def _obj(kol, ime, bm, mats, mi_faces=None):
+    me = D.meshes.new(ime); bm.to_mesh(me); bm.free()
+    for m_ in mats: me.materials.append(m_)
+    if mi_faces:
+        for p, mi in zip(me.polygons, mi_faces): p.material_index = mi
+    o = D.objects.new(ime, me); kol.objects.link(o); return o
+
