@@ -131,3 +131,19 @@ zn = k.get('znamenitosti', {})
 stat = ZG.izgradi(pod['buildings'], C_ZGR, h_at, glavne, zd, set(zn.get('zamjenjuju_osm', {})), zn.get('boje', {}))
 log('zgrade', stat)
 
+# --- stabla i rasvjeta (instance) ----------------------------------------------------------------
+C_PROTO = kolekcija('Prototipovi'); C_PROTO.hide_render = True; C_PROTO.hide_viewport = True
+proto = kit.prototipovi(C_PROTO)
+C_STA = kolekcija('Stabla'); C_RAS = kolekcija('Rasvjeta')
+# roditelji kao u starom modelu, da skripte znamenitosti mogu ukloniti generičke objekte na svom mjestu
+R_VEG = D.objects.new('Vegetacija', None); C_STA.objects.link(R_VEG)
+R_RAS = D.objects.new('Rasvjeta', None); C_RAS.objects.link(R_RAS)
+for i, (x, z, vrsta, vel, var) in enumerate(ok['stabla']):
+    pc = proto['cetinar'] if vrsta == 'cetinar' else proto['listopadno'][var % len(proto['listopadno'])]
+    e = D.objects.new('Stablo %d' % i, None); e.instance_type = 'COLLECTION'; e.instance_collection = pc
+    e.location = (x, -z, h_at(x, z) - 0.1); e.scale = (vel, vel, vel); e.rotation_euler = (0, 0, (i * 2.399) % 6.283)
+    C_STA.objects.link(e); e.parent = R_VEG
+for i, (x, z) in enumerate(ok['rasvjeta']):
+    e = D.objects.new('Svjetiljka %d' % i, None); e.instance_type = 'COLLECTION'; e.instance_collection = proto['svjetiljka']
+    e.location = (x, -z, h_at(x, z)); C_RAS.objects.link(e); e.parent = R_RAS
+
