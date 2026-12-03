@@ -47,6 +47,8 @@ Reference (Street View, fotografije) za Trg Ljiljana: `reference/trg-ljiljana/`.
 Koordinate: lokalno x istok, z jug (kao `public/data/city.json`); u Blenderu X = x, Y = −z,
 Z = nadmorska visina − 158,9 m (ploča mosta = 2,6 m, isto kao u `Centar - Trg Ljiljana v2`).
 
+Drveće kojeg više nema, a OSM ili satelit ga i dalje pokazuju, briše se unosom u `uklonjena_stabla` (konfiguracija).
+
 ## Zgrade (`blender/zgrade.py`)
 
 Svaka zgrada se slaže iz dijelova na svom pravom OSM tlocrtu: zidovi sa zabatima, krov (ravan, na dvije vode,
