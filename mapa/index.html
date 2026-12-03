@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#123a30" />
+<meta name="description" content="Izometrijska karta Sanskog Mosta: renderovana minijatura grada sa znamenitostima, ulicama i rijekom Sanom." />
+<link rel="icon" href="../mark.svg" type="image/svg+xml" />
+<title>Karta Sanskog Mosta</title>
+</head>
+<body>
+<header class="kt-mast">
+  <a class="kt-brand" href="../" aria-label="Sanski Most 3D, početna"><img src="../mark.svg" alt="" /><span>Sanski Most</span><b>KARTA</b></a>
+  <span class="kt-edition">Minijatura grada · probni okvir Trg Ljiljana</span>
+</header>
+<main class="kt-main">
+  <aside class="kt-side" aria-label="Znamenitosti">
+    <h1>Znamenitosti</h1>
+    <input id="kt-trazi" type="search" placeholder="Traži na karti" aria-label="Traži na karti" autocomplete="off" />
+    <ul id="kt-lista"></ul>
+  </aside>
+  <section id="kt-karta" aria-label="Izometrijska karta"></section>
+  <div class="kt-dugmad" role="group" aria-label="Upravljanje kartom">
+    <button id="kt-plus" aria-label="Uvećaj" title="Uvećaj">+</button>
+    <button id="kt-minus" aria-label="Umanji" title="Umanji">−</button>
+    <button id="kt-dom" aria-label="Cijela karta" title="Cijela karta">⌂</button>
+    <button id="kt-oznake" aria-pressed="true" aria-label="Oznake" title="Prikaži ili sakrij oznake">◉</button>
+  </div>
+</main>
+<footer class="kt-foot"><span id="kt-atribucija"></span></footer>
+<script type="module" src="../src/mapa/main.ts"></script>
+</body>
+</html>
