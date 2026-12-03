@@ -195,7 +195,7 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
                         qq = c + out * 1.07
                         bal.kutija(qq.x, qq.y, zb + 0.18, sir_p + 1.3, 0.05, 0.95, ang, OGRADA, dno=False)
         # --- dimnjak ---
-        if not flat and area < 350 and r.random() < 0.65:
+        if not flat and not hala and area < 350 and r.random() < 0.65:
             p = (c2 + P[0]) / 2; zt = top(p)
             dim.kutija(p.x, p.y, zt - 0.6, 0.55, 0.75, 1.6, math.atan2(u.y, u.x), DIMNJAK)
     for m_ in (zid, krov, pro, okv, bal, dim):
