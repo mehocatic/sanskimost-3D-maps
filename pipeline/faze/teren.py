@@ -146,6 +146,18 @@ for por in T.get('poravnanja', []):
     m = maska(a['points']); dd = ndimage.distance_transform_edt(~m) * S
     w = 1 - np.clip(dd / por.get('ivica', 1.0), 0, 1)
     H = H + (por['kota'] - H) * w
+# zapadna obala: znamenitosti iz Centar.blend (džamija, Mahala, Konzum, pijaca, Plaza) su
+# uklopljene u stari teren, pa ga tu preuzimamo (faza centar: centar_teren.npz)
+izc = T.get('iz_centra')
+put_c = izlaz(o['ime'], 'centar_teren.npz')
+if izc and os.path.exists(put_c):
+    ct = np.load(put_c); Hc = ct['Hc'].astype(float) + k['z_ref']
+    reg = maska(izc['podrucje'])
+    ok_ = reg & np.isfinite(Hc) & ~voda & (np.nan_to_num(Hc, nan=0) > W + 0.3)
+    dd = ndimage.distance_transform_edt(ok_) * S                    # udaljenost od ivice područja
+    w = np.clip(dd / izc.get('prelaz', 20.0), 0, 1); w = w * w * (3 - 2 * w)
+    H = np.where(ok_, H + (np.nan_to_num(Hc) - H) * w, H)
+    log('stari teren preuzet na', int(ok_.sum()), 'ćelija (prelaz', izc.get('prelaz', 20.0), 'm)')
 # profili cesta se ponovo čitaju s konačnog terena (da cesta tačno leži na tlu)
 for c in ceste:
     if c['most']: continue
