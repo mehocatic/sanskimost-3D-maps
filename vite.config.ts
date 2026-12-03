@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
-// Dvije stranice: interaktivni 3D atlas (index.html) i izometrijska karta iz cjevovoda (mapa/index.html).
+// Dvije stranice: interaktivni 3D atlas (index.html) i izometrijska karta iz generatora (mapa/index.html).
 export default defineConfig({
   build: {
     rollupOptions: {
