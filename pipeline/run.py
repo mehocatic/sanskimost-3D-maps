@@ -1,0 +1,35 @@
+"""Pokreće faze cjevovoda redom (ili samo navedene).
+
+python pipeline/run.py                 # sve: podaci teren okolina provjera scena znamenitosti testovi render
+python pipeline/run.py scena render    # samo te faze
+OKVIR=proba-trg-ljiljana python pipeline/run.py
+Blender se traži u BLENDER (varijabla okruženja) ili na uobičajenoj putanji.
+"""
+import os, subprocess, sys, time
+
+KOR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BLENDER = os.environ.get('BLENDER', r'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe')
+sys.path.insert(0, os.path.join(KOR, 'pipeline', 'faze'))
+from zajedno import okvir, izlaz
+
+FAZE = ['podaci', 'teren', 'okolina', 'provjera', 'scena', 'znamenitosti', 'testovi', 'render']
+def pokreni(faza):
+    if faza in ('podaci', 'teren', 'okolina', 'provjera'):
+        cmd = [sys.executable, os.path.join(KOR, 'pipeline', 'faze', faza + '.py')]
+    elif faza == 'scena':
+        cmd = [BLENDER, '-b', '--python-exit-code', '1', '--python', os.path.join(KOR, 'pipeline', 'blender', 'scena.py')]
+    else:
+        scena = izlaz(okvir()['ime'], 'scena.blend')
+        skripta = {'testovi': 'provjere.py', 'render': 'render.py', 'znamenitosti': 'znamenitosti.py'}[faza]
+        cmd = [BLENDER, '-b', scena, '--python-exit-code', '1', '--python', os.path.join(KOR, 'pipeline', 'blender', skripta)]
+    t = time.time(); print('==>', faza, flush=True)
+    r = subprocess.run(cmd, cwd=KOR, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    for l in (r.stdout + r.stderr).splitlines():
+        if l.startswith('[') or l.startswith('nema') or 'Error' in l or 'Traceback' in l or 'File "' in l or 'GREŠKA' in l: print('   ', l)
+    if r.returncode:
+        print('!! faza', faza, 'nije prošla (kod %d)' % r.returncode); sys.exit(r.returncode)
+    print('   gotovo za %.1f s' % (time.time() - t))
+
+for f in (sys.argv[1:] or FAZE):
+    if f not in FAZE: sys.exit('nepoznata faza: %s (moguće: %s)' % (f, ' '.join(FAZE)))
+    pokreni(f)
