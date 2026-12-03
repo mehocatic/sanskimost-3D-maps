@@ -2,12 +2,12 @@
 
 1. Copernicus DEM (površinski model: uključuje krovove i krošnje) se uzorkuje na mreži od
    'korak' metara i spušta za medijan razlike prema kontrolnim tačkama -> približno golo tlo.
-2. Kontrolne tačke iz Street Viewa (pipeline/config/kontrolne-tacke.json) ispravljaju teren
+2. Kontrolne tačke iz Street Viewa (generator/config/kontrolne-tacke.json) ispravljaju teren
    lokalno (Gaussova težina, 'radijus_ispravke'); daleko od tačaka ispravka nestaje.
 3. Rijeka: korito ispod 'nivo_vode', obala se blago spušta prema vodi.
 4. Ceste: profil uz osu ceste se izgladi i teren ispod ceste i trotoara se poravna s njim.
 
-Izlaz: pipeline/build/<okvir>/teren.npz (H u m n. v., klase pokrivača) i ceste.json (profili).
+Izlaz: generator/build/<okvir>/teren.npz (H u m n. v., klase pokrivača) i ceste.json (profili).
 """
 import numpy as np
 from scipy import ndimage
