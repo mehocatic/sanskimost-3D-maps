@@ -4,7 +4,7 @@ Stabla: OSM ih ima vrlo malo, pa se krošnje traže na Sentinel-2 snimku (10 m, 
 slobodan za objavu): piksel je krošnja ako je tamnozelen. Stabla se ne stavljaju na zgrade,
 ceste ni vodu, i drže razmak od zgrada. U šumi i parkovima gušće, uz OSM stabla.
 Rasvjeta: OSM svjetiljke + svjetiljke duž glavnih ulica svakih ~30 m, naizmjenično.
-Izlaz: pipeline/build/<okvir>/okolina.json
+Izlaz: generator/build/<okvir>/okolina.json
 """
 import numpy as np, random, hashlib
 from PIL import Image
