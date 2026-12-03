@@ -134,3 +134,26 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
                 zid.kutija(c.x + nn.x, c.y + nn.y, eave, d.length + 0.2, 0.25, 0.45, math.atan2(d.y, d.x), (0.82, 0.81, 0.78), dno=False)
             if area > 120 and r.random() < 0.6:   # kućica na krovu
                 zid.kutija(cx, cy, eave, min(5, w * 0.25), min(4, h * 0.25), 2.4, math.atan2(u.y, u.x), (0.78, 0.77, 0.74), dno=False)
+        # --- prozori, vrata, izlozi, balkoni ---
+        ukupna = (base + hgt - rise) - base
+        etaze = max(1, int(round(ukupna / VISINA_ETAZE))); fh = ukupna / etaze
+        c2 = Vector((cx, cy))
+        uz_cestu = any(_dseg(c2, g[i], g[i + 1]) < 16 for g in glavne_xy for i in range(len(g) - 1))
+        radnja = uz_cestu and hgt >= 6 and r.random() < 0.7; st['radnje'] += radnja
+        sir_p = r.choice([1.0, 1.15, 1.3, 1.5]); vis_p = r.choice([1.3, 1.45, 1.6]); korak_p = r.uniform(2.7, 3.4)
+        balkoni = (etaze >= 3 and not kuca and r.random() < 0.55) or (kuca and etaze >= 2 and r.random() < 0.35)
+        najduza = max(range(n), key=lambda i: (P[(i + 1) % n] - P[i]).length)
+        vrata_ok = False
+        for i in range(n):
+            a_, b_ = P[i], P[(i + 1) % n]; d = b_ - a_; L = d.length
+            if L < 2.4: continue
+            ud = d / L; out = Vector((ud.y, -ud.x))           # vanjska normala (prsten CCW)
+            br = max(1, int(L / korak_p)); kor = L / br
+            for f in range(etaze):
+                zb = base + f * fh
+                if f == 0 and radnja:
+                    p0 = a_ + ud * 0.35 + out * 0.05; p1 = b_ - ud * 0.35 + out * 0.05
+                    pro.poly([(p0.x, p0.y, zb + 0.25), (p1.x, p1.y, zb + 0.25), (p1.x, p1.y, zb + 2.8), (p0.x, p0.y, zb + 2.8)], IZLOG)
+                    continue
+                for j in range(br):
+                    c = a_ + ud * (kor * (j + 0.5))
