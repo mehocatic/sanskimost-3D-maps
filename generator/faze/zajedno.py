@@ -1,8 +1,8 @@
-"""Zajedničke stvari za faze cjevovoda: konfiguracija, putanje, koordinate."""
+"""Zajedničke stvari za faze generatora: konfiguracija, putanje, koordinate."""
 import json, math, os, sys
 
 KORIJEN = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-KONFIG = os.path.join(KORIJEN, 'pipeline', 'config', 'sanski-most.json')
+KONFIG = os.path.join(KORIJEN, 'generator', 'config', 'sanski-most.json')
 R_ZEMLJE = 6371008.8
 
 
@@ -19,7 +19,7 @@ def okvir(k=None, ime=None):
 
 
 def izlaz(ime_okvira, *dijelovi):
-    p = os.path.join(KORIJEN, 'pipeline', 'build', ime_okvira, *dijelovi)
+    p = os.path.join(KORIJEN, 'generator', 'build', ime_okvira, *dijelovi)
     os.makedirs(os.path.dirname(p) if os.path.splitext(p)[1] else p, exist_ok=True)
     return p
 
