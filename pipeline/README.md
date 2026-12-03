@@ -24,12 +24,14 @@ Izlazi su u `pipeline/build/<okvir>/` (nisu u gitu, uvijek se mogu ponovo izgrad
 | znamenitosti | `blender/znamenitosti.py` | ručno modelirana mjesta iz `blender/znamenitosti/` (redoslijed u konfiguraciji) | `scena.blend` |
 | testovi | `blender/provjere.py` | krovovi gore, stabla ne u zgradama/vodi, zidovi na tlu, kopno iznad vode | izlazni kod |
 | render | `blender/render.py` | probni renderi sa imenovanih kamera | `renderi/*.png` |
-| plocice | `blender/plocice.py` | izometrijska karta (ortografska kamera iz `karta`) u pločicama od 1024 px, bez šavova | `plocice/*.png`, `projekcija.json` |
-| dzi | `faze/dzi.py` | spajanje i Deep Zoom piramida (webp) + oznake u pikselima karte | `public/mapa/<okvir>.dzi`, `_files/`, `.json` |
+| plocice | `blender/plocice.py` | izometrijska karta (ortografska kamera iz `karta`), 4 ugla pogleda, pločice od 1024 px bez šavova; sunce se okreće s kamerom | `plocice/a<azimut>/*.png`, `projekcija.json` |
+| dzi | `faze/dzi.py` | spajanje i Deep Zoom piramida (webp) po uglu + projekcije | `public/mapa/<okvir>-<azimut>.dzi`, `_files/`, `<okvir>.json` |
 
 ## Stranica /mapa
 
-`mapa/index.html` + `src/mapa/` (OpenSeadragon 5.0.1): čita `public/mapa/<okvir>.dzi` i `<okvir>.json`.
+`mapa/index.html` + `src/mapa/` (OpenSeadragon 5.0.1): samo karta preko cijelog ekrana, bez bočne liste i oznaka. Povlačenje, zum,
+okretanje u 4 pogleda (desni klik ili Ctrl i povlačenje, dva prsta na dodir, dugmad, Q/E). Najveće uvećanje je `karta.zum_m_po_pikselu` (metara po pikselu ekrana).
+Čita `public/mapa/<okvir>.json` i DZI po uglu.
 Lokalno: `npm run dev -- --port 5174`, pa `http://localhost:5174/mapa/`. Drugi okvir: `/mapa/?okvir=ime`.
 
 ## Konfiguracija
