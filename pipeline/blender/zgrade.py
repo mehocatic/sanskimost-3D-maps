@@ -138,13 +138,14 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
         ukupna = (base + hgt - rise) - base
         etaze = max(1, int(round(ukupna / VISINA_ETAZE))); fh = ukupna / etaze
         c2 = Vector((cx, cy))
+        detalj = (c2 - zc).length <= zr     # prozori, vrata i balkoni samo u zoni detalja (izvan nje radi brzine)
         uz_cestu = any(_dseg(c2, g[i], g[i + 1]) < 16 for g in glavne_xy for i in range(len(g) - 1))
         radnja = uz_cestu and hgt >= 6 and r.random() < 0.7; st['radnje'] += radnja
         sir_p = r.choice([1.0, 1.15, 1.3, 1.5]); vis_p = r.choice([1.3, 1.45, 1.6]); korak_p = r.uniform(2.7, 3.4)
         balkoni = (etaze >= 3 and not kuca and r.random() < 0.55) or (kuca and etaze >= 2 and r.random() < 0.35)
         najduza = max(range(n), key=lambda i: (P[(i + 1) % n] - P[i]).length)
         vrata_ok = False
-        for i in range(n):
+        for i in range(n if detalj else 0):
             a_, b_ = P[i], P[(i + 1) % n]; d = b_ - a_; L = d.length
             if L < 2.4: continue
             ud = d / L; out = Vector((ud.y, -ud.x))           # vanjska normala (prsten CCW)
