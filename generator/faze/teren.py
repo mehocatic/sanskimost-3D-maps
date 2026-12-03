@@ -109,10 +109,14 @@ def traka_vode(a, b, pola):
     return m
 for w in pod['waterways']:               # potoci kao trake
     pts = np.array(w['points']); wd = max(2.0, w.get('width', 3))
-    for (ax, az), (bx, bz) in zip(pts[:-1], pts[1:]):
-        dx, dz = bx - ax, bz - az; L = max(1e-6, dx * dx + dz * dz)
-        t = np.clip(((X - ax) * dx + (Z - az) * dz) / L, 0, 1)
-        voda |= np.hypot(X - ax - t * dx, Z - az - t * dz) < wd / 2
+    glavna = w.get('name') == T.get('glavna_rijeka')
+    for a, b in zip(pts[:-1], pts[1:]):
+        m = traka_vode(a, b, wd / 2); voda |= m
+        if glavna:
+            sana |= m
+            # gdje OSM nema poligon korita, linija se proširi na stvarnu širinu rijeke
+            sir = traka_vode(a, b, T.get('sirina_glavne_rijeke', wd) / 2) & (poligoni_sane > 120)
+            voda |= sir; sana |= sir
 
 # --- 3. rijeka i obala ----------------------------------------------------------------------------
 # nivo vode: Sana teče prema sjeveru, pa nivo opada niz tok ('pad_rijeke' m/km duž z, 0 na mostu)
