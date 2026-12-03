@@ -46,6 +46,21 @@ for b in van['buildings']:
     cx = sum(p[0] for p in b['points']) / len(b['points']); cz = sum(p[1] for p in b['points']) / len(b['points'])
     if bl['povrsina'][0] <= a <= bl['povrsina'][1] and bl['sirina'][0] <= w <= bl['sirina'][1] and math.hypot(cx, cz) <= bl['radijus']             and a / (w * w) >= bl['izduzenost']:
         b['height'] = round(bl['etaze'] * V.get('visina_etaze', 3.0) + 1.2, 1); b['heightSource'] = 'pravilo: stambeni blok'
+# panelni blokovi: poseban izgled (zgrade.py), najmanje zadani broj etaža
+PN = k.get('paneli')
+for b in van['buildings'] if PN else []:
+    if any(r in (b.get('name') or '').lower() for r in (bl or {}).get('iskljuci_ime', []) + ['vrtić', 'vrtic']): continue
+    if b['kind'] not in ('yes', 'apartments', 'residential'): continue
+    a = _pov(b['points']); w = _sirina(b['points'])
+    cx = sum(p[0] for p in b['points']) / len(b['points']); cz = sum(p[1] for p in b['points']) / len(b['points'])
+    if any(math.hypot(cx - x, cz - z) <= r for x, z, r in PN['mjesta']) and PN['povrsina'][0] <= a <= PN['povrsina'][1] \
+            and PN['sirina'][0] <= w <= PN['sirina'][1] and a / (w * w) >= PN['izduzenost']:
+        b['stil'] = 'panel'; b['height'] = max(float(b.get('height') or 0), PN['etaze'] * V.get('visina_etaze', 3.0) + 1.2)
+        log('panel', b['id'], 'x %.0f z %.0f' % (cx, cz), '%.0f m2' % a)
+# industrijske hale: poseban izgled (zgrade.py)
+HL = {e['id'] for e in k.get('hale', {}).get('zgrade', [])} | set(k.get('stil_hala', {}).get('zgrade', []))
+for b in van['buildings']:
+    if b['id'] in HL: b['stil'] = 'hala'; b['height'] = max(float(b.get('height') or 0), 8.0)
 # izvor visine po zgradi (za izvještaj): osm visina / etaže / procjena / ručno / pravilo
 izv = {}
 for b in van['buildings']:
