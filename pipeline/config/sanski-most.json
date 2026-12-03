@@ -43,7 +43,7 @@
         ],
         "radijus": 650
       },
-      "m_po_pikselu": 0.25
+      "m_po_pikselu": 0.35
     }
   },
   "aktivni_okvir": "proba-trg-ljiljana",
@@ -277,7 +277,7 @@
   },
   "karta": {
     "opis": "izometrijska karta za /mapa (pločice, kao sarajevo.mapa.ba)",
-    "azimut": 225,
+    "azimuti": [225, 315, 45, 135],
     "elevacija": 38,
     "m_po_pikselu": 0.18,
     "plocica": 1024,
@@ -285,6 +285,7 @@
     "dzi_preklop": 1,
     "format": "webp",
     "kvalitet": 82,
+    "zum_m_po_pikselu": 0.4,
     "izlaz": "public/mapa"
   },
   "visine": {
