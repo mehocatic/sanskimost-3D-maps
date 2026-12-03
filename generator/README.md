@@ -1,15 +1,15 @@
-# Cjevovod: karta Sanskog Mosta iz podataka
+# Generator: karta Sanskog Mosta iz podataka
 
 Scena se svaki put gradi iznova iz podataka, bez ručnog krpljenja `.blend` fajla
 (po uzoru na [vodič za Rim](https://gizmo-labs.com/guides/claude-code-blender-city/)).
 
 ```sh
-python pipeline/run.py                  # sve faze
-python pipeline/run.py scena render     # samo neke
+python generator/run.py                  # sve faze
+python generator/run.py scena render     # samo neke
 ```
 
 Blender se traži u varijabli `BLENDER` ili na `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`.
-Izlazi su u `pipeline/build/<okvir>/` (nisu u gitu, uvijek se mogu ponovo izgraditi).
+Izlazi su u `generator/build/<okvir>/` (nisu u gitu, uvijek se mogu ponovo izgraditi).
 
 ## Faze
 
