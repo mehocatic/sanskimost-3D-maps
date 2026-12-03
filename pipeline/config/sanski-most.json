@@ -286,5 +286,55 @@
     "format": "webp",
     "kvalitet": 82,
     "izlaz": "public/mapa"
+  },
+  "visine": {
+    "opis": "ispravke visina: etaže po OSM id-u (provjereno) imaju prednost; pravilo za stambene blokove gdje OSM nema etaže",
+    "visina_etaze": 3.0,
+    "etaze_rucno": {
+      "w1080811875": {
+        "etaze": 4,
+        "izvor": "Street View 2024, južna strana Trga Ljiljana (Square)"
+      },
+      "w1080811882": {
+        "etaze": 4,
+        "izvor": "Street View 2024, južna strana Trga Ljiljana"
+      },
+      "w1080811873": {
+        "etaze": 4,
+        "izvor": "Street View 2024, Ključka"
+      }
+    },
+    "blokovi": {
+      "opis": "izduženi tlocrti 9-17 m široki u gradu su stambeni blokovi (4 etaže), ne kuće",
+      "vrste": [
+        "yes",
+        "apartments",
+        "residential"
+      ],
+      "iskljuci_ime": [
+        "plaza",
+        "konzum",
+        "bingo",
+        "robot",
+        "dvorana",
+        "škola",
+        "skola",
+        "market",
+        "tržni",
+        "hotel",
+        "garaž"
+      ],
+      "povrsina": [
+        250,
+        1600
+      ],
+      "sirina": [
+        9,
+        17
+      ],
+      "izduzenost": 2.2,
+      "radijus": 1100,
+      "etaze": 4
+    }
   }
 }
