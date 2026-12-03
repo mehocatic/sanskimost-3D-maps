@@ -3,7 +3,7 @@
    uklopljene u taj teren) -> centar_teren.npz
 2. popis ručno rađenih znamenitosti (ime, OSM id, obuhvat) -> centar_znamenitosti.json
 
-blender -b blender/Centar.blend --python-exit-code 1 --python pipeline/blender/izvoz_centra.py
+blender -b blender/Centar.blend --python-exit-code 1 --python generator/blender/izvoz_centra.py
 """
 import bpy, bmesh, os, sys, re, json
 import numpy as np
