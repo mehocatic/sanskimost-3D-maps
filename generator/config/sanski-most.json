@@ -295,6 +295,12 @@
     "zum_m_po_pikselu": 0.4,
     "izlaz": "public/mapa"
   },
+  "uklonjena_stabla": {
+    "opis": "mjesta na kojima OSM ili satelit pokazuju drvo kojeg više nema: [x, z, radijus u m]",
+    "mjesta": [
+      [-188.3, 299.4, 4.0]
+    ]
+  },
   "visine": {
     "opis": "ispravke visina: etaže po OSM id-u (provjereno) imaju prednost; pravilo za stambene blokove gdje OSM nema etaže",
     "visina_etaze": 3.0,
