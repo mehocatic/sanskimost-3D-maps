@@ -98,3 +98,44 @@ H = ispravi(H, R)                               # kontrolne tačke imaju prednos
 H = np.where(voda, W - T['dubina_korita'], H)
 C[voda] = KLASE['voda']
 
+# --- 4. ceste: izglađeni profil i poravnanje terena --------------------------------------------
+SIR = {'primary': 9, 'secondary': 8, 'tertiary': 6.5, 'residential': 5.6, 'living_street': 5, 'service': 4,
+       'primary_link': 6, 'tertiary_link': 5, 'track': 3, 'footway': 1.8, 'path': 1.5}
+TROT = {'primary': 2.2, 'secondary': 2.0, 'tertiary': 2.0, 'residential': 1.5, 'living_street': 0, 'service': 0}
+ceste = []; most = k['most']
+Hc = H.copy(); Wc = np.zeros_like(H); Hn = np.zeros_like(H)
+for r in pod['roads']:
+    pts = np.array(r['points'], dtype=float)
+    if len(pts) < 2: continue
+    seg = np.hypot(*np.diff(pts, axis=0).T); L = seg.sum()
+    if L < 1: continue
+    n = max(2, int(L / 2) + 1); s = np.linspace(0, L, n); cs = np.r_[0, np.cumsum(seg)]
+    px = np.interp(s, cs, pts[:, 0]); pz = np.interp(s, cs, pts[:, 1])
+    if r.get('bridge'):
+        h = np.full(n, most['kota'])
+    else:
+        h = gl((px, pz)); win = min(5, n)
+        h = np.convolve(np.r_[[h[0]] * (win // 2), h, [h[-1]] * (win // 2)], np.ones(win) / win, 'valid')[:n]
+    sir = r.get('width') or SIR.get(r['kind'], 4); tro = TROT.get(r['kind'], 0) if r['kind'] not in ('footway', 'path', 'track') else 0
+    ceste.append({'id': r['id'], 'vrsta': r['kind'], 'ime': r.get('name'), 'most': bool(r.get('bridge')),
+                  'sirina': sir, 'trotoar': tro, 'tacke': np.c_[px, pz, h].round(3).tolist()})
+    if r.get('bridge') or r['kind'] in ('footway', 'path'): continue
+    half = sir / 2 + tro + 0.5; band = 3.0
+    xa, xb = px.min() - half - band, px.max() + half + band; za, zb = pz.min() - half - band, pz.max() + half + band
+    i0, i1 = max(0, int((za - z0) / S)), min(H.shape[0], int((zb - z0) / S) + 2)
+    j0, j1 = max(0, int((xa - x0) / S)), min(H.shape[1], int((xb - x0) / S) + 2)
+    if i0 >= i1 or j0 >= j1: continue
+    sx, sz = X[i0:i1, j0:j1], Z[i0:i1, j0:j1]
+    best = np.full(sx.shape, 1e9); bh = np.zeros(sx.shape)
+    for q in range(n - 1):
+        ax, az, bx, bz = px[q], pz[q], px[q + 1], pz[q + 1]; dx, dz = bx - ax, bz - az; LL = max(1e-6, dx * dx + dz * dz)
+        t = np.clip(((sx - ax) * dx + (sz - az) * dz) / LL, 0, 1)
+        dd = np.hypot(sx - ax - t * dx, sz - az - t * dz)
+        m = dd < best; best[m] = dd[m]; bh[m] = (h[q] + (h[q + 1] - h[q]) * t)[m]
+    w = 1 - np.clip((best - half) / band, 0, 1); w = w * w * (3 - 2 * w)
+    upd = w > Wc[i0:i1, j0:j1]
+    Wc[i0:i1, j0:j1][upd] = w[upd]; Hn[i0:i1, j0:j1][upd] = bh[upd]
+    C[i0:i1, j0:j1][(best < sir / 2) & (C[i0:i1, j0:j1] != KLASE['voda'])] = KLASE['cesta']
+H = H + (Hn - H) * Wc
+H = ispravi(H, 30.0)                            # završno: tačke iz Street Viewa su na cestama
+H = np.where(voda, W - T['dubina_korita'], np.maximum(H, W + 0.3))
