@@ -12,10 +12,14 @@ BLENDER = os.environ.get('BLENDER', r'C:\Program Files\Blender Foundation\Blende
 sys.path.insert(0, os.path.join(KOR, 'pipeline', 'faze'))
 from zajedno import okvir, izlaz
 
-FAZE = ['podaci', 'teren', 'okolina', 'provjera', 'scena', 'znamenitosti', 'testovi', 'render']
+FAZE = ['centar', 'podaci', 'teren', 'okolina', 'provjera', 'scena', 'znamenitosti', 'testovi', 'render']
 def pokreni(faza):
     if faza in ('podaci', 'teren', 'okolina', 'provjera'):
         cmd = [sys.executable, os.path.join(KOR, 'pipeline', 'faze', faza + '.py')]
+    elif faza == 'centar':   # jednom: stari teren i popis znamenitosti iz Centar.blend (preskače se ako postoji)
+        if os.path.exists(izlaz(okvir()['ime'], 'centar_teren.npz')) and '--centar' not in sys.argv:
+            print('==> centar (već izvezeno)'); return
+        cmd = [BLENDER, '-b', os.path.join(KOR, 'blender', 'Centar.blend'), '--python-exit-code', '1', '--python', os.path.join(KOR, 'pipeline', 'blender', 'izvoz_centra.py')]
     elif faza == 'scena':
         cmd = [BLENDER, '-b', '--python-exit-code', '1', '--python', os.path.join(KOR, 'pipeline', 'blender', 'scena.py')]
     else:
@@ -30,6 +34,6 @@ def pokreni(faza):
         print('!! faza', faza, 'nije prošla (kod %d)' % r.returncode); sys.exit(r.returncode)
     print('   gotovo za %.1f s' % (time.time() - t))
 
-for f in (sys.argv[1:] or FAZE):
+for f in ([a for a in sys.argv[1:] if not a.startswith('--')] or FAZE):
     if f not in FAZE: sys.exit('nepoznata faza: %s (moguće: %s)' % (f, ' '.join(FAZE)))
     pokreni(f)
