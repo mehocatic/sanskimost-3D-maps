@@ -138,7 +138,7 @@ H = (W + 0.4) + (H - (W + 0.4)) * ss            # obala se spušta do 0,4 m izna
 H = np.maximum(H, W + 0.3)                      # kopno nikad ispod vode (DEM uz rijeku zna biti nizak)
 H = np.where(voda, dno, H)
 H = ispravi(H, R)                               # kontrolne tačke imaju prednost nad obalom
-H = np.where(voda, W - T['dubina_korita'], H)
+H = np.where(voda, dno, H)
 C[voda] = KLASE['voda']
 
 # --- 4. ceste: izglađeni profil i poravnanje terena --------------------------------------------
