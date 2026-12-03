@@ -39,7 +39,7 @@ for azimut in K['azimuti']:
     sc.render.resolution_x = T; sc.render.resolution_y = T; sc.render.resolution_percentage = 100
     sc.render.film_transparent = True              # pozadina oko makete je providna (boja stranice)
     sc.render.image_settings.color_mode = 'RGBA'
-    dist = 1500.0
+    dist = 7000.0   # kamera mora biti ispred cijelog okvira (5 x 4,4 km), inače se bliži dio odsiječe
     for r in range(ny):
         for c in range(nx):
             su = u0 + (c + 0.5) * res * T; sv = v1 - (r + 0.5) * res * T
