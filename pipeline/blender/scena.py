@@ -55,3 +55,17 @@ a = idx[:-1, :-1].ravel(); b = idx[:-1, 1:].ravel(); c_ = idx[1:, 1:].ravel(); d
 me = D.meshes.new('Teren')
 me.vertices.add(nx * ny); me.vertices.foreach_set('co', co.ravel())
 nq = len(a)
+# Y = -z, pa je red i+1 južnije: redoslijed a, d, c, b daje normalu prema gore
+loops = np.c_[a, d_, c_, b].ravel()
+me.loops.add(nq * 4); me.loops.foreach_set('vertex_index', loops)
+me.polygons.add(nq); me.polygons.foreach_set('loop_start', np.arange(0, nq * 4, 4)); me.polygons.foreach_set('loop_total', np.full(nq, 4))
+me.update(calc_edges=True)
+col_v = np.zeros((ny, nx, 4), np.float32); col_v[..., 3] = 1
+for kl, ime in inv.items():
+    m = C == kl
+    col_v[m, :3] = BOJE_TLA.get(ime, (0.5, 0.6, 0.35))
+col_v[..., :3] *= (1 + rnd.normal(0, 0.035, (ny, nx)))[..., None]
+ca = me.color_attributes.new('Boja', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', col_v.ravel())
+for p in me.polygons: p.use_smooth = True
+C_TER = kolekcija('Teren')
+ter = D.objects.new('Teren', me); C_TER.objects.link(ter); ter.data.materials.append(kit.mat_atribut('Teren · pokrivač', 0.95))
