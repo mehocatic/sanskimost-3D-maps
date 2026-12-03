@@ -1,10 +1,10 @@
 """Faza ploča: jedna velika izometrijska slika okvira, renderovana u pločicama (kao karta Sarajeva).
 
-blender -b pipeline/build/<okvir>/scena.blend --python-exit-code 1 --python pipeline/blender/plocice.py
+blender -b generator/build/<okvir>/scena.blend --python-exit-code 1 --python generator/blender/plocice.py
 Kamera je ortografska, ugao i rezolucija iz konfiguracije (karta). Svaka pločica je isti pogled
 pomjeren u ravni kamere, pa se spajaju bez šavova. Uz slike se sprema projekcija
 (lokalne koordinate -> piksel), da stranica /mapa može postaviti oznake.
-Izlaz: pipeline/build/<okvir>/plocice/r<red>_k<kolona>.png i projekcija.json
+Izlaz: generator/build/<okvir>/plocice/r<red>_k<kolona>.png i projekcija.json
 """
 import bpy, os, sys, json, math
 import numpy as np
