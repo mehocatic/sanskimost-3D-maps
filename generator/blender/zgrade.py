@@ -91,6 +91,8 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
         krov_b = r.choice(RAVNI) if flat else r.choice(CRIJEP)
         if b['id'] in boje:   # boje provjerene na Street Viewu
             fas = tuple(boje[b['id']].get('fasada', fas)); krov_b = tuple(boje[b['id']].get('krov', krov_b))
+        if panel: fas = PANEL_SIVA; krov_b = (0.62, 0.61, 0.58)
+        if hala: fas = (0.76, 0.77, 0.76); krov_b = (0.70, 0.72, 0.73)
         # --- zidovi (zabati prate krov) ---
         for i in range(n):
             a_, b_ = P[i], P[(i + 1) % n]
