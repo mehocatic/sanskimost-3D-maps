@@ -1,5 +1,5 @@
-# Faza znamenitosti (cjevovod). Preneseno iz scripts/blender-popravke/trg-ljiljana-kruzni-tok.py;
-# radi na sceni koju gradi pipeline/blender/scena.py (teren je objekat "Teren").
+# Faza znamenitosti (generator). Preneseno iz scripts/blender-popravke/trg-ljiljana-kruzni-tok.py;
+# radi na sceni koju gradi generator/blender/scena.py (teren je objekat "Teren").
 # Trg Ljiljana: ostrvo kružnog toka prema dronskim snimcima i fotografijama
 # (reference/trg-ljiljana/01-03, 04-07, 11):
 # - gusta tamnozelena živica uz cijeli rub ostrva
