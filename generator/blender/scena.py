@@ -42,7 +42,7 @@ kit.h_at = h_at
 # --- teren --------------------------------------------------------------------------------------
 BOJE_TLA = {'trava': (0.36, 0.55, 0.22), 'voda': (0.26, 0.34, 0.30), 'park': (0.30, 0.52, 0.19),
             'suma': (0.22, 0.40, 0.16), 'asfalt': (0.40, 0.40, 0.40), 'njiva': (0.62, 0.60, 0.33),
-            'groblje': (0.42, 0.54, 0.32), 'igraliste': (0.30, 0.55, 0.25), 'cesta': (0.36, 0.36, 0.36),
+            'groblje': (0.42, 0.54, 0.32), 'igraliste': (0.30, 0.55, 0.25), 'cesta': (0.13, 0.13, 0.135),
             'zgrada': (0.52, 0.50, 0.45), 'naselje': (0.45, 0.57, 0.29), 'pijesak': (0.80, 0.74, 0.55)}
 inv = {v: kk for kk, v in KL.items()}
 ny, nx = H.shape
@@ -125,18 +125,34 @@ for n_, c in enumerate(sorted(ceste, key=lambda c: REDOSLIJED.get(c['vrsta'], 1)
     for pts in van_podrucja([(p[0], -p[1], p[2] - ZR) for p in c['tacke']]):
         if c['vrsta'] in ('footway', 'path'):
             kit.traka(sm, pts, c['sirina'], 0.05, kit.boja('staza'), pratiteren=True); continue
-        if c['vrsta'] == 'track':
-            kit.traka(sm, pts, c['sirina'], 0.04, kit.boja('makadam'), pratiteren=True); continue
         eps = 0.06 + REDOSLIJED.get(c['vrsta'], 1) * 0.004
         if c['most']:
-            if k['most'].get('iz_centra'): continue          # most iz Centar.blend ima svoj kolovoz
+            if k['most'].get('iz_centra') and c['id'] == k['most']['osm']: continue   # samo Gradski most (Centar.blend) ima svoj kolovoz
             eps = 0.06
         kit.traka(cm, pts, c['sirina'], eps, kit.boja('asfalt'))
-        if c['trotoar'] > 0 and not c['most']:
+        if c['trotoar'] > 0:                                   # trotoari se nastavljaju i preko mosta
             for s in (-1, 1):
                 kit.traka(tm, pts, c['trotoar'], 0.17, kit.boja('trotoar'), pomak=s * (c['sirina'] + c['trotoar']) / 2, debljina=0.3)
-        if c['vrsta'] in ('primary', 'secondary', 'tertiary') and len(pts) > 1:
+        if c['sirina'] >= 3.0 and len(pts) > 1:                # svaka cesta ima srednju liniju
             kit.isprekidana(om, pts, eps + 0.012)
+# trotoar jedne ceste ne smije prelaziti preko kolovoza druge: na raskrsnicama asfalt ostaje cjelina
+kolovozi = {}
+for c in ceste:
+    if c['vrsta'] in ('footway', 'path'): continue
+    for p, q in zip(c['tacke'][:-1], c['tacke'][1:]):
+        a_ = Vector((p[0], -p[1])); b_ = Vector((q[0], -q[1])); pola = c['sirina'] / 2
+        for gx in range(int((min(a_.x, b_.x) - pola) // 20), int((max(a_.x, b_.x) + pola) // 20) + 1):
+            for gy in range(int((min(a_.y, b_.y) - pola) // 20), int((max(a_.y, b_.y) + pola) // 20) + 1):
+                kolovozi.setdefault((gx, gy), []).append((a_, b_, pola))
+def na_kolovozu(t):
+    for a_, b_, pola in kolovozi.get((int(t.x // 20), int(t.y // 20)), []):
+        d = b_ - a_; L2 = d.length_squared
+        u_ = 0 if L2 == 0 else max(0.0, min(1.0, (t - a_).dot(d) / L2))
+        if (t - a_ - d * u_).length < pola - 0.15: return True
+    return False
+zadrzi = [i for i, f in enumerate(tm.f) if not na_kolovozu(Vector((sum(tm.v[j][0] for j in f) / len(f), sum(tm.v[j][1] for j in f) / len(f))))]
+log('trotoari: uklonjeno ploha preko kolovoza', len(tm.f) - len(zadrzi))
+tm.f = [tm.f[i] for i in zadrzi]; tm.c = [tm.c[i] for i in zadrzi]
 for m_ in (cm, tm, sm, om):
     m_.objekat(C_CES, kit.mat_atribut('Ceste · ' + m_.ime, 0.85))
 
