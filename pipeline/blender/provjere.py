@@ -48,7 +48,7 @@ if zid:
     if lebdi > len(me.polygons) * 0.01: greske.append('%d zidova lebdi iznad terena' % lebdi)
     log('zidova', len(me.polygons), '| lebdi', lebdi)
 
-kopno_pod_vodom = int(((C != KL['voda']) & (C != KL['cesta']) & (H < float(t['nivo_vode']) - ZR - 0.05)).sum())
+kopno_pod_vodom = int(((C != KL['voda']) & (C != KL['cesta']) & (H < ((t['W'] if 'W' in t.files else float(t['nivo_vode'])) - ZR) - 0.05)).sum())
 if kopno_pod_vodom > 50: greske.append('%d ćelija kopna je ispod nivoa vode' % kopno_pod_vodom)
 log('kopno ispod vode (ćelija)', kopno_pod_vodom)
 
