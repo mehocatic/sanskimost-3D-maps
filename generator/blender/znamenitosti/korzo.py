@@ -510,18 +510,38 @@ for pl in K['ploce']:
             tm.poly([(t.x, t.y, zk(t.x, t.y) + 0.19) for t in q], rnd.choice(OPEKA))
 def strana_tacka(s, v):
     p, d = na_osi(s); return p + Vector((-d.y, d.x)) * v, math.atan2(d.y, d.x)
-# svjetiljke s dva kraka
+# svjetiljke Korza: tamni stub s kosim četvrtastim okvirom na vrhu
+def sipka(a_, b_, deb, rgb):                      # tanka greda između dvije tačke (x, y, z)
+    a_, b_ = Vector(a_), Vector(b_); d = (b_ - a_).normalized()
+    p = d.orthogonal().normalized() * deb / 2; q = d.cross(p)
+    rub = [p + q, -p + q, -p - q, p - q]
+    for i in range(4):
+        r0, r1 = rub[i], rub[(i + 1) % 4]
+        op.poly([tuple(a_ + r0), tuple(a_ + r1), tuple(b_ + r1), tuple(b_ + r0)], rgb)
+        op.poly([tuple(b_ + r0), tuple(b_ + r1), tuple(a_ + r1), tuple(a_ + r0)], rgb)
 s = K['plocnik_od'] + 8; i = 0
 while s < S[-1] - 5:
-    p, ang = strana_tacka(s, (POLA + 0.5) * (1 if i % 2 else -1)); i += 1; s += K['svjetiljke_razmak']
+    strana = 1 if i % 2 else -1
+    p, ang = strana_tacka(s, (POLA + 0.5) * strana); i += 1; s += K['svjetiljke_razmak']
     if na_kolovozu(p, 0.2): continue
-    z = zk(p.x, p.y)
+    z = zk(p.x, p.y); tamna = boja('#33363b')
+    u = Vector((math.cos(ang), math.sin(ang))); v = Vector((-u.y, u.x)) * -strana      # v gleda prema kolovozu
     op.kutija(p.x, p.y, z, 0.45, 0.45, 0.35, ang, boja('#cfcdc6'))
-    op.kutija(p.x, p.y, z + 0.3, 0.2, 0.2, 5.4, ang, METAL)
-    op.kutija(p.x, p.y, z + 5.6, 0.14, 2.0, 0.14, ang, METAL)
-    for k_ in (-1, 1):
-        d = Vector((-math.sin(ang), math.cos(ang))) * k_ * 0.95
-        op.kutija(p.x + d.x, p.y + d.y, z + 5.5, 0.8, 0.35, 0.18, ang, boja('#e9e7dd'))
+    op.kutija(p.x, p.y, z + 0.3, 0.22, 0.22, 5.1, ang, tamna)
+    def T(du, dv, h): q = p + u * du + v * dv; return (q.x, q.y, z + h)
+    for du in (-0.42, 0.42):
+        sipka(T(0, 0, 5.3), T(du, 0.1, 5.75), 0.11, tamna)
+        sipka(T(du, 0.1, 5.75), T(du, 1.55, 6.35), 0.11, tamna)
+    for dv, h in ((0.1, 5.75), (1.55, 6.35)): sipka(T(-0.42, dv, h), T(0.42, dv, h), 0.11, tamna)
+    sipka(T(0, 0.85, 6.0), T(0, 1.4, 6.22), 0.34, boja('#e9e7dd'))
+# veliko drveće uz pločnik
+listopadno = [c_ for c_ in D.collections if c_.name.startswith('Proto · listopadno')]
+for j, (s_, strana, vel) in enumerate(K.get('stabla', [])):
+    p, _ = strana_tacka(s_, (POLA + 2.4) * strana)
+    e = D.objects.new('Korzo · stablo %d' % j, None); e.instance_type = 'COLLECTION'
+    e.instance_collection = listopadno[j % len(listopadno)]
+    e.location = (p.x, p.y, zt(p.x, p.y) - 0.1); e.scale = (vel, vel, vel); e.rotation_euler = (0, 0, j * 2.4)
+    col.objects.link(e)
 # žardinjere i parkirana auta uz rub
 for s0, s1, strana in K['zardinjere']:
     s = s0
