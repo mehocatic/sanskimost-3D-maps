@@ -107,6 +107,59 @@ def nedovrsena(P, st, ime):
         for q in ([e[0], e[1], r1, r0], [e[2], e[3], r0, r1], [e[1], e[2], r1], [e[3], e[0], r0]): m.poly(q, krov)
     m.objekat(col, kit.mat_atribut('Korzo · fasade', 0.7))
 
+def dodaci(m, P, st, ime, rnd, fi, z0, H, vrh):
+    """posebnosti pojedinih kuća: barokni zabat, krovni prozori, nedovršen sprat, bašta kafića,
+    veliki bilbord i okvir na pročelju"""
+    L, u, n, blok, ploha, tacka = lice(P, m, fi, z0)
+    if st.get('zabat_barok'):                  # zaobljeni zabat iznad pročelja
+        zid = boja(st['zid']); sir = min(L * 0.7, 7.0); br = 12
+        for j in range(br):
+            x = -1 + (j + 0.5) * 2 / br
+            h = 2.7 * (0.35 + 0.65 * math.cos(x * math.pi / 2) ** 2)
+            blok(L / 2 + x * sir / 2, H - 0.1, sir / br + 0.02, 0.35, h, zid, -0.15)
+            blok(L / 2 + x * sir / 2, H - 0.1 + h, sir / br + 0.06, 0.5, 0.16, boja(st['okvir']), -0.22)
+        blok(L / 2, H + 0.5, 0.9, 0.06, 1.1, STAKLO, 0.22)
+    for j in range(st.get('mansarde', 0)):     # zabatni krovni prozori
+        s = L * (j + 1) / (st['mansarde'] + 1)
+        blok(s, H + 0.2, 1.4, 1.2, 1.25, boja(st['zid']), -1.5)
+        blok(s, H + 0.45, 0.8, 0.05, 0.8, STAKLO, -0.28)
+        q = [tacka(s - 0.9, H + 1.4, -0.15), tacka(s, H + 2.15, -0.15), tacka(s, H + 2.15, -1.9), tacka(s - 0.9, H + 1.4, -1.9)]
+        r = [tacka(s + 0.9, H + 1.4, -0.15), tacka(s, H + 2.15, -0.15), tacka(s, H + 2.15, -1.9), tacka(s + 0.9, H + 1.4, -1.9)]
+        for f_ in (q, r): m.poly(f_, boja(st['krov_boja'])); m.poly(f_[::-1], boja(st['krov_boja']))
+        t3 = [tacka(s - 0.7, H + 1.45, -0.29), tacka(s + 0.7, H + 1.45, -0.29), tacka(s, H + 2.05, -0.29)]
+        m.poly(t3, boja(st['zid'])); m.poly(t3[::-1], boja(st['zid']))
+    if st.get('skelet'):                       # otvoreni betonski skelet na spratu pročelja
+        zk = st['prizemlje_h']; beton = boja('#b9b6ae')
+        ploha(0.15, L - 0.15, zk + 0.2, H - 0.3, boja('#4a4640'), 0.12)
+        br = max(2, int(L / 3.2))
+        for j in range(br + 1): blok(0.2 + j * (L - 0.4) / br, zk, 0.32, 0.5, H - zk, beton, 0.1)
+        z = zk
+        while z <= H:
+            blok(L / 2, z - 0.15, L, 0.7, 0.28, beton, 0.05); z += st['kat']
+    if st.get('okvir_veliki'):
+        rgb = boja(st['okvir_veliki'])
+        for s in (0.3, L - 0.3): blok(s, 0.0, 0.5, 0.45, H, rgb)
+        blok(L / 2, H - 0.5, L, 0.45, 0.6, rgb); blok(L / 2, st['prizemlje_h'] - 0.3, L, 0.45, 0.35, rgb)
+    if st.get('reklama'):                      # bilbord: [boja, boja natpisa, tekst, pomak, visina od tla]
+        rgb, slova, red, pomak, z = st['reklama']
+        sir = min(L - 1.0, 5.0)
+        blok(L / 2 + pomak, z, sir, 0.14, 2.6, boja('#f2f1ec'), 0.18)
+        blok(L / 2 + pomak, z + 0.15, sir - 0.3, 0.06, 2.3, boja(rgb), 0.32)
+        tekst(ime + ' · reklama', red, tacka(L / 2 + pomak, z + 1.3, 0.43), n, 0.8, sir - 0.6, boja(slova))
+    if st.get('terasa'):                       # bašta kafića: [boja suncobrana ili null, boja stolica]
+        suncobran, stolica = st['terasa']
+        s = 1.4
+        while s < L - 1.0:
+            blok(s, 0.1, 0.8, 0.8, 0.72, boja('#8d6a4a'), 1.0)
+            for ds in (-0.7, 0.7): blok(s + ds, 0.1, 0.42, 0.42, 0.55, boja(stolica), 1.2)
+            if suncobran:
+                blok(s, 0.0, 0.08, 0.08, 2.3, METAL, 1.36)
+                vr = tacka(s, 2.75, 1.4)
+                rub = [tacka(s - 1.1, 2.25, 0.35), tacka(s + 1.1, 2.25, 0.35), tacka(s + 1.1, 2.25, 2.45), tacka(s - 1.1, 2.25, 2.45)]
+                for i in range(4):
+                    f_ = [rub[i], rub[(i + 1) % 4], vr]; m.poly(f_, boja(suncobran)); m.poly(f_[::-1], boja(suncobran))
+            s += 2.4
+
 def zgrada(Z):
     P = tlocrt(Z)
     if not P: log('nema tlocrta', Z.get('ime')); return
