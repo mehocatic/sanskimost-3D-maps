@@ -608,6 +608,7 @@ while s < S[-1] - 5:
     p, ang = strana_tacka(s, (POLA + 0.5) * strana); i += 1; s += K['svjetiljke_razmak']
     if na_kolovozu(p, 0.2): continue
     z = zk(p.x, p.y); tamna = boja('#33363b')
+    e = bpy.data.objects.new('Svjetiljka Korza %d' % i, None); col.objects.link(e); e.location = (p.x, p.y, z)
     u = Vector((math.cos(ang), math.sin(ang))); v = Vector((-u.y, u.x)) * -strana      # v gleda prema kolovozu
     op.kutija(p.x, p.y, z, 0.45, 0.45, 0.35, ang, boja('#cfcdc6'))
     op.kutija(p.x, p.y, z + 0.3, 0.22, 0.22, 5.1, ang, tamna)
