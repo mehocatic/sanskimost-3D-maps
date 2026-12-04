@@ -356,7 +356,7 @@ def ravan_krov(m, P, z, rgb):
 def hotel(H_):
     P = tlocrt(H_)
     m = kit.Mreza('Korzo · Hotel Centar')
-    zlato = boja('#d9a441'); zlato2 = boja('#9d7526'); tamno = boja('#2d3036'); sivi = boja('#8f9b9b')
+    zlato = boja('#d9a441'); zlato2 = boja('#9d7526'); tamno = boja('#1f2a47'); sivi = boja('#d9a441')
     staklo = boja('#56707f'); bijelo = boja('#f2f2ee'); svjetlo = boja('#fff1c2')
     sred = sum(P, Vector((0, 0))) / len(P); sm = (najbliza_na_osi(sred) - sred).normalized()
     z0 = min(zt(p.x, p.y) for p in P)
