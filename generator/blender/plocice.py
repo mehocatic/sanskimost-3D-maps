@@ -16,6 +16,12 @@ k = konfig(); o = okvir(k); K = k['karta']; sc = bpy.context.scene; ZR = k['z_re
 t = np.load(izlaz(o['ime'], 'teren.npz')); hmin = float(t['H'].min()) - ZR; hmax = float(t['H'].max()) - ZR + 25
 el = math.radians(K['elevacija'])
 sunce = bpy.data.objects['Sunce']; sunce_rot = sunce.rotation_euler.copy()
+NOC = os.environ.get('NOC') == '1'
+POD = 'plocice-noc' if NOC else 'plocice'
+if NOC:                                          # noćni pogledi: ista kamera, druga rasvjeta (blender/noc.py)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import noc
+    noc.pripremi(sc, k)
 
 for azimut in K['azimuti']:
     az = math.radians(azimut)
@@ -44,11 +50,11 @@ for azimut in K['azimuti']:
         for c in range(nx):
             su = u0 + (c + 0.5) * res * T; sv = v1 - (r + 0.5) * res * T
             co.location = C + desno * su + gore * sv - pogled * dist
-            sc.render.filepath = izlaz(o['ime'], 'plocice', 'a%03d' % azimut, 'r%02d_k%02d.png' % (r, c))
+            sc.render.filepath = izlaz(o['ime'], POD, 'a%03d' % azimut, 'r%02d_k%02d.png' % (r, c))
             bpy.ops.render.render(write_still=True)
         log('red', r + 1, '/', ny)
     proj = {'okvir': o['ime'], 'azimut': azimut, 'sirina_px': nx * T, 'visina_px': ny * T, 'plocica': T, 'redova': ny, 'kolona': nx,
             'm_po_pikselu': res, 'centar': list(C), 'desno': list(desno), 'gore': list(gore), 'u0': u0, 'v1': v1,
             'z_ref': ZR, 'napomena': 'piksel = ((p-centar)·desno - u0, v1 - (p-centar)·gore) / m_po_pikselu; p = (x, -z, visina - z_ref)'}
-    with open(izlaz(o['ime'], 'plocice', 'a%03d' % azimut, 'projekcija.json'), 'w', encoding='utf-8') as f: json.dump(proj, f, indent=1)
+    with open(izlaz(o['ime'], POD, 'a%03d' % azimut, 'projekcija.json'), 'w', encoding='utf-8') as f: json.dump(proj, f, indent=1)
     log('azimut', azimut, '| pločica', nx, 'x', ny, '=', nx * ny, '| slika', nx * T, 'x', ny * T, 'px |', res, 'm/px')
