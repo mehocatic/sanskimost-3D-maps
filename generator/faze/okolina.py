@@ -25,7 +25,7 @@ def klasa(x, z):
     if 0 <= i < C.shape[0] and 0 <= j < C.shape[1]: return int(C[i, j])
     return -1
 # udaljenost od zgrada / cesta / vode (u metrima) na mreži terena
-blok = (C == KL['zgrada']) | (C == KL['cesta']) | (C == KL['voda']) | (C == KL['asfalt'])
+blok = (C == KL['zgrada']) | (C == KL['cesta']) | (C == KL['voda']) | (C == KL['asfalt']) | (C == KL['makadam'])
 dist_blok = ndimage.distance_transform_edt(~blok) * S
 dist_zgr = ndimage.distance_transform_edt(C != KL['zgrada']) * S
 def d_at(A, x, z):
@@ -45,7 +45,7 @@ for x in np.arange(xa + 2, xb, korak):
     for z in np.arange(za + 2, zb, korak):
         jx = round(x + rnd.uniform(-2.2, 2.2), 2); jz = round(z + rnd.uniform(-2.2, 2.2), 2)   # provjera na spremljenim koordinatama
         kl = klasa(jx, jz)
-        if kl in (-1, KL['zgrada'], KL['cesta'], KL['voda'], KL['asfalt'], KL['igraliste']): continue
+        if kl in (-1, KL['zgrada'], KL['cesta'], KL['voda'], KL['asfalt'], KL['makadam'], KL['igraliste']): continue
         if d_at(dist_blok, jx, jz) < 2.5 or d_at(dist_zgr, jx, jz) < 3.5: continue
         zel = zelenilo(jx, jz)
         prag = {KL['suma']: 0.15, KL['park']: 0.55, KL['groblje']: 0.9}.get(kl, 1.05)
