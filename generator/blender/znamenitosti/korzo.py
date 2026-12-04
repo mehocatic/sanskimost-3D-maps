@@ -327,8 +327,8 @@ def zgrada(Z):
     m.objekat(col, kit.mat_atribut('Korzo · fasade', 0.7))
     return fc, fu, fn, z0, vrh
 
-# --- Hotel Centar: antracit fasada, veliki zlatni okvir na uglu, mali zlatni i dva siva okvira, zlatni
-# panel s logom na sjeverozapadnoj strani, bijela slova na vrhu (po arhitektonskom prikazu i fotografijama) ---
+# --- Hotel Centar (dovršen, u radu): teget fasada, zlatni okviri oko dijela prozora, zlatni panel s logom
+# na sjeverozapadnoj strani, bijela slova na vrhu i zlatni znak na krovu ---
 def lice(P, m, i, z0):
     a, b = P[i], P[(i + 1) % len(P)]; L = (b - a).length
     u = (b - a) / L; n = Vector((u.y, -u.x)); ang = math.atan2(u.y, u.x)
