@@ -55,7 +55,7 @@ Konfiguracija `paneli` bira izdužene tlocrte u zadanim krugovima i daje im izgl
 `mostovi_modeli` postavlja preuzete modele mostova iz mape `modeli/`. Ta mapa ne ide u git (licenca ne dozvoljava dijeljenje
 fajlova), pa se na drugom računaru mostovi preskaču dok se ne kopira.
 
-Plaža Kožara (`kozara`) i stolarija SAP (`sap`, varijanta `po_slici` ili `mini_office`) su moduli znamenitosti
+Plaža Kožara (`kozara`, ležaljke na travi) i stolarija SAP (`sap`, varijanta `po_slici` ili `mini_office`) su moduli znamenitosti
 modelirani po fotografijama; postavke su u konfiguraciji.
 
 ## Veliki okvir (oko 5,1 × 4,4 km)
