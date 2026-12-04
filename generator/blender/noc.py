@@ -1,0 +1,166 @@
+# Noćno osvjetljenje izgrađene scene (samo u memoriji, scena.blend se ne mijenja): mjesečina i tamno
+# nebo, upaljeni prozori i izlozi (dio njih, uvijek isti), svijetle svjetiljke i natpisi, topli krugovi
+# svjetla na tlu ispod svjetiljki i reflektori na važnim zgradama.
+# Poziva ga plocice.py kad je postavljena varijabla okruženja NOC=1.
+import bpy, math, hashlib
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+
+D = bpy.data
+TOPLO = [(1.0, 0.62, 0.22), (1.0, 0.72, 0.36), (1.0, 0.50, 0.16), (0.72, 0.82, 1.0)]
+
+def slucaj(*v):
+    """isti broj 0..1 za isto mjesto, da svi pogledi imaju iste upaljene prozore"""
+    h = hashlib.md5(('%.1f %.1f %.1f' % v).encode()).digest()
+    return h[0] / 255.0, h[1]
+
+def staklo(c):
+    r, g, b = c[0], c[1], c[2]
+    if r < 0.07 and g > 0.18 and b > 0.18: return True                 # tirkizno staklo
+    return r >= 0.025 and 1.35 * r < b < 3.0 * r and g >= 0.6 * b and b < 0.45
+
+def upali_prozore():
+    broj = 0
+    for me in D.meshes:
+        boja = me.color_attributes.get('Boja')
+        if not boja or boja.domain != 'CORNER' or not me.polygons: continue
+        svj = [0.0] * (len(me.loops) * 4)
+        for p in me.polygons:
+            if abs(p.normal.z) > 0.25 or not 0.25 < p.area < 14.0: continue
+            vz = [me.vertices[i].co.z for i in p.vertices]
+            if max(vz) - min(vz) < 0.7: continue
+            c = boja.data[p.loop_start].color
+            if not staklo(c): continue
+            s, t = slucaj(p.center.x, p.center.y, p.center.z)
+            izlog = p.center.z - min(vz) < 3 and p.area > 2.5 and t % 3 == 0
+            if s > (0.8 if izlog else 0.42): continue
+            rgb = TOPLO[t % len(TOPLO)]; j = 0.65 + (t % 7) * 0.08
+            for li in p.loop_indices: svj[li * 4:li * 4 + 4] = (rgb[0] * j, rgb[1] * j, rgb[2] * j, 1.0)
+            broj += 1
+        a = me.color_attributes.get('Svjetlo') or me.color_attributes.new('Svjetlo', 'FLOAT_COLOR', 'CORNER')
+        if len(a.data) * 4 != len(svj):
+            print('[noc] preskočeno', me.name, len(a.data), len(me.loops)); continue
+        a.data.foreach_set('color', svj)
+    return broj
+
+def materijali():
+    for m in D.materials:
+        if not m.use_nodes: continue
+        nt = m.node_tree; b = nt.nodes.get('Principled BSDF')
+        if not b: continue
+        if any(n.type == 'ATTRIBUTE' and n.attribute_name == 'Boja' for n in nt.nodes):
+            at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'Svjetlo'
+            nt.links.new(at.outputs['Color'], b.inputs['Emission Color'])
+            b.inputs['Emission Strength'].default_value = 1.35
+            continue
+        ime = m.name.lower(); osnovna = tuple(b.inputs['Base Color'].default_value)
+        def sjaj(rgb, jacina):
+            for l in list(b.inputs['Emission Color'].links): nt.links.remove(l)
+            b.inputs['Emission Color'].default_value = (*rgb, 1); b.inputs['Emission Strength'].default_value = jacina
+        if ime.startswith('rasvjeta') and any(x in ime for x in ('glava', 'svjetlo', 'tanjir')): sjaj((1.0, 0.76, 0.42), 9.0)
+        elif ime.startswith('natpis'): sjaj(osnovna[:3], 1.6)
+        elif 'staklo' in ime and 'auto' not in ime or 'prozor' in ime or 'izlog' in ime:
+            sjaj((1.0, 0.62, 0.24), 0.5)
+
+def ulicne(sc, k):
+    """svjetiljke uz gradske ulice (samo gdje ima kuća), da se noću vidi mreža ulica"""
+    import os, sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'faze'))
+    from zajedno import okvir, izlaz, citaj
+    ime = okvir(k)['ime']; razmak = k['noc']['razmak_ulica']
+    kuce = {}
+    for b in citaj(izlaz(ime, 'podaci.json'))['buildings']:
+        x, z = b['points'][0][:2]; kuce.setdefault((int(x // 40), int(z // 40)), 1)
+    zauzeto = set(); mjesta = []
+    for r in citaj(izlaz(ime, 'ceste.json')):
+        if r['vrsta'] not in k['noc']['vrste_ulica']: continue
+        ostatak = razmak / 2
+        for a, b in zip(r['tacke'], r['tacke'][1:]):
+            d = math.hypot(b[0] - a[0], b[1] - a[1])
+            while ostatak < d:
+                x = a[0] + (b[0] - a[0]) * ostatak / d; z = a[1] + (b[1] - a[1]) * ostatak / d
+                ostatak += razmak
+                i, j = int(x // 40), int(z // 40)
+                if not any((i + u, j + v) in kuce for u in (-1, 0, 1) for v in (-1, 0, 1)): continue
+                c = (int(x // 18), int(z // 18))
+                if c in zauzeto: continue
+                zauzeto.add(c); mjesta.append((x, -z))
+            ostatak -= d
+    return mjesta
+
+def tackice(sc, mjesta):
+    """male svijetle glave svjetiljki (osmostrani dijamanti) na 5,5 m"""
+    V, F = [], []
+    for x, y, z in mjesta:
+        i = len(V); r = 0.45
+        V += [(x + r, y, z), (x, y + r, z), (x - r, y, z), (x, y - r, z), (x, y, z + r), (x, y, z - r)]
+        for a in range(4):
+            b = (a + 1) % 4; F += [(i + a, i + b, i + 4), (i + b, i + a, i + 5)]
+    me = D.meshes.new('Noć · tačke'); me.from_pydata(V, [], F); me.update()
+    m = D.materials.new('Noć · glava'); m.use_nodes = True; b = m.node_tree.nodes.get('Principled BSDF')
+    b.inputs['Emission Color'].default_value = (1.0, 0.72, 0.36, 1); b.inputs['Emission Strength'].default_value = 7.0
+    me.materials.append(m)
+    o = D.objects.new('Noć · tačke', me); sc.collection.objects.link(o); o.visible_shadow = False
+
+def krugovi(sc, k):
+    """aditivni krugovi svjetla na tlu: sredina svijetla, rub potpuno providan"""
+    ter = D.objects['Teren']
+    TB = BVHTree.FromPolygons([ter.matrix_world @ v.co for v in ter.data.vertices], [list(p.vertices) for p in ter.data.polygons])
+    def zt(x, y, z):
+        h = TB.ray_cast(Vector((x, y, 900)), Vector((0, 0, -1)))[0]; return h.z if h else z
+    mjesta = []
+    for o in D.objects:
+        if o.name.startswith('Svjetiljka'):
+            p = o.matrix_world.translation; mjesta.append((p.x, p.y, p.z, 8.5))
+    glave = []
+    postojece = {(int(m[0] // 18), int(m[1] // 18)) for m in mjesta}
+    for x, y in ulicne(sc, k):
+        if (int(x // 18), int(y // 18)) in postojece: continue
+        z = zt(x, y, 0.0); mjesta.append((x, y, z, 6.0)); glave.append((x, y, z + 5.5))
+    tackice(sc, glave)
+    V, F, A = [], [], []
+    N = 12
+    for x, y, z, r in mjesta:
+        i0 = len(V); z0 = zt(x, y, z)
+        V.append((x, y, z0 + 0.45)); A.append(1.0)
+        for prsten, jacina in ((0.5, 0.45), (1.0, 0.0)):
+            for k in range(N):
+                a = 2 * math.pi * k / N
+                px, py = x + r * prsten * math.cos(a), y + r * prsten * math.sin(a)
+                V.append((px, py, zt(px, py, z) + 0.45)); A.append(jacina)
+        for k in range(N):
+            j = (k + 1) % N
+            F.append((i0, i0 + 1 + k, i0 + 1 + j))
+            F.append((i0 + 1 + k, i0 + 1 + N + k, i0 + 1 + N + j, i0 + 1 + j))
+    me = D.meshes.new('Noć · krugovi'); me.from_pydata(V, [], F); me.update()
+    a = me.attributes.new('Jacina', 'FLOAT', 'POINT'); a.data.foreach_set('value', A)
+    m = D.materials.new('Noć · krug svjetla'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'Jacina'
+    mn = nt.nodes.new('ShaderNodeMath'); mn.operation = 'MULTIPLY'; mn.inputs[1].default_value = 0.38
+    em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (1.0, 0.58, 0.2, 1)
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent'); zb = nt.nodes.new('ShaderNodeAddShader'); izl = nt.nodes.new('ShaderNodeOutputMaterial')
+    nt.links.new(at.outputs['Fac'], mn.inputs[0]); nt.links.new(mn.outputs[0], em.inputs['Strength'])
+    nt.links.new(tr.outputs[0], zb.inputs[0]); nt.links.new(em.outputs[0], zb.inputs[1]); nt.links.new(zb.outputs[0], izl.inputs['Surface'])
+    m.surface_render_method = 'BLENDED'
+    me.materials.append(m)
+    o = D.objects.new('Noć · krugovi', me); sc.collection.objects.link(o)
+    o.visible_shadow = False
+    return len(mjesta)
+
+def reflektori(sc, tacke):
+    for i, (x, z, visina, snaga) in enumerate(tacke):
+        l = D.lights.new('Reflektor %d' % i, 'POINT'); l.energy = snaga; l.color = (1.0, 0.70, 0.38)
+        l.shadow_soft_size = 1.5; l.use_shadow = False
+        o = D.objects.new('Reflektor %d' % i, l); sc.collection.objects.link(o)
+        h = sc.ray_cast(bpy.context.evaluated_depsgraph_get(), Vector((x, -z, 900)), Vector((0, 0, -1)))
+        o.location = (x, -z, (h[1].z if h[0] else 0.0) + visina)
+
+def pripremi(sc, k):
+    s = D.objects['Sunce'].data
+    s.energy = 0.55; s.color = (0.42, 0.55, 1.0)                       # mjesečina
+    bg = sc.world.node_tree.nodes.get('Background')
+    bg.inputs['Color'].default_value = (0.07, 0.11, 0.25, 1); bg.inputs['Strength'].default_value = 0.75
+    sc.view_settings.exposure = 0.0
+    reflektori(sc, k['noc']['reflektori'])
+    n = upali_prozore(); materijali(); m = krugovi(sc, k)
+    print('[noc] prozora %d | svjetiljki %d | reflektora %d' % (n, m, len(k['noc']['reflektori'])), flush=True)
