@@ -69,8 +69,8 @@ stabala je manje (`prorijedi_stabla`). Hale u Zdeni (`hale`) i CNC LAB (`cnc_lab
 
 `rampe_mostova`: ceste uz navedene mostove dižu se do kote ploče, a teren pod pločom se spušta. `dodane_zgrade`: tlocrti
 kojih u OSM-u nema ili trebaju više krila (škola, vrtić, novogradnja u 17. VKB). Moduli `hifa`, `skola_vrtic` i
-`novogradnja_17vkb` modelirani su po fotografijama, satelitu i Street Viewu. Sve ceste su asfalt iste boje sa srednjom
-linijom; visoki mostovi imaju vlastitu ploču ispod iste trake kolovoza, a zadnji modul `asfalt` izjednačava boju s
+`novogradnja_17vkb` modelirani su po fotografijama, satelitu i Street Viewu. Asfaltne ceste su iste boje; srednju liniju imaju samo glavne ceste i mostovi. Putevi (`track`) i ceste koje
+OSM označava kao neasfaltirane (`surface`) su makadam, bez linija i trotoara; visoki mostovi imaju vlastitu ploču ispod iste trake kolovoza, a zadnji modul `asfalt` izjednačava boju s
 gradskim ulicama i Gradskim mostom.
 
 ## Zgrade (`blender/zgrade.py`)
