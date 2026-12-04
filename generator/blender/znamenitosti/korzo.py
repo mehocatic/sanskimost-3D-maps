@@ -323,6 +323,7 @@ def zgrada(Z):
         for i, slovo in enumerate(red):
             q = fc + fu * pomak + fn * 0.57
             tekst(ime + ' · okomito', slovo, (q.x, q.y, z0 + z + 0.55 * (len(red) - i) - 0.1), fn, 0.45, 0.6, boja(h))
+    dodaci(m, P, st, ime, rnd, fi, z0, H, vrh)
     m.objekat(col, kit.mat_atribut('Korzo · fasade', 0.7))
     return fc, fu, fn, z0, vrh
 
