@@ -215,9 +215,19 @@
       "novogradnja_17vkb",
       "firme",
       "vkb17_istok",
+      "pumpe",
+      "gimnazija",
+      "zdena",
       "asfalt"
     ],
     "zamjenjuju_osm": {
+      "w447621276": "pumpa INA",
+      "w621562772": "pumpa EP",
+      "w207778580": "pumpa EP",
+      "w209087978": "pumpa CAT",
+      "w1111141093": "pumpa Čavkunović",
+      "w41055219": "Gimnazija (modul gimnazija)",
+      "w1081739675": "Lovac (modul zdena)",
       "w225587198": "Hotel Sanus",
       "w207968016": "BH Pošta",
       "w1080811905": "blok uz parking",
@@ -404,6 +414,39 @@
     "ograda_x": 609.5
   },
   "vkb17_istok": {"opis": "istočni dio 17. VKB po Street Viewu i satelitu (modul vkb17_istok); OSM id-evi ili tlocrti [x, z]", "sarena": "w713617072", "trake": "w1081839045", "okrugla": "w713617073", "siva": [[-637, -300], [-618, -300], [-618, -333], [-600, -333], [-600, -277], [-637, -277]], "gradiliste": [[-673, -318], [-642, -318], [-642, -288], [-658, -288], [-658, -302], [-673, -302]], "kran": [-650, -326]},
+  "pumpe": {
+    "opis": "benzinske pumpe po satelitu i Street Viewu (modul pumpe, model iz hifa.model); smjer = niz cestu, prema_cesti = okomito na cestu; plato = [duzina, od, do] u odnosu na centar; prodavnica = [x, z, duzina, dubina, visina]",
+    "popis": [
+      {"ime": "INA", "natpis": "INA", "centar": [-921.0, -138.5], "smjer": [0.964, 0.266], "prema_cesti": [-0.266, 0.964], "duzina": 15.0, "sirina": 10.0, "rub": [0.012, 0.025, 0.17], "pruga": [0.55, 0.02, 0.2], "slova": [0.9, 0.9, 0.9], "aparati": [0.02, 0.05, 0.3], "totem": [-931.0, -142.0], "totem_boja": [0.012, 0.025, 0.17], "prodavnica": [-918.6, -147.4, 10.0, 6.0, 3.6], "plato": [24.0, -12.0, 8.0]},
+      {"ime": "EP", "natpis": "EP", "centar": [-505.5, 1167.0], "smjer": [0.76, 0.65], "prema_cesti": [-0.65, 0.76], "duzina": 10.0, "sirina": 16.0, "rub": [0.72, 0.07, 0.012], "pruga": [0.015, 0.05, 0.3], "slova": [0.9, 0.9, 0.9], "aparati": [0.72, 0.07, 0.012], "totem": [-500.0, 1182.0], "totem_boja": [0.72, 0.07, 0.012], "prodavnica": [-495.8, 1155.6, 14.0, 9.0, 4.0], "plato": [32.0, -18.0, 9.0]},
+      {"ime": "CAT", "natpis": "CAT", "centar": [-1756.5, -524.0], "smjer": [0.51, 0.86], "prema_cesti": [-0.86, 0.51], "duzina": 19.0, "sirina": 17.0, "rub": [0.012, 0.022, 0.065], "pruga": [0.015, 0.18, 0.62], "slova": [0.92, 0.93, 0.95], "aparati": [0.02, 0.12, 0.45], "stubovi": [0.05, 0.055, 0.07], "krov": [0.62, 0.64, 0.66], "totem": [-1768.5, -517.0], "totem_boja": [0.012, 0.015, 0.03], "prodavnica": [-1741.0, -523.5, 33.0, 8.5, 4.6], "plato": [38.0, -18.0, 11.0]},
+      {"ime": "Čavkunović", "natpis": "ČAVKUNOVIĆ", "centar": [484.5, 478.2], "smjer": [0.26, 0.96], "prema_cesti": [0.965, -0.263], "duzina": 16.0, "sirina": 17.0, "rub": [0.4, 0.42, 0.43], "pruga": [0.03, 0.3, 0.12], "slova": [0.02, 0.08, 0.38], "aparati": [0.03, 0.3, 0.12], "totem": [495.8, 485.4], "totem_boja": [0.015, 0.06, 0.32], "plato": [22.0, -9.0, 10.0]},
+      {"ime": "Prodist", "natpis": "PRODIST", "centar": [605.0, 2125.0], "smjer": [0.764, 0.645], "prema_cesti": [0.645, -0.764], "duzina": 16.0, "sirina": 13.0, "rub": [0.3, 0.22, 0.08], "pruga": [0.8, 0.5, 0.03], "slova": [0.95, 0.75, 0.1], "aparati": [0.75, 0.28, 0.03], "stubovi": [0.75, 0.28, 0.03], "totem": [618.8, 2128.8], "totem_boja": [0.015, 0.05, 0.3], "prodavnica": [596.6, 2135.0, 17.0, 11.0, 7.0], "zid": [0.72, 0.5, 0.12], "plato": [32.0, -20.0, 11.0]}
+    ]
+  },
+  "gimnazija": {
+    "opis": "Srednja mješovita škola i Gimnazija s dvorištem (modul gimnazija); krila = [[u0,u1],[v0,v1]] u osama škole (ishodište [x, z], ugao u stepenima; v prema Prijedorskoj); prvo i treće krilo imaju zeleni zabat",
+    "ishodiste": [-720, -130],
+    "ugao": 6.49,
+    "krila": [[[-45.6, 0.6], [-8.9, 10.5]], [[-2.1, 18.6], [-27.0, 10.4]], [[16.0, 47.1], [-2.0, 10.4]], [[-5.6, 24.0], [15.3, 25.0]], [[0.6, 16.4], [2.0, 15.8]]],
+    "ulaz": [9.2, 25.0],
+    "staze_uv": [[-6.0, 24.0, 25.3, 33.0], [5.0, 13.0, 33.0, 45.0], [-45.0, -4.0, -27.0, -10.0], [20.0, 46.0, -22.0, -3.5]],
+    "parking": {"x": [-773, -697], "z": [-208, -170], "ostrvo": [-744, -729], "redovi": [[-769.5, 1], [-758.0, -1], [-752.0, 1], [-723.0, -1], [-712.5, 1], [-707.0, -1], [-700.0, 1]]},
+    "ograda": [[[-780, -92], [-754, -85], [-723, -76.5]], [[-713, -74], [-692, -68]]],
+    "stabla": [[-772, -101, "l", 1.2], [-762, -95, "c", 1.3], [-752, -98, "l", 1.1], [-743, -89, "c", 1.2], [-735, -93, "l", 1.0], [-728, -84, "l", 1.15], [-705, -80, "c", 1.1], [-697, -92, "l", 1.2], [-690, -76, "l", 1.0], [-684, -98, "c", 1.25], [-760, -113, "l", 1.1], [-748, -109, "l", 0.9], [-773, -121, "c", 1.1], [-776, -141, "l", 1.15], [-778, -160, "l", 1.0], [-690, -112, "l", 1.0], [-685, -136, "l", 1.1], [-687, -156, "c", 1.1], [-740, -201, "l", 0.9], [-736, -193, "l", 1.1], [-737, -185, "l", 1.0], [-734, -177, "l", 0.9], [-733, -200, "l", 0.8]]
+  },
+  "zdena": {
+    "opis": "ušće Zdene kod Konzuma (modul zdena): zgrada Lovca (OSM id), pješački most [dva kraja], šetnica oko Konzuma, stepenice [vrh, dno], parking stanara [x, z, smjer x, z, mjesta], veliko drveće uz Sanu [x, z, veličina]",
+    "lovac": "w1081739675",
+    "most": [[-234.6, 161.4], [-222.8, 179.8]],
+    "most_sirina": 2.0,
+    "setnica": [[-222, 181], [-205, 167], [-185, 152], [-167, 139], [-157, 151], [-146, 167], [-142, 182], [-139.5, 186]],
+    "setnica_sirina": 3.0,
+    "stepenice": [[-137.0, 196.0], [-139.5, 186.0]],
+    "stepenice_visina": 2.55,
+    "parking": [[-191.8, 163.6, -0.8, 0.6, 6]],
+    "stabla": [[-217, 171, 1.3], [-208, 163, 1.55], [-199, 156, 1.4], [-190, 149, 1.6], [-180, 143, 1.35], [-170, 134, 1.55], [-161, 136, 1.7], [-154, 143, 1.4], [-148, 153, 1.65], [-140, 163, 1.5], [-137, 174, 1.7], [-196, 160, 1.0], [-152, 164, 1.2], [-148, 177, 1.1]]
+  },
   "firme": {
     "opis": "firme oko CNC LAB-a (poslovna zona Šejkovača) po satelitu i Street Viewu: modul firme gradi ih na OSM tlocrtu; prema = tačka na cesti kojoj gleda pročelje",
     "popis": [
@@ -420,7 +463,6 @@
       {"ime": "ADLES montažne kuće", "osm": "w686404066", "prema": [787, 1690], "visina": 6.0, "zid": [0.8, 0.81, 0.8], "krov": [0.8, 0.81, 0.82], "krov_oblik": "dvije_vode", "krov_visina": 1.7, "pojasevi": [[4.2, 5.8, [0.1, 0.3, 0.16]]], "vrata": [[0.0, 5.0, 3.8, [0.3, 0.32, 0.35]]], "natpisi": [["ADLES · MONTAŽNE KUĆE", 0.0, 5.0, 1.0, 16.0, [0.86, 0.87, 0.86], [0.1, 0.3, 0.16]]], "palete": [[-22, -11, -12, 6]], "plato": 7.0},
       {"ime": "Zlatni med", "osm": "w686404067", "prema": [723, 1690], "visina": 5.5, "zid": [0.88, 0.84, 0.72], "krov": [0.34, 0.35, 0.37], "krov_oblik": "dvije_vode", "krov_visina": 1.6, "prozori": [[1.2, 2.8, 4.0, 1.8]], "natpisi": [["ZLATNI MED", 0.0, 4.3, 1.1, 10.0, [0.25, 0.14, 0.02], [0.92, 0.66, 0.08]]], "auta": [[-6, 6, 2, 7]]},
       {"ime": "Javor", "osm": "w686399785", "prema": [600, 2052], "visina": 6.4, "zid": [0.82, 0.74, 0.58], "krov": [0.52, 0.09, 0.06], "krov_oblik": "dvije_vode", "krov_visina": 2.2, "prozori": [[1.0, 2.6, 3.6, 1.7], [3.8, 5.2, 3.6, 1.5]], "natpisi": [["JAVOR d.o.o.", 0.0, 3.15, 0.8, 11.0, [0.86, 0.87, 0.86], [0.06, 0.25, 0.1]]], "palete": [[-12, 12, 3, 9]]},
-      {"ime": "Prodist pumpa", "osm": "w686404072", "prema": [625, 2095], "visina": 5.0, "zid": [0.86, 0.87, 0.86], "krov": [0.62, 0.63, 0.64], "pojasevi": [[3.7, 5.0, [0.05, 0.14, 0.45]]], "prozori": [[0.6, 3.0, 4.0, 3.0]], "natpisi": [["PRODIST", 0.0, 4.35, 0.95, 11.0, [0.86, 0.87, 0.86], [0.05, 0.14, 0.45]]], "pumpe": [0.0, 11.0, 14.0, 8.0], "auta": [[8, 18, 3, 15]], "plato": 18.0},
       {"ime": "Ferro Plast Pro", "osm": "w686399784", "prema": [760, 1995], "visina": 6.5, "zid": [0.84, 0.85, 0.86], "krov": [0.8, 0.81, 0.82], "krov_oblik": "dvije_vode", "krov_visina": 1.7, "pojasevi": [[4.6, 5.4, [0.05, 0.25, 0.55]]], "vrata": [[0.0, 5.0, 4.0, [0.3, 0.32, 0.35]]], "natpisi": [["FERRO PLAST PRO", 0.0, 5.85, 0.85, 14.0, [0.05, 0.2, 0.48], [0.86, 0.87, 0.86]]], "palete": [[-16, -8, 2, 10], [8, 16, 2, 10]]},
       {"ime": "Kromex", "osm": "w686399787", "prema": [690, 1828], "visina": 9.5, "zid": [0.76, 0.77, 0.78], "krov": [0.68, 0.69, 0.7], "krov_oblik": "dvije_vode", "krov_visina": 2.4, "prozori": [[6.5, 8.0, 5.0, 2.0]], "vrata": [[0.0, 5.0, 4.2, [0.3, 0.32, 0.35]]], "natpisi": [["KROMEX", 0.0, 5.8, 1.5, 12.0, [0.62, 0.06, 0.04], [0.86, 0.87, 0.86]]], "palete": [[-16, 16, 3, 9]], "silosi": [[716, 1890, 2.4, 13.0, [0.72, 0.55, 0.14]], [723, 1892, 2.4, 13.0, [0.55, 0.36, 0.16]]]},
       {"ime": "Car Industries KFZ Bros", "osm": "w1082298686", "prema": [1022, 1852], "visina": 6.0, "zid": [0.2, 0.21, 0.23], "krov": [0.28, 0.29, 0.31], "krov_oblik": "dvije_vode", "krov_visina": 1.8, "vrata": [[-5.0, 4.5, 4.0, [0.55, 0.57, 0.6]], [2.0, 4.5, 4.0, [0.55, 0.57, 0.6]]], "natpisi": [["CAR INDUSTRIES", 0.0, 5.0, 1.0, 14.0, [0.86, 0.87, 0.86], [0.62, 0.05, 0.04]]], "auta": [[-16, 16, 4, 18]], "plato": 19.0},
