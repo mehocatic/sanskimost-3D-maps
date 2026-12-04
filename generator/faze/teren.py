@@ -185,6 +185,16 @@ def digni(pts, cs, s, h):
         w = np.clip(1 - d / RM[i]['duzina'], 0, 1); w = w * w * (3 - 2 * w)
         h = h + (RM[i]['kota'] - h) * w; naj = np.maximum(naj, w)
     return h, naj
+# mostovi preko potoka na gradskoj ulici: cesta ide ravno od tačke 'od' do tačke 'do' i ne spušta se
+# u korito (OSM-ov most je kraći od korita s obalama, pa bi inače kolovoz propao u vodu)
+MP = [dict(m, h=m.get('kote') or gl((np.array([m['od'][0], m['do'][0]]), np.array([m['od'][1], m['do'][1]])))) for m in T.get('mostovi_potoka', [])]
+def preko_potoka(px, pz, h):
+    for m in MP:
+        (ax, az), (bx, bz) = m['od'], m['do']; dx, dz = bx - ax, bz - az
+        t = ((px - ax) * dx + (pz - az) * dz) / (dx * dx + dz * dz)
+        na = (t > 0) & (t < 1) & (np.hypot(px - ax - t * dx, pz - az - t * dz) < m.get('pola', 9.0))
+        h = np.where(na, m['h'][0] + (m['h'][1] - m['h'][0]) * t, h)
+    return h
 H_prije = H.copy(); Wr = np.zeros_like(H); uz_nasip = np.zeros(H.shape, bool)
 zgrade_m = np.zeros(H.shape, bool)
 for b in pod['buildings']: zgrade_m |= maska(b['points'])
@@ -210,6 +220,7 @@ for r in pod['roads']:
         h = gl((px, pz)); win = min(5, n)
         h = np.convolve(np.r_[[h[0]] * (win // 2), h, [h[-1]] * (win // 2)], np.ones(win) / win, 'valid')[:n]
         if r['kind'] not in ('footway', 'path'): h, wr = digni(pts, cs, s, h)
+    if r['kind'] not in ('footway', 'path'): h = preko_potoka(px, pz, h)
     c_ = {'id': r['id'], 'vrsta': r['kind'], 'ime': r.get('name'), 'most': bool(r.get('bridge')),
           'sirina': sir, 'trotoar': tro, 'tacke': np.c_[px, pz, h].round(3).tolist()}
     if je_makadam(r): c_['makadam'] = True; c_['trotoar'] = tro = 0
@@ -275,6 +286,9 @@ for c in ceste:
     a = np.array(c['tacke']); a[:, 2] = gl((a[:, 0], a[:, 1]))
     if c['vrsta'] in ('footway', 'path'): a[:, 2] += 0.3 * (gl((a[:, 0], a[:, 1]), Wr) > 0.02)   # staze preko nasipa malo iznad kosine
     c['tacke'] = a.round(3).tolist()
+for c in ceste:
+    if c['vrsta'] in ('footway', 'path'): continue
+    a = np.array(c['tacke']); a[:, 2] = preko_potoka(a[:, 0], a[:, 1], a[:, 2]); c['tacke'] = a.round(3).tolist()
 
 # zgrade u pokrivaču (za drveće i provjere)
 for b in pod['buildings']:
