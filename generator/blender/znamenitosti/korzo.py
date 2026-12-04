@@ -377,7 +377,7 @@ def hotel(H_):
                 br = int((s1 - s0 - 2 * deb) / 0.28)
                 for j in range(br):
                     s = s0 + deb + (j + 0.5) * (s1 - s0 - 2 * deb) / br
-                    ploha(s - 0.07, s + 0.07, za + deb, zb - deb, boja('#a8afb1'), 0.12)
+                    ploha(s - 0.07, s + 0.07, za + deb, zb - deb, boja('#c8973a'), 0.12)
             for s in (s0 + deb / 2, s1 - deb / 2):               # bijele tačke svjetla
                 z = za + 0.5
                 while z < zb - 0.3: blok(s, z, 0.1, 0.06, 0.1, svjetlo, dub); z += 1.5
