@@ -342,8 +342,8 @@
     "opis": "plaža Kožara (44.75740, 16.67380): ležaljke duž obale; smjer = niz obalu u lokalnim x, z",
     "centar": [537, 1034],
     "smjer": [0.869, 0.495],
-    "klupe": 4,
-    "razmak": 8.0,
+    "klupe": 6,
+    "razmak": 10.5,
     "mjerilo": 1.8
   },
   "sap": {
