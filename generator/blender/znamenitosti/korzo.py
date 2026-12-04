@@ -36,6 +36,7 @@ for t in K['osa']:
     osa.append(B(t))
 S = [0.0]
 for a, b in zip(osa, osa[1:]): S.append(S[-1] + (b - a).length)
+dalje = [B(p) for p in K.get('osa_dalje', [])]     # Prijedorska iznad kružnog toka: samo za okretanje pročelja
 def na_osi(s):
     """tačka i smjer na udaljenosti s od početka ose"""
     s = max(0.0, min(S[-1] - 0.01, s))
@@ -45,7 +46,7 @@ def na_osi(s):
     return osa[-1], (osa[-1] - osa[-2]).normalized()
 def najbliza_na_osi(p):
     naj = None
-    for a, b in zip(osa, osa[1:]):
+    for a, b in list(zip(osa, osa[1:])) + list(zip(dalje, dalje[1:])):
         d = b - a; t = max(0.0, min(1.0, (p - a).dot(d) / d.length_squared)); q = a + d * t
         if naj is None or (p - q).length < (p - naj).length: naj = q
     return naj
@@ -81,10 +82,36 @@ def tlocrt(Z):
     if sum(pts[i - 1].x * pts[i].y - pts[i].x * pts[i - 1].y for i in range(len(pts))) < 0: pts.reverse()
     return pts
 
+def nedovrsena(P, st, ime):
+    """kuća u izgradnji: betonske ploče i stubovi, cigla do pola, prazni otvori"""
+    z0 = min(zt(p.x, p.y) for p in P); kat = 3.0; n_ = st['katova'] + 1
+    m = kit.Mreza('Korzo · ' + ime); cigla = boja(st['zid']); beton = boja('#b9b6ae'); otvor = boja('#3a3330')
+    for i in range(len(P)):
+        L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+        if L < 0.25: continue
+        br = max(1, int(L / 3.2)); w = L / br
+        ploha(0, L, -0.8, n_ * kat, cigla)
+        for f in range(n_):
+            for j in range(br):
+                s_ = w * (j + 0.5); ploha(s_ - w * 0.28, s_ + w * 0.28, f * kat + 0.8, f * kat + 2.5, otvor, 0.04)
+            blok(L / 2, (f + 1) * kat - 0.2, L + 0.1, 0.12, 0.25, beton)
+        for j in range(br + 1): blok(min(L - 0.15, max(0.15, w * j)), 0.0, 0.3, 0.1, n_ * kat, beton)
+    if st['krov'] == 'ravan':
+        ravan_krov(m, P, z0 + n_ * kat + 0.02, beton)
+        for p in P: m.kutija(p.x, p.y, z0 + n_ * kat, 0.3, 0.3, 1.1, 0.0, beton)
+    else:
+        c, u, L, W, _ = obuhvat(P); v = Vector((-u.y, u.x)); H = n_ * kat
+        def T(a_, b_, h): p = c + u * a_ + v * b_; return (p.x, p.y, z0 + H + h)
+        e = [T(-L / 2 - .4, -W / 2 - .4, 0), T(L / 2 + .4, -W / 2 - .4, 0), T(L / 2 + .4, W / 2 + .4, 0), T(-L / 2 - .4, W / 2 + .4, 0)]
+        s_ = max(0.0, L / 2 - W / 2); r0, r1 = T(-s_, 0, W * 0.28), T(s_, 0, W * 0.28); krov = boja(st['krov_boja'])
+        for q in ([e[0], e[1], r1, r0], [e[2], e[3], r0, r1], [e[1], e[2], r1], [e[3], e[0], r0]): m.poly(q, krov)
+    m.objekat(col, kit.mat_atribut('Korzo · fasade', 0.7))
+
 def zgrada(Z):
     P = tlocrt(Z)
     if not P: log('nema tlocrta', Z.get('ime')); return
     st = dict(K['stil']); st.update(Z)
+    if st.get('nedovrsena'): return nedovrsena(P, st, st.get('ime', st.get('osm')))
     ime = st.get('ime', st.get('osm')); rnd = random.Random(ime)
     z0 = min(zt(p.x, p.y) for p in P)
     prizemlje, kat, katova = st['prizemlje_h'], st['kat'], st['katova']
@@ -587,6 +614,22 @@ for x, z_, nu, nv, h, ugao in K['baste']:
                 m_, n_ = rub[t], rub[(t + 1) % 4]
                 op.poly([(m_.x, m_.y, z + 2.2), (n_.x, n_.y, z + 2.2), (p.x, p.y, z + 2.75)], boja(h))
                 op.poly([(n_.x, n_.y, z + 2.2), (m_.x, m_.y, z + 2.2), (p.x, p.y, z + 2.75)], boja(h))
+# kiosci u parku pred školom: dva okrugla paviljona s tamnom kupolom i tamni kiosk pekare
+for x, z_, vrsta in K.get('kiosci', []):
+    c = B((x, z_)); zc = zt(c.x, c.y); tamna = boja('#2b2a2c')
+    if vrsta == 'pekara':
+        op.kutija(c.x, c.y, zc, 5.2, 3.2, 2.9, 0.11, boja('#34363b'))
+        op.kutija(c.x, c.y, zc + 2.9, 5.6, 3.6, 0.25, 0.11, tamna)
+        tekst('Pekara Bubo', 'PEKARA BUBO', (c.x + 0.2, c.y - 1.7, zc + 2.55), Vector((0.11, -1.0)).normalized(), 0.5, 4.6, boja('#f0d9a0'), 0.4)
+        continue
+    kr = lambda r, h: [(c.x + r * math.cos(math.pi * i / 4), c.y + r * math.sin(math.pi * i / 4), zc + h) for i in range(8)]
+    prsteni = [(1.7, 0.0), (1.7, 0.9), (1.55, 0.9), (1.55, 2.5), (2.1, 2.55), (1.8, 3.1), (1.1, 3.55), (0.15, 3.8)]
+    boje = [boja('#8a8378'), tamna, STAKLO, tamna, tamna, tamna, tamna]
+    for (r0, h0), (r1, h1), rgb in zip(prsteni, prsteni[1:], boje):
+        a_, b_ = kr(r0, h0), kr(r1, h1)
+        for i in range(8): op.poly([a_[i], a_[(i + 1) % 8], b_[(i + 1) % 8], b_[i]], rgb)
+    op.kutija(c.x, c.y, zc + 3.75, 0.12, 0.12, 0.6, 0.0, tamna)
+
 # mali kružni tok kod Prvomajske: ostrvo s ivičnjakom, travom, vijencem cvijeća i zvijezdom od kocki
 x, z_, r = K['kruzni_tok']; c = B((x, z_)); zc = zt(c.x, c.y)
 def disk(rad, h, rgb, N=28):
