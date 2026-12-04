@@ -70,6 +70,12 @@ for e in k.get('dodane_zgrade', {}).get('zgrade', []):
     for kljuc in ('fasada', 'krov', 'staklo'):
         if kljuc in e: b[kljuc] = e[kljuc]
     van['buildings'].append(b)
+# kuće kojih nema u OSM-u: Microsoftovi tlocrti sa satelita (priprema: generator/alati/ms_tlocrti.py)
+MS = k['izvori'].get('ms_tlocrti')
+for e in citaj(putanja(MS)) if MS else []:
+    if not dodiruje(e['points']): continue
+    van['buildings'].append({'id': e['id'], 'kind': 'yes', 'points': e['points'], 'height': e['height'],
+                             'heightSource': 'procjena: MS tlocrt', 'tags': {'building': 'yes'}})
 # izvor visine po zgradi (za izvještaj): osm visina / etaže / procjena / ručno / pravilo
 izv = {}
 for b in van['buildings']:
