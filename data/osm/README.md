@@ -26,6 +26,13 @@ Generator karte koristi veći obuhvat. Dodatni snimci su u `prosirenje/` (zasebn
 python scripts/import_osm.py data/osm/central.osm.gz data/osm/north.osm.gz data/osm/south.osm.gz data/osm/prosirenje/zapad.osm.gz data/osm/prosirenje/jug.osm.gz --bounds -3600 -1500 1500 2900 --output data/osm/prosirenje/karta.json
 ```
 
+## Kuće kojih nema u OSM-u
+
+`prosirenje/ms-tlocrti.json` su tlocrti iz [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints)
+(ODbL), dio `BosniaandHerzegovina`, quadkey `120232111`, izdanje 3. 2. 2026., preuzet 4. 12. 2026. Zadržani su samo
+tlocrti na slobodnom mjestu. Visine nisu poznate, pa su procijenjene iz površine. Obnova je opisana u
+`generator/alati/ms_tlocrti.py`; sirovi preuzeti fajl nije u gitu.
+
 ## Obnova
 
 Iz korijena projekta pokrenuti:
