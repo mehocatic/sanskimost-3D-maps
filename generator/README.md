@@ -59,6 +59,11 @@ Benzinske pumpe (`pumpe`; INA, EP, CAT, Čavkunović, Prodist) koriste isti preu
 `gimnazija` je srednja škola s dvorištem i parkingom, a `zdena` zgrada Lovca, pješački most, kamena šetnica oko
 Konzuma, stepenice s mosta i parking stanara.
 
+`korzo` je Korzo (Prijedorska) od Trga oslobodilaca do malog kružnog toka: zgrade na OSM tlocrtima prema stilu iz
+konfiguracije `korzo.zgrade` (boje su sRGB), Hotel Centar s picerijom, popločani pločnici, svjetiljke, žardinjere,
+auta, bašte i ostrvo kružnog toka. Izvor izgleda: Google Street View (avgust 2024), satelit i fotografije; Hotel
+Centar po fotografiji gostiju jer je na Street Viewu još u izgradnji.
+
 Kuće kojih nema u OSM-u dolaze iz `izvori.ms_tlocrti` (Microsoftovi tlocrti sa satelita, vidi `data/osm/README.md`);
 priprema ih `alati/ms_tlocrti.py` i `alati/ms_provjera.py`.
 
