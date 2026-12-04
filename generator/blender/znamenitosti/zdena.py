@@ -138,7 +138,7 @@ g.objekat(col, kit.mat_atribut('Zdena · cestovni most', 0.75))
 
 # --- park uz Zdenu: kamena obala, popločan ulaz, staze, klupe, svjetiljke i staro drveće ------------
 pk = K['park']; r_ = kit.Mreza('Zdena · park'); WZ = float(__import__('numpy').load(izlaz(o['ime'], 'teren.npz'))['nivo_vode']) - ZR
-PLOCE = [(0.40, 0.27, 0.25), (0.36, 0.26, 0.25), (0.43, 0.31, 0.28)]; STAZA = [(0.46, 0.43, 0.38), (0.42, 0.40, 0.36)]
+PLOCE = [(0.42, 0.20, 0.18), (0.34, 0.17, 0.16), (0.50, 0.30, 0.26)]; STAZA = [(0.46, 0.43, 0.38), (0.42, 0.40, 0.36)]
 KLUPA = (0.23, 0.12, 0.05)
 def unutra(P, t):
     h = False
