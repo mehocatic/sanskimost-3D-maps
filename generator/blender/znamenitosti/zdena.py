@@ -33,15 +33,15 @@ duga = max(range(len(pts)), key=lambda i: (pts[(i + 1) % len(pts)] - pts[i]).len
 U = (pts[(duga + 1) % len(pts)] - pts[duga]).normalized(); N = Vector((-U.y, U.x))
 L = max(p.dot(U) for p in pts) - min(p.dot(U) for p in pts)
 W = max(p.dot(N) for p in pts) - min(p.dot(N) for p in pts)
-z0 = min(zt(p.x, p.y) for p in pts)
+z0 = zt(*(pts and (Vector((K['lovac_procelje'][0], -K['lovac_procelje'][1])) * 0.35 + C * 0.65)))   # nivo ulice, ne rijeke
 m = kit.Mreza('Lovac · zgrada'); ang = math.atan2(U.y, U.x)
 def P(u, n, z): p = C + U * u + N * n; return (p.x, p.y, z0 + z)
 def dvostrano(q, rgb): m.poly(q, rgb); m.poly(q[::-1], rgb)
 def kutija(u, n, z, su, sn, h, rgb):
     p = C + U * u + N * n; m.kutija(p.x, p.y, z0 + z, su, sn, h, ang, rgb)
 H = 8.4
-kutija(0, 0, -0.8, L, W, H + 0.8, BIJELO)
-kutija(0, 0, -0.8, L + 0.12, W + 0.12, 1.4, SOKL)
+kutija(0, 0, -3.0, L, W, H + 3.0, BIJELO)
+kutija(0, 0, -3.0, L + 0.12, W + 0.12, 3.6, SOKL)
 kutija(0, 0, H, L + 0.2, W + 0.2, 0.3, ZELENO)
 for s in (-1, 1):                                        # trake prozora sa zelenim okvirima
     for z in (1.0, 3.8, 6.4):
@@ -54,31 +54,45 @@ for s in (-1, 1):
         for n in (-W / 4, W / 4):
             kutija(s * (L / 2 + 0.04), n, z - 0.12, 0.08, 2.1, 1.74, ZELENO)
             kutija(s * (L / 2 + 0.09), n, z, 0.06, 1.8, 1.5, STAKLO)
-# strmi zabati: tri "šiljka" poprijeko na zgradu, krovne plohe se spuštaju skoro do zemlje
-BR = 3; korak = L / BR; VRH = 14.6; DNO = 2.4; NS = W / 2 + 0.9
-for i in range(BR):
-    uc = -L / 2 + (i + 0.5) * korak; pola = korak * 0.47
-    for s in (-1, 1):                                    # dvije krovne plohe
-        dvostrano([P(uc + s * pola, -NS, DNO), P(uc + s * pola, NS, DNO), P(uc, NS, VRH), P(uc, -NS, VRH)], CRIJEP)
-    for sn in (-1, 1):                                   # bijeli zabat sa zelenim rubom i trouglastim prozorom
-        n = sn * (W / 2 + 0.35)
-        q = [P(uc - pola * (VRH - H) / (VRH - DNO), n, H), P(uc + pola * (VRH - H) / (VRH - DNO), n, H), P(uc, n, VRH - 0.25)]
-        dvostrano(q, BIJELO)
-        n2 = sn * (W / 2 + 0.42)
-        t = [P(uc - 1.0, n2, H + 0.4), P(uc + 1.0, n2, H + 0.4), P(uc, n2, H + 3.6)]
-        dvostrano(t, STAKLO)
-        for s in (-1, 1):                                # zelene kose letve uz rub krova, do zemlje
-            ne = sn * (NS + 0.03)
-            dvostrano([P(uc + s * pola, ne, DNO), P(uc + s * (pola - 0.42), ne, DNO),
-                       P(uc, ne, VRH - 0.9), P(uc, ne, VRH + 0.1)], ZELENO)
-    kutija(uc, 0, VRH - 0.12, 0.3, NS * 2 + 0.1, 0.25, ZELENO)
+# tri krova uporedo (sljemena po dužini) sa staklenim zabatima na oba kraja
+for i in range(3):
+    n0, n1 = -W / 2 + i * W / 3, -W / 2 + (i + 1) * W / 3; nc = (n0 + n1) / 2; vrh = H + 2.5
+    dvostrano([P(-L / 2 - 0.4, n0, H + 0.3), P(L / 2 + 0.4, n0, H + 0.3), P(L / 2 + 0.4, nc, vrh), P(-L / 2 - 0.4, nc, vrh)], CRIJEP)
+    dvostrano([P(-L / 2 - 0.4, n1, H + 0.3), P(L / 2 + 0.4, n1, H + 0.3), P(L / 2 + 0.4, nc, vrh), P(-L / 2 - 0.4, nc, vrh)], CRIJEP)
+    for s in (-1, 1):
+        dvostrano([P(s * L / 2, n0 + 0.2, H + 0.3), P(s * L / 2, n1 - 0.2, H + 0.3), P(s * L / 2, nc, vrh - 0.2)], STAKLO)
+# pročelje prema Korzu: dvije etaže terasa sa zelenim ogradama i veliki zeleni kosi nosači u obliku "M"
+KORZO = B(K['lovac_procelje'])
+S_ = 1 if (C + U * L / 2 - KORZO).length < (C - U * L / 2 - KORZO).length else -1
+UF = S_ * (L / 2 + 1.55); SF = max(W, K.get('lovac_sirina_procelja', 13.0)); VRH = H + 5.4
+ZEL2 = (0.16, 0.30, 0.13)
+for z in (3.2, 6.1):
+    kutija(S_ * (L / 2 + 0.75), 0, z, 1.6, SF - 0.6, 0.5, BIJELO)
+    for h in (0.75, 1.05, 1.35): kutija(S_ * (L / 2 + 1.5), 0, z + h, 0.06, SF - 0.6, 0.07, ZEL2)
+    for j in range(int(SF / 1.6) + 1):
+        kutija(S_ * (L / 2 + 1.5), -SF / 2 + 0.35 + j * (SF - 0.7) / int(SF / 1.6), z + 0.5, 0.07, 0.07, 0.9, ZEL2)
+kutija(S_ * (L / 2 + 0.06), 0, 0.2, 0.1, SF - 1.0, 2.5, STAKLO)
+def nosac(n0, z0_, n1, z1_, sir=0.62):
+    for du in (0.0, 0.28):
+        dvostrano([P(UF + S_ * du, n0 - sir / 2, z0_), P(UF + S_ * du, n0 + sir / 2, z0_), P(UF + S_ * du, n1 + sir / 2, z1_), P(UF + S_ * du, n1 - sir / 2, z1_)], ZEL2)
+    for dn in (-sir / 2, sir / 2):
+        dvostrano([P(UF, n0 + dn, z0_), P(UF + S_ * 0.28, n0 + dn, z0_), P(UF + S_ * 0.28, n1 + dn, z1_), P(UF, n1 + dn, z1_)], ZEL2)
+for s in (-1, 1):
+    nosac(s * SF / 2, 0.0, 0.0, VRH)                          # velika dva kraka do srednjeg šiljka
+    nosac(s * SF / 3, VRH, s * SF / 6, VRH * 0.66)            # bočni šiljci
+    nosac(s * SF / 3, VRH, s * SF / 2, VRH * 0.62, 0.4)
+for nc in (-SF / 3, 0.0, SF / 3):                             # staklo u šiljcima
+    dvostrano([P(UF - S_ * 0.35, nc - 1.5, H + 0.6), P(UF - S_ * 0.35, nc + 1.5, H + 0.6), P(UF - S_ * 0.35, nc, VRH - 0.5)], STAKLO)
+kutija(S_ * (L / 2 + 1.62), -SF * 0.17, 2.55, 0.12, 4.2, 0.85, (0.30, 0.02, 0.03))
+kutija(S_ * (L / 2 + 1.62), SF * 0.05, 5.5, 0.12, 6.0, 0.55, ZELENO)
 m.objekat(col, kit.mat_atribut('Lovac · fasada', 0.7))
-for sn in (-1, 1):
-    t = D.curves.new('Lovac · natpis', 'FONT'); t.body = 'LOVAC'; t.size = 1.1; t.align_x = 'CENTER'; t.align_y = 'CENTER'; t.extrude = 0.05
+nf = U * S_
+for red, nn, zz, vis, sir in (('CIDACCO', -SF * 0.17, 2.97, 0.75, 3.8), ('RESTORAN LOVAC', SF * 0.05, 5.78, 0.45, 5.6)):
+    t = D.curves.new('Lovac · natpis', 'FONT'); t.body = red; t.size = vis; t.align_x = 'CENTER'; t.align_y = 'CENTER'; t.extrude = 0.05
     ob = D.objects.new('Lovac · natpis', t); col.objects.link(ob)
-    p = C + N * sn * (NS + 0.12); ob.location = (p.x, p.y, z0 + 3.2)
-    ob.rotation_euler = (math.pi / 2, 0, math.atan2(N.x * sn, -N.y * sn))
-    t.materials.append(kit.mat_boja('Lovac · slova', ZELENO, 0.5))
+    p = C + U * S_ * (L / 2 + 1.72) + N * nn; ob.location = (p.x, p.y, z0 + zz)
+    ob.rotation_euler = (math.pi / 2, 0, math.atan2(nf.x, -nf.y))
+    t.materials.append(kit.mat_boja('Lovac · slova', (0.85, 0.85, 0.82), 0.5, emit=0.2))
 
 # --- pješački most: uski, zeleni, s drvenim podom ----------------------------------------------------
 d = kit.Mreza('Zdena · most i šetnica')
