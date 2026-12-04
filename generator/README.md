@@ -73,6 +73,12 @@ kojih u OSM-u nema ili trebaju više krila (škola, vrtić, novogradnja u 17. VK
 OSM označava kao neasfaltirane (`surface`) su makadam, bez linija i trotoara; visoki mostovi imaju vlastitu ploču ispod iste trake kolovoza, a zadnji modul `asfalt` izjednačava boju s
 gradskim ulicama i Gradskim mostom.
 
+## Firme i istočni dio 17. VKB
+
+Modul `firme` gradi poslovnu zonu Šejkovača (Sana Metall, Vrhpolje promet, Svijet keramike, Autocentar Kukavica, GAT, Alagić i druge)
+na OSM tlocrtima; izgled svake firme je jedan zapis u `firme.popis` (boje, krov, natpis, zastave, plac). Nova firma = novi zapis,
+uz njen OSM id u `znamenitosti.zamjenjuju_osm`. Modul `vkb17_istok` gradi nove zgrade istočno od gradske dvorane.
+
 ## Zgrade (`blender/zgrade.py`)
 
 Svaka zgrada se slaže iz dijelova na svom pravom OSM tlocrtu: zidovi sa zabatima, krov (ravan, na dvije vode,
