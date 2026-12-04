@@ -43,6 +43,7 @@ for s in range(1, int(LD) - 1):                                   # ivičnjak i 
         m.kutija(q.x, q.y, zp(q) + 0.45, 1.3, 0.4, 0.3, ang, boja('#4f7a35'))
 for x, z_ in K['svjetiljke']:
     p = B((x, z_))
+    e = D.objects.new('Svjetiljka parkinga', None); col.objects.link(e); e.location = (p.x, p.y, zp(p))
     m.kutija(p.x, p.y, zp(p), 0.2, 0.2, 6.5, 0.0, boja('#5a5e64'))
     m.kutija(p.x, p.y, zp(p) + 6.5, 0.6, 0.6, 0.18, 0.0, boja('#e9e7dd'))
 m.objekat(col, kit.mat_atribut('Parking Konzum · boje', 0.8))
