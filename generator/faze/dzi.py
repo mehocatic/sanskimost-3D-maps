@@ -59,4 +59,4 @@ for azimut in K['azimuti']:
 tlo = float(np.median(np.load(izlaz(o['ime'], 'teren.npz'))['H'])) - k['z_ref']
 pisi(os.path.join(cilj, o['ime'] + '.json'), {
     'okvir': o['ime'], 'tlo': round(tlo, 2), 'zum_m_po_pikselu': K['zum_m_po_pikselu'], 'pogledi': pogledi,
-    'atribucija': '© OpenStreetMap contributors; Copernicus DEM; Contains modified Copernicus Sentinel data 2026'})
+    'atribucija': '© OpenStreetMap contributors; Microsoft Building Footprints (ODbL); Copernicus DEM; Contains modified Copernicus Sentinel data 2026'})
