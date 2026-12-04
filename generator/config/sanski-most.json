@@ -260,6 +260,7 @@
       "w1081336449": "natkrivena tržnica (ručni model)"
     },
     "boje": {
+      "w41055904": {"fasada": [0.8, 0.76, 0.7], "krov": [0.36, 0.09, 0.07], "opis": "Gradska sportska dvorana, crveni krov po satelitu"},
       "w1080811875": {
         "fasada": [
           0.95,
