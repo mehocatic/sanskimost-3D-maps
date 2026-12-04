@@ -440,7 +440,7 @@ def hotel(H_):
     m.objekat(col, kit.mat_atribut('Korzo · hotel', 0.55))
 
 def picerija(Q):
-    """terasa picerije Centar pred hotelom: zelena tenda, natpis, stolovi, žbunje u saksijama i lampice"""
+    """bašta picerije Centar pred hotelom: dva reda stolova pod četvrtastim teget suncobranima i žardinjere"""
     P = tlocrt(Q); m = kit.Mreza('Korzo · picerija Centar')
     sred = sum(P, Vector((0, 0))) / len(P); sm = (najbliza_na_osi(sred) - sred).normalized()
     z0 = min(zt(p.x, p.y) for p in P)
