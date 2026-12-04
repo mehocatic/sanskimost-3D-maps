@@ -445,30 +445,25 @@ def picerija(Q):
     sred = sum(P, Vector((0, 0))) / len(P); sm = (najbliza_na_osi(sred) - sred).normalized()
     z0 = min(zt(p.x, p.y) for p in P)
     L, u, n, blok, ploha, tacka = lice(P, m, najblize_smjeru(P, sm), z0)
-    zelena = boja('#1f5b3a'); drvo = boja('#7a5636'); D_ = 4.6
-    s0, s1 = 0.4, L - 0.4
-    br = int((s1 - s0) / 1.3); w = (s1 - s0) / br
-    for j in range(br):                                        # tenda od traka
-        a_, b_ = s0 + j * w, s0 + (j + 1) * w
-        q = [tacka(a_, 3.55, 0.8), tacka(b_, 3.55, 0.8), tacka(b_, 2.8, D_), tacka(a_, 2.8, D_)]
-        rgb = zelena if j % 2 else boja('#276b45'); m.poly(q, rgb); m.poly(q[::-1], rgb)
-    blok((s0 + s1) / 2, 2.45, s1 - s0, 0.1, 0.42, zelena, D_ - 0.05)
-    tekst('Picerija Centar', 'Pizzeria Centar', tacka((s0 + s1) / 2, 2.67, D_ + 0.09), n, 0.4, 5.0, boja('#ffffff'), 0.7)
-    for j in range(5):
-        s = s0 + j * (s1 - s0) / 4; blok(s, 0.0, 0.1, 0.1, 2.8, METAL, D_ - 0.1)
-    s = s0 + 0.3
-    while s < s1:                                              # lampice na rubu tende
-        blok(s, 2.35, 0.09, 0.09, 0.09, boja('#ffe39a'), D_ - 0.02); s += 0.55
-    s = s0 + 0.9
-    while s < s1 - 0.5:                                        # stolovi, stolice i saksije
-        if abs(s - L / 2) > 1.3:
-            blok(s, 0.1, 0.8, 0.8, 0.7, drvo, 1.9)
-            for ds in (-0.75, 0.75): blok(s + ds, 0.1, 0.42, 0.42, 0.55, boja('#2b2b2e'), 2.1)
-            blok(s, 0.0, 0.7, 0.55, 0.55, boja('#5b5753'), D_ + 0.1)
-            blok(s, 0.55, 0.65, 0.5, 0.6, ZELENILO, D_ + 0.12)
-        s += 2.4
-    for s in (s0 - 0.2, s1 + 0.2):                             # svjetiljke na uglovima terase
-        blok(s, 0.0, 0.14, 0.14, 3.6, METAL, D_ + 0.5); blok(s, 3.6, 0.4, 0.4, 0.45, boja('#fff0c0'), D_ + 0.37)
+    teget = boja('#1c2438'); drvo = boja('#7a5636')
+    br = max(3, int((L - 0.6) / 2.7)); w = (L - 0.6) / br
+    for d_ in (1.9, 4.6):
+        for j in range(br):
+            s = 0.3 + w * (j + 0.5)
+            blok(s, 0.0, 0.09, 0.09, 2.45, METAL, d_ - 0.05)
+            blok(s, 0.1, 0.85, 0.85, 0.72, drvo, d_ - 0.42)
+            for ds in (-0.75, 0.75): blok(s + ds, 0.1, 0.44, 0.44, 0.55, boja('#2b2b2e'), d_ - 0.22)
+            vr = tacka(s, 2.95, d_); pol = min(w, 2.7) * 0.47
+            rub = [tacka(s - pol, 2.45, d_ - pol), tacka(s + pol, 2.45, d_ - pol), tacka(s + pol, 2.45, d_ + pol), tacka(s - pol, 2.45, d_ + pol)]
+            for i in range(4):
+                f_ = [rub[i], rub[(i + 1) % 4], vr]; m.poly(f_, teget); m.poly(f_[::-1], teget)
+    s = 0.8
+    while s < L - 0.5:
+        blok(s, 0.0, 0.9, 0.55, 0.55, boja('#d9d7d0'), 6.1)
+        blok(s, 0.55, 0.8, 0.5, 0.55, ZELENILO, 6.12)
+        s += 2.9
+    blok(L / 2, 3.3, 5.4, 0.12, 0.6, teget, 0.05)
+    tekst('Picerija Centar', 'Pizzeria Centar', tacka(L / 2, 3.6, 0.22), n, 0.45, 5.0, boja('#f2c860'), 0.7)
     m.objekat(col, kit.mat_atribut('Korzo · picerija', 0.5))
 
 def kino(Q):
