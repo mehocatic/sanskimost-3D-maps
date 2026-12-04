@@ -212,6 +212,36 @@ for x, z_ in pk['suncobrani']:                             # bašta kafića s cr
         a_, b_ = rub[i], rub[(i + 1) % 4]
         for q in ([a_, b_, (p.x, p.y)], [b_, a_, (p.x, p.y)]):
             r_.poly([(q[0][0], q[0][1], z + 2.25), (q[1][0], q[1][1], z + 2.25), (q[2][0], q[2][1], z + 2.85)], (0.50, 0.02, 0.02))
+# niski kameni zidići za sjedenje, zelena ograda uz cestu i potok, grmlje i bijele saksije
+def duz(linija, korak):
+    pts = [B(p) for p in linija]
+    for p, q in zip(pts[:-1], pts[1:]):
+        dl = (q - p).length; u = (q - p) / dl; br_ = max(1, int(dl / korak))
+        for i in range(br_): yield p + u * (dl * (i + 0.5) / br_), u, dl / br_
+for zid_ in pk['zidici']:
+    for i, (c, u, w) in enumerate(duz(zid_, 0.9)):
+        an = math.atan2(u.y, u.x); z = zt(c.x, c.y)
+        r_.kutija(c.x, c.y, z - 0.1, w + 0.03, 0.55, 0.55, an, KAMEN[i % 4])
+        r_.kutija(c.x, c.y, z + 0.45, w + 0.05, 0.65, 0.12, an, KAMEN[(i + 2) % 4])
+for og in pk['ograde']:
+    for c, u, w in duz(og, 1.4):
+        an = math.atan2(u.y, u.x); z = zt(c.x, c.y)
+        for h in (0.3, 1.05): r_.kutija(c.x, c.y, z + h, w + 0.03, 0.06, 0.07, an, ZEL3)
+        for j in range(7):
+            q = c + u * (-w / 2 + (j + 0.5) * w / 7)
+            r_.kutija(q.x, q.y, z + 0.1, 0.05, 0.05, 1.0, an, ZEL3)
+        q = c - u * (w / 2); r_.kutija(q.x, q.y, z, 0.13, 0.13, 1.25, an, ZEL3)
+for i, (x, z_) in enumerate(pk['grmlje']):
+    p = B((x, z_)); z = zt(p.x, p.y)
+    for k_ in range(4):
+        q = p + Vector((rnd.uniform(-0.8, 0.8), rnd.uniform(-0.8, 0.8))); s = rnd.uniform(0.6, 1.0)
+        r_.kutija(q.x, q.y, z - 0.05, s, s, s * 0.7, k_ * 0.7 + i, LISCE)
+        r_.kutija(q.x, q.y, z + s * 0.6, s * 0.65, s * 0.65, s * 0.3, k_ * 0.7 + i + 0.5, (0.10, 0.25, 0.05))
+for i, (x, z_) in enumerate(pk['saksije']):
+    p = B((x, z_)); z = zt(p.x, p.y) + 0.14
+    r_.kutija(p.x, p.y, z, 0.7, 0.7, 0.55, 0.4, BIJELO)
+    r_.kutija(p.x, p.y, z + 0.55, 0.55, 0.55, 0.35, 0.4, LISCE)
+    r_.kutija(p.x, p.y, z + 0.9, 0.25, 0.25, 0.15, 0.4, CVIJECE[i % 3])
 r_.objekat(col, kit.mat_atribut('Zdena · park', 0.85))
 
 listopadno = [c for c in D.collections if c.name.startswith('Proto · listopadno')]
