@@ -246,84 +246,211 @@ def zgrada(Z):
     m.objekat(col, kit.mat_atribut('Korzo · fasade', 0.7))
     return fc, fu, fn, z0, vrh
 
-# --- Hotel Centar: tamna moderna fasada, zlatni okviri i svjetleća traka, natpis, staklena picerija ---
-def hotel(H_):
-    P = tlocrt(H_)
-    m = kit.Mreza('Korzo · Hotel Centar'); zlato = boja('#d9a441'); tamno = boja('#2f2a2a'); smedje = boja('#4a362c')
-    sred = sum(P, Vector((0, 0))) / len(P); sm = (najbliza_na_osi(sred) - sred).normalized()
-    z0 = min(zt(p.x, p.y) for p in P)
-    G, KAT, N = 4.2, 3.2, 4; H = G + KAT * N + 0.8
+# --- Hotel Centar: antracit fasada, veliki zlatni okvir na uglu, mali zlatni i dva siva okvira, zlatni
+# panel s logom na sjeverozapadnoj strani, bijela slova na vrhu (po arhitektonskom prikazu i fotografijama) ---
+def lice(P, m, i, z0):
+    a, b = P[i], P[(i + 1) % len(P)]; L = (b - a).length
+    u = (b - a) / L; n = Vector((u.y, -u.x)); ang = math.atan2(u.y, u.x)
+    def blok(s, z, sir, dub, vis, rgb, van=0.0):
+        p = a + u * s + n * (van + dub / 2); m.kutija(p.x, p.y, z0 + z, sir, dub, vis, ang, rgb)
+    def ploha(s0, s1, za, zb, rgb, van=0.0):
+        p, q = a + u * s0 + n * van, a + u * s1 + n * van
+        m.poly([(p.x, p.y, z0 + za), (q.x, q.y, z0 + za), (q.x, q.y, z0 + zb), (p.x, p.y, z0 + zb)], rgb)
+    def tacka(s, z, van=0.0):
+        p = a + u * s + n * van; return (p.x, p.y, z0 + z)
+    return L, u, n, blok, ploha, tacka
+
+def najblize_smjeru(P, smjer):
     def ocjena(i):
         d = P[(i + 1) % len(P)] - P[i]
-        return d.length * max(0.0, Vector((d.y, -d.x)).normalized().dot(sm)) ** 3
-    fi = max(range(len(P)), key=ocjena)
-    for i in range(len(P)):
-        a, b = P[i], P[(i + 1) % len(P)]; L = (b - a).length
-        if L < 0.25: continue
-        u = (b - a) / L; n = Vector((u.y, -u.x)); ang = math.atan2(u.y, u.x)
-        def blok(s, z, sir, dub, vis, rgb, van=0.0):
-            p = a + u * s + n * (van + dub / 2); m.kutija(p.x, p.y, z0 + z, sir, dub, vis, ang, rgb)
-        def ploha(s0, s1, za, zb, rgb, van=0.0):
-            p, q = a + u * s0 + n * van, a + u * s1 + n * van
-            m.poly([(p.x, p.y, z0 + za), (q.x, q.y, z0 + za), (q.x, q.y, z0 + zb), (p.x, p.y, z0 + zb)], rgb)
-        ploha(0, L, -0.8, H, tamno)
-        br = max(1, int(L / 2.7)); w = L / br
-        for j in range(br):
-            s = w * (j + 0.5)
-            ploha(s - w * 0.4, s + w * 0.4, 0.3, G - 0.6, IZLOG, 0.06)
-            for t in (-0.4, 0.0, 0.4): ploha(s + w * t - 0.05, s + w * t + 0.05, 0.3, G - 0.6, METAL, 0.09)
-            for f in range(N):
-                z = G + f * KAT + 0.45
-                if j % 3 == 1:                       # istaknuti drveni okvir preko dva prozora
-                    blok(s, z - 0.3, w * 0.86, 0.35, KAT - 0.25, smedje)
-                    ploha(s - w * 0.3, s + w * 0.3, z, z + 2.2, STAKLO, 0.37)
-                    ploha(s - 0.04, s + 0.04, z, z + 2.2, tamno, 0.39)
-                else:
-                    ploha(s - 0.55, s + 0.55, z - 0.1, z + 2.35, smedje, 0.06)
-                    ploha(s - 0.45, s + 0.45, z, z + 2.25, STAKLO, 0.09)
-                blok(s - w * 0.47, z + 0.7, 0.12, 0.06, 0.12, boja('#fff3c4'))
-        blok(L / 2, G - 0.35, L + 0.2, 0.45, 0.3, smedje)
-        blok(L / 2, H - 0.35, L + 0.3, 0.35, 0.35, tamno); blok(L / 2, H - 0.5, L + 0.35, 0.36, 0.14, zlato)
-        if i == fi:
-            blok(1.4, G, 1.9, 0.4, H - G - 0.6, zlato)               # zlatni svjetleći stub s logom
-            blok(1.4, G + 0.2, 1.4, 0.45, H - G - 1.0, boja('#a9741f'))
-            p = a + u * 1.4 + n * 0.5
-            tekst('Hotel Centar · logo', 'O', (p.x, p.y, z0 + H - 2.4), n, 1.6, 1.5, boja('#ffffff'), 0.6)
-            p = a + u * (L / 2 + 1.0) + n * 0.55
-            m.kutija(p.x - n.x * 0.1, p.y - n.y * 0.1, z0 + H + 0.1, min(L - 1.5, 11.0), 0.2, 1.7, ang, tamno)
-            tekst('Hotel Centar · natpis', 'HOTEL CENTAR', (p.x, p.y, z0 + H + 0.95), n, 1.3, min(L - 2.0, 10.4), boja('#ffffff'), 1.0)
+        return d.length * max(0.0, Vector((d.y, -d.x)).normalized().dot(smjer)) ** 3
+    return max(range(len(P)), key=ocjena)
+
+def ravan_krov(m, P, z, rgb):
     for tri in geometry.tessellate_polygon([[Vector((p.x, p.y, 0)) for p in P]]):
         q = [P[i] for i in tri]
         if (q[1] - q[0]).cross(q[2] - q[0]) < 0: q.reverse()
-        m.poly([(p.x, p.y, z0 + H + 0.02) for p in q], boja('#c9cbca'))
-    c, u, L, W, _ = obuhvat(P); v = Vector((-u.y, u.x))
-    for j in range(-3, 4):
-        p = c + u * j * L / 8; m.kutija(p.x, p.y, z0 + H, 0.25, W * 0.7, 0.25, math.atan2(u.y, u.x), boja('#aeb1b0'))
+        m.poly([(p.x, p.y, z) for p in q], rgb)
+
+def hotel(H_):
+    P = tlocrt(H_)
+    m = kit.Mreza('Korzo · Hotel Centar')
+    zlato = boja('#d9a441'); zlato2 = boja('#9d7526'); tamno = boja('#2d3036'); sivi = boja('#8f9b9b')
+    staklo = boja('#56707f'); bijelo = boja('#f2f2ee'); svjetlo = boja('#fff1c2')
+    sred = sum(P, Vector((0, 0))) / len(P); sm = (najbliza_na_osi(sred) - sred).normalized()
+    z0 = min(zt(p.x, p.y) for p in P)
+    G, KAT, N = 4.2, 3.2, 4; H = G + KAT * N + 0.8
+    fi = najblize_smjeru(P, sm); bocna = (fi - 1) % len(P)
+    for i in range(len(P)):
+        L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+        if L < 0.25: continue
+        ploha(0, L, -0.8, H, tamno)
+        def trake(s0, s1, za, zb, korak=1.15, sir=0.62, van=0.05):
+            br = max(1, int((s1 - s0) / korak)); w = (s1 - s0) / br
+            for j in range(br):
+                s = s0 + w * (j + 0.5); ploha(s - sir / 2, s + sir / 2, za, zb, staklo, van)
+        def okvir_kvadrat(s0, s1, za, zb, rgb, deb=0.45, dub=0.7, unutra=True):
+            blok((s0 + s1) / 2, za, s1 - s0, dub, deb, rgb); blok((s0 + s1) / 2, zb - deb, s1 - s0, dub, deb, rgb)
+            for s in (s0 + deb / 2, s1 - deb / 2): blok(s, za, deb, dub, zb - za, rgb)
+            if unutra:                                          # okomite lamele u okviru
+                br = int((s1 - s0 - 2 * deb) / 0.28)
+                for j in range(br):
+                    s = s0 + deb + (j + 0.5) * (s1 - s0 - 2 * deb) / br
+                    ploha(s - 0.07, s + 0.07, za + deb, zb - deb, boja('#a8afb1'), 0.12)
+            for s in (s0 + deb / 2, s1 - deb / 2):               # bijele tačke svjetla
+                z = za + 0.5
+                while z < zb - 0.3: blok(s, z, 0.1, 0.06, 0.1, svjetlo, dub); z += 1.5
+        if i == fi:
+            for j in range(int((L - 0.6) / 1.6) + 1):            # stakleno prizemlje
+                s = 0.3 + j * (L - 0.6) / (int((L - 0.6) / 1.6) + 1)
+                ploha(s + 0.08, s + (L - 0.6) / (int((L - 0.6) / 1.6) + 1) - 0.08, 0.15, G - 0.55, staklo, 0.05)
+            for f in range(N):
+                trake(L * 0.35, L * 0.97, G + f * KAT + 0.3, G + f * KAT + 2.85)
+            # veliki zlatni okvir na lijevom uglu, preko tri sprata
+            za, zb = G - 0.45, H - 0.15; s1 = L * 0.34
+            for f in range(N):
+                trake(0.75, s1 - 0.55, G + f * KAT + 0.25, G + f * KAT + 2.95, 1.05, 0.9)
+                ploha(0.6, s1 - 0.5, G + f * KAT, G + f * KAT + 0.18, tamno, 0.09)
+            okvir_kvadrat(0.0, s1, za, zb, zlato, 0.6, 0.85, False)
+            # mali zlatni okvir u sredini i dva siva desno
+            okvir_kvadrat(L * 0.45, L * 0.66, G + KAT * 1.15, G + KAT * 2.55, zlato, 0.5, 0.75)
+            okvir_kvadrat(L * 0.74, L * 0.95, G + KAT * 2.55, H - 0.25, sivi, 0.42, 0.7)
+            okvir_kvadrat(L * 0.74, L * 0.95, G + 0.15, G + KAT * 1.6, sivi, 0.42, 0.7)
+            blok(L * 0.54, H - 0.2, L * 0.42, 0.18, 1.45, tamno, 0.85)
+            p = tacka(L * 0.54, H + 0.52, 1.08)
+            tekst('Hotel Centar · natpis', 'HOTEL CENTAR', p, n, 1.2, L * 0.38, boja('#ffffff'), 1.0)
+            for s in (L * 0.34, L * 0.745): blok(s, H + 0.5, L * 0.035, 0.08, 0.09, bijelo, 1.0)
+        elif i == bocna:
+            # zlatni panel s logom uz prednji ugao, sivi okvir gore pozadi i dio velikog zlatnog okvira
+            s0, s1 = L - 4.8, L - 2.4
+            blok((s0 + s1) / 2, G, s1 - s0, 0.3, H - G - 0.5, zlato2)
+            z = G + 0.35; red = 0
+            while z < H - 5.0:
+                for j in range(3):
+                    blok(s0 + 0.45 + j * 0.72 + (red % 2) * 0.3, z, 0.34, 0.05, 0.34, zlato, 0.3)
+                z += 0.62; red += 1
+            c = tacka((s0 + s1) / 2, H - 2.2, 0.36)
+            for t in range(24):
+                a_ = 2 * math.pi * t / 24
+                blok((s0 + s1) / 2 + 0.68 * math.cos(a_), H - 2.2 + 0.68 * math.sin(a_), 0.2, 0.08, 0.2, bijelo, 0.32)
+            tekst('Hotel Centar · logo', 'C', c, n, 0.9, 1.0, boja('#ffffff'), 0.6)
+            tekst('Hotel Centar · logo ime', 'CENTAR', tacka((s0 + s1) / 2, H - 3.6, 0.36), n, 0.55, s1 - s0 - 0.2, boja('#ffffff'), 0.6)
+            okvir_kvadrat(0.3, 3.0, G + KAT * 1.7, H - 0.5, sivi, 0.42, 0.65)
+            for f in range(N): trake(L - 1.5, L - 0.1, G + f * KAT + 0.5, G + f * KAT + 2.5, 0.65, 0.45)
+            blok(L - 0.85, G - 0.45, 1.7, 0.75, 0.6, zlato); blok(L - 0.85, H - 0.75, 1.7, 0.75, 0.6, zlato)
+            blok(L - 1.6, G - 0.45, 0.35, 0.75, H - G + 0.3, zlato)
+            for f in range(2): trake(0.6, 2.8, G + f * KAT + 0.4, G + f * KAT + 2.4)
+        else:
+            for f in range(N):
+                trake(0.8, L - 0.8, G + f * KAT + 0.5, G + f * KAT + 2.5, 2.2, 1.0)
+        blok(L / 2, H - 0.12, L + 0.25, 0.3, 0.35, tamno)
+        blok(L / 2, H + 0.06, L + 0.3, 0.34, 0.07, bijelo)
+    ravan_krov(m, P, z0 + H + 0.02, boja('#b9bcbb'))
+    c, u, L, W, _ = obuhvat(P)
+    for j, (du, sx, sy, h) in enumerate(((-5.0, 2.2, 1.4, 0.9), (-1.0, 1.2, 1.2, 0.6), (3.5, 3.0, 1.6, 0.7), (7.0, 1.0, 1.0, 1.1))):
+        p = c + u * du; m.kutija(p.x, p.y, z0 + H, sx, sy, h, math.atan2(u.y, u.x), boja('#e3e4e1'))
     m.objekat(col, kit.mat_atribut('Korzo · hotel', 0.55))
 
 def picerija(Q):
-    """stakleni paviljon picerije Centar ispred hotela, s natpisom"""
+    """terasa picerije Centar pred hotelom: zelena tenda, natpis, stolovi, žbunje u saksijama i lampice"""
     P = tlocrt(Q); m = kit.Mreza('Korzo · picerija Centar')
     sred = sum(P, Vector((0, 0))) / len(P); sm = (najbliza_na_osi(sred) - sred).normalized()
-    z0 = min(zt(p.x, p.y) for p in P); H = 4.0
-    c, u, L, W, _ = obuhvat(P); v = Vector((-u.y, u.x))
-    if v.dot(sm) < 0: v = -v
-    ang = math.atan2(u.y, u.x)
-    def kut(a_, b_, z, sx, sy, h, rgb):
-        p = c + u * a_ + v * b_; m.kutija(p.x, p.y, z0 + z, sx, sy, h, ang, rgb)
-    kut(0, 0, -0.6, L - 0.6, W - 0.6, H + 0.2, boja('#6c5a47'))
-    kut(0, 0, H - 0.4, L + 0.5, W + 0.5, 0.45, boja('#33292a'))
-    for s in (-1, 1):
-        br = max(2, int(L / 1.8))
-        for j in range(br):
-            kut(-L / 2 + (j + 0.5) * L / br, s * (W / 2 - 0.27), 0.25, L / br - 0.25, 0.08, 2.75, boja('#c8a25a') if j % 3 == 0 else IZLOG)
-    p = c + v * (W / 2 + 0.3)
-    tekst('Picerija Centar', 'Pizzeria Centar', (p.x, p.y, z0 + H + 0.45), v, 0.85, L * 0.8, boja('#ffffff'), 0.8)
+    z0 = min(zt(p.x, p.y) for p in P)
+    L, u, n, blok, ploha, tacka = lice(P, m, najblize_smjeru(P, sm), z0)
+    zelena = boja('#1f5b3a'); drvo = boja('#7a5636'); D_ = 4.6
+    s0, s1 = 0.4, L - 0.4
+    br = int((s1 - s0) / 1.3); w = (s1 - s0) / br
+    for j in range(br):                                        # tenda od traka
+        a_, b_ = s0 + j * w, s0 + (j + 1) * w
+        q = [tacka(a_, 3.55, 0.8), tacka(b_, 3.55, 0.8), tacka(b_, 2.8, D_), tacka(a_, 2.8, D_)]
+        rgb = zelena if j % 2 else boja('#276b45'); m.poly(q, rgb); m.poly(q[::-1], rgb)
+    blok((s0 + s1) / 2, 2.45, s1 - s0, 0.1, 0.42, zelena, D_ - 0.05)
+    tekst('Picerija Centar', 'Pizzeria Centar', tacka((s0 + s1) / 2, 2.67, D_ + 0.09), n, 0.4, 5.0, boja('#ffffff'), 0.7)
+    for j in range(5):
+        s = s0 + j * (s1 - s0) / 4; blok(s, 0.0, 0.1, 0.1, 2.8, METAL, D_ - 0.1)
+    s = s0 + 0.3
+    while s < s1:                                              # lampice na rubu tende
+        blok(s, 2.35, 0.09, 0.09, 0.09, boja('#ffe39a'), D_ - 0.02); s += 0.55
+    s = s0 + 0.9
+    while s < s1 - 0.5:                                        # stolovi, stolice i saksije
+        if abs(s - L / 2) > 1.3:
+            blok(s, 0.1, 0.8, 0.8, 0.7, drvo, 1.9)
+            for ds in (-0.75, 0.75): blok(s + ds, 0.1, 0.42, 0.42, 0.55, boja('#2b2b2e'), 2.1)
+            blok(s, 0.0, 0.7, 0.55, 0.55, boja('#5b5753'), D_ + 0.1)
+            blok(s, 0.55, 0.65, 0.5, 0.6, ZELENILO, D_ + 0.12)
+        s += 2.4
+    for s in (s0 - 0.2, s1 + 0.2):                             # svjetiljke na uglovima terase
+        blok(s, 0.0, 0.14, 0.14, 3.6, METAL, D_ + 0.5); blok(s, 3.6, 0.4, 0.4, 0.45, boja('#fff0c0'), D_ + 0.37)
     m.objekat(col, kit.mat_atribut('Korzo · picerija', 0.5))
+
+def kino(Q):
+    """dvorana Kina Sana iza hotela: bijeli zidovi, blagi dvovodni krov, a pozadi (sjeveroistok) ulaz pod
+    dugom tamnom nadstrešnicom, bijela dvokrilna vrata, zlatna ploča, dimnjak i rampa s ogradom"""
+    P = tlocrt(Q); m = kit.Mreza('Korzo · Kino Sana')
+    zid = boja('#e9e8e3'); siva = boja('#63666b'); tamna = boja('#3b3434'); vrata = boja('#f6f6f3')
+    z0 = min(zt(p.x, p.y) for p in P); H = 9.0
+    zadnja = najblize_smjeru(P, Vector((0.76, 0.65)))
+    for i in range(len(P)):
+        L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+        if L < 0.25: continue
+        ploha(0, L, -0.8, H, zid); ploha(0, L, -0.8, 0.55, siva, 0.04)
+        blok(L / 2, H - 0.25, L + 0.5, 0.3, 0.4, tamna)
+        if i != zadnja:
+            if L > 15:
+                for j in range(6): ploha(L * (j + 0.4) / 6, L * (j + 0.4) / 6 + 0.9, 6.0, 6.9, STAKLO, 0.05)
+            continue
+        d = L * 0.48
+        ploha(0, L * 0.16, 5.6, 6.5, siva, 0.05); ploha(L * 0.58, L * 0.96, 1.5, 2.5, siva, 0.05)
+        for j in range(5):
+            s = L * 0.62 + j * L * 0.07; ploha(s, s + 1.2, 1.65, 2.35, STAKLO, 0.08)
+        ploha(L * 0.7, L * 0.7 + 1.0, 5.9, 6.9, siva, 0.05); ploha(L * 0.7 + 0.12, L * 0.7 + 0.88, 6.02, 6.78, STAKLO, 0.08)
+        # duga nadstrešnica od tamnog crijepa
+        s0, s1 = L * 0.08, L - 0.2
+        q = [tacka(s0, 4.35, 0.02), tacka(s1, 4.35, 0.02), tacka(s1, 3.35, 1.9), tacka(s0, 3.35, 1.9)]
+        m.poly(q, tamna); m.poly(q[::-1], tamna)
+        blok((s0 + s1) / 2, 3.18, s1 - s0, 0.12, 0.2, boja('#2a2626'), 1.82)
+        s = s0 + 0.6
+        while s < s1:
+            q = [tacka(s - 0.04, 4.38, 0.04), tacka(s + 0.04, 4.38, 0.04), tacka(s + 0.04, 3.38, 1.92), tacka(s - 0.04, 3.38, 1.92)]
+            m.poly(q, boja('#4c4443')); s += 0.9
+        # vrata, ploča sa zastavama, dimnjak, natpis
+        ploha(d - 1.25, d + 1.25, 0.15, 2.85, siva, 0.05); ploha(d - 1.1, d + 1.1, 0.15, 2.72, vrata, 0.09)
+        ploha(d - 0.03, d + 0.03, 0.15, 2.72, siva, 0.11)
+        for ds in (-0.16, 0.16): blok(d + ds, 1.2, 0.06, 0.08, 0.25, METAL, 0.1)
+        ploha(d - 3.6, d - 1.8, 1.7, 2.65, boja('#c79a3c'), 0.07)
+        for k_, h in enumerate(('#1f3f8f', '#c4262e')):
+            ploha(d - 3.45 + k_ * 0.45, d - 3.1 + k_ * 0.45, 2.25, 2.5, boja(h), 0.1)
+        blok(d - 5.2, 3.3, 0.36, 0.36, H - 1.4, boja('#c4c8cc'), 0.1)
+        blok(d - 5.2, H + 1.9, 0.55, 0.55, 0.18, boja('#9a9ea3'))
+        blok(d, 4.75, 6.4, 0.08, 1.15, tamna, 0.02)
+        tekst('Kino Sana · natpis', 'KINO SANA', tacka(d, 5.33, 0.14), n, 0.9, 6.0, boja('#f0c66a'), 0.5)
+        # rampa s metalnom ogradom pred vratima
+        blok(d + 0.8, 0.0, 5.0, 1.7, 0.18, boja('#a6a39c'), 0.0)
+        for van in (1.0, 1.75):
+            blok(d + 1.2, 1.05, 4.2, 0.07, 0.07, boja('#8d9196'), van)
+            blok(d + 1.2, 0.6, 4.2, 0.05, 0.05, boja('#8d9196'), van)
+            for j in range(5): blok(d - 0.9 + j * 1.05, 0.1, 0.07, 0.07, 1.0, boja('#8d9196'), van)
+        for j, h in enumerate(('#23262b', '#d8d9db', '#6b7078')):          # parkirana auta
+            s = L * 0.66 + j * 3.1
+            blok(s, 0.35, 1.8, 3.9, 0.7, boja(h), 2.2); blok(s, 1.05, 1.65, 2.0, 0.55, STAKLO, 3.0)
+    c, u, L, W, _ = obuhvat(P); v = Vector((-u.y, u.x))
+    def T(a_, b_, h): p = c + u * a_ + v * b_; return (p.x, p.y, z0 + H + h)
+    pre, vis = 0.35, 1.5
+    e = [T(-L / 2 - pre, -W / 2 - pre, 0.1), T(L / 2 + pre, -W / 2 - pre, 0.1), T(L / 2 + pre, W / 2 + pre, 0.1), T(-L / 2 - pre, W / 2 + pre, 0.1)]
+    r0, r1 = T(-L / 2 - pre, 0, vis), T(L / 2 + pre, 0, vis)
+    krov = boja('#c6c8c6')
+    m.poly([e[0], e[1], r1, r0], krov); m.poly([e[2], e[3], r0, r1], krov)
+    for s in (-1, 1): m.poly([T(s * L / 2, -s * W / 2, 0), T(s * L / 2, s * W / 2, 0), T(s * L / 2, 0, vis - 0.05)], zid)
+    for j in range(-6, 7):                                      # falcovi lima
+        for b_ in (-1, 1):
+            q = [T(j * L / 13 - 0.05, 0, vis + 0.02), T(j * L / 13 + 0.05, 0, vis + 0.02), T(j * L / 13 + 0.05, b_ * (W / 2 + pre), 0.12), T(j * L / 13 - 0.05, b_ * (W / 2 + pre), 0.12)]
+            m.poly(q if b_ < 0 else q[::-1], boja('#aeb0ae'))
+    m.objekat(col, kit.mat_atribut('Korzo · Kino Sana', 0.7))
 
 for Z in K['zgrade']: zgrada(Z)
 hotel(K['hotel'])
 picerija(K['picerija'])
+kino(K['kino'])
 
 # --- trotoari od opeke, svjetiljke, žardinjere, auta, prelazi, bašte ----------------------------------
 tm = kit.Mreza('Korzo · pločnik'); op = kit.Mreza('Korzo · oprema'); rnd = random.Random(5)
@@ -339,6 +466,16 @@ def na_kolovozu(t, rezerva=0.0):
         u_ = 0 if L2 == 0 else max(0.0, min(1.0, (t - a_).dot(d) / L2))
         if (t - a_ - d * u_).length < pola + rezerva: return True
     return False
+# na mostu preko Zdene pločnik i oprema stoje na ploči mosta, a ne na dnu korita
+_mc = k['zdena']['most_ceste']; _a, _b = B(_mc['od']), B(_mc['do'])
+def _kota(p):
+    return min((t for c in ceste if c['vrsta'] == 'tertiary' for t in c['tacke']), key=lambda t: (t[0] - p[0]) ** 2 + (t[1] - p[1]) ** 2)[2] - ZR
+_za, _zb = _kota(_mc['od']), _kota(_mc['do'])
+def na_mostu(t):
+    d = _b - _a; u_ = (t - _a).dot(d) / d.length_squared
+    return u_ if 0 <= u_ <= 1 and (t - _a - d * u_).length < _mc['pola'] + 1.5 else None
+def zk(x, y):
+    u_ = na_mostu(Vector((x, y))); return zt(x, y) if u_ is None else _za + (_zb - _za) * u_
 OPEKA = [boja(h) for h in ('#a4766a', '#98695e', '#ac8174', '#9d7468')]
 POLA = 3.25
 korak = 1.5; s = K['plocnik_od']
@@ -350,8 +487,8 @@ while s < S[-1] - korak:
             va, vb = POLA + j * 1.35, POLA + (j + 1) * 1.35
             q = [p0 + n0 * va, p1 + n1 * va, p1 + n1 * vb, p0 + n0 * vb]
             sr = sum(q, Vector((0, 0))) / 4
-            if na_kolovozu(sr, 0.1): continue
-            pts = [(t.x, t.y, zt(t.x, t.y) + 0.2) for t in q]
+            if na_kolovozu(sr, 0.1) or (j >= 2 and na_mostu(sr) is not None): continue    # most je uži od pločnika
+            pts = [(t.x, t.y, zk(t.x, t.y) + 0.2) for t in q]
             if strana < 0: pts.reverse()
             tm.poly(pts, rnd.choice(OPEKA))
     s += korak
@@ -370,7 +507,7 @@ for pl in K['ploce']:
             c = Vector((min(xs) + (i + 0.5) * d, min(ys) + (j + 0.5) * d))
             if not unutra(P, c) or na_kolovozu(c, 0.1): continue
             q = [c + Vector(v) * d / 2 for v in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-            tm.poly([(t.x, t.y, zt(t.x, t.y) + 0.19) for t in q], rnd.choice(OPEKA))
+            tm.poly([(t.x, t.y, zk(t.x, t.y) + 0.19) for t in q], rnd.choice(OPEKA))
 def strana_tacka(s, v):
     p, d = na_osi(s); return p + Vector((-d.y, d.x)) * v, math.atan2(d.y, d.x)
 # svjetiljke s dva kraka
@@ -378,7 +515,7 @@ s = K['plocnik_od'] + 8; i = 0
 while s < S[-1] - 5:
     p, ang = strana_tacka(s, (POLA + 0.5) * (1 if i % 2 else -1)); i += 1; s += K['svjetiljke_razmak']
     if na_kolovozu(p, 0.2): continue
-    z = zt(p.x, p.y)
+    z = zk(p.x, p.y)
     op.kutija(p.x, p.y, z, 0.45, 0.45, 0.35, ang, boja('#cfcdc6'))
     op.kutija(p.x, p.y, z + 0.3, 0.2, 0.2, 5.4, ang, METAL)
     op.kutija(p.x, p.y, z + 5.6, 0.14, 2.0, 0.14, ang, METAL)
@@ -391,7 +528,7 @@ for s0, s1, strana in K['zardinjere']:
     while s < s1:
         p, ang = strana_tacka(s, (POLA + 0.9) * strana); s += 3.2
         if na_kolovozu(p, 0.2): continue
-        z = zt(p.x, p.y)
+        z = zk(p.x, p.y)
         op.kutija(p.x, p.y, z, 2.0, 0.8, 0.45, ang, boja('#b6b2a8'))
         op.kutija(p.x, p.y, z + 0.45, 1.75, 0.65, 0.4, ang, ZELENILO)
         if rnd.random() < 0.4: op.kutija(p.x, p.y, z + 0.85, 0.9, 0.4, 0.15, ang, CVIJET)
@@ -400,7 +537,7 @@ for s0, s1, strana in K['auta']:
     while s < s1:
         p, ang = strana_tacka(s, (POLA + 1.15) * strana); s += 6.0
         if na_kolovozu(p, 0.3) or rnd.random() < 0.3: continue
-        z = zt(p.x, p.y) + 0.2; b = rnd.choice(AUTA)
+        z = zk(p.x, p.y) + 0.2; b = rnd.choice(AUTA)
         op.kutija(p.x, p.y, z + 0.25, 4.2, 1.8, 0.65, ang, b)
         op.kutija(p.x - math.cos(ang) * 0.3, p.y - math.sin(ang) * 0.3, z + 0.9, 2.2, 1.65, 0.55, ang, STAKLO)
         op.kutija(p.x - math.cos(ang) * 0.3, p.y - math.sin(ang) * 0.3, z + 1.45, 1.9, 1.6, 0.1, ang, b)
@@ -412,7 +549,7 @@ for s in K['prelazi']:
     v = -POLA + 0.45
     while v < POLA - 0.2:
         q = p + n * v
-        op.kutija(q.x, q.y, zt(q.x, q.y) + 0.12, 3.0, 0.45, 0.012, ang, boja('#dedbd0'))
+        op.kutija(q.x, q.y, zk(q.x, q.y) + 0.12, 3.0, 0.45, 0.012, ang, boja('#dedbd0'))
         v += 0.95
 # bašte lokala: [x, z, stolova uz u, stolova uz v, boja suncobrana, ugao]
 for x, z_, nu, nv, h, ugao in K['baste']:
@@ -447,4 +584,4 @@ disk(0.6, 1.3, ZELENILO, 10)
 
 tm.objekat(col, kit.mat_atribut('Korzo · opeka', 0.85))
 op.objekat(col, kit.mat_atribut('Korzo · oprema', 0.6))
-log('Korzo: zgrada %d, dužina %.0f m' % (len(K['zgrade']) + 2, S[-1]))
+log('Korzo: zgrada %d, dužina %.0f m' % (len(K['zgrade']) + 3, S[-1]))
