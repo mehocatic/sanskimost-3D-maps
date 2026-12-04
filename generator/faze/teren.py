@@ -67,7 +67,7 @@ log('DEM pomak prema tlu (krovovi/krošnje)', round(pomak, 2), 'm | odstupanje D
 
 # --- pokrivač tla -------------------------------------------------------------------------------
 KLASE = {'trava': 0, 'voda': 1, 'park': 2, 'suma': 3, 'asfalt': 4, 'njiva': 5, 'groblje': 6,
-         'igraliste': 7, 'cesta': 8, 'zgrada': 9, 'naselje': 10, 'pijesak': 11}
+         'igraliste': 7, 'cesta': 8, 'zgrada': 9, 'naselje': 10, 'pijesak': 11, 'makadam': 12}
 POVRSINE = {'park': 'park', 'grass': 'park', 'forest': 'suma', 'parking': 'asfalt', 'paved': 'asfalt',
             'farmland': 'njiva', 'orchard': 'njiva', 'cemetery': 'groblje', 'pitch': 'igraliste',
             'residential': 'naselje', 'commercial': 'naselje', 'industrial': 'asfalt', 'sand': 'pijesak'}
@@ -147,6 +147,13 @@ SIR = {'primary': 9, 'secondary': 8, 'tertiary': 6.5, 'residential': 5.6, 'livin
        'primary_link': 6, 'tertiary_link': 5, 'track': 3, 'footway': 1.8, 'path': 1.5}
 TROT = {'primary': 2.2, 'secondary': 2.0, 'tertiary': 2.0, 'residential': 1.5, 'living_street': 0, 'service': 0}
 ceste = []; most = k['most']
+# makadam: putevi i ceste koje OSM označava kao neasfaltirane; oni nemaju asfalt, trotoar ni liniju
+NEASFALT = {'gravel', 'fine_gravel', 'ground', 'unpaved', 'dirt', 'earth', 'compacted', 'sand', 'mud', 'grass'}
+ASFALTNO = {'asphalt', 'concrete', 'paved', 'paving_stones', 'sett'}
+def je_makadam(r):
+    if r.get('bridge') or r['kind'] in ('footway', 'path'): return False
+    p = (r.get('tags') or {}).get('surface')
+    return p in NEASFALT or (r['kind'] == 'track' and p not in ASFALTNO)
 Hc = H.copy(); Wc = np.zeros_like(H); Hn = np.zeros_like(H)
 # prilazi mostovima: ceste povezane s mostom se po udaljenosti (cestom) od njegovog kraja glatko
 # dižu do kote ploče, pa ploča i cesta čine jednu cjelinu
@@ -205,6 +212,7 @@ for r in pod['roads']:
         if r['kind'] not in ('footway', 'path'): h, wr = digni(pts, cs, s, h)
     c_ = {'id': r['id'], 'vrsta': r['kind'], 'ime': r.get('name'), 'most': bool(r.get('bridge')),
           'sirina': sir, 'trotoar': tro, 'tacke': np.c_[px, pz, h].round(3).tolist()}
+    if je_makadam(r): c_['makadam'] = True; c_['trotoar'] = tro = 0
     if r['id'] in RM: c_['visoki_most'] = True
     if wr.max() > 0.01: c_['rampa'] = True
     ceste.append(c_)
@@ -224,7 +232,9 @@ for r in pod['roads']:
     w = 1 - np.clip((best - half) / band, 0, 1); w = w * w * (3 - 2 * w)
     upd = w > Wc[i0:i1, j0:j1]
     Wc[i0:i1, j0:j1][upd] = w[upd]; Hn[i0:i1, j0:j1][upd] = bh[upd]
-    C[i0:i1, j0:j1][(best < sir / 2) & (C[i0:i1, j0:j1] != KLASE['voda'])] = KLASE['cesta']
+    slobodno = C[i0:i1, j0:j1] != KLASE['voda']
+    if c_.get('makadam'): slobodno &= C[i0:i1, j0:j1] != KLASE['cesta']    # makadam ne prekriva asfalt na spoju
+    C[i0:i1, j0:j1][(best < sir / 2) & slobodno] = KLASE['makadam' if c_.get('makadam') else 'cesta']
     Wr[i0:i1, j0:j1] = np.maximum(Wr[i0:i1, j0:j1], np.where(best < half + 1.0, bw, 0))
     uz_nasip[i0:i1, j0:j1] |= (best < half + band) & (wr.max() > 0.05)
 H = H + (Hn - H) * Wc
