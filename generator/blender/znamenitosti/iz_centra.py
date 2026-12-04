@@ -27,7 +27,8 @@ def razlika(x, y):
 x_a, x_b = o['x']; z_a, z_b = o['z']
 def u_okviru(bx):
     return bx[0] < x_b and bx[1] > x_a and -bx[3] < z_b and -bx[2] > z_a
-izbor = [e for e in zn if u_okviru(e['obuhvat']) and e['ime'] != 'Mahala i Hamzibegova']
+preskoci = set(k['znamenitosti'].get('preskoci_centar', [])) | {'Mahala i Hamzibegova'}     # zamijenjeno novim modulima
+izbor = [e for e in zn if u_okviru(e['obuhvat']) and e['ime'] not in preskoci]
 centar = putanja(k['izvori']['centar'])
 korijeni = [e['ime'] for e in izbor if e['vrsta'] in ('korijen', 'zgrada')]
 kolekcije = [e['ime'] for e in izbor if e['vrsta'] == 'kolekcija']
