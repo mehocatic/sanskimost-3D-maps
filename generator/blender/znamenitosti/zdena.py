@@ -250,4 +250,4 @@ for i, (x, z, vel) in enumerate(K['stabla'] + pk['stabla']):
     e.instance_collection = listopadno[i % len(listopadno)]
     e.location = (x, -z, zt(x, -z) - 0.1); e.scale = (vel, vel, vel); e.rotation_euler = (0, 0, i * 2.4)
     col.objects.link(e)
-log('Zdena: Lovac %.0f x %.0f m, most %.0f m, stabala %d' % (L, W, LM, len(K['stabla']) + len(pk['stabla'])))
+log('Zdena: most %.0f m, stabala %d' % (LM, len(K['stabla']) + len(pk['stabla'])))
