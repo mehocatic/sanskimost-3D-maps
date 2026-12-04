@@ -43,7 +43,7 @@ kit.h_at = h_at
 BOJE_TLA = {'trava': (0.36, 0.55, 0.22), 'voda': (0.26, 0.34, 0.30), 'park': (0.30, 0.52, 0.19),
             'suma': (0.22, 0.40, 0.16), 'asfalt': (0.40, 0.40, 0.40), 'njiva': (0.62, 0.60, 0.33),
             'groblje': (0.42, 0.54, 0.32), 'igraliste': (0.30, 0.55, 0.25), 'cesta': (0.13, 0.13, 0.135),
-            'zgrada': (0.52, 0.50, 0.45), 'naselje': (0.45, 0.57, 0.29), 'pijesak': (0.80, 0.74, 0.55)}
+            'zgrada': (0.52, 0.50, 0.45), 'naselje': (0.45, 0.57, 0.29), 'pijesak': (0.80, 0.74, 0.55), 'makadam': (0.60, 0.54, 0.42)}
 inv = {v: kk for kk, v in KL.items()}
 ny, nx = H.shape
 rnd = np.random.default_rng(5)
@@ -98,6 +98,7 @@ C_VOD = kolekcija('Voda'); C_VOD.objects.link(D.objects.new('Sana', mv))
 
 # --- ceste ---------------------------------------------------------------------------------------
 C_CES = kolekcija('Ceste')
+GLAVNE = ('primary', 'secondary', 'tertiary', 'primary_link', 'tertiary_link')
 REDOSLIJED = {'primary': 7, 'secondary': 6, 'tertiary': 5, 'primary_link': 4, 'tertiary_link': 4, 'residential': 3,
               'living_street': 3, 'service': 2, 'track': 1, 'footway': 0, 'path': 0}
 IZC = k['teren'].get('iz_centra') if 'iz_centra' in k.get('znamenitosti', {}).get('moduli', []) else None
@@ -125,6 +126,8 @@ for n_, c in enumerate(sorted(ceste, key=lambda c: REDOSLIJED.get(c['vrsta'], 1)
     for pts in van_podrucja([(p[0], -p[1], p[2] - ZR) for p in c['tacke']]):
         if c['vrsta'] in ('footway', 'path'):
             kit.traka(sm, pts, c['sirina'], 0.05, kit.boja('staza'), pratiteren=True); continue
+        if c.get('makadam'):                                   # makadam: svijetli šljunak, bez linija i trotoara
+            kit.traka(cm, pts, c['sirina'], 0.045, kit.boja('makadam')); continue
         eps = 0.06 + REDOSLIJED.get(c['vrsta'], 1) * 0.004
         if c['most']:
             if k['most'].get('iz_centra') and c['id'] == k['most']['osm']: continue   # samo Gradski most (Centar.blend) ima svoj kolovoz
@@ -133,12 +136,12 @@ for n_, c in enumerate(sorted(ceste, key=lambda c: REDOSLIJED.get(c['vrsta'], 1)
         if c['trotoar'] > 0:                                   # trotoari se nastavljaju i preko mosta
             for s in (-1, 1):
                 kit.traka(tm, pts, c['trotoar'], 0.17, kit.boja('trotoar'), pomak=s * (c['sirina'] + c['trotoar']) / 2, debljina=0.3)
-        if c['sirina'] >= 3.0 and len(pts) > 1:                # svaka cesta ima srednju liniju
+        if (c['vrsta'] in GLAVNE or c['most']) and len(pts) > 1:   # srednja linija samo na glavnim cestama i mostovima
             kit.isprekidana(om, pts, eps + 0.012)
 # trotoar jedne ceste ne smije prelaziti preko kolovoza druge: na raskrsnicama asfalt ostaje cjelina
 kolovozi = {}
 for c in ceste:
-    if c['vrsta'] in ('footway', 'path'): continue
+    if c['vrsta'] in ('footway', 'path') or c.get('makadam'): continue
     for p, q in zip(c['tacke'][:-1], c['tacke'][1:]):
         a_ = Vector((p[0], -p[1])); b_ = Vector((q[0], -q[1])); pola = c['sirina'] / 2
         for gx in range(int((min(a_.x, b_.x) - pola) // 20), int((max(a_.x, b_.x) + pola) // 20) + 1):
