@@ -55,6 +55,10 @@ Konfiguracija `paneli` bira izdužene tlocrte u zadanim krugovima i daje im izgl
 `mostovi_modeli` postavlja preuzete modele mostova iz mape `modeli/`. Ta mapa ne ide u git (licenca ne dozvoljava dijeljenje
 fajlova), pa se na drugom računaru mostovi preskaču dok se ne kopira.
 
+Benzinske pumpe (`pumpe`; INA, EP, CAT, Čavkunović, Prodist) koriste isti preuzeti model kao HIFA, obojen po pumpi.
+`gimnazija` je srednja škola s dvorištem i parkingom, a `zdena` zgrada Lovca, pješački most, kamena šetnica oko
+Konzuma, stepenice s mosta i parking stanara.
+
 Kuće kojih nema u OSM-u dolaze iz `izvori.ms_tlocrti` (Microsoftovi tlocrti sa satelita, vidi `data/osm/README.md`);
 priprema ih `alati/ms_tlocrti.py` i `alati/ms_provjera.py`.
 
