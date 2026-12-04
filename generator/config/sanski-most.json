@@ -111,6 +111,7 @@
   },
   "izvori": {
     "osm": "data/osm/prosirenje/karta.json",
+    "ms_tlocrti": "data/osm/prosirenje/ms-tlocrti.json",
     "dem": "public/data/terrain.json",
     "satelit": "public/data/ground.json",
     "kontrolne_tacke": "generator/config/kontrolne-tacke.json",
