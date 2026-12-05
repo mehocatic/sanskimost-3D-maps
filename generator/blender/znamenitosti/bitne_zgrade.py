@@ -193,6 +193,9 @@ pod([blizu_vani(P_, i_, 0.0, 0.3), blizu_vani(P_, i_, 1.0, 0.3), blizu_vani(P_, 
 parkinzi.append(smjer_ccw([B(blizu_vani(P_, i_, s_, d_)) for s_, d_ in ((-0.05, 0.0), (1.05, 0.0), (1.05, 5.5), (-0.05, 5.5))]))
 # dvoja kola hitne pomoći: jedna uz ulaz u hitnu, druga na kolovozu kod travnatog ostrva
 for od_, do_ in (((-1255.3, -175.4), (-1251.9, -167.4)), ((-1235.6, -179.5), (-1234.7, -170.5))):
+    a_, b_ = B(od_), B(do_); c_ = (a_ + b_) / 2; u_ = (b_ - a_).normalized()
+    ocisti_zelenilo(lambda t, c_=c_: (t - c_).length < 5.0)
+    parkinzi.append(smjer_ccw([c_ + Vector(d_) for d_ in ((-5, -5), (5, -5), (5, 5), (-5, 5))]))
     hitna_pomoc(col, m, c_, math.atan2(u_.y, u_.x), zt(c_.x, c_.y) + 0.14)
 parkinzi.append(smjer_ccw([B(blizu_vani(P_, i_, s_, d_)) for s_, d_ in ((-0.15, 0.0), (1.15, 0.0), (1.15, 12.0), (-0.15, 12.0))]))
 
