@@ -93,3 +93,13 @@ def solarni(c, d, p, a0, a1, strana, ps, z, uspon, redova=2):
         obje_strane(m, [tacka3(c, d, p, a0, strana * b0, zb0 + 0.03), tacka3(c, d, p, a0 + kol * 1.15, strana * b0, zb0 + 0.03),
                         tacka3(c, d, p, a0 + kol * 1.15, strana * (b0 + 0.07), zb0 + 0.01), tacka3(c, d, p, a0, strana * (b0 + 0.07), zb0 + 0.01)], PANEL_R)
 
+def zabatic(L, blok, ploha, tacka, s, H, sir, vis, zid, krov):
+    """mali zabat iznad strehe (krovna kućica u ravni pročelja)"""
+    blok(s, H - 0.1, sir, 0.5, 1.1, zid, -0.2)
+    prozor(ploha, s, H + 0.15, 0.8, 0.65, 0.3)
+    a, b, v = tacka(s - sir / 2, H + 1.0, 0.31), tacka(s + sir / 2, H + 1.0, 0.31), tacka(s, H + 1.0 + vis, 0.31)
+    m.poly([a, b, v], zid)
+    for x0, x1 in ((s - sir / 2 - 0.25, s), (s, s + sir / 2 + 0.25)):
+        z0_, z1_ = (H + 0.9, H + 1.1 + vis) if x1 == s else (H + 1.1 + vis, H + 0.9)
+        obje_strane(m, [tacka(x0, z0_, 0.5), tacka(x1, z1_, 0.5), tacka(x1, z1_, -1.6), tacka(x0, z0_, -1.6)], krov)
+
