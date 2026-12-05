@@ -31,6 +31,13 @@ PLAVA_T = boja('#1b2a4a'); LIM = boja('#a9b0b6'); KOCKA = boja('#a3a19b'); KOCKA
 BETON = boja('#c4c1b9'); IVICNJAK = boja('#d6d3cc'); TRAVA = boja('#6f9a4a'); GUMA = boja('#262628')
 ZAVJESA = boja('#d9d2c4'); OGRADA = boja('#cdd8de'); ZUTA = boja('#e8c21e'); CRVENI_GRM = boja('#7d2f35')
 
+def L(x, z): return B((x, z))                                  # lokalno -> Blender
+def pod(pts, rgb, dz, korak=1.5, ocisti=True):
+    P = smjer_ccw([B(p) for p in pts])
+    if ocisti: ocisti_zelenilo(lambda t: unutra(P, t))
+    ploha_po_terenu(m, P, lambda p: zt(p.x, p.y) + dz, rgb, korak)
+    return P
+
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
