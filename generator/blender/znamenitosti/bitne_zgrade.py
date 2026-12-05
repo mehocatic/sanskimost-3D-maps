@@ -280,3 +280,15 @@ for r in range(4):
 for k_ in range(int(L // 6) + 1):
     q = a + u * min(L - 0.2, k_ * 6 + 0.2) - n * (dub + 0.2)
     m.kutija(q.x, q.y, zz, 0.25, 0.25, 5.2, ang, TAMNO)
+q = a + u * (L / 2) - n * (dub * 0.55)
+m.kutija(q.x, q.y, zz + 5.2, L + 1.0, dub + 1.6, 0.18, ang, boja('#3f6ea8'))
+q = a + u * (L / 2) + n * 0.25
+tekst(col, 'Natpis stadion', 'NK PODGRMEČ', (q.x - n.x * (0.55 * dub - 0.2), q.y - n.y * (0.55 * dub - 0.2), zz + 5.65), n, 0.9, 12.0, tuple(BIJELO), 1.0)
+
+# =============================================== džamije ============================================
+def prsten(c, r, z, br=8, faza=0.0):
+    return [(c.x + r * math.cos(faza + i * math.tau / br), c.y + r * math.sin(faza + i * math.tau / br), z) for i in range(br)]
+def tijelo(c, r0, r1, z0_, z1_, rgb, br=8):
+    a, b = prsten(c, r0, z0_, br, math.pi / br), prsten(c, r1, z1_, br, math.pi / br)
+    for i in range(br): m.poly([a[i], a[(i + 1) % br], b[(i + 1) % br], b[i]], rgb)
+
