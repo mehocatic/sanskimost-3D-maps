@@ -172,3 +172,7 @@ def policijski_auto(col, m, p, ang, z):
 
 def hitna_pomoc(col, m, p, ang, z):
     """bijelo ambulantno kombi vozilo s crvenom trakom i rotacijom"""
+    bijela, crvena, staklo_ = boja('#f4f3ef'), boja('#d0322a'), boja('#566a7c')
+    u = Vector((math.cos(ang), math.sin(ang)))
+    q = p - u * 0.6; m.kutija(q.x, q.y, z + 0.4, 3.9, 2.1, 2.0, ang, bijela)
+    m.kutija(q.x, q.y, z + 1.15, 3.94, 2.14, 0.28, ang, crvena)
