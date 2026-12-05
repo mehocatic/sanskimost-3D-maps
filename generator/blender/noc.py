@@ -225,6 +225,10 @@ def posebna(sc):
     mrlje(sc, 'Noć · odsjaj plavi', (0.03, 0.2, 1.0), 0.38, treptaji['plava'])
     mrlje(sc, 'Noć · odsjaj crveni', (1.0, 0.04, 0.02), 0.34, treptaji['crvena'])
 
+    kandilji, vijenci = [], []
+    for o in D.objects:
+        if not o.name.startswith('Kandilj'): continue
+        p = o.matrix_world.translation; r = o['r']; n = max(10, int(2 * math.pi * r / 0.7))
 def reflektori(sc, tacke):
     for i, (x, z, visina, snaga) in enumerate(tacke):
         l = D.lights.new('Reflektor %d' % i, 'POINT'); l.energy = snaga; l.color = (1.0, 0.70, 0.38)
