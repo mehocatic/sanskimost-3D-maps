@@ -55,3 +55,23 @@ def presjek(cid, C, D_):
         if (da - D_) * (db - D_) < 0: return a + (b - a) * ((D_ - da) / (db - da))
     return max((P[0], P[-1]), key=lambda p: (p - C).length)
 
+def trokut_ostrvo(A, B1, B2, vrsta, dz):
+    """trokut na ulazu: A = vrh (dalje od kruga), B1, B2 = osnovica uz krug"""
+    T = smjer_ccw([A.copy(), B1.copy(), B2.copy()])
+    if vrsta == 'izdignuti':
+        gore = uvuci(T, 0.3)
+        for i in range(3):
+            a, b = T[i], T[(i + 1) % 3]
+            m.poly([(a.x, a.y, zt(a.x, a.y)), (b.x, b.y, zt(b.x, b.y)),
+                    (b.x, b.y, zt(b.x, b.y) + dz + 0.18), (a.x, a.y, zt(a.x, a.y) + dz + 0.18)], IVIC)
+        ploha_po_terenu(m, T, lambda p: zt(p.x, p.y) + dz + 0.18, IVIC, 1.5)
+        if min((gore[i] - gore[i - 1]).length for i in range(3)) > 0.8:
+            ploha_po_terenu(m, gore, lambda p: zt(p.x, p.y) + dz + 0.2, TRAVA, 1.5)
+    else:                                                     # iscrtani: bijeli obrub i kose crte
+        for i in range(3): crta(T[i], T[(i + 1) % 3], 0.22, dz + 0.012)
+        osn = (B1 + B2) / 2
+        for u in (0.18, 0.36, 0.54, 0.72):
+            p, q = B1.lerp(A, u), B2.lerp(A, u)
+            s = p.lerp(q, 0.5) + (A - osn) * 0.1
+            crta(p, s, 0.18, dz + 0.012); crta(s, q, 0.18, dz + 0.012)
+
