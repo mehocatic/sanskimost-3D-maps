@@ -228,6 +228,8 @@ tekst(col, 'Natpis FIS', 'FIS', (p.x, p.y - 0.08, zz + 2.05), Vector((0, -1)), 0
 p = L(-1690.0, -478.0); zz = zt(p.x, p.y)                                  # bilbord
 greda(m, (p.x, p.y, zz), (p.x, p.y, zz + 2.8), 0.22, LIM)
 m.kutija(p.x, p.y, zz + 2.8, 3.6, 0.25, 2.4, 0.35, boja('#2c3440'))
+for x, z_ in ((-1740, -493), (-1716, -497), (-1694, -497)): svjetiljka(x, z_, 'Vita Nova parking', 7.0, 0.35)
+
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
