@@ -66,3 +66,18 @@ def u_kuci(t, rub=0.8):
 ocisti_zelenilo(lambda t: -775 < t.x < -552 and any((t - p).length < 7.5 for p in osa))
 
 # ============================================ voda i zid ============================================
+for i in range(len(stanice) - 1):
+    a, _, na = mjesto(stanice[i]); b, _, nb = mjesto(stanice[i + 1])
+    za, zb = razine[i] + 0.07, razine[i + 1] + 0.07
+    vm.poly([(a.x - na.x * 4.7, a.y - na.y * 4.7, za), (a.x + na.x * 3.8, a.y + na.y * 3.8, za),
+             (b.x + nb.x * 3.8, b.y + nb.y * 3.8, zb), (b.x - nb.x * 4.7, b.y - nb.y * 4.7, zb)][::-1], (0.24, 0.50, 0.52))
+
+ceste = [[B(p) for p in r['points']] for r in podaci['roads'] if r['id'] == 'w41066757']
+def do_ceste(t):
+    naj = 1e9
+    for c in ceste:
+        for a, b in zip(c[:-1], c[1:]):
+            d = b - a; k_ = max(0.0, min(1.0, (t - a).dot(d) / max(1e-6, d.length_squared)))
+            naj = min(naj, (t - a - d * k_).length)
+    return naj
+
