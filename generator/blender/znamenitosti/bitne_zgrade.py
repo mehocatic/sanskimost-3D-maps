@@ -59,3 +59,17 @@ def zgrada(osm, zid, etaza, vis=3.1, prizemlje=None, tip='kosi', rkrov=CRIJEP, p
     imena.append(osm)
     return P, z0, H
 
+def natpis(P, z0, i, red, visina_z, sirina, slovo, podloga, rgb=BIJELO, sjaj=2.0, pomak=0.5):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    s = L * pomak; sirina = min(sirina, L - 0.4)
+    if podloga is not None: blok(s, visina_z - slovo * 0.75, sirina, 0.14, slovo * 1.5, podloga, 0.04)
+    tekst(col, 'Natpis ' + red, red, tacka(s, visina_z, 0.3), n, slovo, sirina - 0.4, tuple(rgb), sjaj)
+
+def ulaz(P, z0, i, nadstresnica=TAMNO, sirina=3.2, pomak=0.5):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    s = L * pomak
+    ploha(s - sirina / 2, s + sirina / 2, 0.0, 2.9, BIJELO, 0.1)
+    ploha(s - sirina / 2 + 0.12, s + sirina / 2 - 0.12, 0.05, 2.75, STAKLO, 0.13)
+    ploha(s - 0.04, s + 0.04, 0.05, 2.75, BIJELO, 0.15)
+    blok(s, 3.0, sirina + 1.2, 1.4, 0.2, nadstresnica, 0.0)
+
