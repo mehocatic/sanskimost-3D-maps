@@ -107,3 +107,14 @@ tekst(col, 'Natpis Palazzo', 'CLUB PALAZZO', tacka(Lz / 2, 3.55, 0.2), nz, 0.7, 
 T, u, v, ang = okvir_((-21.7, 366.0), (0.42, 0.91))
 L, W = 22.0, 11.5
 z = VODA + 0.65
+PS = smjer_ccw([T(s, t) for s, t in ((-L / 2 - 2, -W / 2 - 2), (L / 2 + 2, -W / 2 - 2), (L / 2 + 2, W / 2 + 2), (-L / 2 - 2, W / 2 + 2))])
+ocisti_zelenilo(lambda p: unutra(PS, p))
+for i in range(11):                                       # burad ispod palube
+    for t in (-W / 2 + 0.7, 0, W / 2 - 0.7):
+        kut(T, ang, -L / 2 + 1.0 + i * 2.0, t, VODA - 0.35, 1.5, 1.0, 0.6, BURE)
+paluba(T, ang, L, W, z)
+istok = 1.0 if v.x > 0 else -1.0                          # strana prema obali
+for a_, b_ in (((-L / 2, -W / 2), (L / 2, -W / 2)), ((-L / 2, W / 2), (L / 2, W / 2)),
+               ((-L / 2, -W / 2), (-L / 2, W / 2)), ((L / 2, -W / 2), (L / 2, W / 2))):
+    ograda(T, ang, a_, b_, z, GRED)
+# krov na stubovima i zatvoreni dio s kuhinjom
