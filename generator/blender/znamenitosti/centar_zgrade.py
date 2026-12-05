@@ -180,3 +180,20 @@ for i, n, L, u, nn, blok, ploha, tacka in strane(JU, z0, 8.0):
     for s in (-0.36, 0.36):
         greda(m, (*q(s, 0.12), zp + 2.95), (*q(s * 0.25, -0.38), zp + 2.15), 0.17, BRONZA)
 
+# ============================================ Općina ================================================
+O = tlocrt([[9, 104], [55, 109], [57, 89], [47, 88], [46, 96], [35, 95], [36, 83], [25, 82], [24, 88], [10, 87]])
+z0 = tlo(O)
+zidovi(O, z0, 0, 1.5, SAGE)
+zidovi(O, z0, 1.5, 4.4, boja('#b6c3a9'))
+zidovi(O, z0, 4.4, 10.6, KREM)
+for i, n, L, u, nn, blok, ploha, tacka in strane(O, z0, 3.0):
+    ploha(0, L, 1.45, 1.6, SAGE_T, 0.03); ploha(0, L, 4.35, 4.55, BIJELO, 0.07); ploha(0, L, 10.3, 10.65, BIJELO, 0.1)
+    mjesta = redom(L, 2.9, 0.5)
+    for k_, s in enumerate(mjesta):
+        prozor(ploha, s, 0.35, 1.2, 0.7, krila=2, okvir_=boja('#d9d9d2'))
+        prozor(ploha, s, 2.1, 1.35, 1.75, krila=1)
+        for z in (5.1, 8.0):
+            prozor(ploha, s, z, 1.35, 1.75, krila=1)
+            ploha(s - 0.8, s + 0.8, z - 0.18, z - 0.08, BIJELO, 0.14)
+        if rnd.random() < 0.22: blok(s + 1.1, rnd.choice((4.9, 7.8)), 0.8, 0.28, 0.55, boja('#d4d4d0'))
+    for s in (0.12, L - 0.12): blok(s, 0, 0.22, 0.1, 10.6, BIJELO)
