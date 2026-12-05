@@ -47,3 +47,12 @@ export function pripremiPut(tacke: Tacka[]): Put | null {
     const a = tacke[i - 1], b = tacke[i % tacke.length];
     duzine.push(duzine[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1]));
   }
+  return { tacke, duzine, ukupno: duzine[tacke.length] };
+}
+function naPutu(put: Put, s: number): { p: Vektor; vidi: number } {
+  s = ((s % put.ukupno) + put.ukupno) % put.ukupno;
+  let i = 1;
+  while (put.duzine[i] < s) i++;
+  const a = put.tacke[i - 1], b = put.tacke[i % put.tacke.length];
+  const t = (s - put.duzine[i - 1]) / Math.max(1e-6, put.duzine[i] - put.duzine[i - 1]);
+  return { p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t], vidi: t < 0.5 ? a[3] : b[3] };
