@@ -172,6 +172,10 @@ pod([blizu_vani(P_, i_, 0.0, 0.2), blizu_vani(P_, i_, 1.0, 0.2), blizu_vani(P_, 
 for s_ in (0.28, 0.74):
     c_ = a_ + u_ * (L_ * s_) + n_ * 4.0
     hitna_pomoc(col, m, c_, math.atan2(u_.y, u_.x), zt(c_.x, c_.y) + 0.14)
+parkinzi.append(smjer_ccw([B(blizu_vani(P_, i_, s_, d_)) for s_, d_ in ((-0.15, 0.0), (1.15, 0.0), (1.15, 12.0), (-0.15, 12.0))]))
+
+def gaj(pts, razmak, velicina=(0.7, 1.05)):
+    global stabala
 
 # =============================================== Robot ==============================================
 SIVA = boja('#b9bcbe'); SIVA_T = boja('#55585d')
