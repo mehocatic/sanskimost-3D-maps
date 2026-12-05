@@ -56,6 +56,10 @@ razine = zagladi([voda_u(mjesto(s)[0]) for s in stanice], 3)
 tlo = []
 for s_ in stanice:
     p_, _, n_ = mjesto(s_)
+    tlo.append(max(zt((p_ + n_ * d).x, (p_ + n_ * d).y) for d in (-6.0, 6.0)))
+tlo = zagladi(tlo, 3)
+def po_stanicama(v, s):
+    t = min(max(s / KORAK, 0.0), len(v) - 1.001); i = int(t)
 
 # zgrade i ceste u blizini
 kuce = [[B(p) for p in pts] for pts in tlocrti.values() if any(-800 < p[0] < -530 and 280 < p[1] < 430 for p in pts)]
