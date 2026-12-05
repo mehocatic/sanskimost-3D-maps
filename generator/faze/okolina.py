@@ -7,7 +7,7 @@ Boja tla po poljima (smeđe oranice, žute i zelene njive) uzima se sa Sentinel-
 Rasvjeta: OSM svjetiljke + svjetiljke duž glavnih ulica svakih ~30 m, naizmjenično.
 Izlaz: generator/build/<okvir>/okolina.json
 """
-import numpy as np, random, hashlib
+import numpy as np, random, math
 from PIL import Image
 from scipy import ndimage
 from zajedno import *
