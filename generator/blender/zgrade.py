@@ -227,7 +227,7 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
                     if z1 > min(top(a_), top(b_)) - 0.15: continue
                     s = sir_p / 2
                     p0 = c - ud * (s + 0.09) + out * 0.03; p1 = c + ud * (s + 0.09) + out * 0.03
-                    okv.poly([(p0.x, p0.y, z0 - 0.12), (p1.x, p1.y, z0 - 0.12), (p1.x, p1.y, z1 + 0.09), (p0.x, p0.y, z1 + 0.09)], OKVIR)
+                    okv.poly([(p0.x, p0.y, z0 - 0.12), (p1.x, p1.y, z0 - 0.12), (p1.x, p1.y, z1 + 0.09), (p0.x, p0.y, z1 + 0.09)], okvir_b)
                     p0 = c - ud * s + out * 0.06; p1 = c + ud * s + out * 0.06
                     pro.poly([(p0.x, p0.y, z0), (p1.x, p1.y, z0), (p1.x, p1.y, z1), (p0.x, p0.y, z1)], staklo)
                     t_ = (j + 0.5) / br
