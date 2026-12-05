@@ -198,3 +198,21 @@ for (r0, h0), (r1, h1) in zip(pojasevi, pojasevi[1:]):
     for i in range(8):
         j = (i + 1) % 8
         obje_strane(m, [(*A[i], zc + h0), (*A[j], zc + h0), (*Bb[j], zc + h1), (*Bb[i], zc + h1)], LIM if i % 2 else LIM_T)
+def krst(p, z, vis):
+    greda(m, (p[0], p[1], z), (p[0], p[1], z + vis), 0.14, ZLATO)
+    greda(m, (p[0] - v.x * vis * 0.25, p[1] - v.y * vis * 0.25, z + vis * 0.7), (p[0] + v.x * vis * 0.25, p[1] + v.y * vis * 0.25, z + vis * 0.7), 0.14, ZLATO)
+krst(sredina, zc + 15.4, 1.6)
+# zvonik uz južni ugao pročelja
+Z = smjer_ccw([Vector(W(a, b)) for a, b in ((-11.3, -8.6), (-7.1, -8.6), (-7.1, -4.4), (-11.3, -4.4))])
+for i in range(4):
+    L, t, n, blok, ploha, tacka = lice(Z, m, i, zc)
+    ploha(0, L, 0, 17.2, KREM)
+    for z_ in (6.4, 11.2, 16.9): blok(L / 2, z_, L + 0.4, 0.2, 0.35, ZUTA)
+    for s in (0.15, L - 0.15): blok(s, 0.0, 0.3, 0.09, 16.9, ZUTA)
+    lucni(tacka(L / 2, 0), t, n, 1.1, 3.0, zc + 2.2)
+    # okrugli prozor
+    c_ = tacka(L / 2, 8.8, 0.07); r = 0.8
+    for rr, rgb, van in ((0.98, ZUTA, 0.0), (0.72, STAKLO, 0.04)):
+        obje_strane(m, [(c_[0] + t.x * math.cos(k_ * math.pi / 8) * rr + n.x * van, c_[1] + t.y * math.cos(k_ * math.pi / 8) * rr + n.y * van,
+                         c_[2] + math.sin(k_ * math.pi / 8) * rr) for k_ in range(16)], rgb)
+    for s in (L / 2 - 0.9, L / 2 + 0.9): lucni(tacka(s, 0), t, n, 0.85, 3.2, zc + 12.3)
