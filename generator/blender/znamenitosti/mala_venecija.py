@@ -49,21 +49,13 @@ def mjesto(s):
     if n.y > 0: n = -n
     return osa[i] + u * (s - duz[i]), u, n
 
-sana = D.objects['Sana']
-SB = BVHTree.FromPolygons([sana.matrix_world @ v.co for v in sana.data.vertices], [list(p.vertices) for p in sana.data.polygons])
-def vodostaj(p):
-    h = SB.ray_cast(Vector((p.x, p.y, 500)), Vector((0, 0, -1))); return h[0].z if h[0] else None
-
 KORAK = 2.0
 stanice = [i * KORAK for i in range(int(LUK / KORAK) + 1)]
-razine, zadnja = [], None
-for s in stanice:
-    z = vodostaj(mjesto(s)[0])
-    zadnja = z if z is not None else zadnja
-    razine.append(zadnja)
-razine = [z if z is not None else next(v for v in razine if v is not None) for z in razine]
-razine = [sum(razine[max(0, i - 5):i + 6]) / len(razine[max(0, i - 5):i + 6]) for i in range(len(razine))]
-def voda_na(s): return razine[min(len(razine) - 1, max(0, int(round(s / KORAK))))]
+def zagladi(v, r): return [sum(v[max(0, i - r):i + r + 1]) / len(v[max(0, i - r):i + r + 1]) for i in range(len(v))]
+razine = zagladi([voda_u(mjesto(s)[0]) for s in stanice], 3)
+tlo = []
+for s_ in stanice:
+    p_, _, n_ = mjesto(s_)
 
 # zgrade i ceste u blizini
 kuce = [[B(p) for p in pts] for pts in tlocrti.values() if any(-800 < p[0] < -530 and 280 < p[1] < 430 for p in pts)]
