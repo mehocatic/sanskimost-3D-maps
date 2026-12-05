@@ -160,6 +160,10 @@ def slobodno(q, od_ceste, od_kuce):
         if unutra(Z, q): return False
         for a, b in zip(Z, Z[1:] + Z[:1]):
             d = b - a
+            if (q - a - d * max(0.0, min(1.0, (q - a).dot(d) / max(1e-9, d.length_squared)))).length < od_kuce: return False
+    return True
+listopadno = [c_ for c_ in D.collections if c_.name.startswith('Proto · listopadno')]
+parkinzi = [smjer_ccw([B(p) for p in pts]) for pts in (ISTOK, ZAPAD)]
 
 # =============================================== Robot ==============================================
 SIVA = boja('#b9bcbe'); SIVA_T = boja('#55585d')
