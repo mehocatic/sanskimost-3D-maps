@@ -74,3 +74,12 @@ function crtajAuto(ctx: CanvasRenderingContext2D, s: Stanje, put: Put, predjeno:
     ctx.beginPath();
     tacke.forEach((t, i) => { const [x, y] = s.naEkran(t); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
     ctx.closePath(); ctx.fillStyle = boja; ctx.fill();
+  };
+  // kvadar po osi auta; crtaju se samo strane okrenute kameri, svaka svojom nijansom
+  const kvadar = (u0: number, u1: number, sirina: number, z0: number, z1: number, rgb: [number, number, number], pomak = 0) => {
+    const v0 = pomak - sirina / 2, v1 = pomak + sirina / 2;
+    const strane: [number, number, Vektor[]][] = [
+      [u[0], u[1], [tacka(u1, v0, z0), tacka(u1, v1, z0), tacka(u1, v1, z1), tacka(u1, v0, z1)]],
+      [-u[0], -u[1], [tacka(u0, v0, z0), tacka(u0, v1, z0), tacka(u0, v1, z1), tacka(u0, v0, z1)]],
+      [-u[1], u[0], [tacka(u0, v1, z0), tacka(u1, v1, z0), tacka(u1, v1, z1), tacka(u0, v1, z1)]],
+      [u[1], -u[0], [tacka(u0, v0, z0), tacka(u1, v0, z0), tacka(u1, v0, z1), tacka(u0, v0, z1)]],
