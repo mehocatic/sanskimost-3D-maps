@@ -156,6 +156,11 @@ for i in range(len(stanice) - 1):
         traka(s0, s1, 2.3, dno_z, d_, vrh_z, TRAVA)
     else:
         traka(s0, s1, 2.3, dno_z, 4.8, vrh_z, TRAVA)
+        traka(s0, s1, 4.8, vrh_z, 6.6, lambda s: zt(*(mjesto(s)[0] + mjesto(s)[2] * 6.6)) + 0.04, TRAVA)
+    # sjeverna strana (prema kućama): kameni zid ili travnata kosina
+    q = p - n * (POLA + 0.35)
+    if sa_zidom(p.x) and not kraj_mosta and not u_kuci(q, 0.2):
+        z0 = dno_z((s0 + s1) / 2) - 0.3; z1 = vrh_z((s0 + s1) / 2) + 0.08
 
 # kameni temelj pod kućama koje stoje uz samu vodu
 for P in kuce:
