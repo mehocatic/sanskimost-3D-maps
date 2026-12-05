@@ -210,6 +210,11 @@ ostrvo(elipsa(-1722.0, -489.5, 3.2, 2.2))
 ostrvo([(-1712, -486.5), (-1690, -492.5), (-1688.5, -491.2), (-1711, -485.0)], 0.17)
 grm(-1722.0, -489.5, 0.9, CRVENI_GRM)
 p = L(-1722.0, -489.5); greda(m, (p.x, p.y, zt(p.x, p.y)), (p.x, p.y, zt(p.x, p.y) + 2.5), 0.12, boja('#5a4632'))
+for x in (-1710, -1705, -1700, -1695): grm(x, -488.6 + (x + 1711) * -0.27, 0.55)
+for x in range(-1718, -1687, 3): grm(x, -504.3, 0.45)                      # niski šimšir uz pročelje
+for x, z_, r_, c_ in ((-1712, -472.5, 0.9, CRVENI_GRM), (-1704, -474.5, 0.8, None), (-1696, -477.0, 0.9, CRVENI_GRM),
+                      (-1720, -471.0, 0.8, None)):
+    grm(x, z_, r_, c_)
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
