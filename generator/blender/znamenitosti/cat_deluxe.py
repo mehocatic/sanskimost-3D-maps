@@ -175,6 +175,10 @@ for zz in ETAZE[1:4]:                                    # balkonski pojasevi i 
     ograda(odsijeci_y(uvuci(O, -1.2), SJ), z0 + zz + 0.15, 1.0, OGRADA)
 ploca(uvuci(O, -0.35), z0 + 13.5 + 0.5, 0.6, BIJELO, vrh=KROV_S)  # krov četvrte etaže s atikom
 ograda(uvuci(O, -0.3), z0 + 14.0, 0.9, BIJELO)
+# peta etaža na zapadnom, zaobljenom dijelu, s okruglom nadstrešnicom
+Z5 = smjer_ccw(uvuci(smjer_ccw(odsijeci(O, x_max=-1700.0)), 1.0))
+zidovi_s_prozorima(Z5, z0 + 14.0, [0.0, 3.1], razmak=2.4)
+ploca(uvuci(Z5, -0.6), z0 + 17.5, 0.35, BIJELO, vrh=KROV_S)
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
