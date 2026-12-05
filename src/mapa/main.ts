@@ -2,6 +2,7 @@
 import OpenSeadragon from 'openseadragon';
 import '@fontsource-variable/dm-sans/wght.css';
 import './mapa.css';
+import { crtajSvjetla, pripremiPut, type Svjetla } from './svjetla';
 
 type Vektor = [number, number, number];
 type Pogled = { azimut: number; dzi: string; sirina: number; visina: number; m_po_pikselu: number; centar: Vektor; desno: Vektor; gore: Vektor; u0: number; v1: number };
