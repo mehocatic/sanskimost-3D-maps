@@ -7,10 +7,9 @@
 import bpy, os, sys, math, random
 import numpy as np
 from mathutils import Vector
-from mathutils.bvhtree import BVHTree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dijelovi import *
-from zajedno import log
+from zajedno import log, osa_plitkog_potoka
 
 col = kolekcija('Mala Venecija · mostići')
 rnd = random.Random(44)
