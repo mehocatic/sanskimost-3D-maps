@@ -152,6 +152,11 @@ for cfg, osa in PLITKI:
     tlo_ = np.max([gl((osa[red_, 0], osa[red_, 1] + d), H_tlo) for d in (-9.0, 9.0)], axis=0)
     tlo_ = ndimage.uniform_filter1d(tlo_, 9, mode='nearest')
     udio_x = np.clip(np.minimum(X - cfg['x'][0], cfg['x'][1] - X) / cfg['prijelaz'], 0, 1)
+    Wp = np.interp(X, ox, tlo_) - cfg['dubina']
+    Wp = W + (Wp - W) * udio_x
+    W = np.where(siri & (kanal | ~voda), Wp, W)
+    dno = np.where(kanal, Wp - 0.4, dno)
+    voda |= kanal; C[kanal] = KLASE['voda']
 H = np.where(voda, dno, H)
 H = ispravi(H, R)                               # kontrolne tačke imaju prednost nad obalom
 H = np.where(voda, dno, H)
