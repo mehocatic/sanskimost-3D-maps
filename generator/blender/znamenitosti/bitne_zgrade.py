@@ -25,3 +25,18 @@ def pod(pts, rgb, dz=0.07, ocisti=True):
     ploha_po_terenu(m, P, lambda p: zt(p.x, p.y) + dz, rgb, 2.0)
     return P
 
+def najbolja(P, prema):
+    """duga stranica koja najviše gleda prema smjeru (x, z)"""
+    s = Vector((prema[0], -prema[1])).normalized()
+    return max(range(len(P)), key=lambda i: (P[(i + 1) % len(P)] - P[i]).length ** 0.6 * normala(P, i).dot(s))
+
+def krov(P, z, tip, rgb, vis=2.2):
+    if tip == 'kosi':
+        a = min((P[(i + 1) % len(P)] - P[i]).length for i in range(len(P)) if (P[(i + 1) % len(P)] - P[i]).length > 3)
+        mansarda(m, P, z, vis, min(3.2, a * 0.42), 0.45, rgb)
+    else:
+        ploha_krova(m, P, z, rgb)
+        for i in range(len(P)):
+            L, u, n, blok, ploha, tacka = lice(P, m, i, z)
+            blok(L / 2, 0.0, L + 0.15, 0.22, 0.45, BIJELO, -0.2)
+
