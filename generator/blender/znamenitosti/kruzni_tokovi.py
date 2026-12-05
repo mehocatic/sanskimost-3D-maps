@@ -112,6 +112,75 @@ def obrisi_tacke(prefiks, uslov):
             bmesh.ops.delete(bm, geom=van, context='VERTS'); bm.to_mesh(ob.data)
         bm.free()
 
+# kolovozi svih cesta, da trotoar i svjetiljke ne završe na tuđem kolovozu
+SEG = {}
+for c_ in ceste.values():
+    if c_['vrsta'] in ('footway', 'path') or c_.get('makadam'): continue
+    for p_, q_ in zip(c_['tacke'][:-1], c_['tacke'][1:]):
+        a_ = Vector((p_[0], -p_[1])); b_ = Vector((q_[0], -q_[1])); w_ = c_['sirina'] / 2
+        for gx in range(int((min(a_.x, b_.x) - w_) // 20), int((max(a_.x, b_.x) + w_) // 20) + 1):
+            for gy in range(int((min(a_.y, b_.y) - w_) // 20), int((max(a_.y, b_.y) + w_) // 20) + 1):
+                SEG.setdefault((gx, gy), []).append((a_, b_, w_))
+
+def na_cesti(p, rub=-0.3):
+    for a_, b_, w_ in SEG.get((int(p.x // 20), int(p.y // 20)), []):
+        d = b_ - a_; L2 = d.length_squared
+        u = 0 if L2 == 0 else max(0.0, min(1.0, (p - a_).dot(d) / L2))
+        if (p - a_ - d * u).length < w_ + rub: return True
+    return False
+
+def spoj_s_krugom(a, strana, C, rv):
+    """tačka u kojoj ivica kraka (strana +1/-1) ulazi u vanjski krug, u koordinatama (os, okomica)"""
+    a0, a1 = Vector((rv - 2.5, a['h0'] + 1.0)), Vector((rv + 2.0, a['h0']))
+    lo, hi = 0.0, 1.0
+    if a0.length >= rv: hi = 0.0
+    for _ in range(30):
+        s = (lo + hi) / 2
+        if (a0.lerp(a1, s)).length < rv: lo = s
+        else: hi = s
+    x = a0.lerp(a1, hi)
+    return C + a['ax'] * x.x + a['t'] * x.y * strana, math.atan2(x.y, x.x)
+
+def rub_izmedju(a, b, C, rv):
+    """ivičnjak od kraja kraka a, kroz ugao, lukom kruga, do kraja sljedećeg kraka b (suprotno od kazaljke)"""
+    def tac(k_, os, bok): return C + k_['ax'] * os + k_['t'] * bok
+    Xa, da = spoj_s_krugom(a, 1, C, rv); Xb, db = spoj_s_krugom(b, -1, C, rv)
+    ua = math.atan2(a['ax'].y, a['ax'].x) + da; ub = math.atan2(b['ax'].y, b['ax'].x) - db
+    luk = (ub - ua) % (2 * math.pi)
+    if luk > 2 * math.pi - 0.8: luk = 0.0                       # krakovi se dodiruju: nema luka
+    zaob = min(2.6 / rv, luk * 0.45)
+    def na_luku(u): return C + Vector((math.cos(u), math.sin(u))) * rv
+    def bezier(p0, p1, p2, n=6):
+        return [p0.lerp(p1, i / n).lerp(p1.lerp(p2, i / n), i / n) for i in range(n + 1)]
+    Ea, Eb = tac(a, rv + 2.0, a['h0']), tac(b, rv + 2.0, -b['h0'])
+    put = [tac(a, a['dalje'], a['h1']), Ea]
+    put += bezier(Xa + (Ea - Xa).normalized() * min(2.6, (Ea - Xa).length), Xa, na_luku(ua + zaob))
+    n = max(1, int((luk - 2 * zaob) * rv))
+    put += [na_luku(ua + zaob + (luk - 2 * zaob) * i / n) for i in range(n + 1)]
+    put += bezier(na_luku(ua + luk - zaob), Xb, Xb + (Eb - Xb).normalized() * min(2.6, (Eb - Xb).length))
+    put += [Eb, tac(b, b['dalje'], -b['h1'])]
+    sitno = [put[0]]
+    for p, q in zip(put, put[1:]):
+        k_ = max(1, math.ceil((q - p).length / 0.9))
+        sitno += [p.lerp(q, i / k_) for i in range(1, k_ + 1) if (q - p).length > 0.02]
+    return sitno
+
+def trotoar_uz_rub(put, sir, dz, zabrana):
+    """traka širine sir s vanjske (desne) strane ivičnjaka, s bijelim ivičnjakom uz kolovoz"""
+    vani = []
+    for i, p in enumerate(put):
+        d = (put[min(i + 1, len(put) - 1)] - put[max(i - 1, 0)]).normalized()
+        vani.append(p + Vector((d.y, -d.x)) * sir)
+    n = 0
+    for i in range(len(put) - 1):
+        p, q, r, s = put[i], put[i + 1], vani[i + 1], vani[i]
+        if zabrana((p + q + r + s) / 4) or zabrana((p + q) / 2 * 0.2 + (r + s) / 2 * 0.8): continue
+        if sum(na_cesti(v, -0.8) for v in (p, q, r, s)) >= 2: continue
+        m.poly([(v.x, v.y, zt(v.x, v.y) + dz) for v in (p, s, r, q)], TROTOAR); n += 1
+        m.poly([(p.x, p.y, zt(p.x, p.y) - 0.05), (q.x, q.y, zt(q.x, q.y) - 0.05),
+                (q.x, q.y, zt(q.x, q.y) + dz + 0.03), (p.x, p.y, zt(p.x, p.y) + dz + 0.03)], IVIC)
+    return n
+
 proto = D.collections.get('Proto · svjetiljka'); zgrade_t = None
 def u_zgradi(p):
     for pts in tlocrti.values():
