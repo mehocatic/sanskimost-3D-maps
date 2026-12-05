@@ -24,3 +24,8 @@ function sjaj(ctx: CanvasRenderingContext2D, x: number, y: number, rx: number, r
 }
 
 // dvostruki bljesak pa pauza, dok druga strana bljeska u pauzi (oko 1 Hz)
+function bljesak(vrijeme: number, faza: number) {
+  const t = (vrijeme * 1.1 + faza * 0.5) % 1;
+  return t < 0.16 || (t > 0.24 && t < 0.4) ? 1 : 0.08;
+}
+
