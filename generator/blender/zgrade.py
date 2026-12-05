@@ -230,6 +230,17 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
                     okv.poly([(p0.x, p0.y, z0 - 0.12), (p1.x, p1.y, z0 - 0.12), (p1.x, p1.y, z1 + 0.09), (p0.x, p0.y, z1 + 0.09)], okvir_b)
                     p0 = c - ud * s + out * 0.06; p1 = c + ud * s + out * 0.06
                     pro.poly([(p0.x, p0.y, z0), (p1.x, p1.y, z0), (p1.x, p1.y, z1), (p0.x, p0.y, z1)], staklo)
+                    def dio(s0, s1, za, zb_, rgb, van):
+                        q0 = c + ud * s0 + out * van; q1 = c + ud * s1 + out * van
+                        okv.poly([(q0.x, q0.y, za), (q1.x, q1.y, za), (q1.x, q1.y, zb_), (q0.x, q0.y, zb_)], rgb)
+                    if stil_p in ('dvokrilni', 'kriz', 'siroki'): dio(-0.05, 0.05, z0, z1, okvir_b, 0.075)
+                    if stil_p == 'kriz': dio(-s, s, z0 + vis_p * 0.62, z0 + vis_p * 0.70, okvir_b, 0.08)
+                    if stil_p == 'kapci':
+                        dio(-s - 0.52, -s - 0.1, z0 - 0.05, z1 + 0.02, kapci_b, 0.05); dio(s + 0.1, s + 0.52, z0 - 0.05, z1 + 0.02, kapci_b, 0.05)
+                    if stil_p == 'rolete':
+                        dio(-s - 0.09, s + 0.09, z1, z1 + 0.22, kapci_b, 0.09)
+                        if dnevni.random() < 0.3: dio(-s, s, z1 - vis_p * dnevni.uniform(0.2, 0.5), z1, kapci_b, 0.085)
+                    if obicna and dnevni.random() < 0.9: dio(-s - 0.16, s + 0.16, z0 - 0.18, z0 - 0.1, (0.80, 0.78, 0.73), 0.09)
                     t_ = (j + 0.5) / br
                     u_pojasu = panel and L >= 14 and (0.08 < t_ < 0.38 or 0.62 < t_ < 0.92)
                     if u_pojasu and f >= 1:
