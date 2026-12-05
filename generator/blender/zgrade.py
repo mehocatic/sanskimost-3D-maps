@@ -193,6 +193,8 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
         uz_cestu = any(_dseg(c2, g[i], g[i + 1]) < 16 for g in glavne_xy for i in range(len(g) - 1))
         radnja = not panel and uz_cestu and hgt >= 6 and r.random() < 0.7; st['radnje'] += radnja
         sir_p = r.choice([1.0, 1.15, 1.3, 1.5]); vis_p = r.choice([1.3, 1.45, 1.6]); korak_p = r.uniform(2.7, 3.4)
+        if stil_p == 'siroki': sir_p = dnevni.choice([1.7, 1.95]); vis_p = 1.25; korak_p = dnevni.uniform(3.1, 3.8)
+        if stil_p == 'kapci': sir_p = 1.0; korak_p = dnevni.uniform(3.0, 3.5)
         staklo = tuple(b.get('staklo', STAKLO))
         balkoni = not b.get('detalj') and (etaze >= 3 and not kuca and r.random() < 0.55) or (kuca and etaze >= 2 and r.random() < 0.35)
         najduza = max(range(n), key=lambda i: (P[(i + 1) % n] - P[i]).length)
