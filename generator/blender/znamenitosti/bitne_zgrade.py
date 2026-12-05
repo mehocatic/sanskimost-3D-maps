@@ -415,3 +415,19 @@ for i in range(4):
         for j in range(8): ploha(L * (j + 0.5) / 8 - 1.3, L * (j + 0.5) / 8 + 1.3, 0.05, 3.6, boja('#5c6166') if j % 3 else TAMNO, 0.06)
 mansarda(m, H_, z0 + 5.4, 1.8, 5.0, 0.4, boja('#8f959a'), vrh=boja('#a3a9ad'))
 imena.append('plac s halom')
+for a, b in zip(plac, plac[1:] + plac[:1]):                # žičana ograda
+    a_, b_ = B(a), B(b); br = max(1, int((b_ - a_).length // 2.5))
+    if a == plac[-1]: continue                              # strana uz cestu ostaje s ulazom
+    for i in range(br):
+        p, q = a_.lerp(b_, i / br), a_.lerp(b_, (i + 1) / br)
+        greda(m, (p.x, p.y, zt(p.x, p.y)), (p.x, p.y, zt(p.x, p.y) + 1.8), 0.1, LIM_T)
+        for h_ in (0.7, 1.3, 1.75): greda(m, (p.x, p.y, zt(p.x, p.y) + h_), (q.x, q.y, zt(q.x, q.y) + h_), 0.05, LIM_T)
+slog = [boja(h) for h in ('#d8d4ca', '#b9b5ab', '#9d9a92', '#c4a27a', '#8a5a40', '#dfe0df')]
+for k_ in range(46):                                      # naslagani materijal
+    x, z = -940 + (k_ % 9) * 8.2 + rnd.uniform(-2, 2), 708 + (k_ // 9) * 8.0 + rnd.uniform(-2, 2)
+    q = B((x, z))
+    if not unutra(smjer_ccw([B(p) for p in plac]), q) or rnd.random() < 0.25: continue
+    ang_ = rnd.choice((0.35, 1.9, -0.4))
+    for r in range(rnd.randint(1, 3)):
+        m.kutija(q.x, q.y, zt(q.x, q.y) + r * 0.45, rnd.uniform(2.5, 4.6), rnd.uniform(1.0, 1.8), 0.4, ang_, rnd.choice(slog))
+
