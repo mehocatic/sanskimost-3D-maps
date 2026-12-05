@@ -117,6 +117,7 @@
     "ms_tlocrti": "data/osm/prosirenje/ms-tlocrti.json",
     "dem": "public/data/terrain.json",
     "satelit": "public/data/ground.json",
+    "krosnje": "data/krosnje/visine.json",
     "kontrolne_tacke": "generator/config/kontrolne-tacke.json",
     "centar": "blender/Centar.blend"
   },
