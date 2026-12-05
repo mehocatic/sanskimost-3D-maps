@@ -161,3 +161,12 @@ for red, (z_, smjer) in enumerate(((-335.0, 1), (-322.0, -1), (-316.6, 1), (-303
             p = B((x + 1.35, zz)); auto(m, p, 1.5708 + 0.07, zt(p.x, p.y) + 0.14, rnd.choice(AUTA))
         x += 2.7
     crta((x, z_ + (x + 740) * 0.07 - 2.4), (x, z_ + (x + 740) * 0.07 + 2.4), 0.12, LINIJA, 0.135)
+for x, z_ in ((-752, -328.5), (-730, -327.0), (-752, -310), (-730, -308.5)): svjetiljka(x, z_, 0.0)
+for k_, rgb in enumerate((boja('#22438f'), BIJELO, ZELENA, ZELENA_T)): zastava(B((-757.5 + k_ * 2.2, -339.5)), rgb)
+t = B((-723.0, -299.0)); zz = zt(t.x, t.y)                              # trafostanica
+m.kutija(t.x, t.y, zz, 3.2, 2.6, 3.4, 0.07, boja('#b9b6ad')); m.kutija(t.x, t.y, zz + 3.4, 3.6, 3.0, 0.25, 0.07, KROV_T)
+for dz_ in (0.8, 1.3, 1.8, 2.3):
+    m.kutija(t.x, t.y, zz + dz_, 3.26, 2.0, 0.12, 0.07, FUGA)
+
+m.objekat(col, kit.mat_atribut('Dvorana i Bingo · boje', 0.82))
+log('dvorana i Bingo')
