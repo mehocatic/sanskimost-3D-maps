@@ -242,3 +242,11 @@ for i in range(len(pl)):
         greda(m, (p.x, p.y, zp), (p.x, p.y, zp + 1.25), 0.1, OGRADA)
         greda(m, (p.x, p.y, zp + 1.05), (q.x, q.y, zq + 1.05), 0.07, OGRADA)
         greda(m, (p.x, p.y, zp + 0.25), (q.x, q.y, zq + 0.25), 0.07, OGRADA)
+j_ = B((57.5, 326.0)); zj = zt(j_.x, j_.y)
+greda(m, (j_.x, j_.y, zj), (j_.x, j_.y, zj + 7.0), 0.1, BIJELO)
+for k_, rgb in enumerate((boja('#b8332e'), boja('#24488f'), BIJELO)):
+    obje_strane(m, [(j_.x, j_.y, zj + 6.9 - k_ * 0.35), (j_.x + 1.4, j_.y, zj + 6.9 - k_ * 0.35), (j_.x + 1.4, j_.y, zj + 6.55 - k_ * 0.35), (j_.x, j_.y, zj + 6.55 - k_ * 0.35)], rgb)
+ocisti_zelenilo(lambda q: unutra(smjer_ccw([B(p) for p in PL]), q))
+
+m.objekat(col, kit.mat_atribut('Škola i hram · boje', 0.8))
+log('škola Hasan Kikić i hram')
