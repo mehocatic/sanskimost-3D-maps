@@ -1,12 +1,12 @@
 # Faza znamenitosti (generator). Preneseno iz scripts/blender-popravke/trg-ljiljana-hotel-sanus.py;
 # radi na sceni koju gradi generator/blender/scena.py (teren je objekat "Teren").
-# Hotel Sanus (OSM w225587198) prema Street Viewu s Gradskog mosta (avgust 2024):
-# - južno krilo uz most ima 2 nivoa: donja etaža u nivou parka (lososova fasada, lučni prozori
-#   prema Sani), a na nivou mosta stakleni paviljon s narandžastim vijencem i natpisom
-#   "HOTEL Sanus" i terasa s kamenim žardinjerama ispred njega
-# - istočno od terase široke kamene stepenice silaze ~3 m u park
-# - sjeverni dio je bež-ružičasti toranj sa 6 etaža i pojedinačnim prozorima
-# - uz stepenice dva kioska
+# Hotel Sanus (OSM w225587198) prema Street Viewu s Trga ljiljana i Gradskog mosta (avgust 2024):
+# - južno krilo uz most ima 2 nivoa: donja etaža u nivou parka (roza fasada, lučni prozori
+#   prema Sani), a na nivou mosta stakleni paviljon s lososovim vijencem i natpisom "HOTEL Sanus"
+# - ulaz je s juga: široke stepenice s trotoara, zapadno od njih terasa na bijelom potpornom zidu
+#   s kamenim vazama, metalnom ogradom i kuglastim svjetiljkama
+# - sjeverni dio je roza toranj sa 6 etaža i pojedinačnim prozorima
+# - istočno od stepenica dva kioska pored trotoara (ne na cesti)
 import bpy, bmesh, math
 from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
