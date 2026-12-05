@@ -9,3 +9,14 @@ import bpy, os, sys, math, random
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dijelovi import *
+from zajedno import log
+
+col = kolekcija('Dvorana i Bingo')
+rnd = random.Random(171)
+m = kit.Mreza('Dvorana i Bingo')
+
+STAKLO = boja('#4d6072'); BIJELO = boja('#ecebe6'); ATIKA = boja('#d9dbd8'); TAMNO = boja('#2e3030')
+KROV = boja('#9a9b97'); KROV_T = boja('#6f7173'); ZELENA = boja('#3fa54a'); ZELENA_T = boja('#1d6b3c')
+CRVENA = boja('#c22f28'); LIM = boja('#aeb2b5'); BETON = boja('#bdb9b0'); BETON_T = boja('#a29e95')
+FUGA = boja('#85827a'); TRAVA = boja('#6f9a4a'); ASFALT = kit.boja('asfalt'); LINIJA = kit.boja('oznaka')
+
