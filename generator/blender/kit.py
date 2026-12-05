@@ -153,12 +153,11 @@ def prototipovi(kol):
     import random as _r
     out = {'listopadno': [], 'cetinar': [], 'grm': []}
     deb = mat_boja('Stablo · deblo', (0.33, 0.23, 0.15))
-    zel = [mat_boja('Stablo · krošnja %d' % i, c) for i, c in enumerate([(0.22, 0.42, 0.15), (0.30, 0.50, 0.18), (0.18, 0.36, 0.13)])]
-    for v, (r, h, n) in enumerate([(2.6, 3.0, 3), (3.1, 3.4, 2), (2.2, 2.6, 4)]):
-        c = D.collections.new('Proto · listopadno %d' % v); kol.children.link(c)
-        bm = bmesh.new(); _cyl(bm, (0, 0, 0), 0.22, h + 1.0)
-        nf = len(bm.faces)
-        import random as _r; rr = _r.Random(v)
+    # okrugle pune krošnje u više nijansi (po uzoru na sarajevo.mapa.ba)
+    NIJANSE = [(0.25, 0.50, 0.10), (0.17, 0.41, 0.09), (0.34, 0.58, 0.13), (0.11, 0.30, 0.08),
+               (0.14, 0.43, 0.17), (0.28, 0.43, 0.10), (0.42, 0.62, 0.16), (0.19, 0.46, 0.12)]
+    zel = [mat_boja('Stablo · krošnja %d' % i, c, 0.85) for i, c in enumerate(NIJANSE)]
+    def krosnja(ime, v, deblo, blobovi, boje):
         for j in range(n):
             _ico(bm, (rr.uniform(-1, 1), rr.uniform(-1, 1), h + r * 0.55 + rr.uniform(-0.4, 0.6)), r * rr.uniform(0.75, 1.0))
         mi = [0] * nf + [1] * (len(bm.faces) - nf)
