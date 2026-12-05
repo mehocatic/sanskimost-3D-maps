@@ -50,7 +50,7 @@ for b in van['buildings']:
 PN = k.get('paneli')
 for b in van['buildings'] if PN else []:
     if any(r in (b.get('name') or '').lower() for r in (bl or {}).get('iskljuci_ime', []) + ['vrtić', 'vrtic']): continue
-    if b['kind'] not in ('yes', 'apartments', 'residential'): continue
+    if b['kind'] not in ('yes', 'apartments', 'residential') or b['id'] in PN.get('osim', []): continue
     a = _pov(b['points']); w = _sirina(b['points'])
     cx = sum(p[0] for p in b['points']) / len(b['points']); cz = sum(p[1] for p in b['points']) / len(b['points'])
     if any(math.hypot(cx - x, cz - z) <= r for x, z, r in PN['mjesta']) and PN['povrsina'][0] <= a <= PN['povrsina'][1] \
