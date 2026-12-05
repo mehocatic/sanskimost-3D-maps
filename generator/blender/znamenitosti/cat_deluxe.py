@@ -18,6 +18,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dijelovi import *
 from zajedno import log
 
+col = kolekcija('CAT Deluxe, Vita Nova i praona')
+rnd = random.Random(405)
+m = kit.Mreza('CAT Deluxe i Vita Nova')
+imena = []
+led = kit.Mreza('CAT LED zlatna'); led_p = kit.Mreza('CAT LED plava'); tanjiri = kit.Mreza('CAT svjetiljke tanjiri')
+
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
