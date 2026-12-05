@@ -392,6 +392,10 @@ for i in range(len(R)):
         tekst(col, 'Natpis CAT servis', 'CAT', tacka(Ls * 0.3, 5.2, 0.12), n, 0.8, 3.0, BIJELO, 1.0)
     a, b = tacka(0, 4.75, 0.1), tacka(Ls, 4.75, 0.1)                                         # plava LED linija
     led_p.poly([(a[0], a[1], a[2]), (b[0], b[1], b[2]), (b[0], b[1], b[2] + 0.1), (a[0], a[1], a[2] + 0.1)], PLAVA)
+ploha_krova(m, R, rz + RV, SIVA_T)
+sx_ = sum(q.x for q in R) / len(R)
+Rk = [p + Vector((-2.4, 0)) if p.x < sx_ else p for p in uvuci(R, -0.7)]        # dugi prepust na zapad
+ploca(Rk, rz + RV + 0.35, 0.3, LIM)                                                         # prepust krova
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
