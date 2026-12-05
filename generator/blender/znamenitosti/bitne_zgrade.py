@@ -189,10 +189,10 @@ parkinzi = [smjer_ccw([B(p) for p in pts]) for pts in (ISTOK, ZAPAD)]
 stabala = 0
 # ispred doma zdravlja su u stvarnosti trava i veliko drveće, uz zid samo uska staza
 P_ = tlocrt('w447618600'); i_ = najbolja(P_, (1, -0.5))
-a_, b_ = P_[i_], P_[(i_ + 1) % len(P_)]; u_ = (b_ - a_).normalized(); n_ = normala(P_, i_); L_ = (b_ - a_).length
-pod([blizu_vani(P_, i_, 0.0, 0.2), blizu_vani(P_, i_, 1.0, 0.2), blizu_vani(P_, i_, 1.0, 7.0), blizu_vani(P_, i_, 0.0, 7.0)], PLOCE, 0.09)
-for s_ in (0.28, 0.74):
-    c_ = a_ + u_ * (L_ * s_) + n_ * 4.0
+pod([blizu_vani(P_, i_, 0.0, 0.3), blizu_vani(P_, i_, 1.0, 0.3), blizu_vani(P_, i_, 1.0, 3.2), blizu_vani(P_, i_, 0.0, 3.2)], PLOCE, 0.09)
+parkinzi.append(smjer_ccw([B(blizu_vani(P_, i_, s_, d_)) for s_, d_ in ((-0.05, 0.0), (1.05, 0.0), (1.05, 5.5), (-0.05, 5.5))]))
+# dvoja kola hitne pomoći: jedna uz ulaz u hitnu, druga na kolovozu kod travnatog ostrva
+for od_, do_ in (((-1255.3, -175.4), (-1251.9, -167.4)), ((-1235.6, -179.5), (-1234.7, -170.5))):
     hitna_pomoc(col, m, c_, math.atan2(u_.y, u_.x), zt(c_.x, c_.y) + 0.14)
 parkinzi.append(smjer_ccw([B(blizu_vani(P_, i_, s_, d_)) for s_, d_ in ((-0.15, 0.0), (1.15, 0.0), (1.15, 12.0), (-0.15, 12.0))]))
 
