@@ -47,3 +47,11 @@ def crta(a, b, sir, dz, rgb=LINIJA):
     q = [a - n, b - n, b + n, a + n]
     m.poly([(p.x, p.y, zt(p.x, p.y) + dz) for p in q], rgb)
 
+def presjek(cid, C, D_):
+    """tačka u kojoj krak 'cid' siječe krug poluprečnika D_ oko C (ili najbliži kraj)"""
+    P = [Vector((p[0], -p[1])) for p in ceste[cid]['tacke']]
+    for a, b in zip(P, P[1:]):
+        da, db = (a - C).length, (b - C).length
+        if (da - D_) * (db - D_) < 0: return a + (b - a) * ((D_ - da) / (db - da))
+    return max((P[0], P[-1]), key=lambda p: (p - C).length)
+
