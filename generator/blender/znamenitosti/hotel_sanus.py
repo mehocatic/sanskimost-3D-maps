@@ -47,7 +47,7 @@ M_KAMEN = mat('Sanus · kamen', (0.74, 0.72, 0.67))
 M_OGRADA = mat('Sanus · ograda', (0.80, 0.81, 0.82), 0.4, 0.6)
 M_KIOSK_P = mat('Kiosk · plavi', (0.10, 0.30, 0.70))
 M_KIOSK_B = mat('Kiosk · bijeli', (0.92, 0.92, 0.92))
-M_KIOSK_C = mat('Kiosk · crveno-žuti', (0.85, 0.25, 0.15))
+M_KIOSK_C = mat('Kiosk · crveni', (0.60, 0.04, 0.03))
 M_KIOSK_Z = mat('Kiosk · žuti', (0.95, 0.75, 0.15))
 
 def box(name, x0, x1, y0, y1, z0, z1, m):
