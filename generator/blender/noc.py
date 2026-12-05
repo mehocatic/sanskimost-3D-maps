@@ -192,6 +192,10 @@ def mrlje(sc, ime, rgb, jacina, elipse):
         for n in range(N):
             j = (n + 1) % N
             F.append((i0, i0 + 1 + n, i0 + 1 + j)); F.append((i0 + 1 + n, i0 + 1 + N + n, i0 + 1 + N + j, i0 + 1 + j))
+    if not V: return
+    me = D.meshes.new(ime); me.from_pydata(V, [], F); me.update()
+    a = me.attributes.new('Jacina', 'FLOAT', 'POINT'); a.data.foreach_set('value', A)
+    m = D.materials.new(ime); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
 def reflektori(sc, tacke):
     for i, (x, z, visina, snaga) in enumerate(tacke):
         l = D.lights.new('Reflektor %d' % i, 'POINT'); l.energy = snaga; l.color = (1.0, 0.70, 0.38)
