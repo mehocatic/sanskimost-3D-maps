@@ -74,3 +74,14 @@ ograda(T, ang, (-L / 2, r * W / 2), (L / 2, r * W / 2), z)
 ograda(T, ang, (-L / 2, -r * W / 2), (-L / 2, r * W / 2), z)
 ograda(T, ang, (L / 2, -r * W / 2), (L / 2, r * W / 2), z)
 ograda(T, ang, (-L / 2, -r * W / 2), (-2.0, -r * W / 2), z)
+ograda(T, ang, (2.0, -r * W / 2), (L / 2, -r * W / 2), z)                  # ulaz sa staze
+for i, s in enumerate((-8.0, -4.2, -0.4, 3.4)):
+    sto(T, ang, s, r * 3.4, z, KREM if i % 2 == 0 else CRVENA)
+    sto(T, ang, s + 0.6, r * 0.2, z, CRVENA if i % 2 == 0 else KREM)
+# šank s krovom na sjevernoj/južnoj strani palube
+kut(T, ang, 8.0, 0, z, 2.6, 4.2, 1.1, GRED); kut(T, ang, 8.0, 0, z + 1.1, 2.8, 4.4, 0.08, KREM)
+for ds in (-1.5, 1.5):
+    for dt in (-2.3, 2.3): kut(T, ang, 8.0 + ds, dt, z, 0.14, 0.14, 2.9, CRNA)
+kut(T, ang, 8.0, 0, z + 2.9, 3.6, 5.2, 0.16, TAMNO)
+n_ = Vector((-u.x, -u.y)); q = T(8.0 - 1.85, 0)
+tekst(col, 'Natpis terasa', 'PALAZZO', (q.x, q.y, z + 2.55), n_, 0.55, 4.0, tuple(KREM), 1.5)
