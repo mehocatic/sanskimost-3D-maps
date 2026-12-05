@@ -234,6 +234,10 @@ def posebna(sc):
             kandilji.append((p.x + (r + 0.15) * math.cos(a), p.y + (r + 0.15) * math.sin(a), p.z))
             if i % 2 == 0:                                     # kratki niz koji visi ispod šerefe
                 vijenci.append((p.x + r * 0.95 * math.cos(a), p.y + r * 0.95 * math.sin(a), p.z - 0.55))
+    kuglice(sc, 'Noć · kandilji', kandilji, (1.0, 0.86, 0.5), 14.0, 0.3)
+    kuglice(sc, 'Noć · kandilji donji', vijenci, (1.0, 0.7, 0.28), 10.0, 0.2)
+    mrlje(sc, 'Noć · odsjaj džamija', (1.0, 0.72, 0.34), 0.22, [(x, y, na_tlu(0.55), r * 1.35, r * 1.35) for x, y, r in dzamije()])
+
 def reflektori(sc, tacke):
     for i, (x, z, visina, snaga) in enumerate(tacke):
         l = D.lights.new('Reflektor %d' % i, 'POINT'); l.energy = snaga; l.color = (1.0, 0.70, 0.38)
