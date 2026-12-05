@@ -245,3 +245,15 @@ for x, tip in zip(mjesta_x, tipovi):
             m.kutija(q.x, q.y, z, 0.45, 0.45, 0.4, rnd.random(), CIGLA)
             m.kutija(q.x, q.y, z + 0.4, 0.55, 0.55, 0.3, rnd.random(), boja(rnd.choice(['#b8322e', '#d79a2b', '#a8468c', '#4f8a3c'])))
 
+# vrbe i niže drveće uz vodu, između mostića
+listopadno = [c_ for c_ in D.collections if c_.name.startswith('Proto · listopadno')]
+for j, (x, strana, vel) in enumerate([(-750, -1, 0.8), (-723, 1, 0.6), (-709, -1, 0.7), (-668, -1, 0.9), (-643, 1, 0.55),
+                                      (-632, -1, 0.75), (-608, -1, 0.95), (-595, 1, 0.6), (-583, -1, 0.7), (-570, -1, 0.85)]):
+    s = min(stanice, key=lambda s_: abs(mjesto(s_)[0].x - x))
+    p, u, n = mjesto(s); q = p + n * (4.2 if strana > 0 else -7.2)
+    if u_kuci(q, 1.5) or do_ceste(q) < 3.8: continue
+    e = D.objects.new('Mala Venecija · vrba %d' % j, None); e.instance_type = 'COLLECTION'
+    e.instance_collection = listopadno[j % len(listopadno)]
+    e.location = (q.x, q.y, zt(q.x, q.y) - 0.2); e.scale = (vel, vel, vel * 0.85); e.rotation_euler = (0, 0, j * 1.7)
+    col.objects.link(e)
+
