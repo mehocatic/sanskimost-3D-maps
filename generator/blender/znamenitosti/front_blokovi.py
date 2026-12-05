@@ -27,3 +27,16 @@ def prozor(ploha, s, z, sir, vis, van=0.0, okvir_=BIJELO, krila=True):
     ploha(s - sir / 2, s + sir / 2, z, z + vis, STAKLO, van + 0.06)
     if krila and sir > 0.9: ploha(s - 0.035, s + 0.035, z, z + vis, okvir_, van + 0.08)
 
+def balkon(blok, ploha, s, z, sir, dub, puno, ograda, vrata=True):
+    """balkon: ploča, vrata iza i ograda, puna (puno=True) ili od šipki"""
+    if vrata: prozor(ploha, s, z + 0.15, min(1.6, sir - 0.5), 2.1)
+    blok(s, z - 0.02, sir, dub, 0.16, PLOCA)
+    if puno:
+        blok(s, z + 0.14, sir, 0.08, 0.95, ograda, dub - 0.08)
+        for strana in (-1, 1): blok(s + strana * (sir / 2 - 0.04), z + 0.14, 0.08, dub, 0.95, ograda)
+    else:
+        blok(s, z + 1.06, sir, 0.08, 0.08, ograda, dub - 0.08)
+        for t in range(int(sir / 0.3) + 1):
+            blok(s - sir / 2 + 0.03 + t * 0.3, z + 0.14, 0.05, 0.05, 0.92, ograda, dub - 0.07)
+        for strana in (-1, 1): blok(s + strana * (sir / 2 - 0.03), z + 1.06, 0.06, dub, 0.08, ograda)
+
