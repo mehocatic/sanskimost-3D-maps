@@ -62,3 +62,8 @@ def osa_plitkog_potoka(pod, cfg):
         def z_ceste(x):
             for p, q in zip(c, c[1:]):
                 if p[0] <= x <= q[0]: return p[1] + (q[1] - p[1]) * (x - p[0]) / max(1e-6, q[0] - p[0])
+            return c[-1][1]
+        n = int((b - a) / 6.0) + 1
+        uzduz = [[a + (b - a) * i / n, z_ceste(a + (b - a) * i / n) - uz['razmak']] for i in range(n + 1)]
+        osa = [p for p in osa if p[0] < a - 6] + uzduz + [p for p in osa if p[0] > b + 6]
+    return osa
