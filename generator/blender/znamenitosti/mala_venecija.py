@@ -265,6 +265,12 @@ def ploca(s, sirina, ograda_rgb):
     if ograda_rgb:
         for st in (-1, 1):
             v = u * st * (sirina / 2 - 0.1)
+            ograda(a + v, b + v, z, ograda_rgb)
+
+# istočni dio: svaka kuća ima svoju ploču [x, širina, boja ograde]
+for x, sirina, rgb in ((-346, 4.6, None), (-362, 2.8, METAL), (-381, 5.2, None), (-399, 2.0, ZELENA), (-418, 4.2, None),
+                       (-437, 5.8, None), (-455, 2.4, METAL), (-470, 4.8, None), (-488, 3.4, BIJELO), (-504, 5.0, None),
+                       (-521, 2.6, None)):
     a, b = B(od), B(do)
     za, zb = zt(a.x, a.y) + 0.16, max(zt(b.x, b.y) + 0.2, za - 1.2)
     most(a, b, za, zb, 4.0, 1 if k_ == 0 else 6); mostova += 1
