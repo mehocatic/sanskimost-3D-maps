@@ -129,3 +129,14 @@ kut(T, ang, 6.4, 0, z, 5.4, 6.4, 2.75, BIJELO)
 for t in (-3.25, 3.25):
     for s in (4.8, 6.4, 8.0):
         kut(T, ang, s, t, z + 1.0, 1.1, 0.08, 1.2, STAKLO)
+for t in (-1.7, 0.2, 2.1): kut(T, ang, 3.65, t, z + 1.0, 0.08, 1.2, 1.2, STAKLO)
+for s in (-8.0, -4.4, -0.8):
+    for t in (-3.0, 0.0, 3.0): sto(T, ang, s, t, z)
+n_ = v * istok
+q = T(-2.0, istok * (ht + 0.05))
+kut(T, ang, -2.0, istok * ht, z + 2.5, 8.4, 0.1, 0.8, CRVENA)
+tekst(col, 'Natpis splav', 'SPLAV NA SANI', (q.x + n_.x * 0.12, q.y + n_.y * 0.12, z + 2.9), n_, 0.62, 8.0, tuple(BIJELO), 1.5)
+# mostić do obale
+a = T(-6.0, istok * W / 2)
+b = a + v * istok * 1.0
+while zt(b.x, b.y) < z - 0.1 and (b - a).length < 25: b = b + v * istok * 0.5
