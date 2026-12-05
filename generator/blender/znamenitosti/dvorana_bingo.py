@@ -49,3 +49,14 @@ def zastava(p, rgb):
     greda(m, (p.x, p.y, z), (p.x, p.y, z + 8.0), 0.1, LIM)
     obje_strane(m, [(p.x, p.y, z + 7.9), (p.x + 0.9, p.y, z + 7.8), (p.x + 0.9, p.y, z + 5.4), (p.x, p.y, z + 5.6)], rgb)
 
+proto = D.collections.get('Proto · svjetiljka')
+def svjetiljka(x, z_, kut):
+    if not proto: return
+    p = B((x, z_))
+    e = D.objects.new('Svjetiljka parking Bingo', None); e.instance_type = 'COLLECTION'; e.instance_collection = proto
+    e.location = (p.x, p.y, zt(p.x, p.y)); e.rotation_euler = (0, 0, kut); col.objects.link(e)
+
+def ocisti(P): ocisti_zelenilo(lambda p: unutra(P, p))
+
+# ====================================== ispred sportske dvorane =====================================
+ocisti(smjer_ccw([B(p) for p in pravougaonik(-772, -286, -724, -214)]))
