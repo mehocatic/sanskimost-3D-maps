@@ -243,6 +243,7 @@ def prsten(rx0, rz0, rx1, rz1, z0, z1, n, boje):
         m.poly([(a1.x, a1.y, z0), (b1.x, b1.y, z0), (b1.x, b1.y, z1), (a1.x, a1.y, z1)], c_)
         m.poly([(a0.x, a0.y, z1), (b0.x, b0.y, z1), (b0.x, b0.y, z0), (a0.x, a0.y, z0)], c_)
 c0 = L(SX, SZ); zs = zt(c0.x, c0.y)
+prsten(2.05, 1.35, 2.35, 1.62, zs + 0.17, zs + 0.19, 24, (KOCKA, KOCKA_T))            # staza od ploča oko bazena
 prsten(1.7, 1.05, 2.05, 1.35, zs + 0.1, zs + 0.62, 18, (KAMEN, KAMEN_T, KAMEN))       # rub bazena
 W = [L(*q) for q in elipsa(SX, SZ, 1.72, 1.07, 18)]
 voda.poly([(q.x, q.y, zs + 0.5) for q in W], (0.07, 0.20, 0.26))
