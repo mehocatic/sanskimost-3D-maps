@@ -339,3 +339,14 @@ for x, od, do, gust in ((-19.6, 38.0, 98.0, 0.85), (-4.0, 61.0, 98.0, 0.7), (8.6
         if rp.random() < gust:
             q = B((x, z + 1.3)); auto(pk, q, 0.0 + rp.uniform(-0.03, 0.03), zt(q.x, q.y) + 0.05, rp.choice(AUTA))
         z += 2.6; crta_pk((x - 2.6, z), (x + 2.6, z))
+# rubnjak prema Sani i prema zgradama, s nekoliko svjetiljki
+for a, b in zip(PK, PK[1:] + PK[:1]):
+    d = b - a; br = max(1, int(d.length / 2.0))
+    if abs(B((-11.0, 101.0)).y - (a.y + b.y) / 2) < 3: continue          # ulaz s juga
+    for i in range(br):
+        q = a + d * ((i + 0.5) / br)
+        pk.kutija(q.x, q.y, zt(q.x, q.y), d.length / br, 0.25, 0.22, math.atan2(d.y, d.x), boja('#bcb9b0'))
+for x, z in ((-22.0, 50.0), (-22.0, 80.0), (-0.9, 70.0), (-0.9, 92.0)):
+    q = B((x, z)); zz = zt(q.x, q.y)
+    pk.kutija(q.x, q.y, zz, 0.16, 0.16, 5.0, 0, boja('#6b6f73'))
+    pk.kutija(q.x, q.y, zz + 4.9, 0.8, 0.35, 0.2, 0, boja('#f2ecd2'))
