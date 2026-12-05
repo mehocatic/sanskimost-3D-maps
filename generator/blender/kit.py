@@ -171,6 +171,9 @@ def prototipovi(kol):
     OBLICI = [(2.3, 2.4, 6, 1.5, 0.82), (2.7, 2.8, 5, 1.7, 0.78), (1.9, 2.2, 7, 1.3, 0.86), (2.2, 3.4, 5, 0.9, 1.0),
               (3.0, 2.6, 6, 2.1, 0.72), (1.7, 2.0, 4, 1.0, 0.9), (2.0, 3.6, 6, 0.8, 1.15), (2.5, 2.2, 7, 1.9, 0.76)]
     for v, (r, h, n, sir, sz) in enumerate(OBLICI):
+        rr = _r.Random(100 + v)
+        svijetla = zel[(v + 2) % len(zel)] if v % 3 else zel[6]
+        blobovi = [(0, 0, h + r * 0.75, r, sz, 0)]
         for j in range(n):
             _ico(bm, (rr.uniform(-1, 1), rr.uniform(-1, 1), h + r * 0.55 + rr.uniform(-0.4, 0.6)), r * rr.uniform(0.75, 1.0))
         mi = [0] * nf + [1] * (len(bm.faces) - nf)
