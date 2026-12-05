@@ -73,6 +73,10 @@ polja = col_v[..., :3].copy()
 for t_, boja_ in POLJA.items():
     m = otvoreno & (tlo_['ton'] == t_)
     polja[m] = 0.35 * polja[m] + 0.65 * np.array(boja_, np.float32)
+for _ in range(2):                      # blago zaglađene međe, bez stepenica mreže
+    p_ = polja.copy()
+    p_[1:] += polja[:-1]; p_[:-1] += polja[1:]; p_[:, 1:] += polja[:, :-1]; p_[:, :-1] += polja[:, 1:]
+    broj = np.full((ny, nx, 1), 5.0, np.float32); broj[0] -= 1; broj[-1] -= 1; broj[:, 0] -= 1; broj[:, -1] -= 1
 col_v[..., :3] *= (1 + rnd.normal(0, 0.035, (ny, nx)))[..., None]
 ca = me.color_attributes.new('Boja', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', col_v.ravel())
 for p in me.polygons: p.use_smooth = True
