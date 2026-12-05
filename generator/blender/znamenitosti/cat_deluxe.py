@@ -99,6 +99,20 @@ def omotac(P):
         gore.append(p)
     return dole[:-1] + gore[:-1]
 
+def odsijeci(P, x_max=None, x_min=None, y_min=None):
+    """Sutherland-Hodgman: dio poligona lijevo od x_max, desno od x_min ili iznad y_min (Blender)"""
+    if x_max is not None: f = lambda p: x_max - p.x
+    elif x_min is not None: f = lambda p: p.x - x_min
+    else: f = lambda p: p.y - y_min
+    out = []
+    for i in range(len(P)):
+        a, b = P[i - 1], P[i]; fa, fb = f(a), f(b)
+        if fb >= 0:
+            if fa < 0: out.append(a + (b - a) * (fa / (fa - fb)))
+            out.append(b)
+        elif fa >= 0: out.append(a + (b - a) * (fa / (fa - fb)))
+    return out
+
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
