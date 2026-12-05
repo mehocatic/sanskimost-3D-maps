@@ -179,6 +179,13 @@ ograda(uvuci(O, -0.3), z0 + 14.0, 0.9, BIJELO)
 Z5 = smjer_ccw(uvuci(smjer_ccw(odsijeci(O, x_max=-1700.0)), 1.0))
 zidovi_s_prozorima(Z5, z0 + 14.0, [0.0, 3.1], razmak=2.4)
 ploca(uvuci(Z5, -0.6), z0 + 17.5, 0.35, BIJELO, vrh=KROV_S)
+# istočna terasa na krovu: velika nadstrešnica na stubovima (Street View s juga)
+# (samo nad južnom polovinom terase, s polukružnim prepustom prema jugoistoku)
+cn = L(-1692.0, -509.0); Zi = [Vector((cn.x + 7.0 * math.cos(a_), cn.y + 5.5 * math.sin(a_))) for a_ in (math.pi * k_ / 12 - math.pi * 0.35 for k_ in range(25))]
+Zi = [Vector((max(q.x, -1699.0), q.y)) for q in Zi]
+ploca(Zi, z0 + 17.0, 0.3, BIJELO, vrh=KROV_S)
+for q in (L(-1698.0, -506.0), L(-1698.0, -512.0), L(-1688.0, -505.0), L(-1686.0, -510.5), L(-1692.0, -503.8)):
+    greda(m, (q.x, q.y, z0 + 14.0), (q.x, q.y, z0 + 16.7), 0.28, BIJELO_S)
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
