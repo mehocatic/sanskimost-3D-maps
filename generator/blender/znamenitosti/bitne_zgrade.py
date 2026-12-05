@@ -431,3 +431,5 @@ for k_ in range(46):                                      # naslagani materijal
     for r in range(rnd.randint(1, 3)):
         m.kutija(q.x, q.y, zt(q.x, q.y) + r * 0.45, rnd.uniform(2.5, 4.6), rnd.uniform(1.0, 1.8), 0.4, ang_, rnd.choice(slog))
 
+m.objekat(col, kit.mat_atribut('Bitne zgrade · boje', 0.75))
+log('bitne zgrade: %d tlocrta' % len(imena))
