@@ -114,6 +114,10 @@ POLA = cfg['pola']
 ter = D.objects['Teren'].data
 for vrh in ter.vertices:
     t = vrh.co.xy
+    if not (x_od < t.x < x_do and 240 < -t.y < 420) or do_ose(t) > 4.9 or do_ceste(t) < 3.4: continue
+    s_ = min(stanice[::2], key=lambda q: (mjesto(q)[0] - t).length_squared)
+    vrh.co.z = min(vrh.co.z, voda_na(s_) - 0.35)
+ter.update()
 
 # kameni temelj pod kućama koje stoje uz samu vodu
 for P in kuce:
