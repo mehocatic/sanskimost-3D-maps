@@ -440,3 +440,22 @@ def garaze(x, z, sir, dub, vrsta):
             r = q + pop * (s * (ud / 2 + 0.02))
             m.kutija(r.x, r.y, z0, korak - 0.6, 0.05, 2.0, ang, boja(('#7a7f84', '#8d6b4a', '#5c5f66', '#9aa0a2')[(j + s) % 4]))
 
+def supa(x, z, sir, dub):
+    """ograđena nadstrešnica za kontejnere: crvenkasti stubovi, mreža i limeni krov"""
+    c = B((x, z)); z0 = zt(c.x, c.y); ram = boja('#8a4234')
+    for i in range(int(sir / 1.2) + 1):
+        for s in (-1, 1): m.kutija(c.x - sir / 2 + i * sir / max(1, int(sir / 1.2)), c.y + s * dub / 2, z0, 0.1, 0.1, 2.2, 0.0, ram)
+    for s in (-1, 1):
+        for h in (0.5, 1.2, 1.9): m.kutija(c.x, c.y + s * dub / 2, z0 + h, sir, 0.05, 0.06, 0.0, ram)
+    m.kutija(c.x, c.y, z0 + 2.2, sir + 0.5, dub + 0.5, 0.1, 0.0, boja('#8f8a80'))
+    kontejneri(x, z, max(1, int(sir / 1.7)), 0.0)
+
+def kontejneri(x, z, broj, ugao):
+    c = B((x, z)); a = math.radians(ugao); d = Vector((math.cos(a), math.sin(a)))
+    for j in range(broj):
+        q = c + d * ((j - (broj - 1) / 2) * 1.55); z0 = zt(q.x, q.y)
+        m.kutija(q.x, q.y, z0 + 0.2, 1.35, 1.05, 0.9, a, boja('#858b90'))
+        m.kutija(q.x, q.y, z0 + 1.1, 1.42, 1.12, 0.16, a, boja('#5d6368'))
+        for s in (-0.5, 0.5):
+            r = q + d * s; m.kutija(r.x, r.y, z0, 0.18, 0.95, 0.22, a, boja('#222325'))
+
