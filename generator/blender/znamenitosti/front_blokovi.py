@@ -497,3 +497,13 @@ for j in range(40):                                                  # opalo li�
     q = B((x + rx * r * math.cos(a), z + rz * r * math.sin(a)))
     mt.kutija(q.x, q.y, zt(q.x, q.y) + 0.04, 0.5, 0.35, 0.02, a, boja(rnd.choice(('#a8854e', '#8f7446', '#b09a63'))))
 
+# pločnik ispred radnji: beton do ulice, uz zapadne radnje ispucale kamene ploče
+R = K['radnje']; a, b = B(R['zapad']), B(R['istok']); L = (b - a).length; d = (b - a) / L; sj = Vector((-d.y, d.x)); pol = R['dubina'] / 2
+def traka_(s0, s1, v0, v1): return smjer_ccw([a + d * s0 + sj * v0, a + d * s1 + sj * v0, a + d * s1 + sj * v1, a + d * s0 + sj * v1])
+podloga(traka_(-1.0, L + 1.0, pol - 0.9, pol + 4.0), 'beton')
+for i in range(int(48 / 0.9)):
+    for j in range(2):
+        s = i * 0.9 + (j % 2) * 0.45
+        podloga(traka_(s, s + 0.82, pol + j * 0.62, pol + j * 0.62 + 0.55), 'ploce', 0.004 * ((i + j) % 2))
+rubnjak(traka_(-1.0, L + 1.0, pol + 4.0, pol + 4.15)[:], 0.16, 0.12)
+
