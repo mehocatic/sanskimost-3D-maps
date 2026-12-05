@@ -40,3 +40,21 @@ def balkon(blok, ploha, s, z, sir, dub, puno, ograda, vrata=True):
             blok(s - sir / 2 + 0.03 + t * 0.3, z + 0.14, 0.05, 0.05, 0.92, ograda, dub - 0.07)
         for strana in (-1, 1): blok(s + strana * (sir / 2 - 0.03), z + 1.06, 0.06, dub, 0.08, ograda)
 
+def lica(P, z0, najmanje=0.25):
+    for i in range(len(P)):
+        r = lice(P, m, i, z0)
+        if r[0] >= najmanje: yield (i, normala(P, i)) + r
+
+def osnova(osm):
+    P = tlocrt(osm); return P, min(zt(p.x, p.y) for p in P)
+
+def okvir_zgrade(P):
+    """(sredina, osa duž dužeg brida, okomica, pola dužine, pola širine) pravougaonog tlocrta"""
+    i = max(range(len(P)), key=lambda i: (P[(i + 1) % len(P)] - P[i]).length)
+    d = (P[(i + 1) % len(P)] - P[i]).normalized(); p = Vector((-d.y, d.x))
+    us = [q.dot(d) for q in P]; vs = [q.dot(p) for q in P]
+    c = d * ((min(us) + max(us)) / 2) + p * ((min(vs) + max(vs)) / 2)
+    return c, d, p, (max(us) - min(us)) / 2, (max(vs) - min(vs)) / 2
+
+def tacka3(c, d, p, a, b, z): q = c + d * a + p * b; return (q.x, q.y, z)
+
