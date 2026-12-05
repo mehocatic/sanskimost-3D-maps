@@ -1,9 +1,9 @@
-# Faza znamenitosti (generator): "Mala Venecija" u Muhićima - Zdena uz Ulicu braće Muhić, po
-# fotografijama s Google Mapa i Street Viewu.
-# - uz kuće (sjeverna obala) kameni i betonski zid, prema cesti travnata kosina
-# - mnogo malih mostića, svaki drugačiji: betonske ploče (s ogradom i bez), drveni, lučni, kameni
-#   i oni sa stubićima i kapijom; od svakog vodi stazica do najbliže kuće
-# - dva šira kolska mosta na mjestu odvojaka ceste, i nekoliko vrba uz vodu
+# Faza znamenitosti (generator): "Mala Venecija" u Muhićima - Zdena tik uz Ulicu braće Muhić, od
+# velike zelene zgrade na zapad, po Street Viewu i satelitu.
+# - plitka voda oko 1,2 m ispod ulice; uz cestu ivičnjak i travnata kosina, uz kuće kameni zid
+# - istočno od glavnog mosta svaka kuća ima svoju široku betonsku ploču preko potoka (neke s
+#   ogradom), zapadno je potok travnat s ponekim drvenim ili betonskim mostićem
+# - glavni most na odvojku Otoke sa žutom ogradom; kolski mostovi na zapadnim odvojcima
 import bpy, os, sys, math, random
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
