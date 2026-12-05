@@ -36,3 +36,7 @@ for ob in D.objects:
                          'faza': int(ob.get('faza', 0)), 'vidi': vidljivost((p.x, p.y, p.z))})
 
 # policijski auto vozi ulicom pored policijske stanice (Muse Ćazima Ćatića), tamo i nazad desnom trakom
+ceste = {r['id']: r for r in citaj(izlaz(o['ime'], 'ceste.json'))}
+def dio(tacke, od, do):
+    return [p for p in tacke if od <= p[0] <= do]
+glavna = []
