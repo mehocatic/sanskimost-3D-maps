@@ -135,8 +135,11 @@ for y in [PY0 + i * (PY1 - PY0) / 10 for i in range(11)]:
 b.done()
 box('Hotel Sanus · narandžasti vijenac', PX0 - 0.6, PX1 + 0.6, PY0 - 0.6, PY1 + 0.6, pz0 + 3.0, pz0 + 3.75, M_NARANDZ)
 box('Hotel Sanus · krov paviljona', PX0 - 0.5, PX1 + 0.5, PY0 - 0.5, PY1 + 0.5, pz0 + 3.75, pz0 + 3.95, M_KROV)
-box('Hotel Sanus · natpis HOTEL Sanus', -41.0, -31.0, PY0 - 0.68, PY0 - 0.6, pz0 + 3.15, pz0 + 3.6, M_NATPIS)
-# ograda terase i žardinjere
+cu = D.curves.new('Hotel Sanus · natpis', 'FONT'); cu.body = 'HOTEL Sanus'; cu.size = 0.85
+cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.extrude = 0.05; cu.offset = 0.015; cu.materials.append(M_NATPIS)
+ob = D.objects.new('Hotel Sanus · natpis HOTEL Sanus', cu); col.objects.link(ob)
+ob.location = (-33.5, PY0 - 0.66, pz0 + 3.38); ob.rotation_euler = (math.pi / 2, 0, 0)
+# ograda terase, kamene vaze i kuglaste svjetiljke
 b = Batch('Hotel Sanus · ograda terase', M_OGRADA)
 b.add(WX0 - 0.2, WX0 - 0.1, WY0, PY0, pz0, pz0 + 1.0)
 b.add(WX0 - 0.2, WX1 - 6.0, WY0 - 0.2, WY0 - 0.1, pz0 + 0.95, pz0 + 1.0)
