@@ -38,3 +38,12 @@ function svjetlo(ctx: CanvasRenderingContext2D, s: Stanje, p: Vektor, boja: 'pla
   if (vidljivo && upaljeno > 0.5) sjaj(ctx, x, y, Math.max(1.4, 0.7 * m), Math.max(1.4, 0.7 * m), '255,255,255', s.noc ? 0.95 : 0.7);
 }
 
+// ---------------------------------------------------------------------------------- policijski auto
+type Put = { tacke: Tacka[]; duzine: number[]; ukupno: number };
+export function pripremiPut(tacke: Tacka[]): Put | null {
+  if (tacke.length < 2) return null;
+  const duzine = [0];
+  for (let i = 1; i <= tacke.length; i++) {
+    const a = tacke[i - 1], b = tacke[i % tacke.length];
+    duzine.push(duzine[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1]));
+  }
