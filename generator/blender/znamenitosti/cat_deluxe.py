@@ -350,6 +350,11 @@ ys_ = sorted({round(p.y, 2) for p in W}); Y0, Y1 = ys_[0], ys_[-1]         # Ble
 pod([(X0, -Y1), (X1, -Y1), (X1, -Y0), (X0, -Y0)], BETON, 0.13, ocisti=False)
 Lw = X1 - X0; Dw = Y1 - Y0
 boks = [X0, X0 + 5.0, X0 + 10.0, X0 + 13.4, X1 - 5.2, X1]
+for x in boks:                                                                 # stubovi i pregrade
+    for y in (Y0 + 0.2, Y1 - 0.2): m.kutija(x, y, wz, 0.35, 0.35, 4.3, 0.0, LIM)
+    if x not in (X0 + 10.0, X0 + 13.4):
+        m.kutija(x, (Y0 + Y1) / 2, wz, 0.12, Dw - 1.2, 2.4, 0.0, PLAVA_T)
+        m.kutija(x, (Y0 + Y1) / 2, wz + 0.5, 0.14, Dw - 2.2, 1.3, 0.0, boja('#3a5a8c'))
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
