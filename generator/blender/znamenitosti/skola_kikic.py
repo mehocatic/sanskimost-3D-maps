@@ -175,3 +175,14 @@ def tijelo(a0, a1, b0, b1, h):
             q = tacka(s, 0)
             lucni(q, t, n, 1.0, 3.4, zc + 1.9)
 
+tijelo(-11, 11, -4.1, 4.1, 7.2); krov2(-11, 11, -4.1, 4.1, zc + 7.2, 2.6)
+tijelo(-2.8, 4.2, -6.4, 6.4, 6.8); krov2(-2.8, 4.2, -6.4, 6.4, zc + 6.8, 2.4, uzduzno=False)
+# apsida na istoku
+for k_ in range(8):
+    a0, a1 = -math.pi / 2 + k_ * math.pi / 8, -math.pi / 2 + (k_ + 1) * math.pi / 8
+    p0, p1 = (11 + math.cos(a0) * 3.0, math.sin(a0) * 3.0), (11 + math.cos(a1) * 3.0, math.sin(a1) * 3.0)
+    m.poly([W(*p0, zc), W(*p1, zc), W(*p1, zc + 5.6), W(*p0, zc + 5.6)], KREM)
+    obje_strane(m, [W(*p0, zc + 5.6), W(*p1, zc + 5.6), W(11, 0, zc + 7.0)], LIM)
+# tambur s kupolom
+def osmougao(c, r): return [(c[0] + r * math.cos((k_ + 0.5) * math.pi / 4 + ang), c[1] + r * math.sin((k_ + 0.5) * math.pi / 4 + ang)) for k_ in range(8)]
+T8 = [Vector(p) for p in osmougao(W(0.7, 0), 3.3)]
