@@ -188,6 +188,12 @@ def prototipovi(kol):
         for r, z, hh in slojevi: _cyl(bm, (0, 0, z), r, hh, 9, 0.15)
         _obj(c, 'Proto · četinar %d' % v, bm, [deb, tamne[v]], [0] * nf + [1] * (len(bm.faces) - nf))
         out['cetinar'].append(c)
+    # grmlje: niske grudve bez debla
+    for v in range(3):
+        rr = _r.Random(300 + v)
+        blobovi = [(rr.uniform(-1.3, 1.3), rr.uniform(-1.3, 1.3), rr.uniform(0.35, 0.7), rr.uniform(0.65, 1.15), 0.75, 0)
+                   for _ in range(3 + v)]
+        out['grm'].append(krosnja('Proto · grm %d' % v, v, None, blobovi, [zel[(v * 3 + 1) % len(zel)]]))
     c = D.collections.new('Proto · svjetiljka'); kol.children.link(c)
     bm = bmesh.new(); _cyl(bm, (0, 0, 0), 0.09, 6.0, 8, 0.06)
     g = bmesh.ops.create_cube(bm, size=1.0); bmesh.ops.scale(bm, vec=(1.4, 0.08, 0.08), verts=g['verts']); bmesh.ops.translate(bm, vec=(0.65, 0, 5.9), verts=g['verts'])
