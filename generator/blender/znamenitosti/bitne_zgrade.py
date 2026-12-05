@@ -187,7 +187,7 @@ def slobodno(q, od_ceste, od_kuce):
 listopadno = [c_ for c_ in D.collections if c_.name.startswith('Proto · listopadno')]
 parkinzi = [smjer_ccw([B(p) for p in pts]) for pts in (ISTOK, ZAPAD)]
 stabala = 0
-# dvoja kola hitne pomoći ispred ulaza doma zdravlja
+# ispred doma zdravlja su u stvarnosti trava i veliko drveće, uz zid samo uska staza
 P_ = tlocrt('w447618600'); i_ = najbolja(P_, (1, -0.5))
 a_, b_ = P_[i_], P_[(i_ + 1) % len(P_)]; u_ = (b_ - a_).normalized(); n_ = normala(P_, i_); L_ = (b_ - a_).length
 pod([blizu_vani(P_, i_, 0.0, 0.2), blizu_vani(P_, i_, 1.0, 0.2), blizu_vani(P_, i_, 1.0, 7.0), blizu_vani(P_, i_, 0.0, 7.0)], PLOCE, 0.09)
