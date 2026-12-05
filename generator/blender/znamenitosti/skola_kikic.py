@@ -109,3 +109,17 @@ for s in (-1, 1):
     greda(m, (a.x, a.y, za + 2.0), (b.x, b.y, zb + 2.0), 0.12, CRTA)
     for q, zq in ((a, za), (b, zb)):
         r = q + u * s * 0.9; greda(m, (q.x, q.y, zq + 2.0), (r.x, r.y, zt(r.x, r.y)), 0.07, LIM)
+ocisti_zelenilo(lambda q: unutra(smjer_ccw([B(p) for p in IG]), q))
+
+# voćnjak: tamnija zemlja ispod redova (stabla dolaze iz dodana_stabla)
+VOC = [(188.13, 406.43), (181.94, 377.41), (149.7, 391.03), (133.11, 397.72), (143.2, 421.2)]
+pod(VOC, boja('#86a857'), 0.06, 2.0)
+vp = [B(p) for p in VOC]
+for i in range(len(vp)):                                              # drvena ograda oko voćnjaka
+    a, b = vp[i], vp[(i + 1) % len(vp)]; k_ = max(1, int((b - a).length / 2.5))
+    for j in range(k_):
+        p, q = a.lerp(b, j / k_), a.lerp(b, (j + 1) / k_)
+        zp, zq = zt(p.x, p.y), zt(q.x, q.y)
+        greda(m, (p.x, p.y, zp), (p.x, p.y, zp + 1.1), 0.12, boja('#7a5a3c'))
+        greda(m, (p.x, p.y, zp + 0.9), (q.x, q.y, zq + 0.9), 0.08, boja('#8b6a48'))
+
