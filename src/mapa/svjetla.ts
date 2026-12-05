@@ -65,3 +65,12 @@ function crtajAuto(ctx: CanvasRenderingContext2D, s: Stanje, put: Put, predjeno:
   const u = [(naprijed[0] - nazad[0]) / duz, (naprijed[1] - nazad[1]) / duz];
   const K = 1.7;                                                    // malo veći od stvarnog, da se vidi
   const tacka = (du: number, dv: number, z: number): Vektor => [p[0] + (u[0] * du - u[1] * dv) * K, p[1] + (u[1] * du + u[0] * dv) * K, p[2] + z * K];
+  const d = s.desno, g = s.gore;
+  const kKameri: Vektor = [d[1] * g[2] - d[2] * g[1], d[2] * g[0] - d[0] * g[2], d[0] * g[1] - d[1] * g[0]];
+  const vidljivo = (vidi >> s.pogled) & 1;
+  ctx.save();
+  ctx.globalAlpha = vidljivo ? 1 : 0.22;
+  const ploha = (tacke: Vektor[], boja: string) => {
+    ctx.beginPath();
+    tacke.forEach((t, i) => { const [x, y] = s.naEkran(t); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+    ctx.closePath(); ctx.fillStyle = boja; ctx.fill();
