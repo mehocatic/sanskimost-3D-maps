@@ -134,6 +134,10 @@ dno_z = lambda s: voda_na(s) - 0.35
 vrh_z = lambda s: tlo_na(s) + 0.08
 def uz_cestu(x): return cfg['uz_cestu']['x'][0] - 2 < x < cfg['uz_cestu']['x'][1] + 4
 def blizu_ceste(s): return do_ruba(s, 7.0) < 6.6
+def sa_zidom(x): return uz_cestu(x) or -602 < x < -552
+
+for i in range(len(stanice) - 1):
+    s0, s1 = stanice[i], stanice[i + 1]
 
 # kameni temelj pod kućama koje stoje uz samu vodu
 for P in kuce:
