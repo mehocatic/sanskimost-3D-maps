@@ -266,3 +266,15 @@ ploha_po_terenu(m, trg, lambda p: zt(p.x, p.y) + 0.1, PLOCNIK, 1.2)
 for k_ in range(220):                                                  # tamnije i svjetlije kocke
     p = c + Vector((rnd.uniform(-7.6, 7.6), rnd.uniform(-6.6, 6.6)))
     m.kutija(p.x, p.y, zt(p.x, p.y) + 0.095, 0.55, 0.28, 0.012, 0.0, PLOCNIK_S)
+# stepenasto postolje i stub od lomljenog kamena
+for k_, (a, h) in enumerate(((3.4, 0.45), (2.4, 0.45))):
+    m.kutija(c.x, c.y, zc + 0.45 * k_, a, a, h, 0.0, KAMEN_T if k_ == 0 else KAMEN)
+for r in range(11):
+    zz = zc + 0.9 + r * 0.31
+    m.kutija(c.x, c.y, zz, 0.95 + (0.04 if r % 2 else 0), 0.95 + (0.04 if r % 2 else 0), 0.3, 0.0, (KAMEN, KAMEN_T, KAMEN_S)[r % 3])
+for s in (-1, 1):                                                      # bijela ploča s imenima na stubu
+    y = c.y + s * 0.51
+    obje_strane(m, [(c.x - 0.38, y, zc + 2.4), (c.x + 0.38, y, zc + 2.4), (c.x + 0.38, y, zc + 3.45), (c.x - 0.38, y, zc + 3.45)], MERMER)
+    for r in range(6):
+        obje_strane(m, [(c.x - 0.28, y + s * 0.01, zc + 2.55 + r * 0.14), (c.x + 0.28, y + s * 0.01, zc + 2.55 + r * 0.14),
+                        (c.x + 0.28, y + s * 0.01, zc + 2.6 + r * 0.14), (c.x - 0.28, y + s * 0.01, zc + 2.6 + r * 0.14)], TAMNO)
