@@ -1,8 +1,9 @@
 """Faza 3 - okolina: gdje stoje stabla i rasvjeta.
 
-Stabla: OSM ih ima vrlo malo, pa se krošnje traže na Sentinel-2 snimku (10 m, Copernicus,
-slobodan za objavu): piksel je krošnja ako je tamnozelen. Stabla se ne stavljaju na zgrade,
-ceste ni vodu, i drže razmak od zgrada. U šumi i parkovima gušće, uz OSM stabla.
+Stabla: OSM ih ima vrlo malo, pa se mjesta čitaju s karte visine krošnji Meta/WRI (oko 1 m,
+CC BY 4.0, data/krosnje/): krošnja je gdje je vegetacija viša od 3 m, grmlje od 1 do 3 m.
+Stabla se ne stavljaju na zgrade, ceste ni vodu. U parkovima gušće, uz OSM stabla.
+Boja tla po poljima (smeđe oranice, žute i zelene njive) uzima se sa Sentinel-2 snimka.
 Rasvjeta: OSM svjetiljke + svjetiljke duž glavnih ulica svakih ~30 m, naizmjenično.
 Izlaz: generator/build/<okvir>/okolina.json
 """
