@@ -49,6 +49,7 @@ M_KIOSK_P = mat('Kiosk · plavi', (0.10, 0.30, 0.70))
 M_KIOSK_B = mat('Kiosk · bijeli', (0.92, 0.92, 0.92))
 M_KIOSK_C = mat('Kiosk · crveni', (0.60, 0.04, 0.03))
 M_KIOSK_Z = mat('Kiosk · žuti', (0.95, 0.75, 0.15))
+M_KUGLA = mat('Sanus · kugla svjetiljke', (0.92, 0.90, 0.82), 0.3, 0.0, 1.5)
 
 def box(name, x0, x1, y0, y1, z0, z1, m):
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
