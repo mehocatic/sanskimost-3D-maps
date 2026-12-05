@@ -44,3 +44,7 @@ for r in ceste.values():
     if r.get('ime') != 'Muse Ćazima Ćatića': continue
     glavna += dio(r['tacke'], 170.0, 480.0)
 glavna.sort(key=lambda p: p[0])
+put = []
+for p in glavna:
+    q = Vector((p[0], -p[1]))
+    if not put or (q - put[-1]).length > 5.0: put.append(q)
