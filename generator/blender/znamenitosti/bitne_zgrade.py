@@ -243,3 +243,17 @@ for i in range(12):
 def crta(s0, t0, s1, t1, deb=0.22):
     a, b = Vector((s0, t0)), Vector((s1, t1)); d_ = (b - a).normalized(); n_ = Vector((-d_.y, d_.x)) * deb / 2
     na_travi([tuple(a - n_), tuple(b - n_), tuple(b + n_), tuple(a + n_)], CRTA, 0.09)
+def okvir_crta(s0, t0, s1, t1):
+    crta(s0, t0, s1, t0); crta(s1, t0, s1, t1); crta(s1, t1, s0, t1); crta(s0, t1, s0, t0)
+okvir_crta(3, 3, LU - 3, LV - 3); crta(LU / 2, 3, LU / 2, LV - 3)
+for k_ in range(32):
+    a0, a1 = k_ * math.tau / 32, (k_ + 1) * math.tau / 32
+    crta(LU / 2 + 9 * math.cos(a0), LV / 2 + 9 * math.sin(a0), LU / 2 + 9 * math.cos(a1), LV / 2 + 9 * math.sin(a1))
+for kraj, sm in ((3, 1), (LU - 3, -1)):
+    okvir_crta(kraj, LV / 2 - 18, kraj + sm * 15, LV / 2 + 18)
+    okvir_crta(kraj, LV / 2 - 8, kraj + sm * 5, LV / 2 + 8)
+    for t in (LV / 2 - 3.66, LV / 2 + 3.66):
+        q = T(kraj, t); greda(m, (q.x, q.y, zt(q.x, q.y)), (q.x, q.y, zt(q.x, q.y) + 2.44), 0.16, BIJELO)
+        r = T(kraj - sm * 1.8, t); greda(m, (q.x, q.y, zt(q.x, q.y) + 2.44), (r.x, r.y, zt(r.x, r.y)), 0.1, BIJELO)
+    a, b = T(kraj, LV / 2 - 3.66), T(kraj, LV / 2 + 3.66)
+    greda(m, (a.x, a.y, zt(a.x, a.y) + 2.44), (b.x, b.y, zt(b.x, b.y) + 2.44), 0.16, BIJELO)
