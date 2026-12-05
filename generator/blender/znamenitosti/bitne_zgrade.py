@@ -152,6 +152,10 @@ ceste_ = [r for r in _citaj(izlaz(o['ime'], 'ceste.json'))]
 odsjecci = [(B(a[:2]), B(b[:2]), r['sirina']) for r in ceste_ for a, b in zip(r['tacke'], r['tacke'][1:])
             if -1420 < a[0] < -1150 and -260 < a[1] < -20]
 zgrade_ = [tlocrt(i_) for i_, t in tlocrti.items() if -1400 < t[0][0] < -1160 and -250 < t[0][1] < -20]
+def slobodno(q, od_ceste, od_kuce):
+    for a, b, s in odsjecci:
+        d = b - a
+        if d.length_squared and (q - a - d * max(0.0, min(1.0, (q - a).dot(d) / d.length_squared))).length < s / 2 + od_ceste: return False
 
 # =============================================== Robot ==============================================
 SIVA = boja('#b9bcbe'); SIVA_T = boja('#55585d')
