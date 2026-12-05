@@ -22,3 +22,8 @@ NARANDZA = boja('#c47b3c'); OKER = boja('#c99152'); BORDO = boja('#7c2630'); PLA
 KAT = 2.82
 
 # --- osnovni dijelovi -----------------------------------------------------------------------------
+def prozor(ploha, s, z, sir, vis, van=0.0, okvir_=BIJELO, krila=True):
+    ploha(s - sir / 2 - 0.08, s + sir / 2 + 0.08, z - 0.08, z + vis + 0.08, okvir_, van + 0.03)
+    ploha(s - sir / 2, s + sir / 2, z, z + vis, STAKLO, van + 0.06)
+    if krila and sir > 0.9: ploha(s - 0.035, s + 0.035, z, z + vis, okvir_, van + 0.08)
+
