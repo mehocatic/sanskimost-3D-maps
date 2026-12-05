@@ -111,3 +111,11 @@ def obrisi_tacke(prefiks, uslov):
             bmesh.ops.delete(bm, geom=van, context='VERTS'); bm.to_mesh(ob.data)
         bm.free()
 
+proto = D.collections.get('Proto · svjetiljka'); zgrade_t = None
+def u_zgradi(p):
+    for pts in tlocrti.values():
+        a = pts[0]
+        if abs(a[0] - p.x) > 80 or abs(-a[1] - p.y) > 80: continue
+        if u_poligonu(p, [B(q) for q in pts]): return True
+    return False
+
