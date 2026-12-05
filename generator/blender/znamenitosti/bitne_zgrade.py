@@ -205,6 +205,9 @@ kl_ = B((-1244.5, -175.0)); zk_ = zt(kl_.x, kl_.y)
 DRVO_K = boja('#8a5a32')
 m.kutija(kl_.x, kl_.y, zk_ + 0.42, 2.2, 0.6, 0.12, 0.5, DRVO_K)
 n_k = Vector((-math.sin(0.5), math.cos(0.5)))
+q_ = kl_ + n_k * 0.3; m.kutija(q_.x, q_.y, zk_ + 0.6, 2.2, 0.1, 0.5, 0.5, DRVO_K)
+for st_ in (-0.85, 0.85):
+    q_ = kl_ + Vector((math.cos(0.5), math.sin(0.5))) * st_; m.kutija(q_.x, q_.y, zk_, 0.12, 0.55, 0.45, 0.5, TAMNO)
 
 def gaj(pts, razmak, velicina=(0.7, 1.05)):
     global stabala
