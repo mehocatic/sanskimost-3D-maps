@@ -103,3 +103,12 @@ def zabatic(L, blok, ploha, tacka, s, H, sir, vis, zid, krov):
         z0_, z1_ = (H + 0.9, H + 1.1 + vis) if x1 == s else (H + 1.1 + vis, H + 0.9)
         obje_strane(m, [tacka(x0, z0_, 0.5), tacka(x1, z1_, 0.5), tacka(x1, z1_, -1.6), tacka(x0, z0_, -1.6)], krov)
 
+def ulaz(blok, ploha, s, boja_vrata=TAMNO):
+    ploha(s - 0.85, s + 0.85, 0.05, 2.35, boja_vrata, 0.09)
+    ploha(s - 0.7, s - 0.05, 1.1, 2.15, STAKLO, 0.11); ploha(s + 0.05, s + 0.7, 1.1, 2.15, STAKLO, 0.11)
+    blok(s, 2.5, 2.6, 1.25, 0.14, PLOCA); blok(s, -0.1, 2.4, 1.1, 0.25, SOKL)
+
+def oluk(blok, s, H): blok(s, 0.1, 0.13, 0.13, H - 0.2, boja('#77787a'), 0.02)
+
+def klima(blok, s, z): blok(s, z, 0.8, 0.28, 0.5, boja('#e4e4e0'))
+
