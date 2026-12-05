@@ -61,6 +61,10 @@ def materijali():
             nt.links.new(at.outputs['Color'], b.inputs['Emission Color'])
             b.inputs['Emission Strength'].default_value = 1.35
             continue
+        if m.name.startswith('Rotacija'):
+            e = tuple(b.inputs['Base Color'].default_value)
+            b.inputs['Emission Color'].default_value = e; b.inputs['Emission Strength'].default_value = 9.0
+            continue
         ime = m.name.lower(); osnovna = tuple(b.inputs['Base Color'].default_value)
         def sjaj(rgb, jacina):
             for l in list(b.inputs['Emission Color'].links): nt.links.remove(l)
