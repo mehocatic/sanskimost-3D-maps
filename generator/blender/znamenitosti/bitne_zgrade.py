@@ -150,3 +150,14 @@ for i, od, do in ((sj, 0.02, 0.98), (zap, 0.0, 1.0)):
     s = a_
     while s <= b_: ploha(s - 0.05, s + 0.05, 0.1, 3.2, TAMNO, 0.09); s += 1.6
     ploha(a_, b_, 2.35, 2.45, TAMNO, 0.09)
+L = (P[(zap + 1) % len(P)] - P[zap]).length
+blizi = (P[zap] - P[sj]).length < (P[(zap + 1) % len(P)] - P[sj]).length
+natpis(P, z0, zap, 'ROBOT', 5.6, 8.0, 1.5, CRVENA, pomak=(10.0 / L) if blizi else 1 - 10.0 / L)
+natpis(P, z0, sj, 'ROBOT', 5.4, 8.0, 1.4, CRVENA)
+for i in (zap, sj):
+    pod([blizu_vani(P, i, 0.0, 0.2), blizu_vani(P, i, 1.0, 0.2), blizu_vani(P, i, 1.0, 6.0), blizu_vani(P, i, 0.0, 6.0)], PLOCE)
+for k_ in range(7):                                      # male jele u travi uz Bulevar
+    q = B(blizu_vani(P, zap, 0.08 + k_ * 0.13, 8.0)); z = zt(q.x, q.y)
+    for j, (s_, h_) in enumerate(((1.5, 0.3), (1.1, 1.0), (0.7, 1.7))):
+        m.kutija(q.x, q.y, z + h_, s_, s_, 0.75, j * 0.7, boja('#2f5a33'))
+auta_u_nizu(blizu_vani(P, sj, 0.0, 9.0), blizu_vani(P, sj, 1.0, 9.0), popuna=0.6)
