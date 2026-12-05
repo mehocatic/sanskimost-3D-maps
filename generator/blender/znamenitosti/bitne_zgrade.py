@@ -114,9 +114,10 @@ natpis(P, z0, i, 'OPĆINSKI SUD', 3.9, 7.0, 0.65, boja('#2f3d52'))
 zastava(B(blizu_vani(P, i, 0.15, 2.2)))
 
 # ====================================== dom zdravlja i bolnica ======================================
-BOLNICA = boja('#dbe3d6'); BOLNICA_P = boja('#b9c6b3')
-P, z0, H = zgrada('w447618600', BOLNICA, 2, 3.2, prizemlje=BOLNICA_P, rkrov=CRIJEP, prozor=1.8, razmak=2.7)
-i = najbolja(P, (1, -0.5)); ulaz(P, z0, i, boja('#8b968a'), 4.0)
+# po fotografijama: obje zgrade su zelene (tamnije prizemlje, tamni okviri prozora)
+BOLNICA = boja('#a9c197'); BOLNICA_P = boja('#7a976b'); OKVIR_T = boja('#4b463f'); NADSTR = boja('#5f7a55')
+def stranica_kod(P, tacka_xz):
+    """stranica tlocrta najbliža tački (x, z) i udio (0..1) na njoj"""
 natpis(P, z0, i, 'DOM ZDRAVLJA', 4.1, 9.0, 0.7, boja('#2e6b4a'))
 P, z0, H = zgrada('w447618599', BOLNICA, 3, 3.1, prizemlje=BOLNICA_P, tip='ravni', rkrov=boja('#b6babc'), prozor=1.8, razmak=2.5)
 i = najbolja(P, (1, -0.5)); ulaz(P, z0, i, boja('#8b968a'), 4.5)
