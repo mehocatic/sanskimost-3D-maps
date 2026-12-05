@@ -51,3 +51,21 @@ for osm in K['zgrade']:
         if i in duge:                                                       # ulaz s nadstrešnicom
             s = w * (br // 2 + 0.5)
             ploha(s - 0.8, s + 0.8, 0.05, 2.4, TAMNO, 0.09); blok(s, 2.5, 2.4, 1.2, 0.15, KROV)
+    # mansarda s krovnim prozorima i dimnjacima
+    vis, uvl = 3.0, 1.15
+    mansarda(m, P, z0 + H, vis, uvl, 0.35, KROV, KROV_VRH)
+    for i in range(len(P)):
+        L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+        if L < 3.2: continue
+        br = max(1, int(L / 4.0)); w = L / br
+        for j in range(br):
+            s = w * (j + 0.5)
+            blok(s, H + 0.55, 1.5, 0.7, 1.55, KROV, -0.55)                  # krovni prozor (ispust)
+            blok(s, H + 2.1, 1.75, 0.95, 0.14, KROV_VRH, -0.6)
+            ploha(s - 0.55, s + 0.55, H + 0.75, H + 1.95, rnd.choice((STAKLO, STAKLO, ROLO[0])), 0.17)
+    c = sum(P, Vector((0, 0))) / len(P)
+    for dx, dy in ((-3.5, 1.5), (3.0, -1.0), (0.5, 3.0), (-1.0, -3.0)):
+        q = c + Vector((dx, dy))
+        m.kutija(q.x, q.y, z0 + H + vis - 0.3, 0.6, 0.6, 1.5, 0.05, DIM)
+        m.kutija(q.x, q.y, z0 + H + vis + 1.2, 0.8, 0.8, 0.14, 0.05, KROV)
+
