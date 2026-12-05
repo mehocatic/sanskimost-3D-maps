@@ -58,3 +58,16 @@ for n, L, u, nn, blok, ploha, tacka in strane(S, z0, 3.5):
             ploha(s - 1.2, s + 1.2, z + 1.2, z + 1.27, BIJELO, 0.09)
         ploha(0, L, 0.9 + f * 3.0, 1.02 + f * 3.0, boja('#d3d0c6'), 0.05)
     blok(L / 2, H - 0.1, L + 0.5, 0.35, 0.45, boja('#cfccc3'))
+ploha_krova(m, uvuci(S, -0.1), z0 + H + 0.32, KROV)
+for k_ in range(9):                                                   # solarni paneli na dugom krilu
+    a = B((97.0 + k_ * 5.6, 349.5 - k_ * 2.38))
+    for d_ in (-1.9, 1.9):
+        m.kutija(a.x + d_ * 0.39, a.y - d_ * 0.92, z0 + H + 0.45, 4.6, 2.3, 0.12, 0.40, PANEL)
+# ulaz s Ključke (zapadno krilo): crvena nadstrešnica, vrata, staza između živica
+ulaz = B((86.6, 357.2)); smjer = Vector((-0.92, -0.39)); ang = math.atan2(smjer.y, smjer.x)
+zu = zt(ulaz.x, ulaz.y)
+p = ulaz + smjer * 1.2
+m.kutija(p.x, p.y, zu + 3.3, 2.6, 5.0, 0.35, ang, CRVENA)
+for s in (-2.2, 2.2):
+    q = p + Vector((-smjer.y, smjer.x)) * s + smjer * 1.0
+    greda(m, (q.x, q.y, zu), (q.x, q.y, zu + 3.3), 0.16, BIJELO)
