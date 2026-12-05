@@ -35,3 +35,17 @@ def crta(a, b, sir, rgb, dz):
         p, q = a + d * (i / k_), a + d * ((i + 1) / k_)
         m.poly([(v.x, v.y, zt(v.x, v.y) + dz) for v in (p - n, q - n, q + n, p + n)], rgb)
 
+def zidovi(P, z0, za, zb, rgb):
+    for i in range(len(P)):
+        L, u, n, blok, ploha, tacka = lice(P, m, i, z0); ploha(0, L, za, zb, rgb)
+
+def strane(P, z0, najmanje=2.0):
+    for i in range(len(P)):
+        r = lice(P, m, i, z0)
+        if r[0] >= najmanje: yield (normala(P, i),) + r
+
+def zastava(p, rgb):
+    z = zt(p.x, p.y)
+    greda(m, (p.x, p.y, z), (p.x, p.y, z + 8.0), 0.1, LIM)
+    obje_strane(m, [(p.x, p.y, z + 7.9), (p.x + 0.9, p.y, z + 7.8), (p.x + 0.9, p.y, z + 5.4), (p.x, p.y, z + 5.6)], rgb)
+
