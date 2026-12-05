@@ -21,3 +21,14 @@ BETON = boja('#b4b1a8'); BETON_T = boja('#8f8c84'); BIJELO = boja('#e4e1d8'); SL
 DRVO = [boja('#8a5a32'), boja('#79492a'), boja('#996a3e')]; METAL = boja('#2f3234'); ZELENA = boja('#2e5c3a')
 CIGLA = boja('#9c4c38'); RDJA = boja('#7c4a33')
 
+podaci = citaj(izlaz(o['ime'], 'podaci.json'))
+zdena = next(w for w in podaci['waterways'] if w['id'] == 'w207790312')
+
+# osa potoka u Muhićima, zaglađena i usitnjena na ~2 m
+osa = [B(p) for p in zdena['points'] if -772 < p[0] < -556 and p[1] > 300]
+for _ in range(2):
+    nova = [osa[0]]
+    for a, b in zip(osa[:-1], osa[1:]): nova += [a.lerp(b, 0.25), a.lerp(b, 0.75)]
+    osa = nova + [osa[-1]]
+duz = [0.0]
+for a, b in zip(osa[:-1], osa[1:]): duz.append(duz[-1] + (b - a).length)
