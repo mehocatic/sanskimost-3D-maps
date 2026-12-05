@@ -96,3 +96,16 @@ ploha_po_terenu(m, smjer_ccw([T(-pu, -pv), T(pu, -pv), T(pu, pv), T(-pu, pv)]), 
 rub = [T(-pu, -pv), T(pu, -pv), T(pu, pv), T(-pu, pv)]
 for i in range(4): linija(rub[i], rub[(i + 1) % 4], CRTA, 0.135)
 linija(T(0, -pv), T(0, pv), CRTA, 0.135)
+for k_ in range(24):
+    a0, a1 = k_ * math.pi / 12, (k_ + 1) * math.pi / 12
+    linija(T(math.cos(a0) * 3, math.sin(a0) * 3), T(math.cos(a1) * 3, math.sin(a1) * 3), CRTA, 0.135)
+for s in (-1, 1):
+    for k_ in range(12):
+        a0, a1 = -math.pi / 2 + k_ * math.pi / 12, -math.pi / 2 + (k_ + 1) * math.pi / 12
+        linija(T(s * (pu - math.cos(a0) * 6), math.sin(a0) * 6), T(s * (pu - math.cos(a1) * 6), math.sin(a1) * 6), CRTA, 0.135)
+    a, b = T(s * pu, -1.5), T(s * pu, 1.5)
+    za, zb = zt(a.x, a.y), zt(b.x, b.y)
+    greda(m, (a.x, a.y, za), (a.x, a.y, za + 2.0), 0.12, CRTA); greda(m, (b.x, b.y, zb), (b.x, b.y, zb + 2.0), 0.12, CRTA)
+    greda(m, (a.x, a.y, za + 2.0), (b.x, b.y, zb + 2.0), 0.12, CRTA)
+    for q, zq in ((a, za), (b, zb)):
+        r = q + u * s * 0.9; greda(m, (q.x, q.y, zq + 2.0), (r.x, r.y, zt(r.x, r.y)), 0.07, LIM)
