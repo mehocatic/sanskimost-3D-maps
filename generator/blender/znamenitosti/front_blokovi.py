@@ -343,3 +343,7 @@ def luk_prozor(ploha, tacka, s, z, sir, vis, okvir_=TAMNO, vrata=False):
     ploha(s - 0.03, s + 0.03, z, z + vis - 0.1, okvir_, 0.08)
     if vrata: ploha(s - 0.45, s + 0.45, 0.05, z + vis - 0.55, okvir_, 0.09); ploha(s - 0.3, s + 0.3, 1.1, 2.0, STAKLO, 0.11)
 
+def trokut_prozor(tacka, s0, s1, z0_, z1_):
+    m.poly([tacka(s0 - 0.1, z0_ - 0.08, 0.03), tacka(s0 + (s1 - s0) * 0.3, z0_ - 0.08, 0.03), tacka(s1 + 0.12, z1_ + 0.08, 0.03), tacka(s0 - 0.1, z1_ + 0.08, 0.03)], TAMNO)
+    m.poly([tacka(s0, z0_, 0.06), tacka(s0 + (s1 - s0) * 0.28, z0_, 0.06), tacka(s1, z1_, 0.06), tacka(s0, z1_, 0.06)], STAKLO)
+
