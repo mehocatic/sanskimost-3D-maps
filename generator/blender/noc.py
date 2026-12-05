@@ -26,6 +26,7 @@ def dzamije():
 
 def upali_prozore():
     broj = 0
+    bogomolje = dzamije()
     for me in D.meshes:
         boja = me.color_attributes.get('Boja')
         if not boja or boja.domain != 'CORNER' or not me.polygons: continue
