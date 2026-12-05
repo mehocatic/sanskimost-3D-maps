@@ -144,6 +144,10 @@ auta_u_nizu((-1341, -146), (-1336, -114), popuna=0.8)
 auta_u_nizu((-1328, -154), (-1322, -141), popuna=0.8)
 pod([(-1330, -111), (-1329, -123), (-1318, -141), (-1307, -142), (-1296, -120), (-1303, -112), (-1314, -107),
      (-1322, -108)], boja('#85878a'), 0.085)
+auta_u_nizu((-1323, -121), (-1314, -117), popuna=0.7)
+
+# drveće i travnjaci oko bolnice: gusto prema Prijedorskoj i između doma i parkinga, rijetko na livadi južno
+from zajedno import citaj as _citaj
 
 # =============================================== Robot ==============================================
 SIVA = boja('#b9bcbe'); SIVA_T = boja('#55585d')
