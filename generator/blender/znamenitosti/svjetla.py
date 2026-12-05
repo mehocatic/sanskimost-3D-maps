@@ -53,3 +53,7 @@ def traka(tacke, d):
     out = []
     for i, p in enumerate(tacke):
         t = (tacke[min(i + 1, len(tacke) - 1)] - tacke[max(i - 1, 0)]).normalized()
+        q = p + Vector((t.y, -t.x)) * d
+        z = zt(q.x, q.y) + 0.15
+        out.append([round(q.x, 2), round(q.y, 2), round(z, 2), vidljivost((q.x, q.y, z + 1.5))])
+    return out
