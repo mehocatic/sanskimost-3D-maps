@@ -208,6 +208,11 @@ def mrlje(sc, ime, rgb, jacina, elipse):
 
 def posebna(sc):
     """odsjaj rotacija na tlu, kandilji na munarama, lampe Gradskog mosta i njihov odraz na Sani"""
+    ter = D.objects['Teren']
+    TB = BVHTree.FromPolygons([ter.matrix_world @ v.co for v in ter.data.vertices], [list(p.vertices) for p in ter.data.polygons])
+    def na_tlu(d):
+        def zf(x, y):
+            h = TB.ray_cast(Vector((x, y, 900)), Vector((0, 0, -1)))[0]; return (h.z if h else 0.0) + d
 def reflektori(sc, tacke):
     for i, (x, z, visina, snaga) in enumerate(tacke):
         l = D.lights.new('Reflektor %d' % i, 'POINT'); l.energy = snaga; l.color = (1.0, 0.70, 0.38)
