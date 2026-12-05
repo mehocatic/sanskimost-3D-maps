@@ -122,6 +122,12 @@ def stranica_kod(P, tacka_xz):
     for i in range(len(P)):
         a, b = P[i], P[(i + 1) % len(P)]; d = b - a
         if d.length < 1.0: continue
+        s_ = max(0.0, min(1.0, (t - a).dot(d) / d.length_squared)); r = (t - a - d * s_).length
+        if naj is None or r < naj[0]: naj = (r, i, s_)
+    return naj[1], naj[2]
+
+P, z0, H = zgrada('w447618600', BOLNICA, 2, 3.2, prizemlje=BOLNICA_P, rkrov=CRIJEP, prozor=1.8, razmak=2.7, okvir_=OKVIR_T)
+i = najbolja(P, (1, -0.5)); ulaz(P, z0, i, NADSTR, 4.0)
 natpis(P, z0, i, 'DOM ZDRAVLJA', 4.1, 9.0, 0.7, boja('#2e6b4a'))
 P, z0, H = zgrada('w447618599', BOLNICA, 3, 3.1, prizemlje=BOLNICA_P, tip='ravni', rkrov=boja('#b6babc'), prozor=1.8, razmak=2.5)
 i = najbolja(P, (1, -0.5)); ulaz(P, z0, i, boja('#8b968a'), 4.5)
