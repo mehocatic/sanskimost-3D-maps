@@ -204,6 +204,10 @@ def mrlje(sc, ime, rgb, jacina, elipse):
     nt.links.new(tr.outputs[0], zb.inputs[0]); nt.links.new(em.outputs[0], zb.inputs[1]); nt.links.new(zb.outputs[0], izl.inputs['Surface'])
     m.surface_render_method = 'BLENDED'
     me.materials.append(m)
+    o = D.objects.new(ime, me); sc.collection.objects.link(o); o.visible_shadow = False
+
+def posebna(sc):
+    """odsjaj rotacija na tlu, kandilji na munarama, lampe Gradskog mosta i njihov odraz na Sani"""
 def reflektori(sc, tacke):
     for i, (x, z, visina, snaga) in enumerate(tacke):
         l = D.lights.new('Reflektor %d' % i, 'POINT'); l.energy = snaga; l.color = (1.0, 0.70, 0.38)
