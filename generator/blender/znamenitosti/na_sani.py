@@ -96,3 +96,14 @@ m.poly([(a.x - sir.x, a.y - sir.y, z), (a.x + sir.x, a.y + sir.y, z),
         (b.x + sir.x, b.y + sir.y, zt(b.x, b.y) + 0.1), (b.x - sir.x, b.y - sir.y, zt(b.x, b.y) + 0.1)], DRVO[1])
 
 # natpis na zapadnom zidu kluba
+P = tlocrt('w227926269'); z0 = min(zt(p.x, p.y) for p in P)
+kandidati = [i for i in range(len(P)) if (P[(i + 1) % len(P)] - P[i]).length > 4]
+i = max(kandidati, key=lambda i: -normala(P, i).x)
+Lz, uz, nz, blok, ploha, tacka = lice(P, m, i, z0)
+blok(Lz / 2, 3.0, min(Lz - 0.6, 6.0), 0.1, 1.1, CRNA, 0.02)
+tekst(col, 'Natpis Palazzo', 'CLUB PALAZZO', tacka(Lz / 2, 3.55, 0.2), nz, 0.7, min(Lz - 1.0, 5.6), tuple(KREM), 2.0)
+
+# ============================================ splav na Sani =========================================
+T, u, v, ang = okvir_((-21.7, 366.0), (0.42, 0.91))
+L, W = 22.0, 11.5
+z = VODA + 0.65
