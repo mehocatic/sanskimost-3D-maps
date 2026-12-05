@@ -257,3 +257,6 @@ for j, (x, strana, vel) in enumerate([(-750, -1, 0.8), (-723, 1, 0.6), (-709, -1
     e.location = (q.x, q.y, zt(q.x, q.y) - 0.2); e.scale = (vel, vel, vel * 0.85); e.rotation_euler = (0, 0, j * 1.7)
     col.objects.link(e)
 
+m.objekat(col, kit.mat_atribut('Mala Venecija · gradnja', 0.85))
+w = vm.objekat(col, kit.mat_voda())
+log('Mala Venecija: %d mostova duž %.0f m Zdene' % (mostova, LUK))
