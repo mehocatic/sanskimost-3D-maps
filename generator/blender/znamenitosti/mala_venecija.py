@@ -297,6 +297,10 @@ for od, do in (((-679.4, 366.0), (-686.6, 352.6)), ((-657.8, 355.8), (-666.6, 34
 d = GB - GA; L = d.length; u = d / L; v = Vector((-u.y, u.x)); ang = math.atan2(u.y, u.x)
 c = (GA + GB) / 2
 m.kutija(c.x, c.y, GZ - 0.55, L, 7.4, 0.5, ang, BETON)                      # ploča pod kolovozom
+ploha_gore([(r.x, r.y, GZ + 0.07) for r in (GA - v * 2.9, GB - v * 2.9, GB + v * 2.9, GA + v * 2.9)], boja('#55585c'))
+sr = min(range(len(stanice)), key=lambda i: (mjesto(stanice[i])[0] - c).length)
+for st in (-1, 1):
+    r = v * st * 3.3
 
 # pješački mostići, svaki drugačiji
 mjesta_x = [-757, -743, -729, -716, -702, -694, -673, -649, -638, -627, -614, -601, -589, -577, -564]
