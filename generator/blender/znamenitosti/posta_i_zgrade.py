@@ -1,8 +1,7 @@
 # Faza znamenitosti (generator). Preneseno iz scripts/blender-popravke/trg-ljiljana-zgrade.py;
 # radi na sceni koju gradi generator/blender/scena.py (teren je objekat "Teren").
 # Zgrade oko Trga Ljiljana prema Street Viewu (avgust 2024) i fotografijama 04, 08, 10:
-# - BH Pošta (w207968016): bijela modernistička zgrada na 3 etaže s trakastim tamnim prozorima,
-#   blok od žute fasadne opeke i na njemu veliki rešetkasti telekomunikacijski stub
+# (BH Pošta je u modulu centar_zgrade)
 # - blok uz parking (w1080811905): 5 etaža, staklene radnje u prizemlju, sivo-bež fasada s oker
 #   panelima balkona, veliki sivi murali (vodopad) na oba zabatna zida, antene na krovu
 # - ZiraatBank / Apoteka (w1080811874, ugao Ključke): žuta rotonda sa zlatnom staklenom kupolom
