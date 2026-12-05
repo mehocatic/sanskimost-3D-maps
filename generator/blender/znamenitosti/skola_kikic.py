@@ -85,3 +85,14 @@ for s in (-2.7, 2.7):
         m.kutija(q.x, q.y, zt(q.x, q.y), 1.5, 0.7, 0.9, ang, ZIVICA)
         k_ += 1.5
 
+# igralište: asfalt, crvena sredina, linije, golovi
+IG = [(148.24, 363.37), (114.54, 377.65), (106.83, 359.47), (140.53, 345.18)]
+pod(IG, ASFALT, 0.1)
+c4 = [B(p) for p in IG]; sred = sum(c4, Vector((0, 0))) / 4
+du = ((c4[0] - c4[1]) + (c4[3] - c4[2])) / 2; dv = ((c4[1] - c4[2]) + (c4[0] - c4[3])) / 2
+u = du.normalized(); v = dv.normalized(); pu = du.length / 2 - 1.2; pv = dv.length / 2 - 1.2
+def T(a, b): return sred + u * a + v * b
+ploha_po_terenu(m, smjer_ccw([T(-pu, -pv), T(pu, -pv), T(pu, pv), T(-pu, pv)]), lambda t: zt(t.x, t.y) + 0.12, TERAKOTA, 1.5)
+rub = [T(-pu, -pv), T(pu, -pv), T(pu, pv), T(-pu, pv)]
+for i in range(4): linija(rub[i], rub[(i + 1) % 4], CRTA, 0.135)
+linija(T(0, -pv), T(0, pv), CRTA, 0.135)
