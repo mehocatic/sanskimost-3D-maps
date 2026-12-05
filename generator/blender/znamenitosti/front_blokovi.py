@@ -327,3 +327,19 @@ def tip_niz(osm, n_):
         krov_dvije_vode(c, d, p, korak / 2, ps, z0 + H, 2.1, CRIJEP if j % 3 else boja('#8a432f'), zid, 0.35)
         dimnjak(c, d, p, korak * 0.2, ps * 0.3 * (1 if j % 2 else -1), ps, z0 + H, 2.1, boja('#b06a50'), 1.0)
 
+# --- niz radnji uz ulicu 17. VKB ---------------------------------------------------------------------
+def luk_prozor(ploha, tacka, s, z, sir, vis, okvir_=TAMNO, vrata=False):
+    """izlog ili prozor s lučnim vrhom"""
+    def obris(pr, van):
+        r = sir / 2 + pr; zl = z + vis - sir / 2 * (1.0 if sir < 1.6 else 0.55)
+        h = z + vis - zl + pr
+        pts = [tacka(s - r, z - pr, van), tacka(s + r, z - pr, van)]
+        for t in range(9):
+            a = math.pi * t / 8
+            pts.append(tacka(s + r * math.cos(a), zl + h * math.sin(a), van))
+        return pts
+    m.poly(obris(0.09, 0.03), okvir_)
+    m.poly(obris(0.0, 0.06), STAKLO)
+    ploha(s - 0.03, s + 0.03, z, z + vis - 0.1, okvir_, 0.08)
+    if vrata: ploha(s - 0.45, s + 0.45, 0.05, z + vis - 0.55, okvir_, 0.09); ploha(s - 0.3, s + 0.3, 1.1, 2.0, STAKLO, 0.11)
+
