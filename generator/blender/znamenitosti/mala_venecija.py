@@ -106,6 +106,10 @@ def do_ruba(s, najvise):
     """koliko se obala smije širiti prema cesti"""
     p, _, n = mjesto(s); d = 2.5
     while d < najvise and do_ceste(p + n * (d + 0.3)) > 3.0: d += 0.3
+    return d
+
+# ========================================= voda i obale ============================================
+POLA = cfg['pola']
 
 # kameni temelj pod kućama koje stoje uz samu vodu
 for P in kuce:
