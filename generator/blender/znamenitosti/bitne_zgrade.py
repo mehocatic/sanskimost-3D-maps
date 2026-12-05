@@ -54,7 +54,7 @@ def zgrada(osm, zid, etaza, vis=3.1, prizemlje=None, tip='kosi', rkrov=CRIJEP, p
                 s = (L - br * razmak) / 2 + razmak * (j + 0.5)
                 ploha(s - prozor / 2 - 0.09, s + prozor / 2 + 0.09, z - 0.09, z + 1.59, okvir_, 0.04)
                 ploha(s - prozor / 2, s + prozor / 2, z, z + 1.5, STAKLO, 0.07)
-                ploha(s - 0.03, s + 0.03, z, z + 1.5, BIJELO, 0.09)
+                ploha(s - 0.03, s + 0.03, z, z + 1.5, okvir_, 0.09)
     krov(P, z0 + H, tip, rkrov)
     imena.append(osm)
     return P, z0, H
