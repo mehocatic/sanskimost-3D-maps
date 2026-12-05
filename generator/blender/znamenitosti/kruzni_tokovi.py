@@ -159,3 +159,21 @@ for R in K['popis']:
         prsten(C, rv - 0.45, rv - 0.25, dz + 0.012, LINIJA, 72, u_kraku)
         prsten(C, rv, rv + 2.0, dz + 0.06, TROTOAR, 72, lambda p: u_kraku(p) or u_zgradi(p))
         zid_kruga(C, R['r_ostrvo'], 0.0, dz + 0.3, IVIC)
+        # ostrvo (Korzo ima svoje u modulu korzo)
+        ri = R['r_ostrvo']
+        if R['ostrvo'] != 'postojece':
+            prsten(C, ri - 0.35, ri, dz + 0.3, IVIC)
+            prsten(C, 0.0, ri - 0.35, dz + 0.26, TRAVA, 48)
+            zc = zt(C.x, C.y) + dz + 0.26
+            prsten(C, ri * 0.5, ri * 0.66, dz + 0.3, CVIJET if R['ostrvo'] != 'spomenik' else ZUTO, 48)
+            if R['ostrvo'] == 'spomenik':                    # kamena gromada s postoljem
+                m.kutija(C.x, C.y, zc, 2.6, 2.0, 0.4, 0.3, KAMEN)
+                m.kutija(C.x, C.y, zc + 0.4, 1.5, 1.1, 1.3, 0.3, KOCKA)
+                m.kutija(C.x + 0.1, C.y, zc + 1.7, 0.9, 0.7, 0.6, 0.7, KAMEN)
+            else:
+                m.kutija(C.x, C.y, zc, 0.9, 0.9, 0.9, 0.78, GRM)
+                for i in range(6):
+                    q = C + Vector((math.cos(i * math.pi / 3), math.sin(i * math.pi / 3))) * ri * 0.3
+                    m.kutija(q.x, q.y, zc, 0.55, 0.55, 0.5, i * 1.05, GRM)
+        else:
+            prsten(C, ri - 0.1, ri + 0.15, dz + 0.3, IVIC)
