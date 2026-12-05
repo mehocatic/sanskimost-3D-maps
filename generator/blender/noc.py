@@ -268,4 +268,9 @@ def pripremi(sc, k):
     sc.view_settings.exposure = 0.0
     reflektori(sc, k['noc']['reflektori'])
     n = upali_prozore(); materijali(); m = krugovi(sc, k)
+    for mat in D.materials:                      # prozori Gradske džamije: svjetlo iznutra
+        if mat.name.split('.')[0] in ('Material_46', 'Material_49') and mat.use_nodes:
+            b = mat.node_tree.nodes.get('Principled BSDF')
+            b.inputs['Emission Color'].default_value = (1.0, 0.66, 0.26, 1); b.inputs['Emission Strength'].default_value = 2.2
+    print('[noc] rotacija %d | kandilja %d | lampi mosta %d' % posebna(sc), flush=True)
     print('[noc] prozora %d | svjetiljki %d | reflektora %d' % (n, m, len(k['noc']['reflektori'])), flush=True)
