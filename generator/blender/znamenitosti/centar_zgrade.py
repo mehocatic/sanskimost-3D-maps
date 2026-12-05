@@ -254,3 +254,15 @@ for i, n, L, u, nn, blok, ploha, tacka in strane(R, z0, 20.0):
         a, b = Vector(tacka(s + 1.35, 0, 0.2)[:2]), Vector(tacka(s + 1.35, 0, 4.3)[:2])
         greda(m, (a.x, a.y, zt(a.x, a.y) + 0.13), (b.x, b.y, zt(b.x, b.y) + 0.13), 0.08, MERMER)
         s += 2.7
+kp = B((-210.6, 266.2)); kz = zt(kp.x, kp.y)
+m.kutija(kp.x, kp.y, kz, 2.6, 2.0, 2.4, 0.28, boja('#d7dde4')); m.kutija(kp.x, kp.y, kz + 2.4, 3.0, 2.5, 0.35, 0.28, PLAVA)
+m.kutija(kp.x - 1.32, kp.y - 0.35, kz + 0.9, 0.06, 1.3, 1.1, 0.28, STAKLO)
+
+# ================================= Centralni gradski park ===========================================
+c = B((-177.0, 235.0))
+zc = zt(c.x, c.y)
+trg = smjer_ccw([c + Vector((a, b)) for a, b in ((-8, -7), (8, -7), (8, 7), (-8, 7))])
+ploha_po_terenu(m, trg, lambda p: zt(p.x, p.y) + 0.1, PLOCNIK, 1.2)
+for k_ in range(220):                                                  # tamnije i svjetlije kocke
+    p = c + Vector((rnd.uniform(-7.6, 7.6), rnd.uniform(-6.6, 6.6)))
+    m.kutija(p.x, p.y, zt(p.x, p.y) + 0.095, 0.55, 0.28, 0.012, 0.0, PLOCNIK_S)
