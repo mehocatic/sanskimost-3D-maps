@@ -250,11 +250,29 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
                         st['balkoni'] += 1; ang = math.atan2(ud.y, ud.x); q = c + out * 0.55
                         bal.kutija(q.x, q.y, zb + 0.02, sir_p + 1.3, 1.1, 0.16, ang, (0.86, 0.85, 0.82))
                         qq = c + out * 1.07
-                        bal.kutija(qq.x, qq.y, zb + 0.18, sir_p + 1.3, 0.05, 0.95, ang, OGRADA, dno=False)
-        # --- dimnjak ---
-        if not flat and not hala and area < 350 and r.random() < 0.65:
-            p = (c2 + P[0]) / 2; zt = top(p)
-            dim.kutija(p.x, p.y, zt - 0.6, 0.55, 0.75, 1.6, math.atan2(u.y, u.x), DIMNJAK)
+                        bal.kutija(qq.x, qq.y, zb + 0.18, sir_p + 1.3, 0.05, 0.95, ang, ograda_b, dno=False)
+        # --- dimnjaci, krovne kućice i solarni paneli ---
+        if not flat and not hala and area < 450:
+            broj = dnevni.choices([0, 1, 2], weights=[12, 60, 28])[0]
+            boja_d = dnevni.choice(DIMNJACI); ang = math.atan2(u.y, u.x)
+            for j in range(broj):
+                p = c2.lerp(P[(j * (n // 2)) % n], dnevni.uniform(0.25, 0.55)); zt = top(p)
+                vis = dnevni.uniform(1.2, 1.9); sx = dnevni.uniform(0.45, 0.7)
+                dim.kutija(p.x, p.y, zt - 0.6, sx, sx * 1.25, vis, ang, boja_d)
+                dim.kutija(p.x, p.y, zt - 0.6 + vis, sx + 0.18, sx * 1.25 + 0.18, 0.12, ang, (0.36, 0.35, 0.34))
+            duz = amax - amin
+            if obicna and rise > 1.6 and duz > 8 and half > 3 and dnevni.random() < 0.17:      # krovna kućica s prozorom
+                strana = dnevni.choice((-1, 1)); al_ = (amin + amax) / 2 + dnevni.uniform(-duz * 0.18, duz * 0.18)
+                p = u * al_ + v * (mid + strana * half * 0.55); zt = top(p); out = v * strana
+                dim.kutija(p.x, p.y, zt - 0.5, 1.7, 1.5, 1.45, ang, fas)
+                dim.kutija(p.x, p.y, zt + 0.95, 2.0, 1.8, 0.16, ang, krov_b)
+                f_ = p + out * 0.78; q0 = f_ - u * 0.5 * strana * -1; q1 = f_ + u * 0.5 * strana * -1
+                pro.poly([(q0.x, q0.y, zt + 0.05), (q1.x, q1.y, zt + 0.05), (q1.x, q1.y, zt + 0.82), (q0.x, q0.y, zt + 0.82)], STAKLO)
+            elif obicna and rise > 1.2 and duz > 9 and dnevni.random() < 0.05:                 # solarni paneli na jednoj vodi
+                strana = dnevni.choice((-1, 1)); sred = (amin + amax) / 2
+                uglovi = [u * (sred + du) + v * (mid + strana * half * dv) for du, dv in ((-duz * 0.22, 0.2), (duz * 0.22, 0.2), (duz * 0.22, 0.75), (-duz * 0.22, 0.75))]
+                if _povrsina([(p.x, p.y) for p in uglovi]) < 0: uglovi.reverse()
+                dim.poly([(p.x, p.y, top(p) + 0.12) for p in uglovi], (0.05, 0.07, 0.14))
     for m_ in (zid, krov, pro, okv, bal, dim):
         m_.objekat(kol, kit.mat_atribut(m_.ime, 0.35 if m_ is pro else 0.85))
     return st
