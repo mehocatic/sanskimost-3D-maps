@@ -184,6 +184,10 @@ def prototipovi(kol):
     tamne = [mat_boja('Stablo · četinar %d' % i, c, 0.85) for i, c in enumerate([(0.09, 0.26, 0.13), (0.14, 0.31, 0.11)])]
     for v, slojevi in enumerate([[(2.2, 1.2, 3.4), (1.75, 3.0, 3.0), (1.2, 4.8, 2.8)], [(2.6, 1.8, 2.6), (2.1, 3.2, 2.4), (1.4, 4.4, 2.2)]]):
         c = D.collections.new('Proto · četinar %d' % v); kol.children.link(c)
+        bm = bmesh.new(); _cyl(bm, (0, 0, 0), 0.2, 1.6); nf = len(bm.faces)
+        for r, z, hh in slojevi: _cyl(bm, (0, 0, z), r, hh, 9, 0.15)
+        _obj(c, 'Proto · četinar %d' % v, bm, [deb, tamne[v]], [0] * nf + [1] * (len(bm.faces) - nf))
+        out['cetinar'].append(c)
     c = D.collections.new('Proto · svjetiljka'); kol.children.link(c)
     bm = bmesh.new(); _cyl(bm, (0, 0, 0), 0.09, 6.0, 8, 0.06)
     g = bmesh.ops.create_cube(bm, size=1.0); bmesh.ops.scale(bm, vec=(1.4, 0.08, 0.08), verts=g['verts']); bmesh.ops.translate(bm, vec=(0.65, 0, 5.9), verts=g['verts'])
