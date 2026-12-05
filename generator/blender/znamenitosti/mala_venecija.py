@@ -283,6 +283,10 @@ for x, sirina, rgb in ((-346, 4.6, None), (-362, 2.8, METAL), (-381, 5.2, None),
 
 # zapadni dio: rjeđi, travnate obale (drveni s tamnom ogradom, betonski, kameni)
 for x, tip, sirina in ((-585, 5, 1.7), (-628, 0, 1.8), (-707, 2, 1.5), (-748, 1, 1.7), (-800, 6, 2.4)):
+    s = stanica_na(x); p, u, n = mjesto(s)
+    a = p + n * 4.7; b = p - n * 4.7
+    if u_kuci(a, 0.5) or u_kuci(b, 0.5): continue
+    most(a, b, tlo_na(s) + 0.14, tlo_na(s) + 0.14, sirina, tip); mostova += 1
     a, b = B(od), B(do)
     za, zb = zt(a.x, a.y) + 0.16, max(zt(b.x, b.y) + 0.2, za - 1.2)
     most(a, b, za, zb, 4.0, 1 if k_ == 0 else 6); mostova += 1
