@@ -149,3 +149,34 @@ for t, ang, r in ((0.45, 200, 1.1), (0.62, 300, 1.2), (0.55, 40, 0.7), (0.74, 16
 for k_ in range(8):
     a = k_ * math.pi / 4; t = 0.93 if k_ % 2 else 0.85; w = 1.9 - 1.35 * t + 0.4
     m.kutija(cs.x + math.cos(a) * w, cs.y + math.sin(a) * w, zk + t * H, 0.16, 0.42, 1.8, a, BIJELO)
+# zastava na južnom zidu
+for i, n, L, u, nn, blok, ploha, tacka in strane(JU, z0, 8.0):
+    if n.y < -0.75:
+        greda(m, tacka(L * 0.2, 7.6, 0.1), tacka(L * 0.2, 10.4, 1.6), 0.07, CELIK)
+        obje_strane(m, [tacka(L * 0.2, 8.2, 0.55), tacka(L * 0.2, 10.2, 1.55), tacka(L * 0.2 + 1.3, 9.2, 1.55), tacka(L * 0.2 + 1.3, 7.2, 0.55)], ZASTAVA)
+        obje_strane(m, [tacka(L * 0.2 + 0.3, 8.6, 0.72), tacka(L * 0.2 + 1.1, 9.0, 1.45), tacka(L * 0.2 + 1.1, 7.7, 0.8)], ZUTA)
+
+# ------------------------------- spomenik civilnim žrtvama ------------------------------------------
+for i, n, L, u, nn, blok, ploha, tacka in strane(JU, z0, 8.0):
+    if n.y >= -0.75: continue
+    blok(L / 2, 0.75, L - 1.4, 0.12, 2.5, MERMER, 0.05)               # duga bijela ploča s imenima
+    ploha(1.0, L - 1.0, 2.75, 3.05, BRONZA, 0.19)
+    tekst(col, 'Natpis spomenik', 'NESTALI I UBIJENI BOŠNJACI I HRVATI', tacka(L / 2, 2.9, 0.22), n, 0.24, L - 2.4, tuple(MERMER))
+    for k_ in range(14):                                              # stupci imena
+        s = 1.05 + k_ * (L - 2.1) / 14
+        for z in [0.95 + 0.15 * r for r in range(11)]:
+            ploha(s + 0.05, s + 0.05 + rnd.uniform(0.35, 0.58), z, z + 0.05, boja('#55524d'), 0.19)
+    # postolje i figura pognutog zatočenika, ispred ploče
+    nv = n.normalized(); t_ = Vector((u.x, u.y)); ang = math.atan2(u.y, u.x)
+    p = Vector(tacka(L * 0.72, 0, 2.6)[:2]); zp = zt(p.x, p.y)
+    def q(bok, napr): v = p + t_ * bok + nv * napr; return (v.x, v.y)
+    m.kutija(p.x, p.y, zp, 1.7, 1.2, 0.25, ang, KAMEN_T)
+    m.kutija(p.x, p.y, zp + 0.25, 1.2, 0.8, 0.8, ang, SMEDI)
+    obje_strane(m, [(*q(-0.65, 0.75), zp + 0.55), (*q(0.65, 0.75), zp + 0.55), (*q(0.65, 0.35), zp + 1.15), (*q(-0.65, 0.35), zp + 1.15)], boja('#9a9488'))
+    for s in (-0.22, 0.22):
+        greda(m, (*q(s, 0.0), zp + 1.05), (*q(s * 0.8, -0.05), zp + 2.2), 0.28, BRONZA)
+    greda(m, (*q(0, -0.1), zp + 2.15), (*q(0, 0.22), zp + 3.15), 0.62, BRONZA)
+    m.kutija(*q(0, 0.5), zp + 3.12, 0.36, 0.38, 0.42, ang, BRONZA)
+    for s in (-0.36, 0.36):
+        greda(m, (*q(s, 0.12), zp + 2.95), (*q(s * 0.25, -0.38), zp + 2.15), 0.17, BRONZA)
+
