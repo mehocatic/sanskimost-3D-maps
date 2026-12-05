@@ -126,6 +126,10 @@ def ploha_gore(pts, rgb):
 def traka(s0, s1, d0, z0, d1, z1, rgb):
     """kosa traka između dva odmaka od ose (+ prema cesti); z0, z1 su funkcije stanice"""
     a, _, na = mjesto(s0); b, _, nb = mjesto(s1)
+    ploha_gore([(a.x + na.x * d0, a.y + na.y * d0, z0(s0)), (b.x + nb.x * d0, b.y + nb.y * d0, z0(s1)),
+                (b.x + nb.x * d1, b.y + nb.y * d1, z1(s1)), (a.x + na.x * d1, a.y + na.y * d1, z1(s0))], rgb)
+
+voda_z = lambda s: voda_na(s) + 0.05
 
 # kameni temelj pod kućama koje stoje uz samu vodu
 for P in kuce:
