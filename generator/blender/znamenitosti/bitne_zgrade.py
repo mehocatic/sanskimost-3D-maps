@@ -137,3 +137,16 @@ for i in range(len(P)):
     ploha(0, L, -0.8, 3.4, SIVA_T); ploha(0, L, 3.4, H, SIVA)
     s = 3.0
     while s < L: ploha(s - 0.03, s + 0.03, 3.4, H, LIM_T, 0.03); s += 3.0
+krov(P, z0 + H, 'ravni', boja('#d4d5d3'))
+zap = najbolja(P, (-1, 0.25)); sj = najbolja(P, (-0.25, -1))
+for i, od, do in ((sj, 0.02, 0.98), (zap, 0.0, 1.0)):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    # izlog uz sjeverozapadni ugao
+    a_, b_ = (od * L, do * L)
+    if i == zap:
+        blizi = (P[i] - P[sj]).length < (P[(i + 1) % len(P)] - P[sj]).length
+        a_, b_ = (0.2, 15.0) if blizi else (L - 15.0, L - 0.2)
+    ploha(a_, b_, 0.1, 3.2, STAKLO, 0.06)
+    s = a_
+    while s <= b_: ploha(s - 0.05, s + 0.05, 0.1, 3.2, TAMNO, 0.09); s += 1.6
+    ploha(a_, b_, 2.35, 2.45, TAMNO, 0.09)
