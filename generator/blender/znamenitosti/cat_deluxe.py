@@ -206,6 +206,10 @@ imena.append('w1082193889')
 # parking ispred Vita Nove: kocka, ostrva, grmlje, auta, FIS tabla i bilbord (Street View s R405)
 pod([(-1728, -505.5), (-1700, -505.8), (-1684, -504.5), (-1676, -500), (-1673, -494), (-1686, -488), (-1702, -481),
      (-1719, -476.5), (-1735, -479), (-1747, -486), (-1749, -494), (-1737, -501)], KOCKA, 0.12)
+ostrvo(elipsa(-1722.0, -489.5, 3.2, 2.2))
+ostrvo([(-1712, -486.5), (-1690, -492.5), (-1688.5, -491.2), (-1711, -485.0)], 0.17)
+grm(-1722.0, -489.5, 0.9, CRVENI_GRM)
+p = L(-1722.0, -489.5); greda(m, (p.x, p.y, zt(p.x, p.y)), (p.x, p.y, zt(p.x, p.y) + 2.5), 0.12, boja('#5a4632'))
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
