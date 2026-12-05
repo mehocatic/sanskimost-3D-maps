@@ -355,16 +355,11 @@ p = L(-1636.0, -498.5); auto(m, p, 0.0, zt(p.x, p.y) + 0.12, boja('#f2f2f0'))
 p = L(-1626.0, -498.0); auto(m, p, 0.05, zt(p.x, p.y) + 0.12, boja('#1f2124'))
 
 # ulaz za auta s Bulevara na parking Vita Nove (Street View s R405): široka kocka između travnjaka s
-# grmljem (zapad) i travnjaka s paviljonima (sjeveroistok), s ivičnjacima uz travnjake
+# grmljem (zapad) i travnjaka s paviljonima (sjeveroistok); desni rub prati ivicu travnjaka hotela
 ulaz_ = uz_cestu(BULEVAR, -1679, -1660, TROTOAR - 0.1)
 lijevo_ = [(-1686.5, -497.0), (-1684.5, -492.0)]                   # zapadni rub, od parkinga prema cesti
 desno_ = [(-1660.0, -496.5), (-1664.0, -498.6), (-1668.0, -499.4), (-1675.0, -502.0), (-1681.0, -504.0)]
 pod(ulaz_ + desno_ + lijevo_, KOCKA, 0.12)
-for rub_ in (lijevo_ + [ulaz_[0]], desno_):                         # prema hotelu se kocka nastavlja bez ivičnjaka
-    for a_, b_ in zip(rub_, rub_[1:]):
-        P_ = [B(a_), B(b_)]
-        d_ = P_[1] - P_[0]; c_ = (P_[0] + P_[1]) / 2
-        m.kutija(c_.x, c_.y, zt(c_.x, c_.y) + 0.02, d_.length, 0.22, 0.2, math.atan2(d_.y, d_.x), IVICNJAK)
 # dva bijela paviljona s tamnim četverovodnim krovom na travnjaku desno od ulaza (Street View s R405)
 for px_, pz_ in ((-1664.0, -505.5), (-1664.5, -513.0)):
     c_ = L(px_, pz_); h_ = zt(c_.x, c_.y); a_ = 2.1
