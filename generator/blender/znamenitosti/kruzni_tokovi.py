@@ -33,3 +33,17 @@ def prsten(C, r0, r1, dz, rgb, N=64, preskoci=None):
         if preskoci and preskoci((q[0] + q[2]) / 2): continue
         m.poly([(p.x, p.y, zt(p.x, p.y) + dz) for p in q], rgb)
 
+def zid_kruga(C, r, z0, z1, rgb, N=48):
+    P = krug(C, r, N)
+    for i in range(N):
+        a, b = P[i], P[(i + 1) % N]
+        m.poly([(a.x, a.y, zt(a.x, a.y) + z0), (b.x, b.y, zt(b.x, b.y) + z0),
+                (b.x, b.y, zt(b.x, b.y) + z1), (a.x, a.y, zt(a.x, a.y) + z1)], rgb)
+
+def crta(a, b, sir, dz, rgb=LINIJA):
+    d = b - a
+    if d.length < 0.05: return
+    n = Vector((-d.y, d.x)).normalized() * sir / 2
+    q = [a - n, b - n, b + n, a + n]
+    m.poly([(p.x, p.y, zt(p.x, p.y) + dz) for p in q], rgb)
+
