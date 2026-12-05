@@ -123,6 +123,10 @@ def ploha_gore(pts, rgb):
     if (b - a).cross(c - a).z < 0: pts = pts[::-1]
     m.poly(pts, rgb)
 
+def traka(s0, s1, d0, z0, d1, z1, rgb):
+    """kosa traka između dva odmaka od ose (+ prema cesti); z0, z1 su funkcije stanice"""
+    a, _, na = mjesto(s0); b, _, nb = mjesto(s1)
+
 # kameni temelj pod kućama koje stoje uz samu vodu
 for P in kuce:
     if min((q - p).length for q in P for p in osa) > 5.5: continue
