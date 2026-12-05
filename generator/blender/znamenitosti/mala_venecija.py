@@ -246,9 +246,11 @@ for a_, b_ in zip(cesta[:-1], cesta[1:]):
             ploha_gore([(r.x, r.y, z_(q) + dz) for r, q in ((q0 + v * od_, q0), (q1 + v * od_, q1), (q1 + v * do_, q1), (q0 + v * do_, q0))], rgb)
 
 mostova = 0
-# dva kolska mosta na odvojcima ceste (OSM w292841749-754)
-kolski = [((-679.4, 366.0), (-686.6, 352.6)), ((-657.8, 355.8), (-666.6, 342.4))]
-for k_, (od, do) in enumerate(kolski):
+def ograda(a, b, z, rgb, visina=0.95, razmak=1.4, deb=0.07):
+    """ograda od cijevi između tačaka a i b (Vector 2D) na visini z"""
+    br = max(1, int((b - a).length / razmak))
+    for i in range(br + 1):
+        q = a.lerp(b, i / br); greda(m, (q.x, q.y, z - 0.1), (q.x, q.y, z + visina), deb, rgb)
     a, b = B(od), B(do)
     za, zb = zt(a.x, a.y) + 0.16, max(zt(b.x, b.y) + 0.2, za - 1.2)
     most(a, b, za, zb, 4.0, 1 if k_ == 0 else 6); mostova += 1
