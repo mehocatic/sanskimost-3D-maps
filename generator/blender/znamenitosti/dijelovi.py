@@ -124,3 +124,21 @@ def auto(m, p, ang, z, rgb):
         m.kutija(p.x + ca * du, p.y + sa * du, z, 0.7, 1.9, 0.5, ang, boja('#262628'))
 
 AUTA = [boja(h) for h in ('#23262b', '#d8d9db', '#9c1f1f', '#2a4676', '#6b7078', '#c9ccd1')]
+
+def ocisti_zelenilo(uslov):
+    """ukloni generička stabla (instance i tačke) i svjetiljke gdje uslov(tačka u Blender XY) vrijedi"""
+    import bmesh
+    for korijen in ('Vegetacija', 'Rasvjeta'):
+        r = D.objects.get(korijen)
+        for ob in list(r.children) if r else []:
+            t = ob.matrix_world.translation
+            if uslov(Vector((t.x, t.y))):
+                for ch in list(ob.children_recursive): D.objects.remove(ch, do_unlink=True)
+                D.objects.remove(ob, do_unlink=True)
+    for ob in D.objects:
+        if ob.type != 'MESH' or not ob.name.startswith('Stabla · '): continue
+        bm = bmesh.new(); bm.from_mesh(ob.data)
+        van = [v for v in bm.verts if uslov(Vector((v.co.x, v.co.y)))]
+        if van:
+            bmesh.ops.delete(bm, geom=van, context='VERTS'); bm.to_mesh(ob.data)
+        bm.free()
