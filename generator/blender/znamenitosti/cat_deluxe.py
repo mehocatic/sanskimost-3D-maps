@@ -305,6 +305,26 @@ Hk = tlocrt([(HX0 - 0.3, HZ1 + 0.6), (HX1 + 0.3, HZ1 + 0.6), (HX1 + 0.3, HZ0 - 0
 ploca(Hk, hz + KROV + 0.6, 0.6, BIJELO, vrh=KROV_S)
 a = L(HX0 + 0.5, HZ1 + 0.45); b = L(HX1 - 0.5, HZ1 + 0.45)                    # LED linija ispod krova
 led.poly([(a.x, a.y, hz + KROV - 0.01), (b.x, b.y, hz + KROV - 0.01), (b.x, b.y + 0.12, hz + KROV - 0.01), (a.x, a.y + 0.12, hz + KROV - 0.01)], ZLATO)
+# tamna kula stubišta na zapadu i vanjske čelične stepenice
+T = tlocrt([(HX0 - 3.6, -507.5), (HX0, -507.5), (HX0, HZ0 + 0.5), (HX0 - 3.6, HZ0 + 0.5)])
+for i in range(4):
+    Ls, u, n, blok, ploha, tacka = lice(T, m, i, hz); ploha(0, Ls, -0.5, KROV + 1.0, SIVA_T)
+ploha_krova(m, T, hz + KROV + 1.0, SIVA)
+xs = HX0 - 6.4
+for zz in (0.0, 4.7, 7.9, 11.1, 14.3):
+    if zz:
+        q = L(xs + 1.4, -511.5); m.kutija(q.x, q.y, hz + zz - 0.15, 2.8, 2.6, 0.15, 0.0, SIVA)
+        r_ = L(xs + 0.05, -511.5); obje_strane(m, [(r_.x, r_.y - 1.3, hz + zz), (r_.x, r_.y + 1.3, hz + zz), (r_.x, r_.y + 1.3, hz + zz + 1.0), (r_.x, r_.y - 1.3, hz + zz + 1.0)], SIVA_T)
+for zx, zz in ((xs, -510.2), (xs, -512.8), (xs + 2.8, -510.2), (xs + 2.8, -512.8)):
+    q = L(zx, zz); greda(m, (q.x, q.y, hz), (q.x, q.y, hz + 15.3), 0.14, SIVA_T)
+niv = [0.0, 4.7, 7.9, 11.1, 14.3]
+for k_ in range(len(niv) - 1):                                               # stepenišni krakovi
+    y0 = -510.6 if k_ % 2 == 0 else -512.4
+    a = L(xs + 0.4, y0); b = L(xs + 2.4, y0)
+    if k_ % 2: a, b = b, a
+    greda(m, (a.x, a.y, hz + niv[k_]), (b.x, b.y, hz + niv[k_ + 1]), 0.35, SIVA)
+imena.append('hotel CAT Deluxe')
+
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
