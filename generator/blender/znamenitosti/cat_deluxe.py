@@ -354,6 +354,7 @@ ostrvo([(-1650.5, rub_ceste(-1650) - 4.6), (-1640, rub_ceste(-1640) - 4.4), (-16
 for x, z_ in ((-1663, -514), (-1660.5, -506.5), (-1657, -500.5), (-1645.5, rub_ceste(-1645.5) - 2.9),
               (-1633, rub_ceste(-1633) - 2.4), (-1643.8, -499.6), (-1628.2, -499.6)):
     svjetiljka(x, z_, 'hotel CAT')
+for x in (-1648.5, -1639.5): svjetiljka(*uz_cestu(BULEVAR, x, x, TROTOAR + 1.8)[0], 'hotel CAT')
 p = L(-1636.0, -498.5); auto(m, p, 0.0, zt(p.x, p.y) + 0.12, boja('#f2f2f0'))
 p = L(-1626.0, -498.0); auto(m, p, 0.05, zt(p.x, p.y) + 0.12, boja('#1f2124'))
 
