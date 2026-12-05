@@ -117,3 +117,17 @@ for i in range(len(P)):
             blok(s, f * 3.0 + 1.1, 3.8, 0.07, 0.08, OGRADA, 1.25)
             for t in range(12): blok(s - 1.85 + t * 0.335, f * 3.0 + 0.18, 0.05, 0.05, 0.92, OGRADA, 1.25)
             ploha(s - 0.55, s + 0.55, f * 3.0 + 0.2, f * 3.0 + 2.35, STAKLO, 0.09)
+y0, y1 = min(ys) - 0.5, max(ys) + 0.5
+for strana in (-1, 1):                                   # krov na dvije vode, sljeme sjever-jug
+    q = [(cx + strana * (pola + 0.6), y0, z0 + H - 0.25), (cx + strana * (pola + 0.6), y1, z0 + H - 0.25),
+         (cx, y1, z0 + H + rise + 0.12), (cx, y0, z0 + H + rise + 0.12)]
+    obje_strane(m, q, CRIJEP)
+for y in (y0 + 5.0, y1 - 6.0):
+    m.kutija(cx + 1.6, y, z0 + H + 1.6, 0.7, 0.7, 2.4, 0.0, CIGLA)
+    m.kutija(cx + 1.6, y, z0 + H + 4.0, 0.9, 0.9, 0.14, 0.0, SERKLAZ)
+# poprečni zabat prema ulici (istok)
+yc = (min(ys) + max(ys)) / 2 + 3.0; xe = max(xs) + 0.05
+m.poly([(xe, yc - 3.2, z0 + H - 0.2), (xe, yc + 3.2, z0 + H - 0.2), (xe, yc, z0 + H + 2.4)], CIGLA)
+for strana in (-1, 1):
+    obje_strane(m, [(xe + 0.5, yc + strana * 3.7, z0 + H - 0.3), (xe + 0.5, yc, z0 + H + 2.6), (cx + 0.5, yc, z0 + H + 2.6), (cx + 0.5, yc + strana * 3.7, z0 + H - 0.3)], CRIJEP)
+
