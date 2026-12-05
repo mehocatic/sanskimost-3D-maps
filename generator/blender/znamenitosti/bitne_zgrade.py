@@ -176,6 +176,10 @@ parkinzi.append(smjer_ccw([B(blizu_vani(P_, i_, s_, d_)) for s_, d_ in ((-0.15, 
 
 def gaj(pts, razmak, velicina=(0.7, 1.05)):
     global stabala
+    Q = [B(p) for p in pts]
+    x = min(q.x for q in Q)
+    while x < max(q.x for q in Q):
+        y = min(q.y for q in Q)
 
 # =============================================== Robot ==============================================
 SIVA = boja('#b9bcbe'); SIVA_T = boja('#55585d')
