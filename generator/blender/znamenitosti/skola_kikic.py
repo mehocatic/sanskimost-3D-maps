@@ -32,3 +32,14 @@ def pod(pts, rgb, dz, korak=1.5):
     ploha_po_terenu(m, P, lambda p: zt(p.x, p.y) + dz, rgb, korak)
     return P
 
+def linija(a, b, rgb, dz, sir=0.14):
+    a, b = Vector(a), Vector(b); d = b - a
+    if d.length < 0.05: return
+    n = Vector((-d.y, d.x)).normalized() * sir / 2; k_ = max(1, int(d.length / 1.5))
+    for i in range(k_):
+        p, q = a + d * (i / k_), a + d * ((i + 1) / k_)
+        m.poly([(v.x, v.y, zt(v.x, v.y) + dz) for v in (p - n, q - n, q + n, p + n)], rgb)
+
+# ================================================ škola =============================================
+S = tlocrt('w959151513')
+z0 = min(zt(p.x, p.y) for p in S); H = 10.2
