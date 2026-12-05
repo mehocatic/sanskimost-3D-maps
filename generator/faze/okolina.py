@@ -74,6 +74,10 @@ for x in np.arange(xa + 4.5, xb, korak):
     for z in np.arange(za + 4.5, zb, korak):
         jx = round(x + rnd.uniform(-2.0, 2.0), 2); jz = round(z + rnd.uniform(-2.0, 2.0), 2)
         if klasa(jx, jz) in zabranjeno or (int(jx // 4), int(jz // 4)) in zauzeto: continue
+        if d_at(dist_blok, jx, jz) < 1.5 or d_at(dist_zgr, jx, jz) < 2.0: continue
+        udio, h = na_krosnji(jx, jz)
+        if h >= 3 and udio >= 0.12:
+            dodaj(jx, jz, 'listopadno', rnd.uniform(0.42, 0.66), rnd.randrange(8))
 # parkovi: gusto staro drveće i kad ga satelit od 10 m ne razluči, ali ne na stazama
 staze = [np.array(r['points'], float) for r in pod['roads'] if r['kind'] in ('footway', 'path')]
 def d_staza(x, z):
