@@ -18,7 +18,52 @@ def mat_atribut(ime, rough=0.8):
     nt = m.node_tree; b = nt.nodes.get('Principled BSDF')
     at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'Boja'
     nt.links.new(at.outputs['Color'], b.inputs['Base Color']); b.inputs['Roughness'].default_value = rough
+    if ime in TRAVNATI:
+        nt.links.new(sare_trave(nt, at.outputs['Color']), b.inputs['Base Color'])
     return m
+
+# materijali tla na kojima zelene plohe dobivaju šare trave (zidovi u zelenoj boji nisu na popisu)
+TRAVNATI = {'Teren · pokrivač', 'Front · tlo', 'Zdena · park', 'Zdena · uređenje', 'Gimnazija · dvorište', 'Škola · dvorište'}
+
+def sare_trave(nt, boja):
+    """trava kao na karti Sarajeva: tamnija, s krpama bujne i suhe trave i sitnim busenovima.
+    Šare su u metrima svijeta; zelene boje se prepoznaju po tome koliko G nadmašuje R i B."""
+    def cvor(vrsta, **osobine):
+        c = nt.nodes.new(vrsta)
+        for k, v in osobine.items(): setattr(c, k, v)
+        return c
+    def ulaz(c, i, v):
+        if isinstance(v, (int, float, tuple)): c.inputs[i].default_value = v
+        else: nt.links.new(v, c.inputs[i])
+    def racun(op, a, b_):
+        c = cvor('ShaderNodeMath', operation=op); ulaz(c, 0, a); ulaz(c, 1, b_); return c.outputs[0]
+    def vektor(op, a, b_):
+        c = cvor('ShaderNodeVectorMath', operation=op); ulaz(c, 0, a); ulaz(c, 1, b_); return c.outputs[0]
+    def raspon(v, od, do, u0=0.0, u1=1.0):
+        c = cvor('ShaderNodeMapRange')
+        for i, x in enumerate((v, od, do, u0, u1)): ulaz(c, i, x)
+        return c.outputs[0]
+    def skaliraj(a, f):
+        c = cvor('ShaderNodeVectorMath', operation='SCALE'); ulaz(c, 0, a); ulaz(c, 'Scale', f); return c.outputs[0]
+    def pretopi(a, b_, f):
+        return vektor('ADD', a, skaliraj(vektor('SUBTRACT', b_, a), f))
+    mjesto = cvor('ShaderNodeNewGeometry').outputs['Position']
+    def sum_(mjerilo, detalj, pomak):
+        c = cvor('ShaderNodeTexNoise')
+        ulaz(c, 'Vector', vektor('ADD', mjesto, (pomak, pomak * 1.7, 0.0)))
+        ulaz(c, 'Scale', mjerilo); ulaz(c, 'Detail', detalj)
+        return c.outputs[0]
+    rgb = cvor('ShaderNodeSeparateColor'); ulaz(rgb, 0, boja)
+    R, G, B_ = rgb.outputs[0], rgb.outputs[1], rgb.outputs[2]
+    zeleno = raspon(racun('SUBTRACT', G, racun('MAXIMUM', R, B_)), 0.015, 0.08)
+    t = vektor('MULTIPLY', boja, (0.66, 0.68, 0.46))                               # tamnija, toplija osnova
+    t = pretopi(t, vektor('MULTIPLY', t, (0.66, 0.80, 0.70)), raspon(sum_(0.040, 3.0, 11.0), 0.46, 0.60))   # bujne krpe
+    t = pretopi(t, vektor('MULTIPLY', t, (1.55, 1.16, 0.80)), raspon(sum_(0.016, 3.0, 47.0), 0.52, 0.66))   # suha, maslinasta
+    sitno = sum_(0.24, 3.0, 5.0)
+    t = skaliraj(t, raspon(sitno, 0.32, 0.68, 0.84, 1.17))
+    t = pretopi(t, skaliraj(t, 0.68), raspon(sum_(0.85, 2.0, 23.0), 0.58, 0.68))   # busenovi
+    ostalo = skaliraj(boja, raspon(sitno, 0.32, 0.68, 0.93, 1.07))                 # zemlja i polja: samo blago
+    return pretopi(ostalo, t, zeleno)
 
 def mat_boja(ime, rgb, rough=0.8, metal=0.0, emit=0.0):
     m = D.materials.get(ime) or D.materials.new(ime); m.use_nodes = True
