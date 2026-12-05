@@ -150,9 +150,16 @@ for y in [TY_S + i * 1.5 for i in range(int((PY0 - TY_S) / 1.5) + 1)]:
 for x, y in ((-45.5, TY_S + 0.5), (-36.0, TY_S + 0.5), (-45.5, -165.0)):
     b.add(x - 0.06, x + 0.06, y - 0.06, y + 0.06, pz0, pz0 + 3.0)
 b.done()
-b = Batch('Hotel Sanus · kamene žardinjere', M_KAMEN)
-for x in (-40.0, -37.5, -35.0, -32.5):
-    b.add(x - 0.35, x + 0.35, -165.0, -164.3, pz0, pz0 + 0.55)
+def kugla(x, y, z, r):
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=r)
+    bmesh.ops.translate(bm, vec=(x, y, z), verts=bm.verts)
+    me = D.meshes.new('Hotel Sanus · kugla'); bm.to_mesh(me); bm.free(); me.materials.append(M_KUGLA)
+    col.objects.link(D.objects.new('Hotel Sanus · kugla', me))
+for x, y in ((-45.5, TY_S + 0.5), (-36.0, TY_S + 0.5), (-45.5, -165.0)): kugla(x, y, pz0 + 3.2, 0.32)
+b = Batch('Hotel Sanus · kamene vaze', M_KAMEN)
+for x in (-43.5, -41.3, -39.1, -36.9):
+    b.add(x - 0.18, x + 0.18, TY_S + 0.9, TY_S + 1.26, pz0, pz0 + 0.45)
+    b.add(x - 0.42, x + 0.42, TY_S + 0.66, TY_S + 1.5, pz0 + 0.45, pz0 + 0.8)
 b.done()
 
 # --- stepenice s nivoa mosta u park (istočno od terase) -----------------------------------
