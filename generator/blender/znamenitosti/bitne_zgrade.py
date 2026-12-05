@@ -257,3 +257,14 @@ for kraj, sm in ((3, 1), (LU - 3, -1)):
         r = T(kraj - sm * 1.8, t); greda(m, (q.x, q.y, zt(q.x, q.y) + 2.44), (r.x, r.y, zt(r.x, r.y)), 0.1, BIJELO)
     a, b = T(kraj, LV / 2 - 3.66), T(kraj, LV / 2 + 3.66)
     greda(m, (a.x, a.y, zt(a.x, a.y) + 2.44), (b.x, b.y, zt(b.x, b.y) + 2.44), 0.16, BIJELO)
+for s0, t0, s1, t1 in ((0, 0, LU, 0), (LU, 0, LU, LV), (LU, LV, 0, LV), (0, LV, 0, 0)):      # ograda terena
+    a, b = T(s0, t0), T(s1, t1); br = int((b - a).length // 3)
+    for i in range(br):
+        p, q = a.lerp(b, i / br), a.lerp(b, (i + 1) / br)
+        greda(m, (p.x, p.y, zt(p.x, p.y)), (p.x, p.y, zt(p.x, p.y) + 1.1), 0.1, LIM)
+        greda(m, (p.x, p.y, zt(p.x, p.y) + 1.05), (q.x, q.y, zt(q.x, q.y) + 1.05), 0.1, LIM)
+# natkrivena tribina na zapadnoj strani (OSM w1080917710)
+P = tlocrt('w1080917710'); imena.append('w1080917710')
+duge = sorted(range(len(P)), key=lambda i: -(P[(i + 1) % len(P)] - P[i]).length)[:2]
+cs = sum(SR, Vector((0, 0))) / 4
+pr = min(duge, key=lambda i: ((P[i] + P[(i + 1) % len(P)]) / 2 - cs).length)
