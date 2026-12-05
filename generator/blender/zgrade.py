@@ -189,7 +189,7 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
         ukupna = (base + hgt - rise) - base
         etaze = max(1, int(round(ukupna / VISINA_ETAZE))); fh = ukupna / etaze
         c2 = Vector((cx, cy))
-        detalj = not hala and (panel or b.get('detalj') or (c2 - zc).length <= zr)     # prozori, vrata i balkoni samo u zoni detalja (izvan nje radi brzine)
+        detalj = not hala                       # prozori i vrata u cijelom gradu (noću svijetle sve kuće)
         uz_cestu = any(_dseg(c2, g[i], g[i + 1]) < 16 for g in glavne_xy for i in range(len(g) - 1))
         radnja = not panel and uz_cestu and hgt >= 6 and r.random() < 0.7; st['radnje'] += radnja
         sir_p = r.choice([1.0, 1.15, 1.3, 1.5]); vis_p = r.choice([1.3, 1.45, 1.6]); korak_p = r.uniform(2.7, 3.4)
