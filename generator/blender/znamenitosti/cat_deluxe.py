@@ -24,6 +24,13 @@ m = kit.Mreza('CAT Deluxe i Vita Nova')
 imena = []
 led = kit.Mreza('CAT LED zlatna'); led_p = kit.Mreza('CAT LED plava'); tanjiri = kit.Mreza('CAT svjetiljke tanjiri')
 
+BIJELO = boja('#e8e6df'); BIJELO_S = boja('#d3d1ca'); KROV_S = boja('#bfc0bc'); STAKLO = boja('#4d6072'); STAKLO_SV = boja('#6a84a6')
+TIRKIZ = boja('#3fa0a8'); SIVA_T = boja('#3b3e43'); SIVA = boja('#575d64'); SMEDJA = boja('#6e3b2b')
+SMEDJA_T = boja('#5a2f22'); KAPAK = boja('#2a2b2e'); ZLATO = boja('#e6b25a'); PLAVA = boja('#1f5fbf')
+PLAVA_T = boja('#1b2a4a'); LIM = boja('#a9b0b6'); KOCKA = boja('#a3a19b'); KOCKA_T = boja('#8f8d87')
+BETON = boja('#c4c1b9'); IVICNJAK = boja('#d6d3cc'); TRAVA = boja('#6f9a4a'); GUMA = boja('#262628')
+ZAVJESA = boja('#d9d2c4'); OGRADA = boja('#cdd8de'); ZUTA = boja('#e8c21e'); CRVENI_GRM = boja('#7d2f35')
+
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
