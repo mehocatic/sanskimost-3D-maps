@@ -247,6 +247,11 @@ def posebna(sc):
         for strana in (-1, 1):                                 # dugi odsjaji na vodi s obje strane mosta
             for dalje, rx, ry in ((8.5, 1.5, 3.6), (14.0, 1.1, 2.8), (18.5, 0.8, 2.0)):
                 odraz.append((p.x - strana * dalje * 0.2, p.y + strana * dalje, ravno(o['voda'] + 0.12), rx, ry))
+    kuglice(sc, 'Noć · lampe mosta', glave, (1.0, 0.8, 0.45), 16.0, 0.6)
+    mrlje(sc, 'Noć · svjetlo mosta', (1.0, 0.66, 0.25), 0.55, ploca)
+    mrlje(sc, 'Noć · odraz mosta', (1.0, 0.62, 0.2), 0.42, odraz)
+    return sum(map(len, treptaji.values())), len(kandilji), len(glave)
+
 def reflektori(sc, tacke):
     for i, (x, z, visina, snaga) in enumerate(tacke):
         l = D.lights.new('Reflektor %d' % i, 'POINT'); l.energy = snaga; l.color = (1.0, 0.70, 0.38)
