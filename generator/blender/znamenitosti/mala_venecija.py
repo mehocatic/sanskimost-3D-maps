@@ -180,11 +180,6 @@ for P in kuce:
     ploha_krova(m, Q, z1, BETON)
 
 # ============================================== mostići =============================================
-def ploha_gore(pts, rgb):
-    a, b, c = Vector(pts[0]), Vector(pts[1]), Vector(pts[2])
-    if (b - a).cross(c - a).z < 0: pts = pts[::-1]
-    m.poly(pts, rgb)
-
 def most(a, b, za, zb, sir, tip):
     d = b - a; L = d.length; u = d / L; v = Vector((-u.y, u.x)); ang = math.atan2(u.y, u.x)
     luk = {3: 0.85, 4: 0.12, 5: 0.5}.get(tip, 0.0)
@@ -239,20 +234,10 @@ def most(a, b, za, zb, sir, tip):
         c = a + d * rnd.uniform(0.42, 0.58)
         m.kutija(c.x, c.y, min(za, zb) - 3.5, 0.5, sir * 0.7, min(za, zb) - 0.3 - (min(za, zb) - 3.5), ang, BETON_T)
 
-def stazica(od, smjer, sir):
-    """od sjevernog kraja mostića prema najbližoj kući"""
-    cilj, naj = None, 24.0
-    for P in kuce:
-        c = sum(P, Vector((0, 0))) / len(P)
-        if (c - od).dot(smjer) > 1.0 and (c - od).length < naj: cilj, naj = c, (c - od).length
-    if cilj is None: cilj, naj = od + smjer * 5.0, 5.0
-    d = (cilj - od).normalized(); v = Vector((-d.y, d.x)) * sir / 2
-    rgb = rnd.choice([SLJUNAK, BETON, boja('#c9bda8'), boja('#b9ad98')])
-    t = 0.0
-    while t < naj:
-        p, q = od + d * t, od + d * (t + 1.0); t += 1.0
-        if u_kuci(q, 0.2): break
-        ploha_gore([(r.x, r.y, zt(r.x, r.y) + 0.07) for r in (p - v, q - v, q + v, p + v)], rgb)
+# istočni kraj Ulice braće Muhić je u području centra gdje je cesta samo boja na mreži terena
+# (nazubljena), pa dobija pravu traku asfalta s ivicama
+for a_, b_ in zip(cesta[:-1], cesta[1:]):
+    d = b_ - a_; br = max(1, int(d.length / 3.0)); u = d.normalized(); v = Vector((-u.y, u.x))
 
 mostova = 0
 # dva kolska mosta na odvojcima ceste (OSM w292841749-754)
