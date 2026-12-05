@@ -66,6 +66,10 @@ for x in np.arange(xa + 2, xb, korak):
         vel = min(1.35, max(0.6, 0.55 + h / 22 + rnd.uniform(-0.15, 0.18)))
         if rnd.random() < (0.55 if cetinarska(jx, jz) and klasa(jx, jz) == KL['suma'] else 0.05):
             dodaj(jx, jz, 'cetinar', vel, rnd.randrange(2))
+        else:
+            dodaj(jx, jz, 'listopadno', vel, rnd.randrange(8))
+glavnih = len(stabla)
+# sitnije: pojedinačna mala stabla i grmlje po međama, dvorištima i obalama
 # parkovi: gusto staro drveće i kad ga satelit od 10 m ne razluči, ali ne na stazama
 staze = [np.array(r['points'], float) for r in pod['roads'] if r['kind'] in ('footway', 'path')]
 def d_staza(x, z):
