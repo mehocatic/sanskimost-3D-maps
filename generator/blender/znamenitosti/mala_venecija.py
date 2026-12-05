@@ -69,7 +69,10 @@ def stanica_na(x): return min(stanice, key=lambda s_: abs(mjesto(s_)[0].x - x))
 kuce = [[B(p) for p in pts] for pts in tlocrti.values() if any(-870 < p[0] < -300 and 240 < p[1] < 420 for p in pts)]
 def u_kuci(t, rub=0.8):
     return any(unutra(P, t + Vector(d)) for P in kuce for d in ((0, 0), (rub, 0), (-rub, 0), (0, rub), (0, -rub)))
-ocisti_zelenilo(lambda t: -775 < t.x < -552 and any((t - p).length < 7.5 for p in osa))
+def do_ose(t):
+    naj = 1e9
+    for a, b in zip(osa[::3], osa[3::3]):
+        d = b - a; k_ = max(0.0, min(1.0, (t - a).dot(d) / max(1e-6, d.length_squared)))
 
 # ============================================ voda i zid ============================================
 for i in range(len(stanice) - 1):
