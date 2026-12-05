@@ -151,3 +151,13 @@ for s_ in (-1, 1):
     greda(m, (a.x + sir.x * s_, a.y + sir.y * s_, z + 0.95), (b.x + sir.x * s_, b.y + sir.y * s_, zt(b.x, b.y) + 1.1), 0.08, GRED)
 # manji splav sjeverno
 T, u, v, ang = okvir_((-21.0, 342.0), (0.42, 0.91))
+z = VODA + 0.5
+for i in range(4):
+    kut(T, ang, -3.0 + i * 2.0, 0, VODA - 0.35, 1.5, 4.2, 0.5, BURE)
+paluba(T, ang, 9.0, 5.0, z)
+kut(T, ang, 0.5, 0, z, 6.0, 3.8, 2.4, KREM); kut(T, ang, 0.5, 0, z + 2.4, 6.8, 4.6, 0.18, KROV)
+for s in (-1.5, 0.5, 2.5):
+    for t in (-1.93, 1.93): kut(T, ang, s, t, z + 0.9, 1.0, 0.07, 1.0, STAKLO)
+
+m.objekat(col, kit.mat_atribut('Na Sani · boje', 0.75))
+log('na Sani: terasa Palazzo, splav i manji splav')
