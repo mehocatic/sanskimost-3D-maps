@@ -272,3 +272,27 @@ def tip_obli(osm):
                         tacka3(c, d, p, 7.5, strana * b1, z0 + H + 1.8 * (1 - b1 / ps) + 0.07), tacka3(c, d, p, 2.0, strana * b1, z0 + H + 1.8 * (1 - b1 / ps) + 0.07)], boja('#bd6a3c'))
     for a in (-pd * 0.65, -pd * 0.15, pd * 0.55): dimnjak(c, d, p, a, ps * 0.2, ps, z0 + H, 1.8)
 
+# --- tip E2: bijelo-narandžasti blok s lokalima u prizemlju ------------------------------------------
+def tip_lokali(osm):
+    P, z0 = osnova(osm); PRIZ = 3.3; H = PRIZ + 4 * KAT
+    zid = boja('#e2ded3')
+    for i, n, L, u, nn, blok, ploha, tacka in lica(P, z0):
+        ploha(0, L, -0.8, H, zid)
+        br = max(3, round(L / 3.4)); w = L / br
+        for j in range(br):
+            s = w * (j + 0.5); oker = j % 3 == 0
+            if oker: blok(s, PRIZ, w * 0.96, 0.45, H - PRIZ - 0.2, OKER)
+            van = 0.45 if oker else 0.0
+            for f in range(4):
+                z = PRIZ + f * KAT
+                if j % 3 == 1 and L > 20 and f < 3: balkon(blok, ploha, s, z + 0.05, w * 0.95, 0.9, True, zid)
+                else: prozor(ploha, s, z + 0.9, 1.4 if not oker else 1.1, 1.35, van)
+            ploha(s - w / 2 + 0.22, s + w / 2 - 0.22, 0.25, 2.45, STAKLO, 0.07)           # izlog
+            for t in (-w / 2 + 0.22, 0.0, w / 2 - 0.22): ploha(s + t - 0.05, s + t + 0.05, 0.25, 2.45, TAMNO, 0.09)
+            if L > 20 and j % 2: ploha(s - w / 2 + 0.2, s + w / 2 - 0.2, 2.55, 3.0, boja(rnd.choice(('#2f7a5a', '#b8403a', '#2b4f86', '#d9d9d4'))), 0.1)
+            if oker and L > 20: zabatic(L, blok, ploha, tacka, s, H, w * 0.85, 0.85, OKER, KROV_SMEDI)
+        blok(L / 2, PRIZ - 0.18, L, 0.5, 0.16, boja('#b9b4a8'))
+    c, d, p, pd, ps = okvir_zgrade(P)
+    krov_dvije_vode(c, d, p, pd, ps, z0 + H, 1.8, KROV_SMEDI, zid, 0.6)
+    for a in (-pd * 0.6, 0.0, pd * 0.6): dimnjak(c, d, p, a, ps * 0.2, ps, z0 + H, 1.8)
+
