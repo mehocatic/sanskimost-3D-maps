@@ -420,3 +420,23 @@ def niz_radnji():
             if H > 5: dimnjak(cc, d, sj, sir_ * 0.2, -ps * 0.35, ps, z0 + H, uspon, boja('#c9c4ba'), 1.0)
         x0 += sir_
 
+# --- garaže, šupe, kontejneri ------------------------------------------------------------------------
+def garaze(x, z, sir, dub, vrsta):
+    c = B((x, z)); z0 = zt(c.x, c.y)
+    uzduz = sir >= dub; duz = max(sir, dub); ud = min(sir, dub)
+    br = max(1, round(duz / 3.0)); korak = duz / br
+    zid = boja('#d9d6cc' if vrsta == 'bijele' else '#8c8f92')
+    osa = Vector((1, 0)) if uzduz else Vector((0, 1)); pop = Vector((-osa.y, osa.x)); ang = math.atan2(osa.y, osa.x)
+    for j in range(br):
+        q = c + osa * (-duz / 2 + korak * (j + 0.5))
+        h = 2.3 + (j * 7 % 3) * 0.08
+        m.kutija(q.x, q.y, z0 - 0.3, korak - 0.06, ud, h + 0.3, ang, zid)
+        krov = boja(('#d6d8d6', '#c3c7c9', '#e4e3de', '#aeb2b4')[(j * 3) % 4])
+        m.kutija(q.x, q.y, z0 + h, korak - 0.02, ud + 0.35, 0.12, ang, krov)
+        for t in (-0.3, 0.0, 0.3):                            # rebra limenog krova
+            r = q + osa * (t * korak)
+            m.kutija(r.x, r.y, z0 + h + 0.12, 0.08, ud + 0.35, 0.05, ang, LIM)
+        for s in (-1, 1):
+            r = q + pop * (s * (ud / 2 + 0.02))
+            m.kutija(r.x, r.y, z0, korak - 0.6, 0.05, 2.0, ang, boja(('#7a7f84', '#8d6b4a', '#5c5f66', '#9aa0a2')[(j + s) % 4]))
+
