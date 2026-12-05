@@ -175,16 +175,10 @@ def prototipovi(kol):
         svijetla = zel[(v + 2) % len(zel)] if v % 3 else zel[6]
         blobovi = [(0, 0, h + r * 0.75, r, sz, 0)]
         for j in range(n):
-            _ico(bm, (rr.uniform(-1, 1), rr.uniform(-1, 1), h + r * 0.55 + rr.uniform(-0.4, 0.6)), r * rr.uniform(0.75, 1.0))
-        mi = [0] * nf + [1] * (len(bm.faces) - nf)
-        _obj(c, 'Proto · listopadno %d' % v, bm, [deb, zel[v]], mi)
-        out['listopadno'].append(c)
-    c = D.collections.new('Proto · četinar'); kol.children.link(c)
-    bm = bmesh.new(); _cyl(bm, (0, 0, 0), 0.2, 1.6); nf = len(bm.faces)
-    for j, (r, z, hh) in enumerate([(2.3, 1.2, 3.4), (1.8, 3.2, 3.0), (1.2, 5.0, 2.6)]):
-        _cyl(bm, (0, 0, z), r, hh, 8, 0.15)
-    _obj(c, 'Proto · četinar', bm, [deb, mat_boja('Stablo · četinar', (0.12, 0.29, 0.15))], [0] * nf + [1] * (len(bm.faces) - nf))
-    out['cetinar'] = c
+            u = j / n * math.tau + rr.uniform(-0.4, 0.4)
+            blobovi.append((math.cos(u) * sir, math.sin(u) * sir, h + r * 0.45 + rr.uniform(-0.4, 0.9),
+                            r * rr.uniform(0.52, 0.7), sz, 1 if j % 3 == 0 else 0))
+        blobovi.append((rr.uniform(-0.5, 0.5), rr.uniform(-0.5, 0.5), h + r * 1.35, r * 0.62, sz, 1))
     c = D.collections.new('Proto · svjetiljka'); kol.children.link(c)
     bm = bmesh.new(); _cyl(bm, (0, 0, 0), 0.09, 6.0, 8, 0.06)
     g = bmesh.ops.create_cube(bm, size=1.0); bmesh.ops.scale(bm, vec=(1.4, 0.08, 0.08), verts=g['verts']); bmesh.ops.translate(bm, vec=(0.65, 0, 5.9), verts=g['verts'])
