@@ -9,3 +9,19 @@ from zajedno import log
 
 col = kolekcija('Bitne zgrade i firme')
 rnd = random.Random(77)
+m = kit.Mreza('Bitne zgrade')
+imena = []
+
+STAKLO = boja('#4d6072'); BIJELO = boja('#eeece5'); SOKL = boja('#8f8c84'); TAMNO = boja('#35373b')
+CRVENA = boja('#b9332b'); CRIJEP = boja('#9a4a37'); LIM = boja('#c3c6c8'); LIM_T = boja('#8e9295')
+PLAVA = boja('#1f4a8c'); ZELENA = boja('#4f7f45'); ASFALT = boja('#6c6e71'); CRTA = boja('#e8e6df')
+PLOCE = boja('#aaa69d'); KREM = boja('#e9e2cd'); ZUTA = boja('#e8c21e'); BRONZA = boja('#4a4038')
+
+def sredina(P): return sum(P, Vector((0, 0))) / len(P)
+
+def pod(pts, rgb, dz=0.07, ocisti=True):
+    P = smjer_ccw([B(p) for p in pts])
+    if ocisti: ocisti_zelenilo(lambda t: unutra(P, t))
+    ploha_po_terenu(m, P, lambda p: zt(p.x, p.y) + dz, rgb, 2.0)
+    return P
+
