@@ -162,14 +162,11 @@ for x in (-43.5, -41.3, -39.1, -36.9):
     b.add(x - 0.42, x + 0.42, TY_S + 0.66, TY_S + 1.5, pz0 + 0.45, pz0 + 0.8)
 b.done()
 
-# --- stepenice s nivoa mosta u park (istočno od terase) -----------------------------------
-# silaze prema istoku, uz trotoar, s ruba terase do nivoa parka kod kioska
-SY0, SY1 = TY_S + 0.2, TY_S + 5.0                 # širina stepenica ~4,8 m
-sx = WX1 + 0.2; ztop = MOST_Z + 0.12
-zbot = zt(sx + 7.0, (SY0 + SY1) / 2)
-if zbot is None: zbot = 0.0
-n = max(4, int(round((ztop - zbot) / 0.16))); rise = (ztop - zbot) / n; run = 0.32
-b = Batch('Hotel Sanus · stepenice u park', M_KAMEN)
+# --- široke stepenice s trotoara prema ulazu ----------------------------------------------
+ztop = pz0
+zbot = min(zt((ST_X0 + ST_X1) / 2, TY_S - 0.2) or 1.4, ztop - 0.5)
+n = max(4, int(round((ztop - zbot) / 0.16))); rise = (ztop - zbot) / n; run = 0.34
+b = Batch('Hotel Sanus · stepenice s trotoara', M_KAMEN)
 for i in range(n):
     x1 = sx + i * run; z = ztop - (i + 1) * rise
     b.add(x1, x1 + run, SY0, SY1, zbot - 0.4, z + rise)
