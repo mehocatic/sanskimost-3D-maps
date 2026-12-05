@@ -60,3 +60,23 @@ def disk(c, n, r, rgb, N=16):
     obje_strane(m, [tuple(Vector(c) + t * math.cos(2 * math.pi * i / N) * r + g * math.sin(2 * math.pi * i / N) * r)
                     for i in range(N)], rgb)
 
+def cetverovodni(c4, z, uspon, rgb, pre=0.6):
+    """krov na četiri vode nad četverouglom"""
+    Q = smjer_ccw([B(p) for p in c4])
+    if (Q[1] - Q[0]).length < (Q[2] - Q[1]).length: Q = Q[1:] + Q[:1]
+    dno = uvuci(Q, -pre)
+    d = ((Q[1] - Q[0]) + (Q[2] - Q[3])).normalized()
+    s0, s1 = (dno[3] + dno[0]) / 2, (dno[1] + dno[2]) / 2
+    pola = ((dno[3] - dno[0]).length + (dno[2] - dno[1]).length) / 4
+    a, b = s0 + d * pola, s1 - d * pola
+    zv = z + uspon
+    A, Bb = (a.x, a.y, zv), (b.x, b.y, zv)
+    D4 = [(p.x, p.y, z) for p in dno]
+    obje_strane(m, [D4[0], D4[1], Bb, A], rgb)
+    obje_strane(m, [D4[2], D4[3], A, Bb], rgb)
+    obje_strane(m, [D4[1], D4[2], Bb], boja('#7c3d30'))
+    obje_strane(m, [D4[3], D4[0], A], boja('#7c3d30'))
+    ploha_krova(m, dno, z - 0.03, TAMNO)
+    for i in range(4): greda(m, (dno[i].x, dno[i].y, z - 0.08), (dno[(i + 1) % 4].x, dno[(i + 1) % 4].y, z - 0.08), 0.16, SMEDI)
+    greda(m, A, Bb, 0.2, CRIJEP_T)
+
