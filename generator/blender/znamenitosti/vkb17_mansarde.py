@@ -91,3 +91,18 @@ for x, z, sir, dub in K['nadstresnice']:
     m.kutija(c.x, c.y, z0 + 2.6, sir + 0.6, dub + 0.6, 0.16, 0.0, STUB)
     m.kutija(c.x, c.y, z0 + 2.76, sir + 0.4, dub + 0.4, 0.05, 0.0, LIM)
 
+# --- trospratna kuća od opeke --------------------------------------------------------------------
+Q = K['kuca']; P = tlocrt(Q['osm']); z0 = min(zt(p.x, p.y) for p in P); H = 3 * 3.0 + 0.2
+xs = [p.x for p in P]; ys = [p.y for p in P]; cx = (min(xs) + max(xs)) / 2
+pola = (max(xs) - min(xs)) / 2; rise = 3.2
+for i in range(len(P)):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    ploha(0, L, -0.8, H, CIGLA)
+    for f in range(1, 4): ploha(0, L, f * 3.0 - 0.12, f * 3.0 + 0.12, SERKLAZ, 0.03)
+    for s in (0.15, L - 0.15): ploha(s - 0.15, s + 0.15, 0, H, SERKLAZ, 0.04)
+    br = max(1, int(L / 3.6)); w = L / br
+    for j in range(br):
+        s = w * (j + 0.5)
+        for f in range(3):
+            if f == 0 and n.x > 0.7 and j % 2 == 0: ploha(s - 0.65, s + 0.65, 0.05, 2.3, TAMNO, 0.06)
+            else: prozor(ploha, s, f * 3.0 + 0.95, 1.15, 1.35, 0.0, BIJELO)
