@@ -117,6 +117,7 @@ for w in pod['waterways']:               # potoci kao trake
     raspon = next((cfg['x'] for cfg, _ in PLITKI if cfg['potok'] == w['id']), None)
     glavna = w.get('name') == T.get('glavna_rijeka')
     for a, b in zip(pts[:-1], pts[1:]):
+        if raspon and raspon[0] < (a[0] + b[0]) / 2 < raspon[1]: continue
         m = traka_vode(a, b, wd / 2); voda |= m
         if glavna:
             sana |= m
