@@ -75,3 +75,8 @@ def krov_dvije_vode(c, d, p, pd, ps, z, uspon, rgb, zabat=None, pre=0.5, kapa=0.
             obje_strane(m, [tacka3(c, d, p, e * pd, -ps, z), tacka3(c, d, p, e * pd, ps, z),
                             tacka3(c, d, p, e * pd, 0, zv - 0.08)], zabat or rgb)
 
+def dimnjak(c, d, p, a, b, ps, z, uspon, rgb=DIM, vis=1.3):
+    q = c + d * a + p * b; zk = z + uspon * (1 - abs(b) / ps)
+    m.kutija(q.x, q.y, zk - 0.2, 0.62, 0.62, vis, math.atan2(d.y, d.x), rgb)
+    m.kutija(q.x, q.y, zk - 0.2 + vis, 0.82, 0.82, 0.14, math.atan2(d.y, d.x), KAPA)
+
