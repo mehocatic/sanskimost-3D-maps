@@ -278,3 +278,14 @@ for s in (-1, 1):                                                      # bijela 
     for r in range(6):
         obje_strane(m, [(c.x - 0.28, y + s * 0.01, zc + 2.55 + r * 0.14), (c.x + 0.28, y + s * 0.01, zc + 2.55 + r * 0.14),
                         (c.x + 0.28, y + s * 0.01, zc + 2.6 + r * 0.14), (c.x - 0.28, y + s * 0.01, zc + 2.6 + r * 0.14)], TAMNO)
+# Cvijet Srebrenice: 11 bijelih latica i zelena sredina
+zf = zc + 5.3; nf = Vector((0, 1))
+for k_ in range(11):
+    a = 2 * math.pi * k_ / 11 + math.pi / 2
+    disk((c.x + math.cos(a) * 0.68, c.y + (0.012 if k_ % 2 else -0.012), zf + math.sin(a) * 0.68), nf, 0.33, MERMER, 12)
+disk((c.x, c.y + 0.02, zf), nf, 0.62, MERMER); disk((c.x, c.y - 0.02, zf), nf, 0.62, MERMER)
+for s in (-1, 1): disk((c.x, c.y + s * 0.07, zf), nf, 0.27, ZELENA)
+# jarbol sa zastavom
+j = c + Vector((2.9, 0.6))
+greda(m, (j.x, j.y, zc), (j.x, j.y, zc + 8.0), 0.1, LIM)
+obje_strane(m, [(j.x, j.y, zc + 7.9), (j.x + 1.4, j.y, zc + 7.5), (j.x + 1.1, j.y, zc + 6.3), (j.x, j.y, zc + 6.5)], ZASTAVA)
