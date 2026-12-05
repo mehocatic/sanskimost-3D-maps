@@ -358,7 +358,7 @@ p = L(-1626.0, -498.0); auto(m, p, 0.05, zt(p.x, p.y) + 0.12, boja('#1f2124'))
 # grmljem (zapad) i travnjaka s paviljonima (sjeveroistok); desni rub prati ivicu travnjaka hotela
 ulaz_ = uz_cestu(BULEVAR, -1679, -1660, TROTOAR - 0.1)
 lijevo_ = [(-1686.5, -497.0), (-1684.5, -492.0)]                   # zapadni rub, od parkinga prema cesti
-desno_ = [(-1660.0, -496.5), (-1664.0, -498.6), (-1668.0, -499.4), (-1675.0, -502.0), (-1681.0, -504.0)]
+desno_ = [(-1656.5, -501.8), (-1661.0, -499.6), (-1668.0, -498.8), (-1675.0, -502.0), (-1681.0, -504.0)]
 pod(ulaz_ + desno_ + lijevo_, KOCKA, 0.12)
 # dva bijela paviljona s tamnim četverovodnim krovom na travnjaku desno od ulaza (Street View s R405)
 for px_, pz_ in ((-1664.0, -505.5), (-1664.5, -513.0)):
