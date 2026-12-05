@@ -382,3 +382,14 @@ def gol(x, z, sirina=3.0, visina=2.0):
         q = B((x, z + dz_)); greda(m, (q.x, q.y, zt(q.x, q.y)), (q.x, q.y, zt(q.x, q.y) + visina), 0.12, BIJELO)
     a_, b_ = B((x, z - sirina / 2)), B((x, z + sirina / 2))
     greda(m, (a_.x, a_.y, zt(a_.x, a_.y) + visina), (b_.x, b_.y, zt(b_.x, b_.y) + visina), 0.12, BIJELO)
+pod([(214, 62), (270, 56), (272, 118), (216, 120)], boja('#b8b0a0'), 0.04)
+pod([(237, 68), (258, 68), (259.5, 91), (239, 93)], boja('#9a9c9e'), 0.08, ocisti=False)
+linije([(238.2, 69.4), (256.8, 69.4), (258.2, 89.8), (240.0, 91.4)])
+linije([(247.5, 69.4), (249.0, 90.6)])
+for x0_, sm in ((238.9, 1), (257.6, -1)):
+    luk = [(x0_ + sm * 6 * math.cos(t * math.pi / 10 - math.pi / 2), 80.5 + 6 * math.sin(t * math.pi / 10 - math.pi / 2)) for t in range(11)]
+    for a, b in zip(luk[:-1], luk[1:]): linije([a, b])
+    gol(x0_, 80.5)
+pod([(216, 65), (228, 65), (230, 91), (218, 93)], boja('#7d6f9e'), 0.08, ocisti=False)
+linije([(216.8, 66), (227.3, 66), (229.1, 90.2), (218.7, 91.8)])
+linije([(219.8, 66), (224.4, 66), (224.7, 72), (220.1, 72)], boja('#e08a4a'))
