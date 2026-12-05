@@ -52,3 +52,14 @@ def sto(T, ang, s, t, z, suncobran=None):
         rub = [(q.x + r * math.cos(ang + i * math.pi / 3), q.y + r * math.sin(ang + i * math.pi / 3), z + 2.25) for i in range(6)]
         for i in range(6): obje_strane(m, [rub[i], rub[(i + 1) % 6], vrh], suncobran)
 
+def stubovi(T, ang, L, W, z, korak=3.5):
+    ns, nt = int(L / korak), int(W / korak)
+    for i in range(ns + 1):
+        for j in range(nt + 1):
+            s, t = -L / 2 + 0.3 + i * (L - 0.6) / max(1, ns), -W / 2 + 0.3 + j * (W - 0.6) / max(1, nt)
+            q = T(s, t); dno = min(zt(q.x, q.y), VODA) - 0.8
+            kut(T, ang, s, t, dno, 0.26, 0.26, z - 0.4 - dno, GRED)
+
+# ======================================= terasa kluba Palazzo =======================================
+T, u, v, ang = okvir_((-48.8, 274.5), (0.34, 0.94))                       # duž obale
+L, W = 21.0, 10.0
