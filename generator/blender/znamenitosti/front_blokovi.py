@@ -402,3 +402,21 @@ def niz_radnji():
                 trokut_prozor(tacka, Ls * 0.08, Ls * 0.55, 0.5, 2.7)
                 prozor(ploha, Ls * 0.32, 3.9, 0.9, 1.7, 0.0, TAMNO)
                 ploha(Ls * 0.6, Ls * 0.66, 3.2, 4.4, boja('#7a1f22'), 0.12)
+        if vrsta == 'okrugla':                                # zaobljeni bijeli erker na uglu
+            o_ = c + d * (sir_ / 2 - 2.2) + sj * (ps - 0.2); r = 2.5; seg = 10
+            krug = [o_ + d * (r * math.cos(math.pi * t / seg)) + sj * (r * 0.75 * math.sin(math.pi * t / seg)) for t in range(seg + 1)]
+            for p0, p1 in zip(krug, krug[1:]):
+                for za, zb, rgb in ((-0.5, 1.0, boja('#d8d3c4')), (1.0, 2.7, STAKLO), (2.7, 3.9, boja('#d8d3c4')), (3.9, 5.7, STAKLO), (5.7, H, boja('#d8d3c4'))):
+                    obje_strane(m, [(p0.x, p0.y, z0 + za), (p1.x, p1.y, z0 + za), (p1.x, p1.y, z0 + zb), (p0.x, p0.y, z0 + zb)], rgb)
+                m.kutija(p0.x, p0.y, z0 + 1.0, 0.09, 0.09, 1.7, ang, TAMNO); m.kutija(p0.x, p0.y, z0 + 3.9, 0.09, 0.09, 1.8, ang, TAMNO)
+            vrh = [o_ + (q - o_) * 1.18 for q in krug]
+            for za in (H, H + 0.3): m.poly([(q.x, q.y, z0 + za) for q in vrh], STREHA)
+        if vrsta in ('okrugla',):
+            m.kutija(c.x, c.y, z0 + H, sir_ + 0.5, R['dubina'] + 0.7, 0.3, ang, STREHA)
+        else:
+            uspon = 1.1 if H < 4 else 1.7
+            cc = c - sj * (uvuceno / 2)
+            krov_dvije_vode(cc, d, sj, sir_ / 2, ps - uvuceno / 2, z0 + H, uspon, KROV_SMEDI if vrsta in ('trokut', 'balkon') else boja('#6d3a2c'), zid, 0.45)
+            if H > 5: dimnjak(cc, d, sj, sir_ * 0.2, -ps * 0.35, ps, z0 + H, uspon, boja('#c9c4ba'), 1.0)
+        x0 += sir_
+
