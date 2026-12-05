@@ -190,3 +190,25 @@ def tip_rolete(osm, n_):
     for a in (-pd * 0.55, pd * 0.35):
         q = c + d * a; m.kutija(q.x, q.y, z0 + H + 1.6, 0.05, 0.05, 1.6, 0.0, KAPA); m.kutija(q.x, q.y, z0 + H + 3.0, 0.9, 0.04, 0.04, 0.5, KAPA)
 
+# --- tip C i D: dugi blokovi sa solarnim panelima i crvenim skošenim krajevima -----------------------
+def pročelje_traka(L, blok, ploha, tacka, H, zid, traka, sirina_trake, korak_polja, zabati, krov):
+    br = max(2, round(L / korak_polja)); w = L / br
+    for j in range(br + 1):                                   # okomite trake između polja
+        s = min(max(j * w, sirina_trake / 2), L - sirina_trake / 2)
+        blok(s, 0.6, sirina_trake, 0.18, H - 0.6, traka)
+    for j in range(br):
+        s = w * (j + 0.5)
+        for f in range(5):
+            z = 0.6 + f * KAT
+            if f == 0:
+                if j % 3 == 1: ulaz(blok, ploha, s)
+                else: prozor(ploha, s, z + 0.9, 1.2, 1.1)
+                continue
+            if j % 4 == 2:
+                balkon(blok, ploha, s, z + 0.05, min(w - sirina_trake, 2.8), 0.95, f % 2 == 1, boja('#8f8f8c'))
+            else:
+                prozor(ploha, s, z + 0.9, min(w - sirina_trake - 0.3, 2.0), 1.35)
+                ploha(s - 1.0, s + 1.0, z + 0.18, z + 0.78, boja('#bdbbb4'), 0.04)
+                if rnd.random() < 0.1: klima(blok, s + 0.9, z + 0.35)
+        if zabati and j % 3 == 1: zabatic(L, blok, ploha, tacka, s, H, min(w, 2.6), 0.8, zid, krov)
+
