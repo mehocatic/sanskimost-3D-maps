@@ -482,3 +482,18 @@ def rubnjak(P, sirina=0.2, visina=0.14, rgb='#c7c4bb'):
 def elipsa(x, z, rx, rz, n=20):
     return smjer_ccw([B((x + rx * math.cos(2 * math.pi * i / n), z + rz * math.sin(2 * math.pi * i / n))) for i in range(n)])
 
+for vrsta, *r in K['podloge']: podloga(pravougaonik(*r), vrsta)
+for osm in K['istok'] + K['rolete'] + [K['dugi_narandzasti']['osm'], K['obli_balkoni'], K['s_lokalima']]:
+    podloga(uvuci(tlocrt(osm), -1.4), 'beton')                       # betonski trotoar uz zgradu
+for q in K['dugi_bordo']['krovovi']: podloga(uvuci(tlocrt(q), -1.4), 'beton')
+for x0, z0_, x1, z1_ in K['otoci']:                                  # travnati otoci s kamenim rubnjakom
+    P = pravougaonik(x0, z0_, x1, z1_); r = min(2.5, (x1 - x0) / 3, (z1_ - z0_) / 3)
+    P = smjer_ccw([B(q) for q in ((x0 + r, z0_), (x1 - r, z0_), (x1, z0_ + r), (x1, z1_ - r), (x1 - r, z1_), (x0 + r, z1_), (x0, z1_ - r), (x0, z0_ + r))])
+    podloga(P, 'suha_trava', 0.012); rubnjak(P)
+x, z, rx, rz = K['kruzni_otok']
+podloga(elipsa(x, z, rx, rz), 'suha_trava', 0.02); rubnjak(elipsa(x, z, rx, rz), 0.28, 0.2)
+for j in range(40):                                                  # opalo lišće i gola zemlja na otoku
+    a, r = rnd.uniform(0, 6.28), rnd.uniform(0, 0.85)
+    q = B((x + rx * r * math.cos(a), z + rz * r * math.sin(a)))
+    mt.kutija(q.x, q.y, zt(q.x, q.y) + 0.04, 0.5, 0.35, 0.02, a, boja(rnd.choice(('#a8854e', '#8f7446', '#b09a63'))))
+
