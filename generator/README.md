@@ -104,6 +104,12 @@ mansardom, garaže i trospratnu kuću od opeke.
 
 ## Zgrade (`blender/zgrade.py`)
 
+Modul `front_blokovi` (konfiguracija `front_blokovi`) gradi stambene blokove na Frontu po tipovima sa Street Viewa: krem
+blokove uz istočnu ulicu, blokove s drvenim roletama, dva duga bloka sa solarnim panelima, blok sa zaobljenim balkonima,
+blok s lokalima, kuće u nizu i niz radnji uz ulicu 17. VKB. Isti modul crta podloge (asfalt, šljunak, beton, kamene ploče,
+trava), travnate otoke s rubnjacima, park s igralištem, garaže, kontejnere, živice, auta i svjetiljke. Šumica smrča i drvoredi
+su u `dodana_stabla`. Zgrade koje modul zamjenjuje navedene su u `znamenitosti.zamjenjuju_osm`.
+
 Svaka zgrada se slaže iz dijelova na svom pravom OSM tlocrtu: zidovi sa zabatima, krov (ravan, na dvije vode,
 četverovodni; algoritam iz `src/buildings.ts`), prozori s okvirima, vrata, izlozi radnji uz glavne ulice,
 balkoni, dimnjaci, atika na ravnim krovovima. Sjeme iz OSM id-a: ista zgrada je ista pri svakoj izgradnji,
