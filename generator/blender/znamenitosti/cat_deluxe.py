@@ -252,6 +252,11 @@ for r_, z_a, z_b in ((0.26, 0.5, 1.05), (0.14, 1.25, 1.6)):                     
 prsten(0.2, 0.2, 0.75, 0.75, zs + 1.05, zs + 1.25, 12, (KAMEN, KAMEN_T))             # zdjela
 voda.poly([(c0.x + 0.68 * math.cos(t), c0.y + 0.68 * math.sin(t), zs + 1.22) for t in (2 * math.pi * k / 12 for k in range(12))],
           (0.10, 0.26, 0.32))
+CVIJECE = [boja(h) for h in ('#b8283a', '#d9a92e', '#ece8de', '#b8283a', '#8a3a7a')]
+for k in range(56):                                                                   # sitno cvijeće u dva reda uz ivičnjak
+    t = 2 * math.pi * (k + 0.5) / 56; f_ = (0.84, 0.92)[k % 2]
+    q = L(SX + 3.2 * f_ * math.cos(t), SZ + 2.2 * f_ * math.sin(t))
+    m.kutija(q.x, q.y, zt(q.x, q.y) + 0.16, 0.16, 0.16, 0.12, t * 1.7, CVIJECE[(k * 3) % 5])
 for x in range(-1718, -1687, 3): grm(x, -504.3, 0.45)                      # niski šimšir uz pročelje
 for x, z_, r_, c_ in ((-1712, -472.5, 0.9, CRVENI_GRM), (-1704, -474.5, 0.8, None), (-1696, -477.0, 0.9, CRVENI_GRM),
                       (-1720, -471.0, 0.8, None)):
