@@ -52,3 +52,8 @@ def log(*a):
 def osa_plitkog_potoka(pod, cfg):
     """tačke (x, z) plitkog potoka u zadanom rasponu x; uz cestu je paralelan s njom (sjeverno)"""
     w = next(w for w in pod['waterways'] if w['id'] == cfg['potok'])
+    od, do = cfg['x']
+    osa = [list(p[:2]) for p in w['points'] if od <= p[0] <= do]
+    uz = cfg.get('uz_cestu')
+    if uz:
+        r = next(r for r in pod['roads'] if r['id'] == uz['cesta'])
