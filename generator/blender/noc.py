@@ -200,6 +200,10 @@ def mrlje(sc, ime, rgb, jacina, elipse):
     mn = nt.nodes.new('ShaderNodeMath'); mn.operation = 'MULTIPLY'; mn.inputs[1].default_value = jacina
     em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*rgb, 1)
     tr = nt.nodes.new('ShaderNodeBsdfTransparent'); zb = nt.nodes.new('ShaderNodeAddShader'); izl = nt.nodes.new('ShaderNodeOutputMaterial')
+    nt.links.new(at.outputs['Fac'], mn.inputs[0]); nt.links.new(mn.outputs[0], em.inputs['Strength'])
+    nt.links.new(tr.outputs[0], zb.inputs[0]); nt.links.new(em.outputs[0], zb.inputs[1]); nt.links.new(zb.outputs[0], izl.inputs['Surface'])
+    m.surface_render_method = 'BLENDED'
+    me.materials.append(m)
 def reflektori(sc, tacke):
     for i, (x, z, visina, snaga) in enumerate(tacke):
         l = D.lights.new('Reflektor %d' % i, 'POINT'); l.energy = snaga; l.color = (1.0, 0.70, 0.38)
