@@ -177,3 +177,12 @@ for R in K['popis']:
                     m.kutija(q.x, q.y, zc, 0.55, 0.55, 0.5, i * 1.05, GRM)
         else:
             prsten(C, ri - 0.1, ri + 0.15, dz + 0.3, IVIC)
+        # svjetiljke uz vanjski rub, između krakova
+        for i in range(8):
+            a = math.pi / 8 + i * math.pi / 4
+            p = C + Vector((math.cos(a), math.sin(a))) * (rv + 1.4)
+            if u_kraku(p) or u_zgradi(p) or not proto: continue
+            e = D.objects.new('Svjetiljka kruzni %s %d' % (R['ime'], i), None); e.instance_type = 'COLLECTION'
+            e.instance_collection = proto; e.location = (p.x, p.y, zt(p.x, p.y)); e.rotation_euler = (0, 0, a + math.pi)
+            col.objects.link(e)
+        log(R['ime'], 'kraka', len(kraci), '| oznake -%d trotoar -%d stabla -%d' % (n_o, n_t, n_s))
