@@ -268,3 +268,15 @@ P = tlocrt('w1080917710'); imena.append('w1080917710')
 duge = sorted(range(len(P)), key=lambda i: -(P[(i + 1) % len(P)] - P[i]).length)[:2]
 cs = sum(SR, Vector((0, 0))) / 4
 pr = min(duge, key=lambda i: ((P[i] + P[(i + 1) % len(P)]) / 2 - cs).length)
+a, b = P[pr], P[(pr + 1) % len(P)]; d = b - a; L = d.length; u = d / L; n = normala(P, pr); ang = math.atan2(u.y, u.x)
+dub = max((p - a).dot(-n) for p in P); zz = min(zt(p.x, p.y) for p in P)
+for r in range(4):
+    q = a + u * (L / 2) - n * (0.6 + r * dub / 4.6)
+    m.kutija(q.x, q.y, zz, L, dub / 4.6, 0.55 + r * 0.5, ang, boja('#b4b1a8'))
+    s = 0.6
+    while s < L - 0.6:
+        c = a + u * s - n * (0.6 + r * dub / 4.6)
+        m.kutija(c.x, c.y, zz + 0.55 + r * 0.5, 0.55, 0.45, 0.22, ang, PLAVA if int(s / 8) % 2 == 0 else BIJELO); s += 0.75
+for k_ in range(int(L // 6) + 1):
+    q = a + u * min(L - 0.2, k_ * 6 + 0.2) - n * (dub + 0.2)
+    m.kutija(q.x, q.y, zz, 0.25, 0.25, 5.2, ang, TAMNO)
