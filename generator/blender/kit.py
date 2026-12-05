@@ -179,6 +179,11 @@ def prototipovi(kol):
             blobovi.append((math.cos(u) * sir, math.sin(u) * sir, h + r * 0.45 + rr.uniform(-0.4, 0.9),
                             r * rr.uniform(0.52, 0.7), sz, 1 if j % 3 == 0 else 0))
         blobovi.append((rr.uniform(-0.5, 0.5), rr.uniform(-0.5, 0.5), h + r * 1.35, r * 0.62, sz, 1))
+        out['listopadno'].append(krosnja('Proto · listopadno %d' % v, v, (0.22, h + 1.0), blobovi, [zel[v], svijetla]))
+    # četinari: vitka smrča i širi bor
+    tamne = [mat_boja('Stablo · četinar %d' % i, c, 0.85) for i, c in enumerate([(0.09, 0.26, 0.13), (0.14, 0.31, 0.11)])]
+    for v, slojevi in enumerate([[(2.2, 1.2, 3.4), (1.75, 3.0, 3.0), (1.2, 4.8, 2.8)], [(2.6, 1.8, 2.6), (2.1, 3.2, 2.4), (1.4, 4.4, 2.2)]]):
+        c = D.collections.new('Proto · četinar %d' % v); kol.children.link(c)
     c = D.collections.new('Proto · svjetiljka'); kol.children.link(c)
     bm = bmesh.new(); _cyl(bm, (0, 0, 0), 0.09, 6.0, 8, 0.06)
     g = bmesh.ops.create_cube(bm, size=1.0); bmesh.ops.scale(bm, vec=(1.4, 0.08, 0.08), verts=g['verts']); bmesh.ops.translate(bm, vec=(0.65, 0, 5.9), verts=g['verts'])
