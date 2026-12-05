@@ -556,3 +556,13 @@ for x0, z0_, x1, z1_ in K['zivice']:
         h = 0.95 + rnd.uniform(-0.12, 0.15)
         m.kutija(c.x, c.y, zt(c.x, c.y), (sir / br + 0.15) if sir >= dub else sir, dub if sir >= dub else (dub / br + 0.15), h, 0.0, boja(rnd.choice(('#4f7a3a', '#5b8643', '#476f36'))))
 
+# --- auta i ulične svjetiljke s okruglim šeširom ------------------------------------------------------
+for j, (x, z, ugao) in enumerate(K['auta']):
+    c = B((x, z)); auto(m, c, math.radians(ugao), zt(c.x, c.y) + 0.04, AUTA[j % len(AUTA)])
+proto = D.collections.get('Proto · svjetiljka')
+for j, (x, z) in enumerate(K['svjetiljke']):
+    c = B((x, z)); e = D.objects.new('Svjetiljka Front %d' % j, None)
+    e.instance_type = 'COLLECTION'; e.instance_collection = proto; e.location = (c.x, c.y, zt(c.x, c.y)); col.objects.link(e)
+
+mt.objekat(col, kit.mat_atribut('Front · tlo', 0.92))
+
