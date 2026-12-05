@@ -190,3 +190,18 @@ def most(a, b, za, zb, sir, tip):
         c = a + d * rnd.uniform(0.42, 0.58)
         m.kutija(c.x, c.y, min(za, zb) - 3.5, 0.5, sir * 0.7, min(za, zb) - 0.3 - (min(za, zb) - 3.5), ang, BETON_T)
 
+def stazica(od, smjer, sir):
+    """od sjevernog kraja mostića prema najbližoj kući"""
+    cilj, naj = None, 24.0
+    for P in kuce:
+        c = sum(P, Vector((0, 0))) / len(P)
+        if (c - od).dot(smjer) > 1.0 and (c - od).length < naj: cilj, naj = c, (c - od).length
+    if cilj is None: cilj, naj = od + smjer * 5.0, 5.0
+    d = (cilj - od).normalized(); v = Vector((-d.y, d.x)) * sir / 2
+    rgb = rnd.choice([SLJUNAK, BETON, boja('#c9bda8'), boja('#b9ad98')])
+    t = 0.0
+    while t < naj:
+        p, q = od + d * t, od + d * (t + 1.0); t += 1.0
+        if u_kuci(q, 0.2): break
+        ploha_gore([(r.x, r.y, zt(r.x, r.y) + 0.07) for r in (p - v, q - v, q + v, p + v)], rgb)
+
