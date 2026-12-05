@@ -5,6 +5,7 @@
 #   ogradom), zapadno je potok travnat s ponekim drvenim ili betonskim mostićem
 # - glavni most na odvojku Otoke sa žutom ogradom; kolski mostovi na zapadnim odvojcima
 import bpy, os, sys, math, random
+import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
