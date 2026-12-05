@@ -339,6 +339,10 @@ for x, z_ in ((-1663, -514), (-1660.5, -506.5), (-1657, -500.5), (-1645.5, rub_c
 p = L(-1636.0, -498.5); auto(m, p, 0.0, zt(p.x, p.y) + 0.12, boja('#f2f2f0'))
 p = L(-1626.0, -498.0); auto(m, p, 0.05, zt(p.x, p.y) + 0.12, boja('#1f2124'))
 
+# ============================================ CAT praona =============================================
+W = tlocrt('w1082193886'); wz = min(zt(p.x, p.y) for p in W)
+pod([(-1621, rub_ceste(-1621) - 3.3), (-1589, rub_ceste(-1589) - 3.3), (-1560, -500), (-1560, -530), (-1617, -528),
+     (-1621, -524), (-1622, -516.5)], KOCKA_T, 0.1)
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
