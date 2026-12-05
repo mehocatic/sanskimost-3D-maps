@@ -175,6 +175,11 @@ def kuglice(sc, ime, mjesta, rgb, jacina, r):
             b = (a + 1) % 4; F += [(i + a, i + b, i + 4), (i + b, i + a, i + 5)]
     if not V: return
     me = D.meshes.new(ime); me.from_pydata(V, [], F); me.update()
+    me.materials.append(sjaj_materijal(ime, rgb, jacina))
+    o = D.objects.new(ime, me); sc.collection.objects.link(o); o.visible_shadow = False
+
+def mrlje(sc, ime, rgb, jacina, elipse):
+    """aditivne obojene mrlje svjetla: (x, y, visina(x, y), polumjer po x, polumjer po y)"""
 def reflektori(sc, tacke):
     for i, (x, z, visina, snaga) in enumerate(tacke):
         l = D.lights.new('Reflektor %d' % i, 'POINT'); l.energy = snaga; l.color = (1.0, 0.70, 0.38)
