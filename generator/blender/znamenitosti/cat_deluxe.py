@@ -343,6 +343,13 @@ p = L(-1626.0, -498.0); auto(m, p, 0.05, zt(p.x, p.y) + 0.12, boja('#1f2124'))
 W = tlocrt('w1082193886'); wz = min(zt(p.x, p.y) for p in W)
 pod([(-1621, rub_ceste(-1621) - 3.3), (-1589, rub_ceste(-1589) - 3.3), (-1560, -500), (-1560, -530), (-1617, -528),
      (-1621, -524), (-1622, -516.5)], KOCKA_T, 0.1)
+ostrvo([(-1619, rub_ceste(-1619) - 0.3), (-1580, rub_ceste(-1580) - 0.3), (-1580.5, rub_ceste(-1580) - 2.9),
+        (-1617, rub_ceste(-1617) - 3.0), (-1619.5, rub_ceste(-1619.5) - 1.7)], 0.15)
+xs_ = sorted({round(p.x, 2) for p in W}); X0, X1 = xs_[0], xs_[-1]
+ys_ = sorted({round(p.y, 2) for p in W}); Y0, Y1 = ys_[0], ys_[-1]         # Blender y: Y1 = južna strana
+pod([(X0, -Y1), (X1, -Y1), (X1, -Y0), (X0, -Y0)], BETON, 0.13, ocisti=False)
+Lw = X1 - X0; Dw = Y1 - Y0
+boks = [X0, X0 + 5.0, X0 + 10.0, X0 + 13.4, X1 - 5.2, X1]
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
