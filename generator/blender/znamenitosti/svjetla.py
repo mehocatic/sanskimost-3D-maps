@@ -22,3 +22,7 @@ if D.objects.get('Gradski most'):
 # popis za stranicu: sve rotacije (Blender koordinate = koordinate projekcije u <okvir>.json)
 bpy.context.view_layer.update()
 # vidljivost po pogledima karte: bit i je 1 kad od tačke prema kameri i-tog azimuta nema kuće ni drveta
+dg = bpy.context.evaluated_depsgraph_get()
+el_ = math.radians(k['karta']['elevacija'])
+kamere = [Vector((math.sin(math.radians(a)) * math.cos(el_), math.cos(math.radians(a)) * math.cos(el_), math.sin(el_)))
+          for a in k['karta']['azimuti']]
