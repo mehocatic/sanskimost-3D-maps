@@ -71,3 +71,17 @@ m.kutija(p.x, p.y, zu + 3.3, 2.6, 5.0, 0.35, ang, CRVENA)
 for s in (-2.2, 2.2):
     q = p + Vector((-smjer.y, smjer.x)) * s + smjer * 1.0
     greda(m, (q.x, q.y, zu), (q.x, q.y, zu + 3.3), 0.16, BIJELO)
+q = ulaz + smjer * 0.12; m.kutija(q.x, q.y, zu + 0.1, 0.12, 3.0, 2.8, ang, STAKLO)
+natpis_p = ulaz + smjer * 2.55
+tekst(col, 'Natpis OŠ Hasan Kikić', 'OŠ HASAN KIKIĆ', (natpis_p.x, natpis_p.y, zu + 3.5), smjer, 0.34, 4.6, tuple(BIJELO), 0.2)
+kraj = ulaz + smjer * 17.0
+okomito = Vector((-smjer.y, smjer.x))
+ploha_po_terenu(m, smjer_ccw([ulaz + okomito * 2.2, ulaz - okomito * 2.2, kraj - okomito * 2.2, kraj + okomito * 2.2]),
+                lambda t: zt(t.x, t.y) + 0.12, PLOCNIK, 1.2)
+for s in (-2.7, 2.7):
+    k_ = 2.0
+    while k_ < 15.0:
+        q = ulaz + smjer * k_ + okomito * s
+        m.kutija(q.x, q.y, zt(q.x, q.y), 1.5, 0.7, 0.9, ang, ZIVICA)
+        k_ += 1.5
+
