@@ -238,6 +238,12 @@ def most(a, b, za, zb, sir, tip):
 # (nazubljena), pa dobija pravu traku asfalta s ivicama
 for a_, b_ in zip(cesta[:-1], cesta[1:]):
     d = b_ - a_; br = max(1, int(d.length / 3.0)); u = d.normalized(); v = Vector((-u.y, u.x))
+    for i in range(br):
+        q0, q1 = a_.lerp(b_, i / br), a_.lerp(b_, (i + 1) / br)
+        if not -337 < (q0.x + q1.x) / 2 < -270: continue
+        def z_(r): return zt(r.x, r.y) + 0.1
+        for od_, do_, rgb, dz in ((-2.8, 2.8, boja('#55585c'), 0.02), (-3.4, -2.8, BETON, 0.05), (2.8, 3.4, BETON, 0.05)):
+            ploha_gore([(r.x, r.y, z_(q) + dz) for r, q in ((q0 + v * od_, q0), (q1 + v * od_, q1), (q1 + v * do_, q1), (q0 + v * do_, q0))], rgb)
 
 mostova = 0
 # dva kolska mosta na odvojcima ceste (OSM w292841749-754)
