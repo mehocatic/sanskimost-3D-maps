@@ -344,10 +344,8 @@ for k_ in range(len(niv) - 1):                                               # s
 imena.append('hotel CAT Deluxe')
 
 # okolina hotela (dvije male kućice iz OSM-a ne postoje, na njihovom mjestu je travnjak): kocka, travnjak na zapadu, zakrivljeno ostrvo uz cestu, svjetiljke
-def rub_ceste(x):                                    # sjeverni rub trotoara Bulevara 7. korpusa (lokalno z)
-    return -486.8 - 0.286 * (x + 1636.0) - 3.75 - 2.1
-pod([(-1660, -517.5), (HX0 - 3.6, -517.5), (HX0 - 3.6, -516.5), (-1622, -516.5), (-1620, -505), (-1621, rub_ceste(-1621) - 0.2),
-     (-1660, rub_ceste(-1660) - 0.2)], KOCKA, 0.1)
+pod([(-1660, -517.5), (HX0 - 3.6, -517.5), (HX0 - 3.6, -516.5), (-1622, -516.5), (-1620, -505)]
+    + uz_cestu(BULEVAR, -1621, -1660, TROTOAR - 0.1), KOCKA, 0.1)
 ostrvo([(-1670, -523.5), (-1659, -523.5), (-1652, -516.5), (-1652, -510.5), (-1653.2, -506), (-1656.5, -502), (-1661, -499.8), (-1668, -499.0)], 0.15)
 ostrvo(traka_uz_cestu(BULEVAR, -1653, -1635, TROTOAR + 0.4, TROTOAR + 3.2), 0.16)   # ostrvo iza trotoara
 for x, z_ in ((-1652.8, -514.5), (-1653.9, -507.5), (-1658.0, -501.6)):     # uz ivičnjak travnjaka, prema kocki
