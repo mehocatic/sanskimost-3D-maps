@@ -69,3 +69,25 @@ for osm in K['zgrade']:
         m.kutija(q.x, q.y, z0 + H + vis - 0.3, 0.6, 0.6, 1.5, 0.05, DIM)
         m.kutija(q.x, q.y, z0 + H + vis + 1.2, 0.8, 0.8, 0.14, 0.05, KROV)
 
+# --- garaže i nadstrešnica ---------------------------------------------------------------------
+for x, z, sir, dub, vrsta in K['garaze']:
+    c = B((x, z)); z0 = zt(c.x, c.y)
+    uzduz = sir >= dub; duz = max(sir, dub)
+    zid_b = DASKA if vrsta == 'drvo' else SIVOZID
+    m.kutija(c.x, c.y, z0 - 0.3, sir, dub, 2.7, 0.0, zid_b)
+    br = max(1, int(duz / 3.0)); korak = duz / br
+    for j in range(br):                                   # limeni krov po poljima i vrata s obje duge strane
+        o_ = -duz / 2 + korak * (j + 0.5)
+        q = c + (Vector((o_, 0)) if uzduz else Vector((0, o_)))
+        m.kutija(q.x, q.y, z0 + 2.4, korak - 0.12 if uzduz else sir + 0.5, dub + 0.5 if uzduz else korak - 0.12, 0.14, 0.0, LIM if j % 4 else BIJELO)
+        for strana in (-1, 1):
+            r = q + (Vector((0, strana * dub / 2)) if uzduz else Vector((strana * sir / 2, 0)))
+            m.kutija(r.x, r.y, z0, 2.2 if uzduz else 0.08, 0.08 if uzduz else 2.2, 2.0, 0.0, boja(rnd.choice(('#7a7f84', '#8d6b4a', '#5c5f66'))))
+for x, z, sir, dub in K['nadstresnice']:
+    c = B((x, z)); z0 = zt(c.x, c.y)
+    for dx in (-sir / 2, 0, sir / 2):
+        for dy in (-dub / 2, dub / 2):
+            m.kutija(c.x + dx, c.y + dy, z0, 0.18, 0.18, 2.6, 0.0, STUB)
+    m.kutija(c.x, c.y, z0 + 2.6, sir + 0.6, dub + 0.6, 0.16, 0.0, STUB)
+    m.kutija(c.x, c.y, z0 + 2.76, sir + 0.4, dub + 0.4, 0.05, 0.0, LIM)
+
