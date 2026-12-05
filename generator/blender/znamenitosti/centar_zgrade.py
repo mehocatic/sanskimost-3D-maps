@@ -241,3 +241,16 @@ for i, n, L, u, nn, blok, ploha, tacka in strane(R, z0, 3.0):
     if dugo:
         for s in (L * 0.31, L * 0.69): greda(m, tacka(s, 0, 0.14), tacka(s, 9.5, 0.14), 0.12, CELIK)
         blok(L * 0.9, 6.9, 0.9, 0.3, 0.6, boja('#d4d4d0'))
+cetverovodni([[-162.5, 260.8], [-205.31, 273.18], [-208.78, 261.2], [-165.98, 248.79]], z0 + 9.65, 2.8, CRIJEP_T)
+# parking ispred južnog zida i plavi kiosk na zapadnom kraju
+for i, n, L, u, nn, blok, ploha, tacka in strane(R, z0, 20.0):
+    if n.y > 0: continue
+    pl = [Vector(tacka(a, 0, b)[:2]) for a, b in ((1.0, 0.1), (L - 1.0, 0.1), (L - 1.0, 4.4), (1.0, 4.4))]
+    ploha_po_terenu(m, smjer_ccw(pl), lambda p: zt(p.x, p.y) + 0.1, ASFALT, 1.2)
+    s = 2.2
+    while s < L - 2:
+        p = Vector(tacka(s, 0, 2.35)[:2])
+        if rnd.random() < 0.85: auto(m, p, math.atan2(n.y, n.x), zt(p.x, p.y) + 0.12, rnd.choice(AUTA))
+        a, b = Vector(tacka(s + 1.35, 0, 0.2)[:2]), Vector(tacka(s + 1.35, 0, 4.3)[:2])
+        greda(m, (a.x, a.y, zt(a.x, a.y) + 0.13), (b.x, b.y, zt(b.x, b.y) + 0.13), 0.08, MERMER)
+        s += 2.7
