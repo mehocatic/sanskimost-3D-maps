@@ -57,15 +57,10 @@ def dodaj(x, z, vrsta, vel, var):
 korak = 5.0
 for x in np.arange(xa + 2, xb, korak):
     for z in np.arange(za + 2, zb, korak):
-        jx = round(x + rnd.uniform(-2.2, 2.2), 2); jz = round(z + rnd.uniform(-2.2, 2.2), 2)   # provjera na spremljenim koordinatama
-        kl = klasa(jx, jz)
-        if kl in (-1, KL['zgrada'], KL['cesta'], KL['voda'], KL['asfalt'], KL['makadam'], KL['igraliste']): continue
-        if d_at(dist_blok, jx, jz) < 2.5 or d_at(dist_zgr, jx, jz) < 3.5: continue
-        zel = zelenilo(jx, jz)
-        prag = {KL['suma']: 0.15, KL['park']: 0.55, KL['groblje']: 0.9}.get(kl, 1.05)
-        if zel + rnd.uniform(-0.25, 0.25) > prag:
-            vrsta = 'cetinar' if (kl == KL['suma'] and rnd.random() < 0.35) or rnd.random() < 0.08 else 'listopadno'
-            stabla.append([round(jx, 2), round(jz, 2), vrsta, round(rnd.uniform(0.75, 1.3), 2), rnd.randrange(3)])
+        jx = round(x + rnd.uniform(-1.8, 1.8), 2); jz = round(z + rnd.uniform(-1.8, 1.8), 2)   # provjera na spremljenim koordinatama
+        if klasa(jx, jz) in zabranjeno: continue
+        if d_at(dist_blok, jx, jz) < 2.2 or d_at(dist_zgr, jx, jz) < 3.0: continue
+        udio, h = na_krosnji(jx, jz)
 # parkovi: gusto staro drveće i kad ga satelit od 10 m ne razluči, ali ne na stazama
 staze = [np.array(r['points'], float) for r in pod['roads'] if r['kind'] in ('footway', 'path')]
 def d_staza(x, z):
