@@ -163,6 +163,10 @@ def prototipovi(kol):
         bm = bmesh.new(); mi = []
         if deblo:
             _cyl(bm, (0, 0, 0), deblo[0], deblo[1]); mi += [0] * (len(bm.faces) - len(mi))
+        for x, y, z, r, sz, bi in blobovi:
+            _ico(bm, (x, y, z), r, sz, 2); mi += [bi + 1] * (len(bm.faces) - len(mi))
+        _obj(c, ime, bm, [deb] + boje, mi)
+        return c
         for j in range(n):
             _ico(bm, (rr.uniform(-1, 1), rr.uniform(-1, 1), h + r * 0.55 + rr.uniform(-0.4, 0.6)), r * rr.uniform(0.75, 1.0))
         mi = [0] * nf + [1] * (len(bm.faces) - nf)
