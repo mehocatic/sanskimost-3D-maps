@@ -100,7 +100,7 @@ for x in np.arange(xa + 2, xb, 7.0):
                        round(rnd.uniform(1.1, 1.45), 2), rnd.randrange(8)])
 for x, z in pod['trees']:                     # OSM stabla prolaze iste provjere
     if klasa(x, z) in (KL['zgrada'], KL['cesta'], KL['voda']) or d_at(dist_blok, x, z) < 1.5: continue
-    stabla.append([x, z, 'listopadno', 1.0, rnd.randrange(3)])
+    stabla.append([x, z, 'listopadno', 1.0, rnd.randrange(8)])
 
 # drveće kojeg u stvarnosti više nema (provjereno na terenu)
 nema = k.get('uklonjena_stabla', {}).get('mjesta', [])
