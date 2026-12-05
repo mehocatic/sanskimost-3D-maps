@@ -325,12 +325,12 @@ for k_ in range(len(niv) - 1):                                               # s
     greda(m, (a.x, a.y, hz + niv[k_]), (b.x, b.y, hz + niv[k_ + 1]), 0.35, SIVA)
 imena.append('hotel CAT Deluxe')
 
-# okolina hotela: kocka, travnjak na zapadu sa stazama, zakrivljeno ostrvo uz cestu, svjetiljke
+# okolina hotela (dvije male kućice iz OSM-a ne postoje, na njihovom mjestu je travnjak): kocka, travnjak na zapadu, zakrivljeno ostrvo uz cestu, svjetiljke
 def rub_ceste(x):                                    # sjeverni rub trotoara Bulevara 7. korpusa (lokalno z)
     return -486.8 - 0.286 * (x + 1636.0) - 3.75 - 2.1
 pod([(-1660, -517.5), (HX0 - 3.6, -517.5), (HX0 - 3.6, -516.5), (-1622, -516.5), (-1620, -505), (-1621, rub_ceste(-1621) - 0.2),
      (-1660, rub_ceste(-1660) - 0.2)], KOCKA, 0.1)
-ostrvo([(-1668, -516.5), (-1652, -516.5), (-1652, -510.5), (-1653.2, -506), (-1656.5, -502), (-1661, -499.8), (-1668, -499.0)], 0.15)
+ostrvo([(-1670, -523.5), (-1659, -523.5), (-1652, -516.5), (-1652, -510.5), (-1653.2, -506), (-1656.5, -502), (-1661, -499.8), (-1668, -499.0)], 0.15)
 ostrvo([(-1650.5, rub_ceste(-1650) - 4.6), (-1640, rub_ceste(-1640) - 4.4), (-1630, rub_ceste(-1630) - 3.2), (-1624.5, rub_ceste(-1624.5) - 1.0),
         (-1632, rub_ceste(-1632) - 1.0), (-1645, rub_ceste(-1645) - 1.2), (-1652.5, rub_ceste(-1652.5) - 2.6)], 0.16)
 for x, z_ in ((-1663, -514), (-1660.5, -506.5), (-1657, -500.5), (-1645.5, rub_ceste(-1645.5) - 2.9),
