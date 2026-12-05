@@ -18,3 +18,7 @@ if D.collections.get('Hamzibegova džamija'):
 if D.objects.get('Gradski most'):
     for x, y in ((-127.9, -193.5), (-107.2, -187.4), (-105.3, -197.0), (-85.9, -183.1), (-84.3, -192.8), (-63.1, -189.1)):
         oznaka(col, 'Most lampa', (x, y, 8.0), tlo=2.75, voda=-3.2)
+
+# popis za stranicu: sve rotacije (Blender koordinate = koordinate projekcije u <okvir>.json)
+bpy.context.view_layer.update()
+# vidljivost po pogledima karte: bit i je 1 kad od tačke prema kameri i-tog azimuta nema kuće ni drveta
