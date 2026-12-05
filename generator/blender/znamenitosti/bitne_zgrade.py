@@ -140,6 +140,9 @@ for mjesto_ in ((-1245, -144), (-1262, -111)):          # sporedni ulazi doma zd
 P, z0, H = zgrada('w447618599', BOLNICA, 3, 3.1, prizemlje=BOLNICA_P, tip='ravni', rkrov=boja('#b6babc'), prozor=1.8, razmak=2.5, okvir_=OKVIR_T)
 i = najbolja(P, (1, -0.5)); ulaz(P, z0, i, NADSTR, 4.5)
 natpis(P, z0, i, 'OPĆA BOLNICA', 4.0, 9.0, 0.75, CRVENA)
+for mjesto_ in ((-1296, -171), (-1330, -165), (-1295, -124), (-1274, -98)):   # bolnica ima više ulaza
+    i_, s_ = stranica_kod(P, mjesto_); ulaz(P, z0, i_, NADSTR, 2.2, s_)
+i = najbolja(P, (1, -0.5))
 L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
 blok(L * 0.5, 7.3, 1.9, 0.12, 1.9, BIJELO, 0.05); ploha(L * 0.5 - 0.25, L * 0.5 + 0.25, 7.5, 9.0, CRVENA, 0.2)
 ploha(L * 0.5 - 0.75, L * 0.5 + 0.75, 8.0, 8.5, CRVENA, 0.21)
