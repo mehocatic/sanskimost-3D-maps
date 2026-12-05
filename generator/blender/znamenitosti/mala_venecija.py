@@ -96,3 +96,26 @@ def u_koritu(t):
     i = min(range(len(osa)), key=lambda i: (osa[i] - t).length_squared)
     if (osa[i] - t).length > 8.0: return False
     return (t - osa[i]).dot(mjesto(duz[i])[2]) < 2.5
+import bmesh
+for ime in ('Kolovoz', 'Trotoari', 'Oznake'):
+    ob = D.objects.get(ime)
+    if not ob: continue
+    bm = bmesh.new(); bm.from_mesh(ob.data)
+    van = [f for f in bm.faces if u_koritu(f.calc_center_median().xy) and do_ceste(f.calc_center_median().xy) > 4.5]
+    bmesh.ops.delete(bm, geom=van, context='FACES'); bm.to_mesh(ob.data); bm.free()
+
+s = 0.0
+while s < LUK - 1.0:
+    d = min(rnd.uniform(1.4, 2.4), LUK - s)
+    p, u, n = mjesto(s + d / 2); q = p - n * 5.0
+    if not u_kuci(q, 0.2):
+        z0, z1 = voda_na(s) - 0.8, vrh_zida(s + d / 2)
+        ang = math.atan2(u.y, u.x); rgb = rnd.choice(KAMEN)
+        m.kutija(q.x, q.y, z0, d - 0.05, 0.55, z1 - z0, ang, rgb)
+        m.kutija(q.x, q.y, z1, d + 0.02, 0.72, 0.14, ang, BETON)
+        # zemlja iza zida, da nema rupe do obale
+        r0, r1 = p - n * 5.25, p - n * 6.4
+        m.poly([(r0.x - u.x * d / 2, r0.y - u.y * d / 2, z1), (r0.x + u.x * d / 2, r0.y + u.y * d / 2, z1),
+                (r1.x + u.x * d / 2, r1.y + u.y * d / 2, zt(r1.x, r1.y) + 0.04), (r1.x - u.x * d / 2, r1.y - u.y * d / 2, zt(r1.x, r1.y) + 0.04)], boja('#7f9f52'))
+    s += d
+
