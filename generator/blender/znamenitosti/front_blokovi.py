@@ -112,3 +112,35 @@ def oluk(blok, s, H): blok(s, 0.1, 0.13, 0.13, H - 0.2, boja('#77787a'), 0.02)
 
 def klima(blok, s, z): blok(s, z, 0.8, 0.28, 0.5, boja('#e4e4e0'))
 
+# --- tip A: obični krem blokovi uz istočnu ulicu ----------------------------------------------------
+def tip_istok(osm, n_):
+    P, z0 = osnova(osm); H = 0.7 + 4 * KAT
+    zid = (KREM_I, boja('#d6c9ad'), boja('#dbd0b6'))[n_ % 3]
+    for i, n, L, u, nn, blok, ploha, tacka in lica(P, z0):
+        ploha(0, L, -0.8, H, zid); ploha(0, L, -0.8, 0.7, boja('#bdb298'), 0.03)
+        if L > 20:                                            # duge strane: mali prozori i uvučeni balkoni
+            br = int(L / 3.1); w = L / br
+            for j in range(br):
+                s = w * (j + 0.5); lodja = j % 4 == 2
+                for f in range(4):
+                    z = 0.7 + f * KAT
+                    if lodja:
+                        ploha(s - 1.35, s + 1.35, z + 0.15, z + 2.6, boja('#8d7f6a'), 0.02)
+                        balkon(blok, ploha, s, z + 0.1, 2.7, 0.7, rnd.random() < 0.4, boja(rnd.choice(('#7a6a58', '#9a8f7e', '#5c4a3c'))))
+                    else:
+                        for ds in (-0.55, 0.55): prozor(ploha, s + ds, z + 1.05, 0.78, 0.95, krila=False)
+                        if rnd.random() < 0.12: klima(blok, s + 1.2, z + 0.7)
+            for j in (br // 4, br * 3 // 4):
+                ulaz(blok, ploha, w * (j + 0.5)); oluk(blok, w * j, H)
+        else:                                                 # zabat: dva reda malih prozora u sredini
+            for f in range(4):
+                for ds in (-1.15, 1.15): prozor(ploha, L / 2 + ds, 0.7 + f * KAT + 1.1, 0.95, 0.8, krila=False)
+            if n.x > 0.7 and n_ == 0:                         # grafit na zabatu prema ulici
+                for j in range(9):
+                    s = L * 0.18 + j * 0.8
+                    ploha(s, s + 0.7, 0.35 + (j % 3) * 0.1, 1.5 + (j % 2) * 0.35, boja(('#26262a', '#d9d9d6', '#55565c')[j % 3]), 0.05 + j * 0.002)
+            oluk(blok, 0.25, H)
+    c, d, p, pd, ps = okvir_zgrade(P)
+    krov_dvije_vode(c, d, p, pd, ps, z0 + H, 1.5, boja('#5d5650'), zid, 0.55)
+    for a in (-pd * 0.6, -pd * 0.1, pd * 0.45): dimnjak(c, d, p, a, ps * 0.25 * (1 if a < 0 else -1), ps, z0 + H, 1.5)
+
