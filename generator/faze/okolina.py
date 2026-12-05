@@ -126,6 +126,10 @@ kol = np.clip(((gx - bx0) / px_m).astype(int), 0, img.shape[1] - 1)
 red = np.clip(((gz - bz0) / px_m).astype(int), 0, img.shape[0] - 1)
 v = sat[np.ix_(red, kol)]; R_, G_ = v[..., 0], v[..., 1]
 ton = np.zeros((ny, nx), np.uint8)                       # 0 = osnovna boja klase
+ton[(R_ - G_ > 20) & (G_ < 82)] = 1                      # smeđa oranica
+ton[(R_ - G_ > 14) & (G_ >= 94)] = 2                      # žuta, suha njiva
+ton[(R_ - G_ <= 12) & (R_ - G_ > -2) & (ton == 0)] = 3   # maslinasta
+ton[(G_ - R_ >= 16) & (G_ >= 70)] = 4                    # svježa livada
 rasvjeta = [[x, z] for x, z in pod['lamps']]
 for c in ceste:
     if c['vrsta'] not in ('primary', 'secondary', 'tertiary') or c['most']: continue
