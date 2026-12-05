@@ -99,5 +99,24 @@ br = int(LR / 0.6)
 for j in range(br):
     p = a + u * (LR * (j + 0.5) / br)
     m.kutija(p.x, p.y, h + 1.0, LR / br + 0.02, 0.14, 0.14, ang, CRVENA if j % 2 else BIJELO)
+# parking južno od doma (satelit) i prilaz s ulice bez trotoara preko dvorišta
+PK = smjer_ccw([B(p) for p in ((-625.3, -70.0), (-590.5, -72.0), (-590.5, -62.0), (-603.0, -61.5), (-626.2, -64.0))])
+ocisti_zelenilo(lambda t: unutra(PK, t) or unutra(D_, t))
+ploha_po_terenu(m, PK, lambda p: zt(p.x, p.y) + 0.1, boja('#77797c'), 1.6)
+for j in range(9):
+    x = -619.0 + j * 3.0
+    a_, b_ = B((x - 1.5, -69.6)), B((x - 1.5, -64.8))
+    v_ = Vector((0.06, 0.0))
+    m.poly([(q.x, q.y, zt(q.x, q.y) + 0.14) for q in (a_ - v_, b_ - v_, b_ + v_, a_ + v_)][::-1], boja('#e8e6df'))
+    if j % 4 != 2:
+        q = B((x, -67.1)); auto(m, q, math.pi / 2, zt(q.x, q.y) + 0.1, AUTA[(j * 5 + 2) % len(AUTA)])
+import bmesh
+for ime_ in ('Trotoari',):
+    ob_ = D.objects.get(ime_)
+    if ob_:
+        bm = bmesh.new(); bm.from_mesh(ob_.data)
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if unutra(D_, f.calc_center_median().xy) or unutra(PK, f.calc_center_median().xy)], context='FACES')
+        bm.to_mesh(ob_.data); bm.free()
+
 m.objekat(col, kit.mat_atribut('Vatrogasni dom · boje', 0.7))
 log('Vatrogasni dom: zgrada, krilo, toranj i %d vozila' % len(K['vozila']))
