@@ -257,6 +257,7 @@ for k in range(56):                                                             
     t = 2 * math.pi * (k + 0.5) / 56; f_ = (0.84, 0.92)[k % 2]
     q = L(SX + 3.2 * f_ * math.cos(t), SZ + 2.2 * f_ * math.sin(t))
     m.kutija(q.x, q.y, zt(q.x, q.y) + 0.16, 0.16, 0.16, 0.12, t * 1.7, CVIJECE[(k * 3) % 5])
+prsten(3.32, 2.32, 4.3, 3.2, zs + 0.11, zs + 0.13, 40, (KOCKA_T, boja('#9a978f')))              # krug tamnije kocke oko ostrva
 for x in range(-1718, -1687, 3): grm(x, -504.3, 0.45)                      # niski šimšir uz pročelje
 for x, z_, r_, c_ in ((-1712, -472.5, 0.9, CRVENI_GRM), (-1704, -474.5, 0.8, None), (-1696, -477.0, 0.9, CRVENI_GRM),
                       (-1720, -471.0, 0.8, None)):
