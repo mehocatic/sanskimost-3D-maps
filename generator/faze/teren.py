@@ -108,6 +108,10 @@ def traka_vode(a, b, pola):
     t = np.clip(((sx - a[0]) * dx + (sz - a[1]) * dz) / L, 0, 1)
     m[i0:i1, j0:j1] = np.hypot(sx - a[0] - t * dx, sz - a[1] - t * dz) < pola
     return m
+# plitki potoci (Zdena kroz Muhiće): u njihovom rasponu se ne kopa široko duboko korito, nego se
+# poslije dubi uski kanal nešto ispod ulice (vidi niže)
+PLITKI = [(cfg, np.array(osa_plitkog_potoka(pod, cfg), float)) for cfg in T.get('plitki_potoci', [])]
+H_tlo = H.copy()
 for w in pod['waterways']:               # potoci kao trake
     pts = np.array(w['points']); wd = max(2.0, w.get('width', 3))
     glavna = w.get('name') == T.get('glavna_rijeka')
