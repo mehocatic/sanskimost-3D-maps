@@ -70,4 +70,4 @@ noc = all(os.path.exists(os.path.join(cilj, '%s-noc-%d.dzi' % (o['ime'], a))) fo
 pisi(os.path.join(cilj, o['ime'] + '.json'), {
     'noc': noc,
     'okvir': o['ime'], 'tlo': round(tlo, 2), 'zum_m_po_pikselu': K['zum_m_po_pikselu'], 'pogledi': pogledi,
-    'atribucija': '© OpenStreetMap contributors; Microsoft Building Footprints (ODbL); Copernicus DEM; Contains modified Copernicus Sentinel data 2026'})
+    'atribucija': '© OpenStreetMap contributors; Microsoft Building Footprints (ODbL); Copernicus DEM; Contains modified Copernicus Sentinel data 2026; Canopy height: Meta & World Resources Institute (CC BY 4.0)'})
