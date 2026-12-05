@@ -251,6 +251,10 @@ def ograda(a, b, z, rgb, visina=0.95, razmak=1.4, deb=0.07):
     br = max(1, int((b - a).length / razmak))
     for i in range(br + 1):
         q = a.lerp(b, i / br); greda(m, (q.x, q.y, z - 0.1), (q.x, q.y, z + visina), deb, rgb)
+    for h in (visina, visina * 0.55):
+        greda(m, (a.x, a.y, z + h), (b.x, b.y, z + h), deb, rgb)
+
+def ploca(s, sirina, ograda_rgb):
     a, b = B(od), B(do)
     za, zb = zt(a.x, a.y) + 0.16, max(zt(b.x, b.y) + 0.2, za - 1.2)
     most(a, b, za, zb, 4.0, 1 if k_ == 0 else 6); mostova += 1
