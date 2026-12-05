@@ -85,3 +85,14 @@ for ds in (-1.5, 1.5):
 kut(T, ang, 8.0, 0, z + 2.9, 3.6, 5.2, 0.16, TAMNO)
 n_ = Vector((-u.x, -u.y)); q = T(8.0 - 1.85, 0)
 tekst(col, 'Natpis terasa', 'PALAZZO', (q.x, q.y, z + 2.55), n_, 0.55, 4.0, tuple(KREM), 1.5)
+# stubići sa svjetiljkama uz ogradu prema rijeci
+for s in (-10.2, -5.0, 0.2, 5.4, 10.2):
+    kut(T, ang, s, r * (W / 2 - 0.15), z, 0.1, 0.1, 2.4, CRNA)
+    kut(T, ang, s, r * (W / 2 - 0.15), z + 2.4, 0.3, 0.3, 0.3, boja('#f3e3ab'))
+# staza od terase do puta uz obalu
+a, b = T(0, -r * W / 2), T(0, -r * (W / 2 + 4.5))
+d = b - a; sir = Vector((-d.y, d.x)).normalized() * 1.6
+m.poly([(a.x - sir.x, a.y - sir.y, z), (a.x + sir.x, a.y + sir.y, z),
+        (b.x + sir.x, b.y + sir.y, zt(b.x, b.y) + 0.1), (b.x - sir.x, b.y - sir.y, zt(b.x, b.y) + 0.1)], DRVO[1])
+
+# natpis na zapadnom zidu kluba
