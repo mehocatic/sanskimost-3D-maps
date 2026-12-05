@@ -16,3 +16,20 @@ IVIC = boja('#d8d6cd'); KOCKA = boja('#a89d8f'); TRAVA = boja('#6f9a4a'); GRM = 
 CVIJET = boja('#c8564c'); ZUTO = boja('#e0b23c'); KAMEN = boja('#b9b4a9')
 m = kit.Mreza('Kružni tokovi · plohe')
 
+def u_poligonu(p, P):
+    h = False
+    for i in range(len(P)):
+        a, b = P[i - 1], P[i]
+        if (a.y > p.y) != (b.y > p.y) and p.x < a.x + (b.x - a.x) * (p.y - a.y) / (b.y - a.y): h = not h
+    return h
+
+def krug(C, r, N=64):
+    return [C + Vector((math.cos(2 * math.pi * i / N), math.sin(2 * math.pi * i / N))) * r for i in range(N)]
+
+def prsten(C, r0, r1, dz, rgb, N=64, preskoci=None):
+    for i in range(N):
+        a0, a1 = 2 * math.pi * i / N, 2 * math.pi * (i + 1) / N
+        q = [C + Vector((math.cos(a), math.sin(a))) * r for r, a in ((r0, a0), (r1, a0), (r1, a1), (r0, a1))]
+        if preskoci and preskoci((q[0] + q[2]) / 2): continue
+        m.poly([(p.x, p.y, zt(p.x, p.y) + dz) for p in q], rgb)
+
