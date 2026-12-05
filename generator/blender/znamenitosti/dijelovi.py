@@ -146,3 +146,7 @@ def ocisti_zelenilo(uslov):
 # --- svjetla: oznake (prazni objekti) koje čitaju noćni render (noc.py) i stranica /mapa -------------
 def oznaka(col, ime, mjesto, **osobine):
     e = D.objects.new(ime, None); e.location = mjesto; col.objects.link(e)
+    for kljuc, v in osobine.items(): e[kljuc] = v
+    return e
+
+ROTACIJA = {'plava': '#2f6bff', 'crvena': '#ff2a1f'}
