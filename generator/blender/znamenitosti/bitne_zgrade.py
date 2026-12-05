@@ -118,6 +118,10 @@ zastava(B(blizu_vani(P, i, 0.15, 2.2)))
 BOLNICA = boja('#a9c197'); BOLNICA_P = boja('#7a976b'); OKVIR_T = boja('#4b463f'); NADSTR = boja('#5f7a55')
 def stranica_kod(P, tacka_xz):
     """stranica tlocrta najbliža tački (x, z) i udio (0..1) na njoj"""
+    t = B(tacka_xz); naj = None
+    for i in range(len(P)):
+        a, b = P[i], P[(i + 1) % len(P)]; d = b - a
+        if d.length < 1.0: continue
 natpis(P, z0, i, 'DOM ZDRAVLJA', 4.1, 9.0, 0.7, boja('#2e6b4a'))
 P, z0, H = zgrada('w447618599', BOLNICA, 3, 3.1, prizemlje=BOLNICA_P, tip='ravni', rkrov=boja('#b6babc'), prozor=1.8, razmak=2.5)
 i = najbolja(P, (1, -0.5)); ulaz(P, z0, i, boja('#8b968a'), 4.5)
