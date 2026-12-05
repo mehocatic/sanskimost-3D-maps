@@ -238,6 +238,10 @@ def posebna(sc):
     kuglice(sc, 'Noć · kandilji donji', vijenci, (1.0, 0.7, 0.28), 10.0, 0.2)
     mrlje(sc, 'Noć · odsjaj džamija', (1.0, 0.72, 0.34), 0.22, [(x, y, na_tlu(0.55), r * 1.35, r * 1.35) for x, y, r in dzamije()])
 
+    glave, ploca, odraz = [], [], []
+    for o in D.objects:
+        if not o.name.startswith('Most lampa'): continue
+        p = o.matrix_world.translation
 def reflektori(sc, tacke):
     for i, (x, z, visina, snaga) in enumerate(tacke):
         l = D.lights.new('Reflektor %d' % i, 'POINT'); l.energy = snaga; l.color = (1.0, 0.70, 0.38)
