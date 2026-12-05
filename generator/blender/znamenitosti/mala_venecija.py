@@ -275,6 +275,10 @@ for x, sirina, rgb in ((-346, 4.6, None), (-362, 2.8, METAL), (-381, 5.2, None),
     p, u, n = mjesto(s)
     ploca(s, sirina, rgb); mostova += 1
     # prilaz od ploče do kuće
+    q = p - n * (POLA + 0.75); t = 0.0
+    while t < 5.5 and not u_kuci(q - n * (t + 1.0), 0.15):
+        a_, b_ = q - n * t, q - n * (t + 1.0); t += 1.0
+        v = u * (min(sirina, 3.0) / 2)
     a, b = B(od), B(do)
     za, zb = zt(a.x, a.y) + 0.16, max(zt(b.x, b.y) + 0.2, za - 1.2)
     most(a, b, za, zb, 4.0, 1 if k_ == 0 else 6); mostova += 1
