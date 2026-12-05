@@ -132,6 +132,11 @@ def geometry_tris(P):
         if (q[1] - q[0]).cross(q[2] - q[0]) < 0: q.reverse()
         yield q
 
+def ograda(P, z, vis, rgb):
+    for i in range(len(P)):
+        a, b = P[i], P[(i + 1) % len(P)]
+        obje_strane(m, [(a.x, a.y, z), (b.x, b.y, z), (b.x, b.y, z + vis), (a.x, a.y, z + vis)], rgb)
+
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
