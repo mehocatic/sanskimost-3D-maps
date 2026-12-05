@@ -158,6 +158,11 @@ def prototipovi(kol):
                (0.14, 0.43, 0.17), (0.28, 0.43, 0.10), (0.42, 0.62, 0.16), (0.19, 0.46, 0.12)]
     zel = [mat_boja('Stablo · krošnja %d' % i, c, 0.85) for i, c in enumerate(NIJANSE)]
     def krosnja(ime, v, deblo, blobovi, boje):
+        """blobovi: (x, y, z, poluprečnik, spljoštenost, indeks boje u 'boje')"""
+        c = D.collections.new(ime); kol.children.link(c)
+        bm = bmesh.new(); mi = []
+        if deblo:
+            _cyl(bm, (0, 0, 0), deblo[0], deblo[1]); mi += [0] * (len(bm.faces) - len(mi))
         for j in range(n):
             _ico(bm, (rr.uniform(-1, 1), rr.uniform(-1, 1), h + r * 0.55 + rr.uniform(-0.4, 0.6)), r * rr.uniform(0.75, 1.0))
         mi = [0] * nf + [1] * (len(bm.faces) - nf)
