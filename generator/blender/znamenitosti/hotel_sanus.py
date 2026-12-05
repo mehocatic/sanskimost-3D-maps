@@ -171,8 +171,16 @@ for i in range(n):
     b.add(ST_X0, ST_X1, TY_S + i * run, TY_S + (i + 1) * run, zbot - 0.4, zbot + (i + 1) * rise)
 b.add(ST_X0, ST_X1, TY_S + n * run, WY0 - 0.2, zbot - 0.4, ztop)
 b.done()
-SX1 = sx + n * run
-print('stepenice', n, 'od', round(ztop, 2), 'do', round(zbot, 2))
+b = Batch('Hotel Sanus · rukohvati', M_OGRADA)
+for x in (ST_X0 + 0.1, (ST_X0 + ST_X1) / 2, ST_X1 - 0.1):
+    for i in range(n + 1):
+        zz = zbot + i * rise
+        b.add(x - 0.03, x + 0.03, TY_S + i * run, TY_S + (i + 1) * run, zz + 0.9, zz + 0.96)
+        if i % 3 == 0: b.add(x - 0.03, x + 0.03, TY_S + i * run, TY_S + i * run + 0.06, zz, zz + 0.96)
+b.done()
+# roza zid prizemlja istočno od stepenica (ispod paviljona)
+box('Hotel Sanus · prizemlje istočno', ST_X1, WX1 + 0.2, WY0 - 1.0, WY0 - 0.2, wg, MOST_Z + 0.12, M_LOSOS)
+SX1 = WX1 + 0.2
 
 # --- kiosci uz trotoar, istočno od stepenica ----------------------------------------------
 def kiosk(name, cx, cy, mw, mroof):
