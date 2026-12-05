@@ -130,6 +130,10 @@ def traka(s0, s1, d0, z0, d1, z1, rgb):
                 (b.x + nb.x * d1, b.y + nb.y * d1, z1(s1)), (a.x + na.x * d1, a.y + na.y * d1, z1(s0))], rgb)
 
 voda_z = lambda s: voda_na(s) + 0.05
+dno_z = lambda s: voda_na(s) - 0.35
+vrh_z = lambda s: tlo_na(s) + 0.08
+def uz_cestu(x): return cfg['uz_cestu']['x'][0] - 2 < x < cfg['uz_cestu']['x'][1] + 4
+def blizu_ceste(s): return do_ruba(s, 7.0) < 6.6
 
 # kameni temelj pod kućama koje stoje uz samu vodu
 for P in kuce:
