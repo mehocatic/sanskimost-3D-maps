@@ -156,6 +156,10 @@ def slobodno(q, od_ceste, od_kuce):
     for a, b, s in odsjecci:
         d = b - a
         if d.length_squared and (q - a - d * max(0.0, min(1.0, (q - a).dot(d) / d.length_squared))).length < s / 2 + od_ceste: return False
+    for Z in zgrade_:
+        if unutra(Z, q): return False
+        for a, b in zip(Z, Z[1:] + Z[:1]):
+            d = b - a
 
 # =============================================== Robot ==============================================
 SIVA = boja('#b9bcbe'); SIVA_T = boja('#55585d')
