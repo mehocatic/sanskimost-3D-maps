@@ -151,3 +151,11 @@ for R in K['popis']:
         for a in kraci:
             ploha_po_terenu(m, a['P'], lambda p: zt(p.x, p.y) + dz - 0.004, ASFALT, 1.6)
         prsten(C, R['r_apron'], rv, dz, ASFALT)
+        # prelazni pojas od kocke i ivičnjak ostrva
+        prsten(C, R['r_ostrvo'], R['r_apron'], dz + 0.05, KOCKA)
+        zid_kruga(C, R['r_apron'], dz - 0.02, dz + 0.05, IVIC)
+        # vanjska ivična linija između krakova i trotoar oko kruga
+        u_kraku = lambda p: any(u_poligonu(p, a['P']) for a in kraci)
+        prsten(C, rv - 0.45, rv - 0.25, dz + 0.012, LINIJA, 72, u_kraku)
+        prsten(C, rv, rv + 2.0, dz + 0.06, TROTOAR, 72, lambda p: u_kraku(p) or u_zgradi(p))
+        zid_kruga(C, R['r_ostrvo'], 0.0, dz + 0.3, IVIC)
