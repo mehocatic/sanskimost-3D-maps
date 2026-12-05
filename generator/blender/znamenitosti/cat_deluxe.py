@@ -372,6 +372,26 @@ for x in (X0 + 2.5, X1 - 2.5):
     q = Vector((x, (Y0 + Y1) / 2)); auto(m, q, math.pi / 2, zt(q.x, q.y) + 0.14, rnd.choice(AUTA))
 imena.append('w1082193886')
 
+# ============================================ radionica =============================================
+R = tlocrt('w1082193885'); rz = min(zt(p.x, p.y) for p in R); RV = 6.4
+ocisti_zelenilo(lambda t: unutra(uvuci(R, -3.0), t))
+jr, zr = strana(R, (0, -1)), strana(R, (-1, 0))
+for i in range(len(R)):
+    Ls, u, n, blok, ploha, tacka = lice(R, m, i, rz)
+    if Ls < 0.2: continue
+    ploha(0, Ls, -0.5, RV, SIVA)
+    for zz in (2.2, 4.4): ploha(0, Ls, zz - 0.03, zz + 0.03, SIVA_T, 0.02)
+    if i == zr or (n.x < -0.5 and n.y < 0.5):
+        ploha(0.3, Ls - 0.3, 0.2, 4.3, STAKLO, 0.05)
+        for s in (0.3 + k_ * (Ls - 0.6) / 4 for k_ in range(5)): ploha(s - 0.05, s + 0.05, 0.2, 4.3, KAPAK, 0.07)
+    if i == jr:
+        ploha(0.4, Ls * 0.62, 0.2, 4.3, STAKLO, 0.05)
+        for s in (0.4 + k_ * (Ls * 0.62 - 0.4) / 5 for k_ in range(6)): ploha(s - 0.05, s + 0.05, 0.2, 4.3, KAPAK, 0.07)
+        ploha(Ls * 0.7, Ls * 0.7 + 3.6, 0.0, 3.8, boja('#d4d7da'), 0.05)                       # garažna vrata
+        for zz in (0.6, 1.2, 1.8, 2.4, 3.0): ploha(Ls * 0.7, Ls * 0.7 + 3.6, zz - 0.02, zz + 0.02, LIM, 0.07)
+        tekst(col, 'Natpis CAT servis', 'CAT', tacka(Ls * 0.3, 5.2, 0.12), n, 0.8, 3.0, BIJELO, 1.0)
+    a, b = tacka(0, 4.75, 0.1), tacka(Ls, 4.75, 0.1)                                         # plava LED linija
+    led_p.poly([(a[0], a[1], a[2]), (b[0], b[1], b[2]), (b[0], b[1], b[2] + 0.1), (a[0], a[1], a[2] + 0.1)], PLAVA)
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
