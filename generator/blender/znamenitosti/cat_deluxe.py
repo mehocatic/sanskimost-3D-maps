@@ -245,7 +245,8 @@ tekst(col, 'Natpis FIS', 'FIS', (p.x, p.y - 0.08, zz + 2.05), Vector((0, -1)), 0
 p = L(-1690.0, -478.0); zz = zt(p.x, p.y)                                  # bilbord
 greda(m, (p.x, p.y, zz), (p.x, p.y, zz + 2.8), 0.22, LIM)
 m.kutija(p.x, p.y, zz + 2.8, 3.6, 0.25, 2.4, 0.35, boja('#2c3440'))
-for x, z_ in ((-1740, -493), (-1716, -497), (-1694, -497)): svjetiljka(x, z_, 'Vita Nova parking', 7.0, 0.35)
+for x in (-1738, -1716, -1697):                                             # na travnjaku uz petlju, ne među autima
+    svjetiljka(*uz_cestu(PETLJA, x, x, -4.2)[0], 'Vita Nova parking', 7.0, 0.35)
 
 # =========================================== Hotel CAT Deluxe =======================================
 HX0, HX1, HZ0, HZ1 = -1645.0, -1627.0, -516.0, -501.0      # tlocrt po satelitu (front prema jugu i cesti)
