@@ -404,3 +404,14 @@ for r in range(4):                                         # zelene stepenaste k
 
 # ============================ ograđeni plac s halom uz Bulevar 5. korpusa ===========================
 plac = [(-955, 684), (-908, 699), (-854, 690), (-873, 741), (-917, 763), (-945, 733)]
+pod(plac, boja('#a89c84'), 0.05)
+H_ = smjer_ccw([B(p) for p in ((-957, 669), (-906, 692), (-909, 706), (-960, 683))])
+ocisti_zelenilo(lambda t: unutra(H_, t))
+z0 = min(zt(p.x, p.y) for p in H_)
+for i in range(4):
+    L, u, n, blok, ploha, tacka = lice(H_, m, i, z0)
+    ploha(0, L, -0.8, 5.4, boja('#c6c8c6'))
+    if L > 25:
+        for j in range(8): ploha(L * (j + 0.5) / 8 - 1.3, L * (j + 0.5) / 8 + 1.3, 0.05, 3.6, boja('#5c6166') if j % 3 else TAMNO, 0.06)
+mansarda(m, H_, z0 + 5.4, 1.8, 5.0, 0.4, boja('#8f959a'), vrh=boja('#a3a9ad'))
+imena.append('plac s halom')
