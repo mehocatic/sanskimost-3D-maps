@@ -20,3 +20,15 @@ STAKLO = boja('#4d6072'); BIJELO = boja('#ecebe4'); ZID = boja('#e6e4dc'); SOKL 
 KROV = boja('#565a60'); PANEL = boja('#232b3e'); CRVENA = boja('#b4492f'); TAMNO = boja('#2c2c2e')
 KREM = boja('#f0ead6'); ZUTA = boja('#e3bd4f'); LIM = boja('#747a80'); LIM_T = boja('#5d636a'); ZLATO = boja('#d9a93a')
 ASFALT = boja('#77797c'); CRTA = boja('#e8e6df'); TERAKOTA = boja('#a56a55'); PLOCNIK = boja('#a4766a')
+ZIVICA = boja('#3f6b2f'); TRAVA = boja('#77a44f'); OGRADA = boja('#26272a')
+
+def strane(P, z0, najmanje=2.0):
+    for i in range(len(P)):
+        r = lice(P, m, i, z0)
+        if r[0] >= najmanje: yield (normala(P, i),) + r
+
+def pod(pts, rgb, dz, korak=1.5):
+    P = smjer_ccw([B(p) for p in pts])
+    ploha_po_terenu(m, P, lambda p: zt(p.x, p.y) + dz, rgb, korak)
+    return P
+
