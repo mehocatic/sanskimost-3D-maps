@@ -35,8 +35,8 @@ def mat(name, rgb, rough=0.8, metal=0.0, emit=0.0):
     if emit:
         b.inputs['Emission Color'].default_value = (*rgb, 1); b.inputs['Emission Strength'].default_value = emit
     m.diffuse_color = (*rgb, 1); return m
-M_TORANJ = mat('Sanus · bež-ružičasta fasada', (0.85, 0.74, 0.66))
-M_LOSOS = mat('Sanus · lososova fasada', (0.80, 0.52, 0.42))
+M_TORANJ = mat('Sanus · roza fasada', (0.74, 0.39, 0.33))
+M_LOSOS = mat('Sanus · tamnija roza', (0.64, 0.28, 0.22))
 M_BIJELO = mat('Sanus · bijelo', (0.93, 0.93, 0.91))
 M_STAKLO = mat('Sanus · staklo', (0.16, 0.22, 0.26), 0.12, 0.3)
 M_PROZOR = mat('Sanus · prozor', (0.13, 0.16, 0.19), 0.2, 0.2)
