@@ -234,7 +234,12 @@ for R in K['popis']:
         # vanjska ivična linija između krakova i trotoar oko kruga
         u_kraku = lambda p: any(u_poligonu(p, a['P']) for a in kraci)
         prsten(C, rv - 0.45, rv - 0.25, dz + 0.012, LINIJA, 72, u_kraku)
-        prsten(C, rv, rv + 2.0, dz + 0.06, TROTOAR, 72, lambda p: u_kraku(p) or u_zgradi(p))
+        po_uglu = sorted(kraci, key=lambda a: math.atan2(a['ax'].y, a['ax'].x))
+        for i, a in enumerate(po_uglu):
+            b_ = po_uglu[(i + 1) % len(po_uglu)]
+            trotoar_uz_rub(rub_izmedju(a, b_, C, rv), 2.0, dz + 0.06,
+                           lambda p: u_kraku(p) or u_zgradi(p) or na_cesti(p) or (p - C).length < rv - 0.1)
+        if not kraci: prsten(C, rv, rv + 2.0, dz + 0.06, TROTOAR, 72, lambda p: u_zgradi(p) or na_cesti(p))
         zid_kruga(C, R['r_ostrvo'], 0.0, dz + 0.3, IVIC)
         # ostrvo (Korzo ima svoje u modulu korzo)
         ri = R['r_ostrvo']
