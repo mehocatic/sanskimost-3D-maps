@@ -41,6 +41,12 @@ vrh = ndimage.maximum_filter(KR, 5)
 def na_krosnji(x, z):
     lat = math.radians(44.7667 - z / 111195); lon = math.radians(16.667 + x / 78946)
     c = int((6378137.0 * lon - gk['X0']) / gk['px'])
+    r = int((gk['Y0'] - 6378137.0 * math.log(math.tan(math.pi / 4 + lat / 2))) / gk['px'])
+    if not (0 <= r < KR.shape[0] and 0 <= c < KR.shape[1]): return 0.0, 0
+    return float(pokriv[r, c]), int(vrh[r, c])
+# četinari dolaze u skupinama
+sum_ = ndimage.gaussian_filter(np.random.default_rng(11).normal(size=(220, 220)), 2.0)
+def cetinarska(x, z): return sum_[int((z + 6000) / 55) % 220, int((x + 6000) / 55) % 220] > 0.2
 
 stabla = []
 xa, xb = o['x']; za, zb = o['z']
