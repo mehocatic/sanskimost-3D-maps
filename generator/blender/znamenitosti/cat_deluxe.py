@@ -233,12 +233,19 @@ SX, SZ = -1722.0, -489.5
 ostrvo(elipsa(SX, SZ, 3.2, 2.2, 28))
 voda = kit.Mreza('CAT · voda šadrvana')
 KAMEN, KAMEN_T = boja('#cfc8b8'), boja('#b3ab99')
-def prsten(rx0, rz0, rx1, rz1, z0, z1, n, boje):
-    """eliptični prsten iz n blokova (vrh i vanjska strana), boje se smjenjuju"""
+def prsten(rx0, rz0, rx1, rz1, z0, z1, n, boje, po_terenu=False):
+    """eliptični prsten iz n blokova (vrh i vanjska strana), boje se smjenjuju;
+    po_terenu: z0 i z1 su visine iznad terena u svakoj tački, ne apsolutne"""
     v0, v1 = elipsa(SX, SZ, rx0, rz0, n), elipsa(SX, SZ, rx1, rz1, n)
     for i in range(n):
         j = (i + 1) % n; c_ = boje[i % len(boje)]
         a0, b0, a1, b1 = L(*v0[i]), L(*v0[j]), L(*v1[i]), L(*v1[j])
+        if po_terenu:
+            for q in (a0, b0, a1, b1): q.resize_3d(); q.z = zt(q.x, q.y)
+            def kv(a_, b_, c__, d_, za, zb, zc, zd, boja_):
+                m.poly([(a_.x, a_.y, a_.z + za), (b_.x, b_.y, b_.z + zb), (c__.x, c__.y, c__.z + zc), (d_.x, d_.y, d_.z + zd)], boja_)
+            kv(a1, b1, b0, a0, z1, z1, z1, z1, c_); kv(a1, b1, b1, a1, z0, z0, z1, z1, c_)
+            continue
         m.poly([(a1.x, a1.y, z1), (b1.x, b1.y, z1), (b0.x, b0.y, z1), (a0.x, a0.y, z1)], c_)
         m.poly([(a1.x, a1.y, z0), (b1.x, b1.y, z0), (b1.x, b1.y, z1), (a1.x, a1.y, z1)], c_)
         m.poly([(a0.x, a0.y, z1), (b0.x, b0.y, z1), (b0.x, b0.y, z0), (a0.x, a0.y, z0)], c_)
@@ -257,7 +264,7 @@ for k in range(56):                                                             
     t = 2 * math.pi * (k + 0.5) / 56; f_ = (0.84, 0.92)[k % 2]
     q = L(SX + 3.2 * f_ * math.cos(t), SZ + 2.2 * f_ * math.sin(t))
     m.kutija(q.x, q.y, zt(q.x, q.y) + 0.16, 0.16, 0.16, 0.12, t * 1.7, CVIJECE[(k * 3) % 5])
-prsten(3.32, 2.32, 4.3, 3.2, zs + 0.11, zs + 0.13, 40, (KOCKA_T, boja('#9a978f')))              # krug tamnije kocke oko ostrva
+prsten(3.32, 2.32, 4.3, 3.2, 0.10, 0.135, 40, (KOCKA_T, boja('#9a978f')), True)              # krug tamnije kocke oko ostrva
 for x in range(-1718, -1687, 3): grm(x, -504.3, 0.45)                      # niski šimšir uz pročelje
 for x, z_, r_, c_ in ((-1712, -472.5, 0.9, CRVENI_GRM), (-1704, -474.5, 0.8, None), (-1696, -477.0, 0.9, CRVENI_GRM),
                       (-1720, -471.0, 0.8, None)):
