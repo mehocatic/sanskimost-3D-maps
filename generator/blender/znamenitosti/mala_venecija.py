@@ -60,6 +60,10 @@ for s_ in stanice:
 tlo = zagladi(tlo, 3)
 def po_stanicama(v, s):
     t = min(max(s / KORAK, 0.0), len(v) - 1.001); i = int(t)
+    return v[i] + (v[i + 1] - v[i]) * (t - i)
+def voda_na(s): return po_stanicama(razine, s)
+def tlo_na(s): return max(po_stanicama(tlo, s), po_stanicama(razine, s) + 0.5)
+def stanica_na(x): return min(stanice, key=lambda s_: abs(mjesto(s_)[0].x - x))
 
 # zgrade i ceste u blizini
 kuce = [[B(p) for p in pts] for pts in tlocrti.values() if any(-800 < p[0] < -530 and 280 < p[1] < 430 for p in pts)]
