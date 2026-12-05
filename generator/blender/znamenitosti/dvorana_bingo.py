@@ -147,3 +147,17 @@ for n, L, u, nn, blok, ploha, tacka in strane(T, z0, 5.0):
         for z in (H + 2.0, H + 4.5):
             greda(m, tacka(L * 0.6, z, -2), tacka(L * 0.78, z, -2), 0.1, LIM)
 
+# ---------------------------------------- parking južno od Binga ------------------------------------
+PK = [(-761.0, -346.5), (-719.0, -343.5), (-721.5, -294.0), (-764.0, -297.0)]
+ocisti(smjer_ccw([B(p) for p in PK]))
+pod(PK, ASFALT, 0.12)
+pod([(-760.5, -347.0), (-719.5, -344.0), (-719.8, -339.0), (-760.8, -342.0)], BETON, 0.15)   # šetnica uz izloge
+for red, (z_, smjer) in enumerate(((-335.0, 1), (-322.0, -1), (-316.6, 1), (-303.5, -1))):
+    x = -758.0
+    while x < -724:
+        zz = z_ + (x + 740) * 0.07
+        crta((x, zz - 2.4), (x, zz + 2.4), 0.12, LINIJA, 0.135)
+        if rnd.random() < 0.62:
+            p = B((x + 1.35, zz)); auto(m, p, 1.5708 + 0.07, zt(p.x, p.y) + 0.14, rnd.choice(AUTA))
+        x += 2.7
+    crta((x, z_ + (x + 740) * 0.07 - 2.4), (x, z_ + (x + 740) * 0.07 + 2.4), 0.12, LINIJA, 0.135)
