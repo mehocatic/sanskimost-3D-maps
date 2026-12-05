@@ -144,3 +144,49 @@ def tip_istok(osm, n_):
     krov_dvije_vode(c, d, p, pd, ps, z0 + H, 1.5, boja('#5d5650'), zid, 0.55)
     for a in (-pd * 0.6, -pd * 0.1, pd * 0.45): dimnjak(c, d, p, a, ps * 0.25 * (1 if a < 0 else -1), ps, z0 + H, 1.5)
 
+# --- tip B: krem blokovi s drvenim roletama i tamnim balkonima --------------------------------------
+def tip_rolete(osm, n_):
+    P, z0 = osnova(osm); PRIZ = 2.5; H = PRIZ + 4 * KAT
+    for i, n, L, u, nn, blok, ploha, tacka in lica(P, z0):
+        ploha(0, L, -0.8, H, KREM); ploha(0, L, -0.8, PRIZ, SOKL, 0.03)
+        if L > 20:
+            br = 10; w = L / br
+            for j in range(br):
+                s = w * (j + 0.5)
+                vrsta = ('prozor', 'rolete', 'balkon', 'rolete', 'prozor', 'prozor', 'rolete', 'balkon', 'rolete', 'prozor')[j]
+                if vrsta == 'prozor' or (vrsta == 'balkon' and j == 7 and n_ % 2):
+                    for f in range(4):
+                        z = PRIZ + f * KAT
+                        prozor(ploha, s, z + 0.95, 1.35, 1.25)
+                        if rnd.random() < 0.14: klima(blok, s + 1.05, z + 0.5)
+                elif vrsta == 'rolete':                        # okomita traka: drvo ispod prozora
+                    ploha(s - 0.82, s + 0.82, PRIZ + 0.05, H - 0.15, DRVO_T, 0.02)
+                    for f in range(4):
+                        z = PRIZ + f * KAT; drvo = rnd.choice((DRVO, DRVO, DRVO2))
+                        ploha(s - 0.74, s + 0.74, z + 0.1, z + 1.1, drvo, 0.07)
+                        for t in range(1, 5): ploha(s - 0.74 + t * 0.296, s - 0.71 + t * 0.296, z + 0.1, z + 1.1, DRVO_T, 0.085)
+                        prozor(ploha, s, z + 1.22, 1.35, 1.2, 0.03, BIJELO if rnd.random() < 0.5 else DRVO_T)
+                        if rnd.random() < 0.35: ploha(s - 0.7, s + 0.7, z + 1.22 + rnd.choice((0.0, 0.5)), z + 2.42, drvo, 0.12)
+                else:
+                    for f in range(4):
+                        z = PRIZ + f * KAT
+                        balkon(blok, ploha, s, z + 0.05, w * 1.05, 1.05, f % 2 == 0, DRVO if f % 2 == 0 else OGRADA_T)
+                        if rnd.random() < 0.25: blok(s + rnd.uniform(-0.7, 0.7), z + 0.75, 0.9, 0.06, 0.55, boja(rnd.choice(('#e8e6e0', '#5a7fae', '#b8403a'))), 1.08)
+                # prizemlje: garažna vrata i ulazi
+                if j in (2, 7): ulaz(blok, ploha, s, DRVO_T)
+                elif j % 3 != 0:
+                    ploha(s - 1.1, s + 1.1, 0.05, 2.15, DRVO_T, 0.07); ploha(s - 0.02, s + 0.02, 0.05, 2.15, TAMNO, 0.09)
+                else: prozor(ploha, s, 1.15, 1.0, 0.7)
+            for s in (w * 4, w * 6): oluk(blok, s, H)
+        else:                                                 # zabat gotovo slijep, uska tamna traka prozora
+            s = L * (0.62 if n_ % 2 else 0.38)
+            ploha(s - 0.5, s + 0.5, PRIZ, H - 0.5, boja('#6c6862'), 0.02)
+            for f in range(4): prozor(ploha, s, PRIZ + f * KAT + 1.0, 0.75, 1.05, 0.03, krila=False)
+            oluk(blok, 0.3, H)
+    c, d, p, pd, ps = okvir_zgrade(P)
+    krov_dvije_vode(c, d, p, pd, ps, z0 + H, 1.7, KROV_SIVI, KREM, 0.6)
+    for j, a in enumerate((-0.72, -0.4, -0.12, 0.2, 0.5, 0.78)):
+        dimnjak(c, d, p, pd * a, ps * (0.28 if j % 2 else -0.22), ps, z0 + H, 1.7)
+    for a in (-pd * 0.55, pd * 0.35):
+        q = c + d * a; m.kutija(q.x, q.y, z0 + H + 1.6, 0.05, 0.05, 1.6, 0.0, KAPA); m.kutija(q.x, q.y, z0 + H + 3.0, 0.9, 0.04, 0.04, 0.5, KAPA)
+
