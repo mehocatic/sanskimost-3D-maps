@@ -217,6 +217,10 @@ def posebna(sc):
     def ravno(z):
         return lambda x, y: z
     treptaji = {'plava': [], 'crvena': []}
+    for o in D.objects:
+        if o.name.startswith('Treptaj '):
+            p = o.matrix_world.translation
+            x, y = p.x + o.get('sx', 0.0) * 3.0, p.y + o.get('sy', 0.0) * 3.0     # svaka boja na svoju stranu
 def reflektori(sc, tacke):
     for i, (x, z, visina, snaga) in enumerate(tacke):
         l = D.lights.new('Reflektor %d' % i, 'POINT'); l.energy = snaga; l.color = (1.0, 0.70, 0.38)
