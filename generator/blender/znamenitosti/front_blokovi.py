@@ -80,3 +80,16 @@ def dimnjak(c, d, p, a, b, ps, z, uspon, rgb=DIM, vis=1.3):
     m.kutija(q.x, q.y, zk - 0.2, 0.62, 0.62, vis, math.atan2(d.y, d.x), rgb)
     m.kutija(q.x, q.y, zk - 0.2 + vis, 0.82, 0.82, 0.14, math.atan2(d.y, d.x), KAPA)
 
+def solarni(c, d, p, a0, a1, strana, ps, z, uspon, redova=2):
+    """polja solarnih panela na jednoj vodi, od a0 do a1 duž sljemena"""
+    kol = int((a1 - a0) / 1.15)
+    for r_ in range(redova):
+        b0, b1 = ps * (0.12 + r_ * 0.4), ps * (0.12 + r_ * 0.4 + 0.34)
+        zb0, zb1 = z + uspon * (1 - b0 / ps) + 0.14, z + uspon * (1 - b1 / ps) + 0.14
+        for j in range(kol):
+            u0 = a0 + j * 1.15; u1 = u0 + 1.02
+            obje_strane(m, [tacka3(c, d, p, u0, strana * b0, zb0), tacka3(c, d, p, u1, strana * b0, zb0),
+                            tacka3(c, d, p, u1, strana * b1, zb1), tacka3(c, d, p, u0, strana * b1, zb1)], PANEL)
+        obje_strane(m, [tacka3(c, d, p, a0, strana * b0, zb0 + 0.03), tacka3(c, d, p, a0 + kol * 1.15, strana * b0, zb0 + 0.03),
+                        tacka3(c, d, p, a0 + kol * 1.15, strana * (b0 + 0.07), zb0 + 0.01), tacka3(c, d, p, a0, strana * (b0 + 0.07), zb0 + 0.01)], PANEL_R)
+
