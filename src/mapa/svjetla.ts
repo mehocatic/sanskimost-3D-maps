@@ -56,3 +56,12 @@ function naPutu(put: Put, s: number): { p: Vektor; vidi: number } {
   const a = put.tacke[i - 1], b = put.tacke[i % put.tacke.length];
   const t = (s - put.duzine[i - 1]) / Math.max(1e-6, put.duzine[i] - put.duzine[i - 1]);
   return { p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t], vidi: t < 0.5 ? a[3] : b[3] };
+}
+
+function crtajAuto(ctx: CanvasRenderingContext2D, s: Stanje, put: Put, predjeno: number, vrijeme: number) {
+  const { p, vidi } = naPutu(put, predjeno);
+  const naprijed = naPutu(put, predjeno + 3).p, nazad = naPutu(put, predjeno - 3).p;
+  const duz = Math.hypot(naprijed[0] - nazad[0], naprijed[1] - nazad[1]) || 1;
+  const u = [(naprijed[0] - nazad[0]) / duz, (naprijed[1] - nazad[1]) / duz];
+  const K = 1.7;                                                    // malo veći od stvarnog, da se vidi
+  const tacka = (du: number, dv: number, z: number): Vektor => [p[0] + (u[0] * du - u[1] * dv) * K, p[1] + (u[1] * du + u[0] * dv) * K, p[2] + z * K];
