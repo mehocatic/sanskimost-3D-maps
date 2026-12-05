@@ -213,7 +213,7 @@ R_VEG = D.objects.new('Vegetacija', None); C_STA.objects.link(R_VEG)
 R_RAS = D.objects.new('Rasvjeta', None); C_RAS.objects.link(R_RAS)
 zc_ = Vector((zd['centar'][0], -zd['centar'][1])); grupe = {}
 for i, (x, z, vrsta, vel, var) in enumerate(ok['stabla']):
-    pc = proto['cetinar'] if vrsta == 'cetinar' else proto['listopadno'][var % len(proto['listopadno'])]
+    skup = proto[vrsta]; pc = skup[var % len(skup)]
     rz = (i * 2.399) % 6.283
     if (Vector((x, -z)) - zc_).length > zd['radijus']:      # izvan zone detalja: Geometry Nodes instance
         grupe.setdefault(pc.name, (pc, []))[1].append((x, -z, h_at(x, z) - 0.1, vel, rz)); continue
