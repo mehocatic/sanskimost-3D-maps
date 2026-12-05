@@ -230,6 +230,65 @@ greda(m, (p.x, p.y, zz), (p.x, p.y, zz + 2.8), 0.22, LIM)
 m.kutija(p.x, p.y, zz + 2.8, 3.6, 0.25, 2.4, 0.35, boja('#2c3440'))
 for x, z_ in ((-1740, -493), (-1716, -497), (-1694, -497)): svjetiljka(x, z_, 'Vita Nova parking', 7.0, 0.35)
 
+# =========================================== Hotel CAT Deluxe =======================================
+HX0, HX1, HZ0, HZ1 = -1645.0, -1627.0, -516.0, -501.0      # tlocrt po satelitu (front prema jugu i cesti)
+H = tlocrt([(HX0, HZ1), (HX1, HZ1), (HX1, HZ0), (HX0, HZ0)]); hz = min(zt(p.x, p.y) for p in H)
+ocisti_zelenilo(lambda t: unutra(uvuci(H, -6.0), t))
+GF, F1, F4, TOP, KROV = 4.2, 4.7, 14.3, 14.6, 17.8
+jug, zap, ist, sje = strana(H, (0, -1)), strana(H, (-1, 0)), strana(H, (1, 0)), strana(H, (0, 1))
+for i in range(4):
+    Ls, u, n, blok, ploha, tacka = lice(H, m, i, hz)
+    ploha(0, Ls, -0.5, GF, SIVA_T)                                    # tamnosivo prizemlje
+    ploha(0, Ls, GF, F1, BIJELO)                                      # bijeli pojas iznad prizemlja
+    blok(Ls / 2, GF, Ls + 0.8, 0.6, 0.5, BIJELO, -0.1)
+    if i == jug:
+        ploha(0, Ls, F1, F4, SMEDJA)
+        for zz in (F1 + 3.2, F1 + 6.4): ploha(0, Ls, zz - 0.03, zz + 0.03, SMEDJA_T, 0.03)
+        for s in (Ls * k_ / 8 for k_ in range(1, 8)): ploha(s - 0.02, s + 0.02, F1, F4, SMEDJA_T, 0.03)
+        for f in range(3):
+            za = F1 + f * 3.2 + 0.6
+            for b_ in range(4):
+                s = Ls * (b_ + 0.5) / 4; lijevo = (f + b_) % 2 == 0
+                sw = s - 0.95 if lijevo else s + 0.95; sk = s + 0.75 if lijevo else s - 0.75
+                ploha(sw - 0.85, sw + 0.85, za - 0.08, za + 2.08, KAPAK, 0.04)            # okvir prozora
+                ploha(sw - 0.75, sw + 0.75, za, za + 2.0, STAKLO, 0.06)
+                ploha(sw - 0.7, sw + 0.7, za + 0.05, za + 1.95, ZAVJESA, 0.055)
+                blok(sk, za - 0.1, 0.95, 0.12, 2.2, KAPAK, 0.0)                         # ukrasni kapak
+                for dz_ in (0.3, 0.75, 1.2, 1.65): blok(sk, za + dz_, 0.6, 0.14, 0.18, SMEDJA_T, 0.0)
+                e = sk + (0.55 if lijevo else -0.55)
+                lx = tacka(e, za - 0.1, 0.07); ly = tacka(e, za + 2.1, 0.07)          # zlatna LED traka
+                d = u * 0.04
+                led.poly([(lx[0] - d.x, lx[1] - d.y, lx[2]), (lx[0] + d.x, lx[1] + d.y, lx[2]),
+                          (ly[0] + d.x, ly[1] + d.y, ly[2]), (ly[0] - d.x, ly[1] - d.y, ly[2])], ZLATO)
+        # prizemlje: ulaz na zapadu, pa stakleni izlog restorana do istočnog ugla
+        ploha(0.9, 3.4, 0.0, 3.4, SMEDJA, 0.05); ploha(1.2, 3.1, 0.05, 3.2, STAKLO, 0.08)
+        ploha(2.13, 2.17, 0.05, 3.2, KAPAK, 0.09)
+        ploha(3.9, Ls - 0.6, 0.15, 3.7, STAKLO, 0.06)
+        for s in [3.9 + k_ * (Ls - 4.5) / 5 for k_ in range(6)]: ploha(s - 0.05, s + 0.05, 0.15, 3.7, KAPAK, 0.08)
+        for s in (2.2, Ls * 0.45, Ls * 0.8):
+            lx = tacka(s, GF - 0.2, 0.62); ly = tacka(s, GF - 0.05, 0.62)
+            led.poly([(lx[0] - 0.2, lx[1], lx[2]), (lx[0] + 0.2, lx[1], lx[2]), (lx[0] + 0.2, lx[1] - 0.2, lx[2]),
+                      (lx[0] - 0.2, lx[1] - 0.2, lx[2])], ZLATO)
+    else:
+        ploha(0, Ls, F1, TOP, BIJELO)
+        if i in (ist, sje):
+            br = int(Ls // 3.6)
+            for f in range(3):
+                za = F1 + f * 3.2 + 0.6
+                for j in range(br):
+                    s = (Ls - br * 3.6) / 2 + 3.6 * (j + 0.5)
+                    ploha(s - 0.8, s + 0.8, za, za + 2.0, STAKLO, 0.05)
+        if i == zap:                                                  # logo CAT Deluxe na bijelom zidu
+            sl = Ls * 0.62; c3 = Vector(tacka(sl, F4 - 2.6, 0.12)); nn = Vector((n.x, n.y, 0))
+            uu = Vector((u.x, u.y, 0)); g = Vector((0, 0, 1)); N = 28
+            for k_ in range(N):
+                a, b = 2 * math.pi * k_ / N, 2 * math.pi * (k_ + 1) / N
+                pa0 = c3 + uu * 1.35 * math.cos(a) + g * 1.0 * math.sin(a); pb0 = c3 + uu * 1.35 * math.cos(b) + g * 1.0 * math.sin(b)
+                pa1 = c3 + uu * 1.15 * math.cos(a) + g * 0.82 * math.sin(a); pb1 = c3 + uu * 1.15 * math.cos(b) + g * 0.82 * math.sin(b)
+                led.poly([tuple(pa0), tuple(pb0), tuple(pb1), tuple(pa1)][::-1] if nn.x < 0 else [tuple(pa0), tuple(pb0), tuple(pb1), tuple(pa1)], ZLATO)
+            tekst(col, 'Natpis CAT Deluxe', 'CAT', tuple(c3 + nn * 0.05), n, 0.75, 1.9, ZLATO, 1.0)
+            tekst(col, 'Natpis CAT Deluxe hotel', 'HOTEL ★★★★', tuple(c3 + nn * 0.05 + g * 0.6), n, 0.18, 1.2, ZLATO, 1.0)
+            tekst(col, 'Natpis CAT Deluxe ispod', 'deluxe', tuple(c3 + nn * 0.05 - g * 0.55), n, 0.22, 1.2, ZLATO, 1.0)
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
