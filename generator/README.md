@@ -95,6 +95,13 @@ Modul `firme` gradi poslovnu zonu Šejkovača (Sana Metall, Vrhpolje promet, Svi
 na OSM tlocrtima; izgled svake firme je jedan zapis u `firme.popis` (boje, krov, natpis, zastave, plac). Nova firma = novi zapis,
 uz njen OSM id u `znamenitosti.zamjenjuju_osm`. Modul `vkb17_istok` gradi nove zgrade istočno od gradske dvorane.
 
+## Kružni tokovi i 17. VKB mansarde
+
+Modul `kruzni_tokovi` (konfiguracija `kruzni_tokovi.popis`) preko generičkih traka crta svaki kružni tok: kolovoz u jednom
+komadu, ostrvo, trokutasta ostrva na ulazima (izdignuta ili iscrtana, po satelitu), pješačke prelaze, linije za
+propuštanje i trotoar. Novi kružni tok = novi zapis s parovima OSM krakova. Modul `vkb17_mansarde` gradi četiri zgrade s
+mansardom, garaže i trospratnu kuću od opeke.
+
 ## Zgrade (`blender/zgrade.py`)
 
 Svaka zgrada se slaže iz dijelova na svom pravom OSM tlocrtu: zidovi sa zabatima, krov (ravan, na dvije vode,
