@@ -80,3 +80,15 @@ def cetverovodni(c4, z, uspon, rgb, pre=0.6):
     for i in range(4): greda(m, (dno[i].x, dno[i].y, z - 0.08), (dno[(i + 1) % 4].x, dno[(i + 1) % 4].y, z - 0.08), 0.16, SMEDI)
     greda(m, A, Bb, 0.2, CRIJEP_T)
 
+# ===================================== BH Pošta i BH Telecom =======================================
+SJ = tlocrt([[63.6, 126.4], [79.33, 128.16], [77.71, 142.8], [75.87, 159.38], [70.89, 158.82], [60.14, 157.62]])
+JU = tlocrt([[60.14, 157.62], [70.89, 158.82], [69.96, 167.08], [72.5, 175.73], [60.65, 179.2], [58.54, 171.96]])
+z0 = min(tlo(SJ), tlo(JU))
+# sjeverni bijeli dio
+zidovi(SJ, z0, 0, 11.0, BIJELO)
+for i, n, L, u, nn, blok, ploha, tacka in strane(SJ, z0, 4.0):
+    ploha(0.2, L - 0.2, 0.5, 3.0, STAKLO, 0.04)                       # tamna staklena traka prizemlja
+    for s in redom(L, 2.2, 0.2): ploha(s - 0.05, s + 0.05, 0.5, 3.0, TAMNO, 0.07)
+    ploha(0, L, 3.0, 3.6, BIJELO, 0.08)
+    ploha(0.2, L - 0.2, 4.5, 6.2, STAKLO, 0.04)                       # traka prozora na spratu
+    for s in redom(L, 1.4, 0.2): ploha(s - 0.045, s + 0.045, 4.5, 6.2, BIJELO, 0.07)
