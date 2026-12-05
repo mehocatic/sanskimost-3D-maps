@@ -20,3 +20,7 @@ function sjaj(ctx: CanvasRenderingContext2D, x: number, y: number, rx: number, r
   const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
   g.addColorStop(0, `rgba(${boja},${jacina})`); g.addColorStop(0.45, `rgba(${boja},${jacina * 0.45})`); g.addColorStop(1, `rgba(${boja},0)`);
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+// dvostruki bljesak pa pauza, dok druga strana bljeska u pauzi (oko 1 Hz)
