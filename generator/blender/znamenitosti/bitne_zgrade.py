@@ -161,3 +161,26 @@ for k_ in range(7):                                      # male jele u travi uz 
     for j, (s_, h_) in enumerate(((1.5, 0.3), (1.1, 1.0), (0.7, 1.7))):
         m.kutija(q.x, q.y, z + h_, s_, s_, 0.75, j * 0.7, boja('#2f5a33'))
 auta_u_nizu(blizu_vani(P, sj, 0.0, 9.0), blizu_vani(P, sj, 1.0, 9.0), popuna=0.6)
+pod([blizu_vani(P, sj, 0.0, 6.0), blizu_vani(P, sj, 1.0, 6.0), blizu_vani(P, sj, 1.0, 13.0), blizu_vani(P, sj, 0.0, 13.0)], ASFALT, 0.05, ocisti=True)
+
+# ========================================= trgovine uz Bulevar ======================================
+def trgovina(osm, red, zid, traka, prema, etaza=1, vis=4.6, slovo=1.1):
+    P = tlocrt(osm); z0 = min(zt(p.x, p.y) for p in P); H = etaza * vis; imena.append(osm)
+    for i in range(len(P)):
+        L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+        ploha(0, L, -0.8, H + 0.9, zid)
+        ploha(0, L, H - 0.55, H + 0.55, traka, 0.04)
+        br = int(L // 3.2)
+        for f in range(1, etaza):
+            for j in range(br):
+                s = (L - br * 3.2) / 2 + 3.2 * (j + 0.5); ploha(s - 0.8, s + 0.8, f * vis + 0.9, f * vis + 2.4, STAKLO, 0.06)
+    krov(P, z0 + H + 0.9, 'ravni', boja('#d6d6d2'))
+    i = najbolja(P, prema)
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    ploha(1.0, L - 1.0, 0.1, 2.9, STAKLO, 0.06)
+    s = 1.0
+    while s <= L - 1.0: ploha(s - 0.05, s + 0.05, 0.1, 2.9, BIJELO, 0.09); s += 1.8
+    blok(L / 2, 3.05, L - 1.0, 1.1, 0.16, traka, 0.0)
+    natpis(P, z0, i, red, H, 11.0, slovo, traka)
+    return P, i
+
