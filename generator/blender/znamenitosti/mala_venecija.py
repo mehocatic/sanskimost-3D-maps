@@ -138,6 +138,11 @@ def sa_zidom(x): return uz_cestu(x) or -602 < x < -552
 
 for i in range(len(stanice) - 1):
     s0, s1 = stanice[i], stanice[i + 1]
+    p, u, n = mjesto((s0 + s1) / 2); ang = math.atan2(u.y, u.x)
+    a, _, na = mjesto(s0); b, _, nb = mjesto(s1)
+    w = POLA + 0.15
+    vm.poly([(a.x - na.x * w, a.y - na.y * w, voda_z(s0)), (a.x + na.x * w, a.y + na.y * w, voda_z(s0)),
+             (b.x + nb.x * w, b.y + nb.y * w, voda_z(s1)), (b.x - nb.x * w, b.y - nb.y * w, voda_z(s1))][::-1], (0.24, 0.50, 0.52))
 
 # kameni temelj pod kućama koje stoje uz samu vodu
 for P in kuce:
