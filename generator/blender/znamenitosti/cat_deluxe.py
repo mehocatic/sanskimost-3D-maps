@@ -289,6 +289,22 @@ for i in range(4):
             tekst(col, 'Natpis CAT Deluxe', 'CAT', tuple(c3 + nn * 0.05), n, 0.75, 1.9, ZLATO, 1.0)
             tekst(col, 'Natpis CAT Deluxe hotel', 'HOTEL ★★★★', tuple(c3 + nn * 0.05 + g * 0.6), n, 0.18, 1.2, ZLATO, 1.0)
             tekst(col, 'Natpis CAT Deluxe ispod', 'deluxe', tuple(c3 + nn * 0.05 - g * 0.55), n, 0.22, 1.2, ZLATO, 1.0)
+# gornja etaža: staklo uvučeno 1,8 m, staklena ograda, bijeli okvir s krovnom pločom i stubom
+Ht = tlocrt([(HX0 + 0.6, HZ1 - 1.8), (HX1 - 0.6, HZ1 - 1.8), (HX1 - 0.6, HZ0 + 0.6), (HX0 + 0.6, HZ0 + 0.6)])
+for i in range(4):
+    Ls, u, n, blok, ploha, tacka = lice(Ht, m, i, hz)
+    ploha(0, Ls, TOP, KROV, STAKLO if i == strana(Ht, (0, -1)) else BIJELO)
+    if i == strana(Ht, (0, -1)):
+        for s in (Ls * k_ / 6 for k_ in range(1, 6)): ploha(s - 0.04, s + 0.04, TOP, KROV, SIVA_T, 0.03)
+ploca(H, hz + TOP, 0.3, BIJELO)                                              # pod terase
+pj = L(HX0, HZ1); pk = L(HX1, HZ1)
+obje_strane(m, [(pj.x, pj.y, hz + TOP), (pk.x, pk.y, hz + TOP), (pk.x, pk.y, hz + TOP + 1.05), (pj.x, pj.y, hz + TOP + 1.05)], OGRADA)
+for x in (HX0, HX1 - 0.6, HX0 + 0.72 * (HX1 - HX0)):                         # bijeli stubovi okvira
+    q = L(x + 0.3, (HZ1 + HZ1 - 1.8) / 2); m.kutija(q.x, q.y, hz + TOP, 0.6 if x != HX0 + 0.72 * (HX1 - HX0) else 0.9, 1.8, KROV - TOP, 0.0, BIJELO)
+Hk = tlocrt([(HX0 - 0.3, HZ1 + 0.6), (HX1 + 0.3, HZ1 + 0.6), (HX1 + 0.3, HZ0 - 0.3), (HX0 - 0.3, HZ0 - 0.3)])
+ploca(Hk, hz + KROV + 0.6, 0.6, BIJELO, vrh=KROV_S)
+a = L(HX0 + 0.5, HZ1 + 0.45); b = L(HX1 - 0.5, HZ1 + 0.45)                    # LED linija ispod krova
+led.poly([(a.x, a.y, hz + KROV - 0.01), (b.x, b.y, hz + KROV - 0.01), (b.x, b.y + 0.12, hz + KROV - 0.01), (a.x, a.y + 0.12, hz + KROV - 0.01)], ZLATO)
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
