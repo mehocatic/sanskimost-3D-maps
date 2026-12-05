@@ -83,3 +83,12 @@ function crtajAuto(ctx: CanvasRenderingContext2D, s: Stanje, put: Put, predjeno:
       [-u[0], -u[1], [tacka(u0, v0, z0), tacka(u0, v1, z0), tacka(u0, v1, z1), tacka(u0, v0, z1)]],
       [-u[1], u[0], [tacka(u0, v1, z0), tacka(u1, v1, z0), tacka(u1, v1, z1), tacka(u0, v1, z1)]],
       [u[1], -u[0], [tacka(u0, v0, z0), tacka(u1, v0, z0), tacka(u1, v0, z1), tacka(u0, v0, z1)]],
+    ];
+    const tamnije = s.noc ? 0.45 : 1;
+    const boja = (f: number) => `rgb(${rgb.map((c) => Math.round(c * f * tamnije)).join(',')})`;
+    for (const [nx, ny, t] of strane) if (nx * kKameri[0] + ny * kKameri[1] > 0) ploha(t, boja(nx * d[0] + ny * d[1] > 0 ? 0.82 : 0.66));
+    ploha([tacka(u0, v0, z1), tacka(u1, v0, z1), tacka(u1, v1, z1), tacka(u0, v1, z1)], boja(1));
+  };
+  // sjena, farovi noću, točkovi, karoserija s plavom trakom, kabina i rotacija
+  ploha([tacka(-2.4, -1.1, 0.02), tacka(2.4, -1.1, 0.02), tacka(2.4, 1.1, 0.02), tacka(-2.4, 1.1, 0.02)], 'rgba(0,0,0,.28)');
+  if (s.noc) {
