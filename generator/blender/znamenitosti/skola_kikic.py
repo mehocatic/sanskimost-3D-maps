@@ -43,3 +43,18 @@ def linija(a, b, rgb, dz, sir=0.14):
 # ================================================ škola =============================================
 S = tlocrt('w959151513')
 z0 = min(zt(p.x, p.y) for p in S); H = 10.2
+for i in range(len(S)):
+    L, u, n, blok, ploha, tacka = lice(S, m, i, z0)
+    ploha(0, L, 0, 0.9, SOKL); ploha(0, L, 0.9, H, ZID)
+for n, L, u, nn, blok, ploha, tacka in strane(S, z0, 3.5):
+    korak = 3.5; broj = int((L - 0.6) // korak)
+    for f in range(3):
+        z = 1.35 + f * 3.0
+        for i in range(broj):
+            s = (L - broj * korak) / 2 + korak * (i + 0.5)
+            ploha(s - 1.3, s + 1.3, z - 0.08, z + 1.83, BIJELO, 0.04)
+            ploha(s - 1.2, s + 1.2, z, z + 1.75, STAKLO, 0.07)
+            for k_ in (-0.4, 0.4): ploha(s + k_ - 0.035, s + k_ + 0.035, z, z + 1.75, BIJELO, 0.09)
+            ploha(s - 1.2, s + 1.2, z + 1.2, z + 1.27, BIJELO, 0.09)
+        ploha(0, L, 0.9 + f * 3.0, 1.02 + f * 3.0, boja('#d3d0c6'), 0.05)
+    blok(L / 2, H - 0.1, L + 0.5, 0.35, 0.45, boja('#cfccc3'))
