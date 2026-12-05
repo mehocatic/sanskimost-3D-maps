@@ -208,3 +208,14 @@ for k_ in range(int(L // 5) + 1):
     for s in (-2.6, 2.6):
         q = A_ + u * min(L - 0.2, k_ * 5.0 + 0.2) + v * s
         m.kutija(q.x, q.y, zt(q.x, q.y), 0.18, 0.18, zz + 4.1 - zt(q.x, q.y), ang, boja('#3f5f45'))
+c = (A_ + Bb) / 2
+m.kutija(c.x, c.y, zz + 4.1, L + 1.2, 7.0, 0.16, ang, boja('#3f7a52'))
+m.kutija(c.x, c.y, zz + 4.26, L + 0.6, 3.6, 0.28, ang, boja('#356945'))
+q = c + v * 3.62
+m.kutija(q.x, q.y, zz + 4.1, 11.0, 0.14, 1.1, ang, boja('#1f6b45'))
+tekst(col, 'Natpis stanica', 'AUTOBUSKA STANICA', (q.x + v.x * 0.15, q.y + v.y * 0.15, zz + 4.65), v, 0.75, 10.4, tuple(BIJELO), 2.0)
+for k_ in range(6):                                       # klupe pod nadstrešnicom
+    q = A_ + u * (6 + k_ * 8.0) - v * 1.8
+    m.kutija(q.x, q.y, zt(q.x, q.y) + 0.4, 2.2, 0.5, 0.12, ang, boja('#8a5a32'))
+plato = [(407, 190), (420, 187), (436, 250), (424, 255)]
+pod([(398, 192), (411, 189), (430, 262), (416, 266)], ASFALT, 0.045)
