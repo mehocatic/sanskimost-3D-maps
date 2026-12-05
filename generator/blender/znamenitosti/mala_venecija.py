@@ -78,12 +78,9 @@ def do_ose(t):
 x_od, x_do = min(p.x for p in osa), max(p.x for p in osa)
 ocisti_zelenilo(lambda t: x_od - 8 < t.x < x_do + 8 and 240 < -t.y < 420 and do_ose(t) < 5.5)
 
-# ============================================ voda i zid ============================================
-for i in range(len(stanice) - 1):
-    a, _, na = mjesto(stanice[i]); b, _, nb = mjesto(stanice[i + 1])
-    za, zb = razine[i] + 0.07, razine[i + 1] + 0.07
-    vm.poly([(a.x - na.x * 4.7, a.y - na.y * 4.7, za), (a.x + na.x * 3.8, a.y + na.y * 3.8, za),
-             (b.x + nb.x * 3.8, b.y + nb.y * 3.8, zb), (b.x - nb.x * 4.7, b.y - nb.y * 4.7, zb)][::-1], (0.24, 0.50, 0.52))
+# glavni most (Otoke): od-do iz konfiguracije mostova preko potoka
+gm = next(m_ for m_ in k['teren']['mostovi_potoka'] if m_['opis'].startswith('glavni most'))
+GA, GB = B(gm['od']), B(gm['do']); GZ = gm['kote'][0] - ZR
 
 ceste = [[B(p) for p in r['points']] for r in podaci['roads'] if r['id'] == 'w41066757']
 def do_ceste(t):
