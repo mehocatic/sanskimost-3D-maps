@@ -197,3 +197,23 @@ for i, n, L, u, nn, blok, ploha, tacka in strane(O, z0, 3.0):
             ploha(s - 0.8, s + 0.8, z - 0.18, z - 0.08, BIJELO, 0.14)
         if rnd.random() < 0.22: blok(s + 1.1, rnd.choice((4.9, 7.8)), 0.8, 0.28, 0.55, boja('#d4d4d0'))
     for s in (0.12, L - 0.12): blok(s, 0, 0.22, 0.1, 10.6, BIJELO)
+for kr in ([[9.4, 87], [56.9, 90.5], [55.1, 108.9], [9, 104.2]],):
+    cetverovodni(kr, z0 + 10.65, 3.6, CRIJEP)
+cetverovodni([[24.4, 82.2], [36.3, 83.3], [35.2, 96], [23.8, 94.8]], z0 + 10.62, 2.9, CRIJEP)
+for x, zz in ((18, 96), (30, 97), (43, 99), (50, 98)):
+    p = B((x, zz)); m.kutija(p.x, p.y, z0 + 12.4, 0.7, 0.7, 2.2, 0, boja('#b9a58e')); m.kutija(p.x, p.y, z0 + 14.6, 0.9, 0.9, 0.15, 0, TAMNO)
+# ulaz s juga: stepenice, nadstrešnica, natpis, zastave
+for i, n, L, u, nn, blok, ploha, tacka in strane(O, z0, 30.0):
+    if n.y > -0.8: continue
+    s = L * 0.47
+    for k_ in range(5): blok(s, 0, 5.4 - k_ * 0.3, 2.0 - k_ * 0.36, 0.22 * (k_ + 1), KAMEN_S)
+    ploha(s - 1.5, s + 1.5, 1.1, 3.7, SMEDI, 0.1); ploha(s - 1.3, s - 0.1, 1.2, 3.5, STAKLO, 0.12); ploha(s + 0.1, s + 1.3, 1.2, 3.5, STAKLO, 0.12)
+    blok(s, 3.9, 4.6, 1.5, 0.22, BIJELO)
+    tekst(col, 'Natpis Općina', 'OPĆINA SANSKI MOST', tacka(s, 4.75, 0.2), n, 0.5, 8.0, tuple(TAMNO))
+    for ds, rgb in ((-3.4, ZASTAVA), (-4.4, boja('#e8e8e8')), (3.4, boja('#2f7a45'))):
+        x, y, _ = tacka(s + ds, 0, 2.6); zz = zt(x, y)
+        greda(m, (x, y, zz), (x, y, zz + 7.0), 0.09, LIM)
+        obje_strane(m, [(x, y, zz + 6.9), (x + u.x * 1.5, y + u.y * 1.5, zz + 6.75), (x + u.x * 1.5, y + u.y * 1.5, zz + 5.8), (x, y, zz + 5.95)], rgb)
+    pl = [Vector(tacka(a, 0, b)[:2]) for a, b in ((0.5, 0.1), (L - 0.5, 0.1), (L - 0.5, 4.6), (0.5, 4.6))]
+    ploha_po_terenu(m, smjer_ccw(pl), lambda p: zt(p.x, p.y) + 0.09, CIGLA_PLOCNIK, 1.2)
+
