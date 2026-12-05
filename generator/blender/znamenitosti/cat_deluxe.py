@@ -215,6 +215,12 @@ for x in range(-1718, -1687, 3): grm(x, -504.3, 0.45)                      # nis
 for x, z_, r_, c_ in ((-1712, -472.5, 0.9, CRVENI_GRM), (-1704, -474.5, 0.8, None), (-1696, -477.0, 0.9, CRVENI_GRM),
                       (-1720, -471.0, 0.8, None)):
     grm(x, z_, r_, c_)
+for j, x in enumerate(range(-1733, -1690, 3)):                             # red auta okrenutih prema zgradi
+    if rnd.random() < 0.6:
+        p = L(x + 1.3, -500.5); auto(m, p, math.pi / 2, zt(p.x, p.y) + 0.14, rnd.choice(AUTA))
+for x in range(-1744, -1727, 3):
+    if rnd.random() < 0.55:
+        p = L(x + 1.3, -492.0); auto(m, p, math.pi / 2 + 0.3, zt(p.x, p.y) + 0.14, rnd.choice(AUTA))
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
