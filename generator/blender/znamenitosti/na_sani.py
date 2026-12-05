@@ -118,3 +118,14 @@ for a_, b_ in (((-L / 2, -W / 2), (L / 2, -W / 2)), ((-L / 2, W / 2), (L / 2, W 
                ((-L / 2, -W / 2), (-L / 2, W / 2)), ((L / 2, -W / 2), (L / 2, W / 2))):
     ograda(T, ang, a_, b_, z, GRED)
 # krov na stubovima i zatvoreni dio s kuhinjom
+for s in (-9.5, -5.7, -1.9, 1.9, 5.7, 9.5):
+    for t in (-4.7, 4.7): kut(T, ang, s, t, z, 0.18, 0.18, 2.8, BIJELO)
+hs, ht = 10.2, 5.4
+for i, t in enumerate((-ht / 2, ht / 2)):                 # krov na dvije blage vode
+    z_rub, z_sljeme = z + 2.8, z + 3.55
+    a, b = T(-hs, t * 2 * 0.98), T(hs, t * 2 * 0.98); c, d_ = T(hs, 0), T(-hs, 0)
+    obje_strane(m, [(a.x, a.y, z_rub), (b.x, b.y, z_rub), (c.x, c.y, z_sljeme), (d_.x, d_.y, z_sljeme)], KROV if i else KROV_T)
+kut(T, ang, 6.4, 0, z, 5.4, 6.4, 2.75, BIJELO)
+for t in (-3.25, 3.25):
+    for s in (4.8, 6.4, 8.0):
+        kut(T, ang, s, t, z + 1.0, 1.1, 0.08, 1.2, STAKLO)
