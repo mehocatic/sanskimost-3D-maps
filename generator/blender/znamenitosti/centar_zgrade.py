@@ -289,3 +289,15 @@ for s in (-1, 1): disk((c.x, c.y + s * 0.07, zf), nf, 0.27, ZELENA)
 j = c + Vector((2.9, 0.6))
 greda(m, (j.x, j.y, zc), (j.x, j.y, zc + 8.0), 0.1, LIM)
 obje_strane(m, [(j.x, j.y, zc + 7.9), (j.x + 1.4, j.y, zc + 7.5), (j.x + 1.1, j.y, zc + 6.3), (j.x, j.y, zc + 6.5)], ZASTAVA)
+# žute klupe
+for dx, dy, ang in ((-6.0, -1.5, math.pi / 2), (-6.0, 3.0, math.pi / 2), (6.0, -1.5, math.pi / 2), (6.0, 3.0, math.pi / 2), (-2.5, -5.8, 0.0), (2.5, -5.8, 0.0)):
+    p = c + Vector((dx, dy)); zz = zt(p.x, p.y) + 0.1
+    m.kutija(p.x, p.y, zz + 0.42, 2.0, 0.5, 0.12, ang, ZUTE_KLUPE)
+    d = Vector((math.cos(ang), math.sin(ang)))
+    for s in (-0.8, 0.8):
+        q = p + d * s; m.kutija(q.x, q.y, zz, 0.15, 0.45, 0.42, ang, TAMNO)
+# cvjetno ostrvo: obruč od sivih blokova s cvijećem
+o_ = B((-182.0, 244.5)); zo = zt(o_.x, o_.y)
+for k_ in range(22):
+    a = 2 * math.pi * k_ / 22
+    m.kutija(o_.x + math.cos(a) * 2.3, o_.y + math.sin(a) * 2.3, zo, 0.55, 0.45, 0.5, a + math.pi / 2, boja('#c7c5bf'))
