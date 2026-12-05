@@ -161,6 +161,12 @@ for i in range(len(stanice) - 1):
     q = p - n * (POLA + 0.35)
     if sa_zidom(p.x) and not kraj_mosta and not u_kuci(q, 0.2):
         z0 = dno_z((s0 + s1) / 2) - 0.3; z1 = vrh_z((s0 + s1) / 2) + 0.08
+        m.kutija(q.x, q.y, z0, KORAK + 0.04, 0.45, z1 - z0, ang, KAMEN[(i // 2) % 4])
+        m.kutija(q.x, q.y, z1, KORAK + 0.06, 0.58, 0.12, ang, BETON)
+        traka(s0, s1, -(POLA + 0.55), lambda s: vrh_z(s) + 0.02, -(POLA + 3.6), lambda s: zt(*(mjesto(s)[0] - mjesto(s)[2] * (POLA + 3.6))) + 0.05, TRAVA)
+    elif not sa_zidom(p.x):
+        traka(s0, s1, -2.3, dno_z, -4.8, vrh_z, TRAVA)
+        traka(s0, s1, -4.8, vrh_z, -6.6, lambda s: zt(*(mjesto(s)[0] - mjesto(s)[2] * 6.6)) + 0.04, TRAVA)
 
 # kameni temelj pod kućama koje stoje uz samu vodu
 for P in kuce:
