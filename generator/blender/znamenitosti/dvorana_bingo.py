@@ -60,3 +60,14 @@ def ocisti(P): ocisti_zelenilo(lambda p: unutra(P, p))
 
 # ====================================== ispred sportske dvorane =====================================
 ocisti(smjer_ccw([B(p) for p in pravougaonik(-772, -286, -724, -214)]))
+ocisti(smjer_ccw([B(p) for p in pravougaonik(-724, -222.5, -668, -214)]))
+# betonske ploče kod ulaza
+pod(pravougaonik(-750, -283, -724, -214), BETON, 0.1)
+for x in range(-750, -723, 4): crta((x, -283), (x, -214), 0.12, FUGA, 0.115)
+for z_ in range(-283, -213, 4): crta((-750, z_), (-724, z_), 0.12, FUGA, 0.115)
+pod(pravougaonik(-724, -222.5, -668, -215.5), BETON_T, 0.1)
+# sjeverozapad: travnati kvadrati u betonskoj mreži
+pod(pravougaonik(-771, -283, -750, -250), BETON, 0.1)
+for x in (-769.5, -763.0, -756.5):
+    for z_ in (-281.0, -273.0, -265.0, -257.0):
+        pod(pravougaonik(x, z_, x + 5.0, z_ + 5.5), TRAVA, 0.12)
