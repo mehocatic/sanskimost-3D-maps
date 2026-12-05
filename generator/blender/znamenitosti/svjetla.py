@@ -40,3 +40,7 @@ ceste = {r['id']: r for r in citaj(izlaz(o['ime'], 'ceste.json'))}
 def dio(tacke, od, do):
     return [p for p in tacke if od <= p[0] <= do]
 glavna = []
+for r in ceste.values():
+    if r.get('ime') != 'Muse Ćazima Ćatića': continue
+    glavna += dio(r['tacke'], 170.0, 480.0)
+glavna.sort(key=lambda p: p[0])
