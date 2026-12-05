@@ -158,3 +158,8 @@ def rotacija(col, p, ang, z, razmak=0.45, boje=('plava', 'crvena')):
         q = p + v * (razmak * strana)
         mr = kit.Mreza('Rotacija ' + ime); mr.kutija(q.x, q.y, z, 0.42, 0.6, 0.26, ang, boja(ROTACIJA[ime]))
         mr.objekat(col, kit.mat_boja('Rotacija ' + ime, boja(ROTACIJA[ime]), 0.35))
+        oznaka(col, 'Treptaj ' + ime, (q.x, q.y, z + 0.3), faza=0 if strana > 0 else 1,
+               sx=v.x * strana, sy=v.y * strana)                  # na koju stranu vozila pada odsjaj
+
+def policijski_auto(col, m, p, ang, z):
+    """bijelo-plavi policijski automobil s rotacijom"""
