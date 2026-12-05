@@ -1,0 +1,24 @@
+# Faza znamenitosti (generator): stambeni blokovi na Frontu (naselje 17. VKB) po Google satelitu i
+# Street Viewu. Svaki tip bloka izgleda kao u stvarnosti: obični krem blokovi na istoku, krem blokovi
+# s tamnim drvenim roletama i balkonima, dugi blok s narandžastim trakama, bijeli blok s bordo
+# stubovima, blok sa zaobljenim balkonima, blok s lokalima, nizovi kuća na kat i šareni niz radnji.
+import bpy, os, sys, math, random
+from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dijelovi import *
+from zajedno import log
+
+K = k['front_blokovi']; col = kolekcija('Front · blokovi')
+rnd = random.Random(1717)
+m = kit.Mreza('Front · blokovi')
+
+STAKLO = boja('#4d6072'); BIJELO = boja('#e9e7e0'); TAMNO = boja('#3a332e'); LIM = boja('#a9adb0')
+SOKL = boja('#99978f'); PLOCA = boja('#c9c5ba'); DIM = boja('#a8a49b'); KAPA = boja('#4a4846')
+DRVO = boja('#6e3d2a'); DRVO2 = boja('#87503a'); DRVO_T = boja('#46302a'); OGRADA_T = boja('#43302a')
+KREM = boja('#dcd6c4'); KREM_I = boja('#d8cdb0'); SIVOKREM = boja('#cfcdc4')
+KROV_SIVI = boja('#56585c'); KROV_TAMNI = boja('#474b53'); KROV_CRVENI = boja('#8e4a36'); CRIJEP = boja('#9a4c34')
+KROV_SMEDI = boja('#5a3a2e'); STREHA = boja('#3f3a36'); PANEL = boja('#232b3e'); PANEL_R = boja('#8d95a6')
+NARANDZA = boja('#c47b3c'); OKER = boja('#c99152'); BORDO = boja('#7c2630'); PLAVA = boja('#2b3a5e')
+KAT = 2.82
+
+# --- osnovni dijelovi -----------------------------------------------------------------------------
