@@ -293,13 +293,10 @@ for od, do in (((-679.4, 366.0), (-686.6, 352.6)), ((-657.8, 355.8), (-666.6, 34
     a, b = B(od), B(do)
     most(a, b, zt(a.x, a.y) + 0.16, zt(b.x, b.y) + 0.16, 4.0, 6); mostova += 1
 
-# nastavak odvojka na sjevernoj obali, šljunak
-for od, do in (((-686.4, 352.8), (-692.0, 350.0)), ((-692.0, 350.0), (-699.0, 350.0)), ((-666.4, 342.7), (-668.5, 340.5))):
-    a, b = B(od), B(do); d = b - a; v = Vector((-d.y, d.x)).normalized() * 1.7
-    br = max(1, int(d.length))
-    for i in range(br):
-        p, q = a + d * (i / br), a + d * ((i + 1) / br)
-        ploha_gore([(r_.x, r_.y, zt(r_.x, r_.y) + 0.09) for r_ in (p - v, q - v, q + v, p + v)], SLJUNAK)
+# ============================== glavni most na odvojku Otoke =======================================
+d = GB - GA; L = d.length; u = d / L; v = Vector((-u.y, u.x)); ang = math.atan2(u.y, u.x)
+c = (GA + GB) / 2
+m.kutija(c.x, c.y, GZ - 0.55, L, 7.4, 0.5, ang, BETON)                      # ploča pod kolovozom
 
 # pješački mostići, svaki drugačiji
 mjesta_x = [-757, -743, -729, -716, -702, -694, -673, -649, -638, -627, -614, -601, -589, -577, -564]
