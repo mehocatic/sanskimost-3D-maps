@@ -180,3 +180,7 @@ def hitna_pomoc(col, m, p, ang, z):
     m.kutija(q.x, q.y, z + 1.8, 0.9, 2.17, 0.26, ang, crvena)
     m.kutija(q.x, q.y, z + 2.4, 1.2, 0.34, 0.03, ang, crvena); m.kutija(q.x, q.y, z + 2.4, 0.34, 1.2, 0.035, ang, crvena)
     q = p + u * 2.0; m.kutija(q.x, q.y, z + 0.4, 1.3, 2.05, 0.85, ang, bijela)
+    q = p + u * 1.8; m.kutija(q.x, q.y, z + 1.25, 0.9, 1.98, 0.7, ang, staklo_); m.kutija(q.x, q.y, z + 1.95, 0.95, 2.02, 0.14, ang, bijela)
+    for du in (-1.8, 1.7):
+        r = p + u * du; m.kutija(r.x, r.y, z, 0.78, 2.18, 0.62, ang, boja('#262628'))
+    rotacija(col, p + u * 1.15, ang, z + 2.4, 0.55, ('plava', 'plava'))
