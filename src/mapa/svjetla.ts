@@ -101,3 +101,12 @@ function crtajAuto(ctx: CanvasRenderingContext2D, s: Stanje, put: Put, predjeno:
   kvadar(-1.3, 0.75, 1.72, 0.95, 1.5, [86, 106, 124]);
   kvadar(-1.2, 0.6, 1.66, 1.5, 1.6, [244, 244, 240]);
   kvadar(-0.5, -0.1, 0.62, 1.6, 1.84, bljesak(vrijeme, 0) > 0.5 ? [80, 150, 255] : [22, 40, 100], 0.35);
+  kvadar(-0.5, -0.1, 0.62, 1.6, 1.84, bljesak(vrijeme, 1) > 0.5 ? [255, 70, 50] : [100, 24, 20], -0.35);
+  ctx.restore();
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  svjetlo(ctx, s, tacka(-0.3, 0.35, 1.9), 'plava', bljesak(vrijeme, 0), !!vidljivo);
+  svjetlo(ctx, s, tacka(-0.3, -0.35, 1.9), 'crvena', bljesak(vrijeme, 1), !!vidljivo);
+  ctx.restore();
+}
+
