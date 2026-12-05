@@ -84,3 +84,30 @@ def zebra(S, ax, t, pola, rupa, dz, duz=2.8):
             crta(c - ax * duz / 2, c + ax * duz / 2, 0.5, dz + 0.014)
         s += 1.05
 
+# --- čišćenje generičkih objekata na kolovozu -----------------------------------------------------
+def obrisi_plohe(ime, uslov):
+    ob = D.objects.get(ime)
+    if not ob: return 0
+    bm = bmesh.new(); bm.from_mesh(ob.data)
+    van = [f for f in bm.faces if uslov(Vector(((ob.matrix_world @ f.calc_center_median()).x, (ob.matrix_world @ f.calc_center_median()).y)))]
+    bmesh.ops.delete(bm, geom=van, context='FACES')
+    bm.to_mesh(ob.data); bm.free(); return len(van)
+
+def obrisi_instance(korijen, uslov):
+    r = D.objects.get(korijen); n = 0
+    for ob in list(r.children) if r else []:
+        p = ob.matrix_world.translation
+        if uslov(Vector((p.x, p.y))):
+            for c in list(ob.children_recursive): D.objects.remove(c, do_unlink=True)
+            D.objects.remove(ob, do_unlink=True); n += 1
+    return n
+
+def obrisi_tacke(prefiks, uslov):
+    for ob in D.objects:
+        if ob.type != 'MESH' or not ob.name.startswith(prefiks): continue
+        bm = bmesh.new(); bm.from_mesh(ob.data)
+        van = [v for v in bm.verts if uslov(Vector((v.co.x, v.co.y)))]
+        if van:
+            bmesh.ops.delete(bm, geom=van, context='VERTS'); bm.to_mesh(ob.data)
+        bm.free()
+
