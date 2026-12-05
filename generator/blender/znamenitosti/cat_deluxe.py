@@ -38,6 +38,11 @@ def pod(pts, rgb, dz, korak=1.5, ocisti=True):
     ploha_po_terenu(m, P, lambda p: zt(p.x, p.y) + dz, rgb, korak)
     return P
 
+def elipsa(cx, cz, rx, rz, n=20, ugao=0.0):
+    ca, sa = math.cos(ugao), math.sin(ugao)
+    return [(cx + rx * math.cos(t) * ca - rz * math.sin(t) * sa, cz + rx * math.cos(t) * sa + rz * math.sin(t) * ca)
+            for t in (2 * math.pi * i / n for i in range(n))]
+
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
