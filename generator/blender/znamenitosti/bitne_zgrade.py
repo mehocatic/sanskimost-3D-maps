@@ -148,6 +148,10 @@ auta_u_nizu((-1323, -121), (-1314, -117), popuna=0.7)
 
 # drveće i travnjaci oko bolnice: gusto prema Prijedorskoj i između doma i parkinga, rijetko na livadi južno
 from zajedno import citaj as _citaj
+ceste_ = [r for r in _citaj(izlaz(o['ime'], 'ceste.json'))]
+odsjecci = [(B(a[:2]), B(b[:2]), r['sirina']) for r in ceste_ for a, b in zip(r['tacke'], r['tacke'][1:])
+            if -1420 < a[0] < -1150 and -260 < a[1] < -20]
+zgrade_ = [tlocrt(i_) for i_, t in tlocrti.items() if -1400 < t[0][0] < -1160 and -250 < t[0][1] < -20]
 
 # =============================================== Robot ==============================================
 SIVA = boja('#b9bcbe'); SIVA_T = boja('#55585d')
