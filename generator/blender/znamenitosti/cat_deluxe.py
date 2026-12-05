@@ -186,6 +186,15 @@ Zi = [Vector((max(q.x, -1699.0), q.y)) for q in Zi]
 ploca(Zi, z0 + 17.0, 0.3, BIJELO, vrh=KROV_S)
 for q in (L(-1698.0, -506.0), L(-1698.0, -512.0), L(-1688.0, -505.0), L(-1686.0, -510.5), L(-1692.0, -503.8)):
     greda(m, (q.x, q.y, z0 + 14.0), (q.x, q.y, z0 + 16.7), 0.28, BIJELO_S)
+# tirkizno stakleno stubište na sjevernoj strani (izbočina u tlocrtu)
+c = L(-1700.0, -531.0); n_ = 18
+for k_ in range(n_):
+    a, b = 2 * math.pi * k_ / n_, 2 * math.pi * (k_ + 1) / n_
+    p, q = (c.x + 3.0 * math.cos(a), c.y + 3.0 * math.sin(a)), (c.x + 3.0 * math.cos(b), c.y + 3.0 * math.sin(b))
+    m.poly([(*p, z0 - 0.5), (*q, z0 - 0.5), (*q, z0 + 17.0), (*p, z0 + 17.0)], TIRKIZ)
+    m.poly([(c.x, c.y, z0 + 17.3), (*p, z0 + 17.3), (*q, z0 + 17.3)], BIJELO)
+    for zz in ETAZE[1:] + [16.6]:
+        m.poly([(*p, z0 + zz), (*q, z0 + zz), (*q, z0 + zz + 0.25), (*p, z0 + zz + 0.25)], BIJELO)
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
