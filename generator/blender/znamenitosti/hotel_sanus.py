@@ -182,14 +182,16 @@ b.done()
 box('Hotel Sanus · prizemlje istočno', ST_X1, WX1 + 0.2, WY0 - 1.0, WY0 - 0.2, wg, MOST_Z + 0.12, M_LOSOS)
 SX1 = WX1 + 0.2
 
-# --- kiosci uz trotoar, istočno od stepenica ----------------------------------------------
-def kiosk(name, cx, cy, mw, mroof):
-    z = (zt(cx, cy) or 0.5)
-    box(name + ' · tijelo', cx - 1.5, cx + 1.5, cy - 1.0, cy + 1.0, z, z + 2.5, mw)
-    box(name + ' · krov', cx - 1.75, cx + 1.75, cy - 1.25, cy + 1.25, z + 2.5, z + 2.75, mroof)
-    box(name + ' · izlog', cx - 1.3, cx + 1.3, cy - 1.04, cy - 1.0, z + 0.9, z + 2.2, M_STAKLO)
-kiosk('Kiosk 1', -17.2, -177.0, M_KIOSK_B, M_KIOSK_P)
-kiosk('Kiosk 2', -12.8, -177.0, M_KIOSK_Z, M_KIOSK_C)
+# --- kiosci pored trotoara, istočno od stepenica ------------------------------------------
+def kiosk(name, cx, cy, mw, mroof, tenda=None):
+    z = (zt(cx, cy) or 0.5) + 0.1
+    box(name + ' · postolje', cx - 1.7, cx + 1.7, cy - 1.0, cy + 1.0, z - 0.5, z, M_KAMEN)
+    box(name + ' · tijelo', cx - 1.5, cx + 1.5, cy - 0.85, cy + 0.85, z, z + 2.5, mw)
+    box(name + ' · krov', cx - 1.65, cx + 1.65, cy - 1.0, cy + 1.0, z + 2.5, z + 2.75, mroof)
+    box(name + ' · izlog', cx - 1.25, cx + 1.25, cy - 0.89, cy - 0.85, z + 0.9, z + 2.05, M_STAKLO)
+    if tenda: box(name + ' · tenda', cx - 1.65, cx + 1.65, cy - 1.7, cy - 0.85, z + 2.15, z + 2.3, tenda)
+kiosk('Kiosk 1', -23.8, -171.9, M_KIOSK_C, M_BIJELO)
+kiosk('Kiosk 2', -19.6, -171.9, M_BIJELO, M_BIJELO, M_KIOSK_P)
 
 # --- ukloni generička stabla/rasvjetu unutar hotela i stepenica ---------------------------
 def inside(x, y):
