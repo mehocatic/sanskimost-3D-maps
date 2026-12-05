@@ -149,7 +149,7 @@ ploha(L * 0.5 - 0.75, L * 0.5 + 0.75, 8.0, 8.5, CRVENA, 0.21)
 for k_ in range(6):                                      # klima i ventilacija na ravnom krovu
     c = sredina(P).lerp(P[(k_ * 2) % len(P)], 0.55); m.kutija(c.x, c.y, z0 + H, 1.6, 1.1, 0.8, 1.1, LIM)
 for osm in ('w1081827661', 'w1081827662'):
-    zgrada(osm, BOLNICA, 2, 3.0, prizemlje=BOLNICA_P, rkrov=CRIJEP)
+    zgrada(osm, BOLNICA, 2, 3.0, prizemlje=BOLNICA_P, rkrov=CRIJEP, okvir_=OKVIR_T)
 # veliki parking istočno od doma zdravlja i bolnice: asfalt s autima uz oba ruba (satelit)
 ISTOK = [(-1232, -189), (-1214, -190), (-1200, -165), (-1199, -141), (-1207, -120), (-1219, -102), (-1230, -103),
          (-1235, -113), (-1226, -129), (-1224, -149), (-1229, -170)]
