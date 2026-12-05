@@ -195,3 +195,16 @@ m.kutija(q.x, q.y, zz + 0.7, 5.2, 2.3, 2.4, 0.1, BIJELO); m.kutija(q.x - 3.3, q.
 for du in (-3.3, -0.8, 1.8):
     m.kutija(q.x + du, q.y + du * 0.1, zz, 0.9, 2.45, 0.8, 0.1, TAMNO)
 
+# ========================================== autobuska stanica =======================================
+P = tlocrt('w1080916725'); imena.append('w1080916725')
+rubovi = sorted(range(4), key=lambda i: -(P[(i + 1) % 4] - P[i]).length)[:2]
+os_a = (P[rubovi[0]] + P[(rubovi[0] + 1) % 4]) / 2; os_b = (P[rubovi[1]] + P[(rubovi[1] + 1) % 4]) / 2
+kratke = [i for i in range(4) if i not in rubovi]
+A_ = (P[kratke[0]] + P[(kratke[0] + 1) % 4]) / 2; Bb = (P[kratke[1]] + P[(kratke[1] + 1) % 4]) / 2
+d = Bb - A_; L = d.length; u = d / L; v = Vector((-u.y, u.x)); ang = math.atan2(u.y, u.x)
+if v.x < 0: v = -v                                        # v prema istoku, na perone
+zz = min(zt(A_.x, A_.y), zt(Bb.x, Bb.y))
+for k_ in range(int(L // 5) + 1):
+    for s in (-2.6, 2.6):
+        q = A_ + u * min(L - 0.2, k_ * 5.0 + 0.2) + v * s
+        m.kutija(q.x, q.y, zt(q.x, q.y), 0.18, 0.18, zz + 4.1 - zt(q.x, q.y), ang, boja('#3f5f45'))
