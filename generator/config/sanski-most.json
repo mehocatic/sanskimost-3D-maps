@@ -733,7 +733,6 @@
       {"osm": "w510374635", "ime": "Kućica Prijedorska", "zid": "#d9d4ca", "katova": 0, "krov": "zabat", "krov_boja": "#8a4a3c", "izlog": false},
       {"osm": "w1081825577", "ime": "Narandžasta zgrada sa zabatima", "zid": "#e3a878", "katova": 2, "krov": "zabat", "krov_boja": "#4a3c40", "prozor": [1.4, 1.6, 2.6], "balkoni": [3, 3.0, "#e8c8a8", "#d9a070"], "prizemlje_boja": "#e8c468"},
       {"osm": "w1081825576", "ime": "Siva staklena zgrada", "zid": "#8d9196", "katova": 2, "krov": "ravan", "krov_boja": "#7f8286", "prozor": [2.0, 2.1, 2.2], "okvir": "#c9ced4", "pojasevi": [[3.5, 4.0, "#c9ced4"], [6.5, 7.0, "#c9ced4"], [9.4, 9.9, "#c9ced4"]]},
-      {"osm": "w447621276", "ime": "Bijela zgrada s plavim vijencem", "zid": "#e8e8e8", "katova": 2, "krov": "ravan", "krov_boja": "#2f6cc0", "atika": "#2f6cc0", "prozor": [1.5, 1.6, 2.4]},
       {"osm": "w510371769", "ime": "Drveni kafić", "zid": "#5a4438", "katova": 0, "krov": "zabat", "krov_boja": "#5a3830", "okvir": "#e8e6e0", "prizemlje_boja": "#9a9ca0"},
       {"osm": "w510374627", "ime": "Nova zgrada od cigle", "zid": "#b4664a", "katova": 2, "krov": "cetvero", "krov_boja": "#8a5040", "nedovrsena": true},
       {"osm": "w510374652", "ime": "Roza-bijela kuća", "zid": "#ead7d6", "katova": 1, "krov": "zabat", "krov_boja": "#6a4a4a", "balkoni": [1, 2.4, "#eeeae6", "#d9d6d2"], "izlog": false},
