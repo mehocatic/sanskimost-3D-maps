@@ -131,3 +131,5 @@ m.poly([(xe, yc - 3.2, z0 + H - 0.2), (xe, yc + 3.2, z0 + H - 0.2), (xe, yc, z0 
 for strana in (-1, 1):
     obje_strane(m, [(xe + 0.5, yc + strana * 3.7, z0 + H - 0.3), (xe + 0.5, yc, z0 + H + 2.6), (cx + 0.5, yc, z0 + H + 2.6), (cx + 0.5, yc + strana * 3.7, z0 + H - 0.3)], CRIJEP)
 
+m.objekat(col, kit.mat_atribut('17. VKB · boje', 0.8))
+log('17. VKB: zgrada %d, garaža %d i kuća od opeke' % (len(K['zgrade']), len(K['garaze'])))
