@@ -128,11 +128,10 @@ for k_ in range(6):                                      # klima i ventilacija n
     c = sredina(P).lerp(P[(k_ * 2) % len(P)], 0.55); m.kutija(c.x, c.y, z0 + H, 1.6, 1.1, 0.8, 1.1, LIM)
 for osm in ('w1081827661', 'w1081827662'):
     zgrada(osm, BOLNICA, 2, 3.0, prizemlje=BOLNICA_P, rkrov=CRIJEP)
-# parking istočno i zapadno od bolnice (satelit)
-pod([(-1222, -158), (-1211, -163), (-1196, -122), (-1207, -116)], ASFALT)
-auta_u_nizu((-1215, -155), (-1201, -121), popuna=0.75)
-pod([(-1346, -150), (-1337, -154), (-1318, -112), (-1327, -108)], ASFALT)
-auta_u_nizu((-1340, -147), (-1324, -114), popuna=0.75)
+# veliki parking istočno od doma zdravlja i bolnice: asfalt s autima uz oba ruba (satelit)
+ISTOK = [(-1232, -189), (-1214, -190), (-1200, -165), (-1199, -141), (-1207, -120), (-1219, -102), (-1230, -103),
+         (-1235, -113), (-1226, -129), (-1224, -149), (-1229, -170)]
+pod(ISTOK, ASFALT, 0.1)
 
 # =============================================== Robot ==============================================
 SIVA = boja('#b9bcbe'); SIVA_T = boja('#55585d')
