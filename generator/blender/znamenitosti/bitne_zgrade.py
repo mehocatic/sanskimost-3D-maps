@@ -184,3 +184,14 @@ def trgovina(osm, red, zid, traka, prema, etaza=1, vis=4.6, slovo=1.1):
     natpis(P, z0, i, red, H, 11.0, slovo, traka)
     return P, i
 
+Pb, ib = trgovina('w509621747', 'BINGO', BIJELO, CRVENA, (0.72, -0.7), vis=4.4, slovo=1.3)
+Pk, ik = trgovina('w225592691', 'HIPER KORT', boja('#e4e2db'), boja('#1f5fa8'), (-1, 0.2), vis=5.0)
+pod([blizu_vani(Pk, ik, 0.0, 1.5), blizu_vani(Pk, ik, 1.0, 1.5), blizu_vani(Pk, ik, 1.0, 9.0), blizu_vani(Pk, ik, 0.0, 9.0)], ASFALT)
+auta_u_nizu(blizu_vani(Pk, ik, 0.05, 5.5), blizu_vani(Pk, ik, 0.95, 5.5))
+Pm, im_ = trgovina('w731722141', 'MEGA CENTAR', boja('#e8e6e0'), CRVENA, (0.2, 1), etaza=2, vis=3.9)
+trgovina('w509629132', 'MEGA CENTAR', boja('#e8e6e0'), PLAVA, (0.2, 1), vis=4.4, slovo=0.8)
+q = B(blizu_vani(Pm, im_, 0.7, 2.4)); zz = zt(q.x, q.y)       # dostavni kamion
+m.kutija(q.x, q.y, zz + 0.7, 5.2, 2.3, 2.4, 0.1, BIJELO); m.kutija(q.x - 3.3, q.y - 0.33, zz + 0.5, 1.8, 2.3, 1.9, 0.1, CRVENA)
+for du in (-3.3, -0.8, 1.8):
+    m.kutija(q.x + du, q.y + du * 0.1, zz, 0.9, 2.45, 0.8, 0.1, TAMNO)
+
