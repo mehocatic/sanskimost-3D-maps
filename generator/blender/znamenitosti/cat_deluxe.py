@@ -32,10 +32,12 @@ BETON = boja('#c4c1b9'); IVICNJAK = boja('#d6d3cc'); TRAVA = boja('#6f9a4a'); GU
 ZAVJESA = boja('#d9d2c4'); OGRADA = boja('#cdd8de'); ZUTA = boja('#e8c21e'); CRVENI_GRM = boja('#7d2f35')
 
 def L(x, z): return B((x, z))                                  # lokalno -> Blender
-def pod(pts, rgb, dz, korak=1.5, ocisti=True):
+# trava ide u zasebnu mrežu s istim šarama trave kao teren (tamnija, s krpama), ne ravna zelena boja
+tlo = kit.Mreza('CAT · trava'); kit.TRAVNATI.add('CAT · trava')
+def pod(pts, rgb, dz, korak=1.5, ocisti=True, mreza=None):
     P = smjer_ccw([B(p) for p in pts])
     if ocisti: ocisti_zelenilo(lambda t: unutra(P, t))
-    ploha_po_terenu(m, P, lambda p: zt(p.x, p.y) + dz, rgb, korak)
+    ploha_po_terenu(mreza or m, P, lambda p: zt(p.x, p.y) + dz, rgb, korak)
     return P
 
 def elipsa(cx, cz, rx, rz, n=20, ugao=0.0):
@@ -437,6 +439,7 @@ for x in (-1610.0, -1592.0): svjetiljka(*uz_cestu(BULEVAR, x, x, TROTOAR + 1.55)
 imena.append('w1082193885')
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
+tlo.objekat(col, kit.mat_atribut('CAT · trava', 0.9))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
 led_p.objekat(col, kit.mat_boja('Natpis CAT LED plava', PLAVA, 0.4, emit=0.4))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir CAT', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
