@@ -205,3 +205,19 @@ def stazica(od, smjer, sir):
         if u_kuci(q, 0.2): break
         ploha_gore([(r.x, r.y, zt(r.x, r.y) + 0.07) for r in (p - v, q - v, q + v, p + v)], rgb)
 
+mostova = 0
+# dva kolska mosta na odvojcima ceste (OSM w292841749-754)
+kolski = [((-679.4, 366.0), (-686.6, 352.6)), ((-657.8, 355.8), (-666.6, 342.4))]
+for k_, (od, do) in enumerate(kolski):
+    a, b = B(od), B(do)
+    za, zb = zt(a.x, a.y) + 0.16, max(zt(b.x, b.y) + 0.2, za - 1.2)
+    most(a, b, za, zb, 4.0, 1 if k_ == 0 else 6); mostova += 1
+
+# nastavak odvojka na sjevernoj obali, šljunak
+for od, do in (((-686.4, 352.8), (-692.0, 350.0)), ((-692.0, 350.0), (-699.0, 350.0)), ((-666.4, 342.7), (-668.5, 340.5))):
+    a, b = B(od), B(do); d = b - a; v = Vector((-d.y, d.x)).normalized() * 1.7
+    br = max(1, int(d.length))
+    for i in range(br):
+        p, q = a + d * (i / br), a + d * ((i + 1) / br)
+        ploha_gore([(r_.x, r_.y, zt(r_.x, r_.y) + 0.09) for r_ in (p - v, q - v, q + v, p + v)], SLJUNAK)
+
