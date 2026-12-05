@@ -40,7 +40,7 @@ def krov(P, z, tip, rgb, vis=2.2):
             L, u, n, blok, ploha, tacka = lice(P, m, i, z)
             blok(L / 2, 0.0, L + 0.15, 0.22, 0.45, BIJELO, -0.2)
 
-def zgrada(osm, zid, etaza, vis=3.1, prizemlje=None, tip='kosi', rkrov=CRIJEP, prozor=1.2, razmak=2.9, sokl=0.5):
+def zgrada(osm, zid, etaza, vis=3.1, prizemlje=None, tip='kosi', rkrov=CRIJEP, prozor=1.2, razmak=2.9, sokl=0.5, okvir_=BIJELO):
     P = tlocrt(osm); z0 = min(zt(p.x, p.y) for p in P); H = etaza * vis + sokl
     for i in range(len(P)):
         L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
