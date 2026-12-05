@@ -110,6 +110,10 @@ def do_ruba(s, najvise):
 
 # ========================================= voda i obale ============================================
 POLA = cfg['pola']
+# mreža terena (2 m) bi nazubljeno virila iz vode: oko ose se spušta na dno, a rub pokrivaju obale
+ter = D.objects['Teren'].data
+for vrh in ter.vertices:
+    t = vrh.co.xy
 
 # kameni temelj pod kućama koje stoje uz samu vodu
 for P in kuce:
