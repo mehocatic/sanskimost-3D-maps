@@ -22,3 +22,21 @@ def okvir_(c, smjer):
     c = B(c); u = Vector((smjer[0], -smjer[1])).normalized(); v = Vector((-u.y, u.x))
     return (lambda s, t: c + u * s + v * t), u, v, math.atan2(u.y, u.x)
 
+def kut(T, ang, s, t, z, ds, dt, h, rgb):
+    q = T(s, t); m.kutija(q.x, q.y, z, ds, dt, h, ang, rgb)
+
+def paluba(T, ang, L, W, z):
+    br = int(W / 0.5)
+    for i in range(br):
+        kut(T, ang, 0, -W / 2 + (i + 0.5) * W / br, z - 0.12, L, W / br - 0.05, 0.12, DRVO[i % 3])
+    for t in (-W / 2 + 0.1, 0, W / 2 - 0.1): kut(T, ang, 0, t, z - 0.45, L, 0.2, 0.33, GRED)
+
+def ograda(T, ang, od, do, z, rgb=CRNA):
+    (s0, t0), (s1, t1) = od, do
+    L = math.hypot(s1 - s0, t1 - t0); br = max(1, int(L / 1.6))
+    for i in range(br + 1):
+        k_ = i / br; kut(T, ang, s0 + (s1 - s0) * k_, t0 + (t1 - t0) * k_, z, 0.09, 0.09, 1.05, rgb)
+    for h in (0.45, 0.75, 1.03):
+        a, b = T(s0, t0), T(s1, t1)
+        greda(m, (a.x, a.y, z + h), (b.x, b.y, z + h), 0.06, rgb)
+
