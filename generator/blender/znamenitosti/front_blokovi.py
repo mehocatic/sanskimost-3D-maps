@@ -241,3 +241,34 @@ def zaobljen_balkon(blok, ploha, tacka, s, z, sir, dub):
         obje_strane(m, [tacka(a, z + 0.45, b), tacka(c_, z + 0.45, e), tacka(c_, z + 1.0, e), tacka(a, z + 1.0, b)], PLAVA)
         obje_strane(m, [tacka(a, z + 1.1, b), tacka(c_, z + 1.1, e), tacka(c_, z + 1.18, e), tacka(a, z + 1.18, b)], PLAVA)
 
+def tip_obli(osm):
+    P, z0 = osnova(osm); H = 0.6 + 5 * KAT
+    zid = boja('#dad4c3'); zabat = boja('#c3c0b7')
+    for i, n, L, u, nn, blok, ploha, tacka in lica(P, z0):
+        kratka = L < 20
+        ploha(0, L, -0.8, H, zabat if kratka else zid); ploha(0, L, -0.8, 0.6, SOKL, 0.03)
+        if kratka:
+            for f in range(5): prozor(ploha, L * 0.42, 0.6 + f * KAT + 0.95, 1.15, 1.2)
+            oluk(blok, L - 0.4, H); continue
+        br = 7; w = L / br
+        for j in range(br):
+            s = w * (j + 0.5); izbacen = j in (1, 3, 5)
+            if izbacen: blok(s, 0.6, w * 0.92, 0.55, H - 0.6, boja('#d3cbb6'))
+            for f in range(5):
+                z = 0.6 + f * KAT
+                if f == 0:
+                    if j in (2, 4): ulaz(blok, ploha, s)
+                    else: prozor(ploha, s, z + 0.9, 1.3, 1.1, 0.55 if izbacen else 0.0)
+                elif izbacen: zaobljen_balkon(blok, ploha, tacka, s, z, w * 0.9, 0.95)
+                else:
+                    prozor(ploha, s, z + 0.9, 1.5, 1.35)
+                    if rnd.random() < 0.2: klima(blok, s + 1.15, z + 0.4)
+            if izbacen and n.x > -2: zabatic(L, blok, ploha, tacka, s, H, w * 0.75, 0.9, zid, KROV_CRVENI)
+    c, d, p, pd, ps = okvir_zgrade(P)
+    krov_dvije_vode(c, d, p, pd, ps, z0 + H, 1.8, KROV_CRVENI, zabat, 0.6)
+    for strana in (-1, 1):                                     # narandžasto polje na krovu
+        b0, b1 = ps * 0.15, ps * 0.9
+        obje_strane(m, [tacka3(c, d, p, 2.0, strana * b0, z0 + H + 1.8 * (1 - b0 / ps) + 0.07), tacka3(c, d, p, 7.5, strana * b0, z0 + H + 1.8 * (1 - b0 / ps) + 0.07),
+                        tacka3(c, d, p, 7.5, strana * b1, z0 + H + 1.8 * (1 - b1 / ps) + 0.07), tacka3(c, d, p, 2.0, strana * b1, z0 + H + 1.8 * (1 - b1 / ps) + 0.07)], boja('#bd6a3c'))
+    for a in (-pd * 0.65, -pd * 0.15, pd * 0.55): dimnjak(c, d, p, a, ps * 0.2, ps, z0 + H, 1.8)
+
