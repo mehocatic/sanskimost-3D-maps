@@ -33,3 +33,17 @@ def strane(P, z0, najmanje=0.3):
         r = lice(P, m, i, z0)
         if r[0] >= najmanje: yield (i, normala(P, i)) + r
 
+def zidovi(P, z0, za, zb, rgb):
+    for i, n, L, u, nn, blok, ploha, tacka in strane(P, z0, 0.01): ploha(0, L, za, zb, rgb)
+
+def prozor(ploha, s, z, sir, vis, van=0.0, krila=1, okvir_=BIJELO):
+    ploha(s - sir / 2 - 0.08, s + sir / 2 + 0.08, z - 0.08, z + vis + 0.08, okvir_, van + 0.03)
+    ploha(s - sir / 2, s + sir / 2, z, z + vis, STAKLO, van + 0.06)
+    for k_ in range(1, krila + 1):
+        x = s - sir / 2 + sir * k_ / (krila + 1)
+        ploha(x - 0.035, x + 0.035, z, z + vis, okvir_, van + 0.08)
+
+def redom(L, korak, rub=0.6):
+    n = int((L - 2 * rub) // korak)
+    return [(L - n * korak) / 2 + korak * (i + 0.5) for i in range(n)]
+
