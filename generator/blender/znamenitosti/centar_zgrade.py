@@ -9,3 +9,14 @@
 # - Centralni gradski park: kameni stub sa Cvijetom Srebrenice, popločan trg, klupe, cvjetno ostrvo
 import bpy, os, sys, math, random
 from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dijelovi import *
+from zajedno import log
+
+col = kolekcija('Centar · zgrade i spomenici')
+rnd = random.Random(2412)
+m = kit.Mreza('Centar · zgrade')
+
+STAKLO = boja('#4d6072'); BIJELO = boja('#ece9e1'); KREM = boja('#e8e1cd'); TAMNO = boja('#352d27')
+LIM = boja('#aeb2b5'); CELIK = boja('#8f949a'); KROV_RAVNI = boja('#8a8a86'); ASFALT = boja('#55575a')
+OPEKA = boja('#c8a56c'); OPEKA_T = boja('#a9894f'); ZUTA = boja('#e8c21e'); PLAVA = boja('#1f4f9c')
