@@ -72,6 +72,9 @@ def pumpa(P):
     rub, pruga, slova, stub = P['rub'], P['pruga'], P['slova'], P.get('stubovi', BIJELO)
     m = kit.Mreza('Pumpa · dijelovi ' + P['ime'])
     def kutija(p, z, uz, pop, h, rgb, a=ang): m.kutija(p.x, p.y, z0 + z, uz, pop, h, a, tuple(rgb))
+    # asfaltirani prilaz i prolaz oko pumpe (ako je zadan), betonska ploča pod nadstrešnicom preko njega
+    if P.get('asfalt'):
+        ploha_po_terenu(m, smjer_ccw([B(p) for p in P['asfalt']]), lambda p: zt(p.x, p.y) + 0.08, kit.boja('asfalt'), 1.5)
     # plato (leži na terenu)
     pu, pv0, pv1 = P.get('plato', [DUZ + 14, -(SIR / 2 + 5), SIR / 2 + 5])[:3]
     nu, nv = max(2, int(pu / 3)), max(2, int((pv1 - pv0) / 3))
