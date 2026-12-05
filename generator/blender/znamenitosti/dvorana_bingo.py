@@ -110,3 +110,40 @@ for n, L, u, nn, blok, ploha, tacka in strane(M_, z0, 5.0):
         for k_ in range(4):                                             # stolovi kafića
             p = Vector(tacka(L * 0.72 + k_ * 2.0, 0, 2.2)[:2]); zz = zt(p.x, p.y)
             greda(m, (p.x, p.y, zz), (p.x, p.y, zz + 0.75), 0.08, TAMNO); m.kutija(p.x, p.y, zz + 0.75, 0.8, 0.8, 0.06, 0.4, LIM)
+for k_ in range(14):                                                   # klima uređaji na ravnom krovu
+    p = a_.lerp(JZ, rnd.uniform(0.1, 0.9)).lerp(b_.lerp(JI, 0.5), rnd.uniform(0.1, 0.9))
+    q = B((p.x, p.y)); m.kutija(q.x, q.y, z0 + 5.45, rnd.uniform(1.0, 2.4), 1.2, 0.7, 0.07, LIM)
+# bijela zgrada iza, 6 spratova, zeleni rubovi
+H = 19.0
+zidovi(T, z0, 0, H, BIJELO)
+ploha_krova(m, T, z0 + H - 0.15, KROV)
+for n, L, u, nn, blok, ploha, tacka in strane(T, z0, 5.0):
+    korak = 4.2; broj = int((L - 1.2) // korak)
+    for f in range(6):
+        z = 0.9 + f * 2.95
+        for i in range(broj):
+            s = (L - broj * korak) / 2 + korak * (i + 0.5)
+            ploha(s - 0.85, s + 0.85, z, z + 1.55, ATIKA, 0.03); ploha(s - 0.75, s + 0.75, z + 0.08, z + 1.47, STAKLO, 0.06)
+            ploha(s - 0.035, s + 0.035, z + 0.08, z + 1.47, BIJELO, 0.08)
+            if f and i % 3 == 1:
+                blok(s, z - 0.95, 2.4, 1.0, 0.14, ATIKA); blok(s, z - 0.81, 2.4, 0.08, 0.95, ZELENA, 0.92)
+    blok(L / 2, H - 0.1, L + 0.3, 0.3, 0.9, ZELENA)
+    if n.y < -0.7:                                                     # zeleno krilo s Bingo znakom
+        s0 = L * 0.18
+        blok(s0, 0, 9.0, 0.7, H + 3.2, ZELENA)
+        for f in range(6): ploha(s0 + 2.0, s0 + 3.6, 0.9 + f * 2.95 + 2.9 * 0, 0.9 + f * 2.95 + 1.5, STAKLO, 0.74)
+        zs = 12.6
+        blok(s0 - 0.6, zs, 6.2, 0.35, 6.2, ZELENA_T, 0.7)
+        blok(s0 - 0.6, zs + 0.25, 5.7, 0.08, 5.7, boja('#17201b'), 1.05)
+        c = s0 - 0.6
+        for k_, (dz_, dx) in enumerate(((4.9, 0.45), (3.85, 0.05), (2.8, -0.35))):   # tri kose zelene crte
+            obje_strane(m, [tacka(c - 1.35 + dx, zs + dz_, 1.16), tacka(c + 1.15 + dx, zs + dz_, 1.16),
+                            tacka(c + 1.55 + dx, zs + dz_ + 0.65, 1.16), tacka(c - 0.95 + dx, zs + dz_ + 0.65, 1.16)],
+                        ZELENA if k_ != 1 else boja('#e9f2e6'))
+        tekst(col, 'Natpis Bingo', 'Bingo', tacka(c, zs + 1.45, 1.17), n, 1.8, 5.0, tuple(BIJELO), 0.9)
+        # rešetkasti reklamni okvir na krovu
+        for s in (L * 0.6, L * 0.78):
+            greda(m, tacka(s, H, -2), tacka(s, H + 4.5, -2), 0.12, LIM)
+        for z in (H + 2.0, H + 4.5):
+            greda(m, tacka(L * 0.6, z, -2), tacka(L * 0.78, z, -2), 0.1, LIM)
+
