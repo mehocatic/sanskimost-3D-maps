@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from zajedno import konfig, putanja, log
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit
+from dijelovi import ploha_po_terenu, smjer_ccw
 
 D = bpy.data; k = konfig(); K = k['pumpe']
 BIJELO = (0.86, 0.87, 0.86); BETON = (0.52, 0.51, 0.49); SIVO = (0.34, 0.35, 0.37); STAKLO = (0.10, 0.16, 0.22)
