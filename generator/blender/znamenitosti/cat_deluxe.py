@@ -81,6 +81,11 @@ def grm(x, z_, r=0.7, rgb=None):
             m.poly([t(k_, *prsteni[j]), t(k_ + 1, *prsteni[j]), t(k_ + 1, *prsteni[j + 1]), t(k_, *prsteni[j + 1])], rgb or boja('#4f7f3a'))
     for k_ in range(8): m.poly([(p.x, p.y, z0 + r * 1.3), t(k_, *prsteni[-1]), t(k_ + 1, *prsteni[-1])][::-1], rgb or boja('#4f7f3a'))
 
+def strana(P, smjer):
+    """indeks stranice tlocrta čija normala najviše gleda u smjer (Blender x, y)"""
+    s = Vector(smjer).normalized()
+    return max(range(len(P)), key=lambda i: (P[(i + 1) % len(P)] - P[i]).length ** 0.3 * normala(P, i).dot(s))
+
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
