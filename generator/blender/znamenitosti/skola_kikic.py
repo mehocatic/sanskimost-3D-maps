@@ -123,3 +123,32 @@ for i in range(len(vp)):                                              # drvena o
         greda(m, (p.x, p.y, zp), (p.x, p.y, zp + 1.1), 0.12, boja('#7a5a3c'))
         greda(m, (p.x, p.y, zp + 0.9), (q.x, q.y, zq + 0.9), 0.08, boja('#8b6a48'))
 
+# ================================================ crkva =============================================
+C = B((72.4, 319.0))
+u = Vector((22.7, 7.8)).normalized()                                   # od pročelja (zapad) prema oltaru (istok)
+v = Vector((-u.y, u.x))                                                # prema sjeveru
+ang = math.atan2(u.y, u.x)
+def W(a, b, z=None):
+    p = C + u * a + v * b
+    return (p.x, p.y) if z is None else (p.x, p.y, z)
+zc = min(zt(*W(a, b)) for a in (-11, 11) for b in (-4, 4))
+
+def krov2(a0, a1, b0, b1, z, uspon, uzduzno=True):
+    """krov na dvije vode nad pravougaonikom u osama crkve, sa zabatima"""
+    if uzduzno:
+        bm_ = (b0 + b1) / 2
+        for b in (b0, b1):
+            bb = b + (0.35 if b == b1 else -0.35)
+            obje_strane(m, [W(a0 - 0.3, bb, z - 0.1), W(a1 + 0.3, bb, z - 0.1), W(a1 + 0.3, bm_, z + uspon), W(a0 - 0.3, bm_, z + uspon)], LIM)
+        for a in (a0, a1):
+            obje_strane(m, [W(a, b0, z), W(a, b1, z), W(a, bm_, z + uspon - 0.1)], KREM)
+            greda(m, W(a, b0, z), W(a, bm_, z + uspon), 0.22, ZUTA); greda(m, W(a, b1, z), W(a, bm_, z + uspon), 0.22, ZUTA)
+    else:
+        am = (a0 + a1) / 2
+        for a in (a0, a1):
+            aa = a + (0.35 if a == a1 else -0.35)
+            obje_strane(m, [W(aa, b0 - 0.3, z - 0.1), W(aa, b1 + 0.3, z - 0.1), W(am, b1 + 0.3, z + uspon), W(am, b0 - 0.3, z + uspon)], LIM)
+        for b in (b0, b1):
+            obje_strane(m, [W(a0, b, z), W(a1, b, z), W(am, b, z + uspon - 0.1)], KREM)
+            greda(m, W(a0, b, z), W(am, b, z + uspon), 0.22, ZUTA); greda(m, W(a1, b, z), W(am, b, z + uspon), 0.22, ZUTA)
+
