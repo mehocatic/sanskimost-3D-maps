@@ -359,10 +359,8 @@ p = L(-1626.0, -498.0); auto(m, p, 0.05, zt(p.x, p.y) + 0.12, boja('#1f2124'))
 
 # ============================================ CAT praona =============================================
 W = tlocrt('w1082193886'); wz = min(zt(p.x, p.y) for p in W)
-pod([(-1621, rub_ceste(-1621) - 3.3), (-1589, rub_ceste(-1589) - 3.3), (-1560, -500), (-1560, -530), (-1617, -528),
-     (-1621, -524), (-1622, -516.5)], KOCKA_T, 0.1)
-ostrvo([(-1619, rub_ceste(-1619) - 0.3), (-1580, rub_ceste(-1580) - 0.3), (-1580.5, rub_ceste(-1580) - 2.9),
-        (-1617, rub_ceste(-1617) - 3.0), (-1619.5, rub_ceste(-1619.5) - 1.7)], 0.15)
+pod(uz_cestu(BULEVAR, -1621, -1560, TROTOAR - 0.1) + [(-1560, -530), (-1617, -528), (-1621, -524), (-1622, -516.5)], KOCKA_T, 0.1)
+ostrvo(traka_uz_cestu(BULEVAR, -1616, -1586, TROTOAR + 0.3, TROTOAR + 2.8), 0.15)    # između ulaza i izlaza
 xs_ = sorted({round(p.x, 2) for p in W}); X0, X1 = xs_[0], xs_[-1]
 ys_ = sorted({round(p.y, 2) for p in W}); Y0, Y1 = ys_[0], ys_[-1]         # Blender y: Y1 = južna strana
 pod([(X0, -Y1), (X1, -Y1), (X1, -Y0), (X0, -Y0)], BETON, 0.13, ocisti=False)
