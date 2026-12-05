@@ -30,8 +30,8 @@ def voda_u(p):
     j = int(round((p.x - float(_t['x0'])) / float(_t['korak']))); i = int(round((-p.y - float(_t['z0'])) / float(_t['korak'])))
     return float(_t['W'][i, j]) - ZR
 
-# osa potoka u Muhićima, zaglađena i usitnjena na ~2 m
-osa = [B(p) for p in zdena['points'] if -772 < p[0] < -556 and p[1] > 300]
+# osa potoka, zaglađena i usitnjena na ~2 m
+osa = [B(p) for p in osa_plitkog_potoka(podaci, cfg) if cfg['x'][0] + 20 < p[0] < cfg['x'][1] - cfg['prijelaz']]
 for _ in range(2):
     nova = [osa[0]]
     for a, b in zip(osa[:-1], osa[1:]): nova += [a.lerp(b, 0.25), a.lerp(b, 0.75)]
