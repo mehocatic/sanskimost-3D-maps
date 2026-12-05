@@ -369,3 +369,16 @@ trgovina('w686404065', 'EŠE', boja('#e9e5d8'), boja('#3f7f3a'), (-1, 0), vis=4.
 
 # ======================================= džemat Kruhari-Jezernice ===================================
 P = tlocrt('ms_669_707'); z0 = min(zt(p.x, p.y) for p in P)
+i = najbolja(P, (0, 1))
+natpis(P, z0, i, 'DŽEMAT KRUHARI-JEZERNICE', 3.0, 8.0, 0.5, boja('#1f5a3a'))
+
+# ====================================== sportsko igralište Partizan =================================
+def linije(pts, rgb=CRTA, dz=0.13, deb=0.14):
+    for a, b in zip(pts, pts[1:] + pts[:1]):
+        a_, b_ = B(a), B(b); d_ = (b_ - a_).normalized(); n_ = Vector((-d_.y, d_.x)) * deb / 2
+        m.poly([(q.x, q.y, zt(q.x, q.y) + dz) for q in (a_ - n_, b_ - n_, b_ + n_, a_ + n_)], rgb)
+def gol(x, z, sirina=3.0, visina=2.0):
+    for dz_ in (-sirina / 2, sirina / 2):
+        q = B((x, z + dz_)); greda(m, (q.x, q.y, zt(q.x, q.y)), (q.x, q.y, zt(q.x, q.y) + visina), 0.12, BIJELO)
+    a_, b_ = B((x, z - sirina / 2)), B((x, z + sirina / 2))
+    greda(m, (a_.x, a_.y, zt(a_.x, a_.y) + visina), (b_.x, b_.y, zt(b_.x, b_.y) + visina), 0.12, BIJELO)
