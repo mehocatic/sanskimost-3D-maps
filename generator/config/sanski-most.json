@@ -393,7 +393,12 @@
     "mjesta": [
       [516.4, 1025.7, "listopadno", 1.2, 0],
       [531.0, 1024.0, "listopadno", 1.0, 2],
-      [554.6, 1047.5, "listopadno", 1.25, 1]
+      [554.6, 1047.5, "listopadno", 1.25, 1],
+      [-1130, -345, "listopadno", 1.4, 1],
+      [-1122, -352, "listopadno", 1.1, 2],
+      [-1129, -318, "listopadno", 1.3, 0],
+      [-1118, -315, "listopadno", 1, 1],
+      [-1134, -358, "listopadno", 1.2, 2]
     ]
   },
   "mjesta_za_dodati": {
