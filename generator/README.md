@@ -108,7 +108,9 @@ Svaka zgrada se slaže iz dijelova na svom pravom OSM tlocrtu: zidovi sa zabatim
 četverovodni; algoritam iz `src/buildings.ts`), prozori s okvirima, vrata, izlozi radnji uz glavne ulice,
 balkoni, dimnjaci, atika na ravnim krovovima. Sjeme iz OSM id-a: ista zgrada je ista pri svakoj izgradnji,
 susjedne se razlikuju (boja fasade iz palete, 12 % malih kuća s nedovršenom fasadom od blok-opeke,
-veličina i razmak prozora, balkoni, crijep).
+veličina i razmak prozora, balkoni, crijep). Prozore i vrata imaju sve kuće u gradu; svaka ima svoj stil prozora
+(dvokrilni, križ, kapci, rolete, široki), boju okvira i vrata, nadstrešnicu, sokl, zabat, 0–2 dimnjaka, ponekad
+krovnu kućicu ili solarne panele.
 
 ## Stanje (2026-12-03)
 
