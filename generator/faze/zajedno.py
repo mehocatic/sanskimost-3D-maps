@@ -57,3 +57,8 @@ def osa_plitkog_potoka(pod, cfg):
     uz = cfg.get('uz_cestu')
     if uz:
         r = next(r for r in pod['roads'] if r['id'] == uz['cesta'])
+        a, b = uz['x']
+        c = sorted((p[:2] for p in r['points']), key=lambda p: p[0])
+        def z_ceste(x):
+            for p, q in zip(c, c[1:]):
+                if p[0] <= x <= q[0]: return p[1] + (q[1] - p[1]) * (x - p[0]) / max(1e-6, q[0] - p[0])
