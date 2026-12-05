@@ -195,6 +195,14 @@ for k_ in range(n_):
     m.poly([(c.x, c.y, z0 + 17.3), (*p, z0 + 17.3), (*q, z0 + 17.3)], BIJELO)
     for zz in ETAZE[1:] + [16.6]:
         m.poly([(*p, z0 + zz), (*q, z0 + zz), (*q, z0 + zz + 0.25), (*p, z0 + zz + 0.25)], BIJELO)
+# ulaz: stakleni portal sa nadstrešnicom na južnoj strani
+i = strana(P, (0, -1)); Ls, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+ploha(Ls * 0.45 - 2.0, Ls * 0.45 + 2.0, 0.0, 3.0, STAKLO, 0.08)
+blok(Ls * 0.45, 3.2, 5.5, 2.2, 0.25, BIJELO, 0.0)
+m.kutija(*tacka(Ls * 0.45, 0, 1.6)[:2], z0 - 0.3, 5.0, 3.2, 0.45, math.atan2(u.y, u.x), BETON)
+tekst(col, 'Natpis Vita Nova', 'VITA NOVA', tacka(Ls * 0.45, 3.75, 0.25), n, 0.5, 4.5, boja('#2f5f8f'), 0.0)
+imena.append('w1082193889')
+
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
