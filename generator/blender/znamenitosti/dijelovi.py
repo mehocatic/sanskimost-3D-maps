@@ -150,3 +150,7 @@ def oznaka(col, ime, mjesto, **osobine):
     return e
 
 ROTACIJA = {'plava': '#2f6bff', 'crvena': '#ff2a1f'}
+
+def rotacija(col, p, ang, z, razmak=0.45, boje=('plava', 'crvena')):
+    """rotaciono svjetlo na krovu vozila: dvije kutije poprijeko i oznaka za treptanje"""
+    v = Vector((-math.sin(ang), math.cos(ang)))
