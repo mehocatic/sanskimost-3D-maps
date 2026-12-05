@@ -566,3 +566,20 @@ for j, (x, z) in enumerate(K['svjetiljke']):
 
 mt.objekat(col, kit.mat_atribut('Front · tlo', 0.92))
 
+# --- gradnja ----------------------------------------------------------------------------------------
+for j, osm in enumerate(K['istok']): tip_istok(osm, j)
+for j, osm in enumerate(K['rolete']): tip_rolete(osm, j)
+T = K['dugi_narandzasti']
+tip_trake(T['osm'], boja('#cdccc5'), NARANDZA, KROV_CRVENI, [T['osm']], 0.55, 4.4)
+T = K['dugi_bordo']
+tip_trake(T['osm'], boja('#e6e3dc'), BORDO, KROV_CRVENI, T['krovovi'], 0.85, 3.9)
+tip_obli(K['obli_balkoni'])
+tip_lokali(K['s_lokalima'])
+for j, osm in enumerate(K['nizovi']): tip_niz(osm, j)
+niz_radnji()
+for g in K['garaze']: garaze(*g)
+for s in K['supe']: supa(*s)
+for s in K['kontejneri']: kontejneri(*s)
+
+m.objekat(col, kit.mat_atribut('Front · boje', 0.8))
+log('Front: blokova %d, nizova %d, garažnih redova %d' % (len(K['istok']) + len(K['rolete']) + 4, len(K['nizovi']), len(K['garaze'])))
