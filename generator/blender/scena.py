@@ -157,7 +157,10 @@ def na_kolovozu(t):
         u_ = 0 if L2 == 0 else max(0.0, min(1.0, (t - a_).dot(d) / L2))
         if (t - a_ - d * u_).length < pola - 0.15: return True
     return False
-zadrzi = [i for i, f in enumerate(tm.f) if not na_kolovozu(Vector((sum(tm.v[j][0] for j in f) / len(f), sum(tm.v[j][1] for j in f) / len(f))))]
+def smeta(f):                                                  # sredina ili dva ugla plohe leže na kolovozu
+    if na_kolovozu(Vector((sum(tm.v[j][0] for j in f) / len(f), sum(tm.v[j][1] for j in f) / len(f)))): return True
+    return sum(na_kolovozu(Vector((tm.v[j][0], tm.v[j][1]))) for j in f) >= 2
+zadrzi = [i for i, f in enumerate(tm.f) if not smeta(f)]
 log('trotoari: uklonjeno ploha preko kolovoza', len(tm.f) - len(zadrzi))
 tm.f = [tm.f[i] for i in zadrzi]; tm.c = [tm.c[i] for i in zadrzi]
 for m_ in (cm, tm, sm, om):
