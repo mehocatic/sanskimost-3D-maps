@@ -137,6 +137,25 @@ def ograda(P, z, vis, rgb):
         a, b = P[i], P[(i + 1) % len(P)]
         obje_strane(m, [(a.x, a.y, z), (b.x, b.y, z), (b.x, b.y, z + vis), (a.x, a.y, z + vis)], rgb)
 
+# ose cesta iz faze teren (lokalno x, z): ostrva i popločanja idu tačno do trotoara, ne preko njega
+_ceste = {c_['id']: c_ for c_ in citaj(izlaz(okvir(konfig())['ime'], 'ceste.json'))}
+BULEVAR, PETLJA = 'w759439420', 'w1422950933'          # Bulevar 7. korpusa i petlja parkinga Vita Nove
+TROTOAR = 3.75 + 2.0                                     # pola kolovoza i trotoar Bulevara
+def uz_cestu(id_, x0, x1, d, korak=1.0):
+    """tačke (lokalno x, z) na udaljenosti d lijevo od ose (za cestu prema istoku: sjeverno), od x0 do x1"""
+    A = [Vector((t[0], t[1])) for t in _ceste[id_]['tacke']]; out = []
+    n_ = max(1, int(abs(x1 - x0) / korak))
+    for k_ in range(n_ + 1):
+        x = x0 + (x1 - x0) * k_ / n_
+        for a, b in zip(A, A[1:]):
+            if min(a.x, b.x) <= x <= max(a.x, b.x) and abs(b.x - a.x) > 1e-6:
+                c_ = a + (b - a) * ((x - a.x) / (b.x - a.x)); u_ = (b - a).normalized()
+                q = c_ + Vector((u_.y, -u_.x)) * d; out.append((q.x, q.y)); break
+    return out
+def traka_uz_cestu(id_, x0, x1, d0, d1, suzenje=2.0):
+    """pojas između udaljenosti d0 i d1 od ose, krajevi suženi za suzenje metara (zaobljeno ostrvo)"""
+    return uz_cestu(id_, x0, x1, d0) + uz_cestu(id_, x1 - suzenje, x0 + suzenje, d1)
+
 # ============================================== Vita Nova ===========================================
 # OSM tlocrt, ali zapadni kraj je luk (Street View: zaobljeni balkoni), a ne ravna kosa stranica
 osm = [Vector(p) for p in tlocrti['w1082193889']]
