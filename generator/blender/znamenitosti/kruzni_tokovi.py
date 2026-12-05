@@ -268,6 +268,9 @@ for R in K['popis']:
             e.instance_collection = proto; e.location = (p.x, p.y, zt(p.x, p.y)); e.rotation_euler = (0, 0, a + math.pi)
             col.objects.link(e)
         log(R['ime'], 'kraka', len(kraci), '| oznake -%d trotoar -%d stabla -%d' % (n_o, n_t, n_s))
+    else:                                                     # postojeći kolovoz: samo ukloni stubove s njega
+        obrisi_instance('Rasvjeta', lambda p: na_kolovozu(p, 1.0) or ((p - C).length < 22.0 and na_cesti(p, 0.3)))
+        obrisi_instance('Vegetacija', lambda p: na_kolovozu(p, 1.0))
     # trokuti, prelazi i linije za propuštanje
     for a in kraci:
         ax, t, b = a['ax'], a['t'], a['b']
