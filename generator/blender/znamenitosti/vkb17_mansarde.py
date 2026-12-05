@@ -18,3 +18,7 @@ KAT = 2.85
 rnd = random.Random(171)
 m = kit.Mreza('17. VKB · mansarde')
 
+def prozor(ploha, s, z, sir, vis, van=0.0, okvir_=OKV):
+    ploha(s - sir / 2 - 0.09, s + sir / 2 + 0.09, z - 0.09, z + vis + 0.09, okvir_, van + 0.03)
+    ploha(s - sir / 2, s + sir / 2, z, z + vis, STAKLO, van + 0.06)
+
