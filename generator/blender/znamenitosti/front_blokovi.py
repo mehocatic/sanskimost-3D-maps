@@ -58,3 +58,20 @@ def okvir_zgrade(P):
 
 def tacka3(c, d, p, a, b, z): q = c + d * a + p * b; return (q.x, q.y, z)
 
+def krov_dvije_vode(c, d, p, pd, ps, z, uspon, rgb, zabat=None, pre=0.5, kapa=0.0):
+    """krov na dvije vode; kapa>0 daje skošene krajeve (zabat odrezan), duljine kapa"""
+    a, w = pd + pre, ps + pre
+    zs = z - uspon * pre / ps; zv = z + uspon
+    for s in (-1, 1):
+        obje_strane(m, [tacka3(c, d, p, -a, s * w, zs), tacka3(c, d, p, a, s * w, zs),
+                        tacka3(c, d, p, a - kapa, 0, zv), tacka3(c, d, p, -a + kapa, 0, zv)], rgb)
+        obje_strane(m, [tacka3(c, d, p, -a, s * w, zs - 0.16), tacka3(c, d, p, a, s * w, zs - 0.16),
+                        tacka3(c, d, p, a, s * w, zs), tacka3(c, d, p, -a, s * w, zs)], STREHA)
+    for e in (-1, 1):
+        if kapa > 0:
+            obje_strane(m, [tacka3(c, d, p, e * a, -w, zs), tacka3(c, d, p, e * a, w, zs),
+                            tacka3(c, d, p, e * (a - kapa), 0, zv)], zabat or rgb)
+        else:
+            obje_strane(m, [tacka3(c, d, p, e * pd, -ps, z), tacka3(c, d, p, e * pd, ps, z),
+                            tacka3(c, d, p, e * pd, 0, zv - 0.08)], zabat or rgb)
+
