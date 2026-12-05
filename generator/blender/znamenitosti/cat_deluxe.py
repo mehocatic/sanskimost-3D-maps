@@ -221,6 +221,13 @@ for j, x in enumerate(range(-1733, -1690, 3)):                             # red
 for x in range(-1744, -1727, 3):
     if rnd.random() < 0.55:
         p = L(x + 1.3, -492.0); auto(m, p, math.pi / 2 + 0.3, zt(p.x, p.y) + 0.14, rnd.choice(AUTA))
+p = L(-1708.0, -473.0); zz = zt(p.x, p.y)                                  # FIS tabla
+for d_ in (-1.1, 1.1): greda(m, (p.x + d_, p.y, zz), (p.x + d_, p.y, zz + 2.6), 0.1, LIM)
+m.kutija(p.x, p.y, zz + 1.4, 2.6, 0.1, 1.3, 0.0, ZUTA)
+tekst(col, 'Natpis FIS', 'FIS', (p.x, p.y - 0.08, zz + 2.05), Vector((0, -1)), 0.75, 2.2, boja('#1f4a9c'), 0.0)
+p = L(-1690.0, -478.0); zz = zt(p.x, p.y)                                  # bilbord
+greda(m, (p.x, p.y, zz), (p.x, p.y, zz + 2.8), 0.22, LIM)
+m.kutija(p.x, p.y, zz + 2.8, 3.6, 0.25, 2.4, 0.35, boja('#2c3440'))
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
