@@ -176,3 +176,7 @@ def hitna_pomoc(col, m, p, ang, z):
     u = Vector((math.cos(ang), math.sin(ang)))
     q = p - u * 0.6; m.kutija(q.x, q.y, z + 0.4, 3.9, 2.1, 2.0, ang, bijela)
     m.kutija(q.x, q.y, z + 1.15, 3.94, 2.14, 0.28, ang, crvena)
+    m.kutija(q.x, q.y, z + 1.55, 0.3, 2.16, 0.75, ang, crvena)
+    m.kutija(q.x, q.y, z + 1.8, 0.9, 2.17, 0.26, ang, crvena)
+    m.kutija(q.x, q.y, z + 2.4, 1.2, 0.34, 0.03, ang, crvena); m.kutija(q.x, q.y, z + 2.4, 0.34, 1.2, 0.035, ang, crvena)
+    q = p + u * 2.0; m.kutija(q.x, q.y, z + 0.4, 1.3, 2.05, 0.85, ang, bijela)
