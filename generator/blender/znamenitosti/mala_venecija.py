@@ -143,6 +143,10 @@ for i in range(len(stanice) - 1):
     w = POLA + 0.15
     vm.poly([(a.x - na.x * w, a.y - na.y * w, voda_z(s0)), (a.x + na.x * w, a.y + na.y * w, voda_z(s0)),
              (b.x + nb.x * w, b.y + nb.y * w, voda_z(s1)), (b.x - nb.x * w, b.y - nb.y * w, voda_z(s1))][::-1], (0.24, 0.50, 0.52))
+    kraj_mosta = (p - (GA + GB) / 2).length < 4.5
+    # južna strana (prema cesti)
+    if uz_cestu(p.x):
+        traka(s0, s1, 2.55, dno_z, 3.1, vrh_z, TRAVA)
 
 # kameni temelj pod kućama koje stoje uz samu vodu
 for P in kuce:
