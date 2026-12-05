@@ -118,6 +118,10 @@ if PR:
 # stabla provjerena na fotografijama, kojih nema u OSM-u ni na satelitu
 stabla += [s for s in k.get('dodana_stabla', {}).get('mjesta', []) if xa < s[0] < xb and za < s[1] < zb]
 
+# boja polja sa Sentinel-2 snimka, i tamno tlo ispod krošnji; scena.py boji teren po ovome
+ny, nx = C.shape
+gx = x0 + np.arange(nx) * S; gz = z0 + np.arange(ny) * S
+sat = ndimage.median_filter(img, size=(3, 3, 1))
 rasvjeta = [[x, z] for x, z in pod['lamps']]
 for c in ceste:
     if c['vrsta'] not in ('primary', 'secondary', 'tertiary') or c['most']: continue
