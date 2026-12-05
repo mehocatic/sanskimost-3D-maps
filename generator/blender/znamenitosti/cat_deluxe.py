@@ -150,6 +150,24 @@ vn = [tuple(p) for p in osm[:i0]] + luk + [tuple(p) for p in osm[i1 + 1:]]
 P = tlocrt(vn); z0 = min(zt(p.x, p.y) for p in P)
 ocisti_zelenilo(lambda t: unutra(uvuci(P, -2.0), t))
 ETAZE = [0.0, 3.6, 6.9, 10.2, 13.5]                     # vrhovi: prizemlje 3.6, pa po 3.3 m
+def zidovi_s_prozorima(P, z0, nivoi, staklo_ist=False, razmak=2.6, sir=1.5):
+    for i in range(len(P)):
+        Ls, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+        if Ls < 0.3: continue
+        ist = staklo_ist and n.x > 0.75 and Ls > 5.0
+        ploha(0, Ls, -0.6, nivoi[-1], STAKLO_SV if ist else BIJELO)
+        if ist:
+            for zz in nivoi[1:-1]: ploha(0, Ls, zz - 0.12, zz + 0.12, BIJELO_S, 0.03)
+            continue
+        br = int((Ls - 0.4) // razmak) or (1 if Ls > 1.8 else 0)       # i kratke stranice luka dobiju prozor
+        sw = min(sir, Ls - 0.6)
+        for f in range(len(nivoi) - 1):
+            za = nivoi[f] + (0.5 if f == 0 else 0.9); vis = 2.5 if f == 0 else 1.6
+            for j in range(br):
+                s = (Ls - br * razmak) / 2 + razmak * (j + 0.5) if br * razmak <= Ls else Ls / 2
+                ploha(s - sw / 2, s + sw / 2, za, za + vis, STAKLO, 0.04)
+                if f == 0: ploha(s - sw / 2, s + sw / 2, za + vis * 0.55, za + vis * 0.6, BIJELO_S, 0.06)
+zidovi_s_prozorima(P, z0, ETAZE, staklo_ist=True)
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
