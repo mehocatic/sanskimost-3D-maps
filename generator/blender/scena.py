@@ -134,6 +134,10 @@ for n_, c in enumerate(sorted(ceste, key=lambda c: REDOSLIJED.get(c['vrsta'], 1)
             eps = 0.06
         kit.traka(cm, pts, c['sirina'], eps, kit.boja('asfalt'))
         if c['trotoar'] > 0:                                   # trotoari se nastavljaju i preko mosta
+            sitne = [pts[0]]                                   # sitni komadi, da se preklop s kolovozom odsiječe tačno
+            for a_, b_ in zip(pts[:-1], pts[1:]):
+                n_k = max(1, math.ceil(math.hypot(b_[0] - a_[0], b_[1] - a_[1])))
+                sitne += [tuple(a_[j] + (b_[j] - a_[j]) * i / n_k for j in range(3)) for i in range(1, n_k + 1)]
             for s in (-1, 1):
                 kit.traka(tm, pts, c['trotoar'], 0.17, kit.boja('trotoar'), pomak=s * (c['sirina'] + c['trotoar']) / 2, debljina=0.3)
         if (c['vrsta'] in GLAVNE or c['most']) and len(pts) > 1:   # srednja linija samo na glavnim cestama i mostovima
