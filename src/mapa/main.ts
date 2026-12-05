@@ -151,6 +151,16 @@ async function pokreni() {
       const p = karta.pogledi[i];
       // slika -> ekran je ravna preslikavanja, dovoljne su dvije tačke
       const a = viewer.viewport.imageToViewerElementCoordinates(new OpenSeadragon.Point(0, 0));
+      const b = viewer.viewport.imageToViewerElementCoordinates(new OpenSeadragon.Point(1000, 0));
+      const k = (b.x - a.x) / 1000;
+      crtajSvjetla(ctx, {
+        noc, pogled: i, desno: p.desno, gore: p.gore, mjerilo: k / p.m_po_pikselu,
+        naEkran: (t) => { const [x, y] = naSliku(p, t); return [a.x + x * k, a.y + y * k]; },
+      }, sv, put, sada / 1000, mirno);
+    };
+    requestAnimationFrame(crtaj);
+  }
+
   // desni klik i povlačenje (ili Ctrl + povlačenje): svakih POTEZ piksela jedan korak okretanja
   const karte = el('kt-karta'), POTEZ = 70;
   let potez: { id: number; x: number; koraka: number } | null = null;
