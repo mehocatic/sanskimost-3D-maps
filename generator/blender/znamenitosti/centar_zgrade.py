@@ -136,3 +136,16 @@ cs = Vector((sum(p.x for p in JU) / len(JU), sum(p.y for p in JU) / len(JU))); z
 def noga(t, i):
     w = 1.9 - 1.35 * t; sx, sy = ((1, 1), (-1, 1), (-1, -1), (1, -1))[i % 4]
     return (cs.x + sx * w, cs.y + sy * w, zk + t * H)
+for i in range(4): greda(m, noga(0, i), noga(1, i), 0.2, CELIK)
+for k_ in range(10):
+    for i in range(4):
+        greda(m, noga(k_ / 10, i), noga(k_ / 10, i + 1), 0.09, CELIK if k_ % 2 else CRVENA)
+        greda(m, noga(k_ / 10, i), noga((k_ + 1) / 10, i + 1), 0.07, CELIK)
+greda(m, (cs.x, cs.y, zk + H), (cs.x, cs.y, zk + H + 3.5), 0.1, CRVENA)
+for t, ang, r in ((0.45, 200, 1.1), (0.62, 300, 1.2), (0.55, 40, 0.7), (0.74, 160, 0.65), (0.34, 250, 0.7)):
+    a = math.radians(ang); nn = Vector((math.cos(a), math.sin(a))); w = 1.9 - 1.35 * t
+    c = (cs.x + nn.x * (w + 0.45), cs.y + nn.y * (w + 0.45), zk + t * H)
+    disk(c, nn, r, MERMER); disk((c[0] + nn.x * 0.05, c[1] + nn.y * 0.05, c[2]), nn, r * 0.25, CELIK)
+for k_ in range(8):
+    a = k_ * math.pi / 4; t = 0.93 if k_ % 2 else 0.85; w = 1.9 - 1.35 * t + 0.4
+    m.kutija(cs.x + math.cos(a) * w, cs.y + math.sin(a) * w, zk + t * H, 0.16, 0.42, 1.8, a, BIJELO)
