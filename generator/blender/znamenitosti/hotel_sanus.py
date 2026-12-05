@@ -117,9 +117,11 @@ for x, s in ((WX0, -1), (WX1, 1)):
 b.done(); bw.done()
 # ploča terase / krov donje etaže
 box('Hotel Sanus · terasa', WX0 - 0.2, WX1 + 0.2, WY0 - 0.2, WY1 + 0.2, MOST_Z - 0.05, MOST_Z + 0.12, M_KAMEN)
-# terasa se nastavlja do trotoara na kraju mosta (potporni zid prema nižem terenu)
-TY_S = -176.4
-box('Hotel Sanus · prilaz terasi', WX0 - 0.2, WX1 + 0.2, TY_S, WY0 - 0.2, wg, MOST_Z + 0.12, M_KAMEN)
+# terasa se nastavlja do trotoara (sjeverni rub trotoara je z = 173,3): bijeli potporni zid
+TY_S = -173.2
+ST_X0, ST_X1 = -34.5, -28.5                                    # stepenice s trotoara
+box('Hotel Sanus · prilaz terasi', WX0 - 0.2, ST_X0, TY_S, WY0 - 0.2, wg, MOST_Z + 0.05, M_BIJELO)
+box('Hotel Sanus · pod terase', WX0 - 0.2, ST_X0, TY_S + 0.05, WY0 - 0.2, MOST_Z + 0.05, MOST_Z + 0.12, M_KAMEN)
 # paviljon (sjeverni dio krila), terasa ispred njega (jug)
 PX0, PX1, PY0, PY1 = WX0 + 0.8, WX1 - 0.8, -160.5, WY1 + 0.8
 pz0 = MOST_Z + 0.12
