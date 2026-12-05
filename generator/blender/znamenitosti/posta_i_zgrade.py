@@ -83,68 +83,6 @@ def remove_building(zname):
             cx = sum(p.x for p in pts) / 8; cy = sum(p.y for p in pts) / 8
             if bx[0] <= cx <= bx[1] and bx[2] <= cy <= bx[3]: D.objects.remove(o, do_unlink=True)
 
-# ================= BH Pošta =================================================================
-remove_building('Zgrada w207968016')
-PO = P([(63.6,126.4),(79.3,128.2),(77.7,142.8),(75.9,159.4),(70.9,158.8),(60.1,157.6)])
-pz = ground(PO); FH = 3.4
-prism('Pošta · prizemlje', offset(PO, -0.25), pz, pz + 3.6, M_STAKLO)
-prism('Pošta · fasada', PO, pz + 3.6, pz + 3.6 + 2 * FH + 0.6, M_BIJELA)
-for f in range(2):
-    zb = pz + 3.6 + f * FH
-    prism('Pošta · trakasti prozori %d' % f, offset(PO, 0.05), zb + 0.9, zb + 2.3, M_STAKLO)
-ptop = pz + 3.6 + 2 * FH + 0.6
-prism('Pošta · krov', offset(PO, -0.2), ptop, ptop + 0.2, M_KROV)
-prism('Pošta · ograda krova', offset(PO, 0.05), ptop, ptop + 0.9, M_CELIK)
-prism('Pošta · ograda krova unutra', offset(PO, -0.03), ptop, ptop + 0.9, M_KROV)
-# blok od žute opeke (jugozapadni dio, prema parku) i na njemu stub
-BL = P([(60.8,146.0),(70.6,147.1),(69.6,158.6),(60.2,157.5)])
-btop = ptop + 3.2
-prism('Pošta · blok od opeke', BL, pz + 3.6, btop, M_OPEKA)
-prism('Pošta · prozori bloka', offset(BL, 0.05), ptop - 2.6, ptop - 1.3, M_STAKLO)
-prism('Pošta · ograda bloka', offset(BL, 0.05), btop, btop + 1.0, M_CELIK)
-prism('Pošta · krov bloka', offset(BL, -0.2), btop, btop + 0.2, M_KROV)
-prism('Pošta · znak BH Pošta', P([(60.2,152.0),(60.25,155.5),(59.95,155.5),(59.9,152.0)]), pz + 3.8, pz + 4.8, M_ZUTO)
-# rešetkasti stub ~20 m s antenama
-cx = sum(p[0] for p in BL) / 4; cy = sum(p[1] for p in BL) / 4
-H = 20.0; B0 = 2.0; B1 = 0.55
-bm = bmesh.new()
-def strut(p, q, r=0.06):
-    p = Vector(p); q = Vector(q); d = q - p; L = d.length
-    m_ = bmesh.ops.create_cone(bm, cap_ends=True, segments=6, radius1=r, radius2=r, depth=L)
-    rot = d.to_track_quat('Z', 'Y').to_matrix().to_4x4()
-    bmesh.ops.transform(bm, matrix=Matrix.Translation((p + q) / 2) @ rot, verts=m_['verts'])
-def leg(t, sx, sy):
-    w = B0 + (B1 - B0) * t; return (cx + sx * w, cy + sy * w, btop + t * H)
-C4 = [(1, 1), (-1, 1), (-1, -1), (1, -1)]
-for sx, sy in C4: strut(leg(0, sx, sy), leg(1, sx, sy), 0.10)
-NS = 9
-for k in range(NS + 1):
-    t = k / NS
-    for i in range(4):
-        a = leg(t, *C4[i]); b2 = leg(t, *C4[(i + 1) % 4]); strut(a, b2, 0.045)
-        if k < NS: strut(a, leg((k + 1) / NS, *C4[(i + 1) % 4]), 0.04)
-strut((cx, cy, btop + H), (cx, cy, btop + H + 3.5), 0.06)
-me = D.meshes.new('Pošta · telekomunikacijski stub'); bm.to_mesh(me); bm.free(); me.materials.append(M_CELIK)
-o = D.objects.new('Pošta · telekomunikacijski stub', me); col.objects.link(o)
-bm = bmesh.new()
-ants = [(0.97, a, 'p') for a in (0, 90, 180, 270)] + [(0.88, a, 'p') for a in (45, 135, 225, 315)] + \
-       [(0.72, 20, 'b'), (0.62, 200, 'b'), (0.55, 110, 'd'), (0.48, 300, 'd'), (0.80, 150, 'd'), (0.38, 60, 'd')]
-for t, ang, kind in ants:
-    w = B0 + (B1 - B0) * t; a = math.radians(ang)
-    r = w + (0.9 if kind == 'b' else 0.35)
-    px, py, pzz = cx + math.cos(a) * r, cy + math.sin(a) * r, btop + t * H
-    if kind == 'p':
-        g = bmesh.ops.create_cube(bm, size=1.0); bmesh.ops.scale(bm, vec=(0.15, 0.4, 1.7), verts=g['verts'])
-    else:
-        R = 1.15 if kind == 'b' else 0.6       # veliki bubnjasti tanjiri (fotografija 04)
-        g = bmesh.ops.create_cone(bm, cap_ends=True, segments=20, radius1=R, radius2=R, depth=0.55 if kind == 'b' else 0.25)
-        bmesh.ops.rotate(bm, verts=g['verts'], cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(90), 3, 'Y'))
-    bmesh.ops.rotate(bm, verts=g['verts'], cent=(0, 0, 0), matrix=Matrix.Rotation(a, 3, 'Z'))
-    bmesh.ops.translate(bm, verts=g['verts'], vec=(px, py, pzz))
-me = D.meshes.new('Pošta · antene'); bm.to_mesh(me); bm.free(); me.materials.append(M_ANT)
-o = D.objects.new('Pošta · antene', me); col.objects.link(o)
-print('pošta', round(pz, 2), 'krov', round(ptop, 2), 'stub vrh', round(btop + H + 3.5, 2))
-
 # ================= blok uz parking s muralima ==============================================
 remove_building('Zgrada w1080811905')
 B = P([(-35.4,233.6),(-39.8,224.5),(-11.7,210.8),(-7.3,219.9)])
