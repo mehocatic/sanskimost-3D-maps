@@ -117,6 +117,21 @@ def odsijeci_y(P, z_sjever):
     """dio poligona južno od lokalnog z_sjever (Blender y <= -z_sjever)"""
     return [Vector((p.x, -p.y)) for p in odsijeci([Vector((p.x, -p.y)) for p in P], y_min=z_sjever)]
 
+def ploca(P, z, deb, rgb, rub=None, vrh=None):
+    """vodoravna ploča (balkon, krov) debljine deb, gornja strana na z"""
+    ploha_krova(m, P, z, vrh or rgb)
+    for t in geometry_tris(P): m.poly([(p.x, p.y, z - deb) for p in t[::-1]], rgb)
+    for i in range(len(P)):
+        a, b = P[i], P[(i + 1) % len(P)]
+        m.poly([(a.x, a.y, z - deb), (b.x, b.y, z - deb), (b.x, b.y, z), (a.x, a.y, z)], rub or rgb)
+
+def geometry_tris(P):
+    from mathutils import geometry
+    for tri in geometry.tessellate_polygon([[Vector((p.x, p.y, 0)) for p in P]]):
+        q = [P[i] for i in tri]
+        if (q[1] - q[0]).cross(q[2] - q[0]) < 0: q.reverse()
+        yield q
+
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
