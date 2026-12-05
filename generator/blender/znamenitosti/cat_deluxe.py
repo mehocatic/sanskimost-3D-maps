@@ -362,6 +362,9 @@ ulaz_ = uz_cestu(BULEVAR, -1679, -1660, TROTOAR - 0.1)
 lijevo_ = [(-1686.5, -497.0), (-1684.5, -492.0)]                   # zapadni rub, od parkinga prema cesti
 desno_ = [(-1656.5, -501.8), (-1661.0, -499.6), (-1668.0, -498.8), (-1675.0, -502.0), (-1681.0, -504.0)]
 pod(ulaz_ + desno_ + lijevo_, KOCKA, 0.12)
+# travnjak između petlje parkinga i Bulevara: šare trave preko sive mrlje OSM parkinga na terenu
+pod(uz_cestu(PETLJA, -1744, -1687, -1.9) + [(-1684.5, -492.0)] + uz_cestu(PETLJA, -1687, -1744, -10.0),
+    TRAVA, 0.14, mreza=tlo, ocisti=False)
 # dva bijela paviljona s tamnim četverovodnim krovom na travnjaku desno od ulaza (Street View s R405)
 for px_, pz_ in ((-1664.0, -505.5), (-1664.5, -513.0)):
     c_ = L(px_, pz_); h_ = zt(c_.x, c_.y); a_ = 2.1
