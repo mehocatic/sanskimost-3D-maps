@@ -301,6 +301,13 @@ ploha_gore([(r.x, r.y, GZ + 0.07) for r in (GA - v * 2.9, GB - v * 2.9, GB + v *
 sr = min(range(len(stanice)), key=lambda i: (mjesto(stanice[i])[0] - c).length)
 for st in (-1, 1):
     r = v * st * 3.3
+    q = c + r
+    m.kutija(q.x, q.y, GZ - 0.05, L - 1.0, 0.65, 0.3, ang, BIJELO)             # betonski vijenac
+    ograda(GA + u * 1.5 + r, GB - u * 1.5 + r, GZ + 0.25, ZUTA_OGRADA, 1.05, 1.8, 0.11)
+for t in (0.2, 0.8):                                                          # upornjaci
+    q = GA + d * t
+    m.kutija(q.x, q.y, dno_z(stanice[sr]) - 0.5, 0.9, 7.6, GZ - 0.55 - (dno_z(stanice[sr]) - 0.5), ang, KAMEN[3])
+mostova += 1
 
 # pješački mostići, svaki drugačiji
 mjesta_x = [-757, -743, -729, -716, -702, -694, -673, -649, -638, -627, -614, -601, -589, -577, -564]
