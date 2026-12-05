@@ -230,3 +230,16 @@ for t, rgb in ((0.22, boja('#e6e7e8')), (0.68, boja('#2b5ea8'))):
     q = A_ + u * (L * t) + v * 6.0; autobus((q.x, -q.y), ang_bus, rgb)
 
 # ========================================= stadion NK Podgrmeč ======================================
+SR = [B(p) for p in ((298, 407), (348, 502), (402, 474), (352, 379))]
+O = SR[0]; U = SR[1] - SR[0]; V = SR[3] - SR[0]; LU, LV = U.length, V.length; uu, vv_ = U / LU, V / LV
+def T(s, t): return O + uu * s + vv_ * t
+def na_travi(pts, rgb, dz):
+    P_ = smjer_ccw([T(s, t) for s, t in pts]); ploha_po_terenu(m, P_, lambda p: zt(p.x, p.y) + dz, rgb, 3.0)
+ocisti_zelenilo(lambda t: unutra(smjer_ccw([T(-3, -3), T(LU + 3, -3), T(LU + 3, LV + 3), T(-3, LV + 3)]), t))
+pruga = (LU - 4) / 12
+for i in range(12):
+    na_travi([(2 + i * pruga, 2), (2 + (i + 1) * pruga, 2), (2 + (i + 1) * pruga, LV - 2), (2 + i * pruga, LV - 2)],
+             boja('#5f9a45') if i % 2 else boja('#6fab50'), 0.05)
+def crta(s0, t0, s1, t1, deb=0.22):
+    a, b = Vector((s0, t0)), Vector((s1, t1)); d_ = (b - a).normalized(); n_ = Vector((-d_.y, d_.x)) * deb / 2
+    na_travi([tuple(a - n_), tuple(b - n_), tuple(b + n_), tuple(a + n_)], CRTA, 0.09)
