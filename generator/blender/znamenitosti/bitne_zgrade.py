@@ -184,6 +184,10 @@ def gaj(pts, razmak, velicina=(0.7, 1.05)):
             t = Vector((x + rnd.uniform(-0.35, 0.35) * razmak, y + rnd.uniform(-0.35, 0.35) * razmak)); y += razmak
             if not unutra(Q, t) or any(unutra(P_, t) for P_ in parkinzi) or not slobodno(t, 2.0, 3.2): continue
             e = D.objects.new('Bolnica · drvo %d' % stabala, None); e.instance_type = 'COLLECTION'
+            e.instance_collection = listopadno[rnd.randrange(len(listopadno))]
+            v = rnd.uniform(*velicina); e.location = (t.x, t.y, zt(t.x, t.y) - 0.2); e.scale = (v, v, v)
+            e.rotation_euler = (0, 0, rnd.uniform(0, math.tau)); col.objects.link(e); stabala += 1
+        x += razmak
 
 # =============================================== Robot ==============================================
 SIVA = boja('#b9bcbe'); SIVA_T = boja('#55585d')
