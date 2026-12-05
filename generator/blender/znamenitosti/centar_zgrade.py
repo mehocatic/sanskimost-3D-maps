@@ -92,3 +92,14 @@ for i, n, L, u, nn, blok, ploha, tacka in strane(SJ, z0, 4.0):
     ploha(0, L, 3.0, 3.6, BIJELO, 0.08)
     ploha(0.2, L - 0.2, 4.5, 6.2, STAKLO, 0.04)                       # traka prozora na spratu
     for s in redom(L, 1.4, 0.2): ploha(s - 0.045, s + 0.045, 4.5, 6.2, BIJELO, 0.07)
+GORE = uvuci(SJ, -0.7)
+zidovi(GORE, z0, 7.2, 11.0, BIJELO)
+ploha_krova(m, GORE, z0 + 7.2, KROV_RAVNI)
+for i, n, L, u, nn, blok, ploha, tacka in strane(GORE, z0, 3.0):
+    for s in redom(L, 2.1, 0.4):
+        ploha(s - 0.3, s + 0.3, 7.7, 10.3, STAKLO, 0.04)              # uski okomiti prozori
+        blok(s + 0.55, 7.2, 0.18, 0.14, 3.8, boja('#d6d3ca'))
+    ploha(0, L, 10.7, 11.15, SMEDI, 0.06)                             # tamnosmeđi rub krova
+ploha_krova(m, GORE, z0 + 11.0, KROV_RAVNI)
+# južni dio od žute opeke
+zidovi(JU, z0, 0, 12.4, OPEKA)
