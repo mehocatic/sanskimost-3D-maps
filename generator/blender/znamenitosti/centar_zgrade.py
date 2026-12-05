@@ -301,3 +301,14 @@ o_ = B((-182.0, 244.5)); zo = zt(o_.x, o_.y)
 for k_ in range(22):
     a = 2 * math.pi * k_ / 22
     m.kutija(o_.x + math.cos(a) * 2.3, o_.y + math.sin(a) * 2.3, zo, 0.55, 0.45, 0.5, a + math.pi / 2, boja('#c7c5bf'))
+valjak(o_, zo, zo + 0.38, 2.15, 2.15, boja('#5d4636'), 20)
+for k_ in range(70):
+    a = rnd.uniform(0, 6.283); r = 1.95 * math.sqrt(rnd.random())
+    m.kutija(o_.x + math.cos(a) * r, o_.y + math.sin(a) * r, zo + 0.36, 0.3, 0.3, rnd.uniform(0.14, 0.3), a,
+             LISCE if r > 1.3 or k_ % 3 == 0 else CRVENA)
+valjak(o_, zo + 0.38, zo + 1.15, 0.45, 0.05, LISCE, 8)
+
+# generička stabla i svjetiljke koji smetaju trgu, spomeniku i zgradama
+fontana, spomenik = B((65.0, 196.0)), B((68.5, 182.0))                 # ništa ne smije zaklanjati
+def smeta(p):
+    return (p - c).length < 10.5 or (p - o_).length < 4.0 or (p - fontana).length < 7.5 or (p - spomenik).length < 9.0
