@@ -38,9 +38,7 @@ def mat(name, rgb, rough=0.8, metal=0.0, emit=0.0):
     m.diffuse_color = (*rgb, 1); return m
 M_STAKLO = mat('Trg zgrade · staklo', (0.12, 0.16, 0.19), 0.15, 0.3)
 M_KROV = mat('Trg zgrade · ravni krov', (0.48, 0.48, 0.47))
-M_CELIK = mat('Pošta · čelični stub', (0.70, 0.70, 0.72), 0.4, 0.7)
-M_ANT = mat('Pošta · antene', (0.92, 0.92, 0.92), 0.5)
-M_ZUTO = mat('Pošta · znak', (0.95, 0.78, 0.10))
+M_CELIK = mat('Trg zgrade · čelik', (0.70, 0.70, 0.72), 0.4, 0.7)
 M_BLOK = mat('Blok · sivo-bež fasada', (0.74, 0.71, 0.65))
 M_OKER = mat('Blok · oker paneli', (0.84, 0.63, 0.24))
 M_ROT_Z = mat('ZiraatBank · žuta', (0.95, 0.78, 0.12))
