@@ -133,6 +133,15 @@ async function pokreni() {
     requestAnimationFrame(korak);
   }
 
+  // živa svjetla (rotacije i policijski auto): posebno platno preko karte, crta se u svakoj slici
+  const sv: Svjetla | null = await fetch('./svjetla.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (sv && OKVIR === 'grad') {
+    const put = pripremiPut(sv.voznja.put), mirno = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const platno = document.createElement('canvas'), ctx = platno.getContext('2d')!;
+    platno.className = 'kt-svjetla'; platno.setAttribute('aria-hidden', 'true');
+    el('kt-karta').appendChild(platno);
+    const crtaj = (sada: number) => {
+      requestAnimationFrame(crtaj);
   // desni klik i povlačenje (ili Ctrl + povlačenje): svakih POTEZ piksela jedan korak okretanja
   const karte = el('kt-karta'), POTEZ = 70;
   let potez: { id: number; x: number; koraka: number } | null = null;
