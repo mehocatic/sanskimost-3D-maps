@@ -65,8 +65,8 @@ def voda_na(s): return po_stanicama(razine, s)
 def tlo_na(s): return max(po_stanicama(tlo, s), po_stanicama(razine, s) + 0.5)
 def stanica_na(x): return min(stanice, key=lambda s_: abs(mjesto(s_)[0].x - x))
 
-# zgrade i ceste u blizini
-kuce = [[B(p) for p in pts] for pts in tlocrti.values() if any(-800 < p[0] < -530 and 280 < p[1] < 430 for p in pts)]
+# zgrade u blizini
+kuce = [[B(p) for p in pts] for pts in tlocrti.values() if any(-870 < p[0] < -300 and 240 < p[1] < 420 for p in pts)]
 def u_kuci(t, rub=0.8):
     return any(unutra(P, t + Vector(d)) for P in kuce for d in ((0, 0), (rub, 0), (-rub, 0), (0, rub), (0, -rub)))
 ocisti_zelenilo(lambda t: -775 < t.x < -552 and any((t - p).length < 7.5 for p in osa))
