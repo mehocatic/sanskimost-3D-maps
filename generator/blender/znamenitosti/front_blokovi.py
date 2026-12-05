@@ -347,3 +347,58 @@ def trokut_prozor(tacka, s0, s1, z0_, z1_):
     m.poly([tacka(s0 - 0.1, z0_ - 0.08, 0.03), tacka(s0 + (s1 - s0) * 0.3, z0_ - 0.08, 0.03), tacka(s1 + 0.12, z1_ + 0.08, 0.03), tacka(s0 - 0.1, z1_ + 0.08, 0.03)], TAMNO)
     m.poly([tacka(s0, z0_, 0.06), tacka(s0 + (s1 - s0) * 0.28, z0_, 0.06), tacka(s1, z1_, 0.06), tacka(s0, z1_, 0.06)], STAKLO)
 
+def niz_radnji():
+    R = K['radnje']
+    a, b = B(R['zapad']), B(R['istok'])                       # sredina niza: zapadni i istočni kraj
+    L = (b - a).length; d = (b - a) / L; sj = Vector((-d.y, d.x)); ps = R['dubina'] / 2
+    ang = math.atan2(d.y, d.x); x0 = 0.0
+    for sir, vrsta in R['dijelovi']:
+        sir_ = sir * L / sum(s for s, _ in R['dijelovi'])
+        c = a + d * (x0 + sir_ / 2)
+        uvuceno = 0.9 if vrsta in ('crvena_niska', 'mala') else 0.0
+        z0 = min(zt(c.x, c.y), zt((c + sj * ps).x, (c + sj * ps).y))
+        H = {'mala': 3.2, 'crvena_niska': 3.1, 'crvena_luk': 5.0, 'okrugla': 6.4, 'trokut': 6.3, 'balkon': 5.9}.get(vrsta, 5.6)
+        zid = boja({'mala': '#e5e1d8', 'bijela': '#e4e0d8', 'roza_luk': '#e2b3ae', 'tamnoroza_luk': '#d4646a', 'crvena_luk': '#c93545',
+                    'crvena_niska': '#c93545', 'trokut': '#e6b4bc', 'balkon': '#e4d9bd', 'roza': '#dc8f9a', 'okrugla': '#d6322c'}[vrsta])
+        Q = [c - d * (sir_ / 2) - sj * ps, c + d * (sir_ / 2) - sj * ps, c + d * (sir_ / 2) + sj * (ps - uvuceno), c - d * (sir_ / 2) + sj * (ps - uvuceno)]
+        Q = smjer_ccw(Q)
+        for i, n, Ls, u, nn, blok, ploha, tacka in lica(Q, z0):
+            ploha(0, Ls, -0.8, H, zid)
+            ulicno = n.dot(sj) > 0.7
+            if abs(n.dot(sj)) < 0.7: continue
+            if not ulicno:                                    # dvorišna strana: obični prozori i vrata
+                for j in range(max(1, int(Ls / 3))):
+                    s = Ls * (j + 0.5) / max(1, int(Ls / 3))
+                    prozor(ploha, s, 1.0, 1.0, 1.1)
+                    if H > 4.5: prozor(ploha, s, 3.6, 1.0, 1.1)
+                continue
+            blok(Ls / 2, -0.15, Ls, 0.5, 0.22, boja('#a9a49a'))
+            if vrsta in ('mala', 'crvena_niska', 'crvena_luk'):
+                luk_prozor(ploha, tacka, Ls / 2, 0.55, min(3.6, Ls - 1.0), 2.1, vrata=True)
+                if vrsta == 'crvena_luk': ploha(Ls * 0.1, Ls * 0.75, 3.4, 3.85, boja('#dca7a6'), 0.04)
+            elif vrsta in ('roza_luk', 'tamnoroza_luk', 'bijela'):
+                br = max(2, int(Ls / 3.2))
+                for j in range(br):
+                    s = Ls * (j + 0.5) / br
+                    luk_prozor(ploha, tacka, s, 0.35, 1.2, 2.3); luk_prozor(ploha, tacka, s, 3.7, 1.0, 1.25)
+                oluk(blok, 0.2, H)
+            elif vrsta == 'trokut':
+                trokut_prozor(tacka, 0.8, Ls - 1.0, 3.45, 5.5); trokut_prozor(tacka, 0.6, Ls - 0.8, 0.6, 2.4)
+                oluk(blok, Ls - 0.2, H)
+            elif vrsta == 'balkon':
+                ploha(0, Ls, 0.0, 2.9, boja('#e6cfa4'), 0.02)
+                for s in (Ls * 0.2, Ls * 0.72):
+                    for t in range(4): prozor(ploha, s - 0.9 + t * 0.6, 0.4, 0.5, 2.0, 0.02, TAMNO, krila=False)
+                    balkon(blok, ploha, s, 2.95, 4.0, 0.9, False, TAMNO)
+                blok(Ls * 0.72, 2.95, 2.0, 1.15, 0.18, PLOCA)
+                prozor(ploha, Ls * 0.46, 0.05, 1.1, 2.2, 0.03, TAMNO)
+                for t in range(4): blok(Ls * 0.46 + 1.2, t * 0.14, 1.4 - t * 0.2, 0.9 - t * 0.2, 0.14, SOKL)
+            elif vrsta == 'roza':
+                br = max(2, int(Ls / 3.5))
+                for j in range(br):
+                    s = Ls * (j + 0.5) / br
+                    prozor(ploha, s, 0.5, 1.8, 1.9, 0.0, TAMNO); prozor(ploha, s, 3.6, 1.4, 1.3, 0.0, TAMNO)
+            else:                                             # crveni ugao sa zaobljenim bijelim dijelom
+                trokut_prozor(tacka, Ls * 0.08, Ls * 0.55, 0.5, 2.7)
+                prozor(ploha, Ls * 0.32, 3.9, 0.9, 1.7, 0.0, TAMNO)
+                ploha(Ls * 0.6, Ls * 0.66, 3.2, 4.4, boja('#7a1f22'), 0.12)
