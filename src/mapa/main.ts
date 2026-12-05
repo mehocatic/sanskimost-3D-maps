@@ -142,6 +142,15 @@ async function pokreni() {
     el('kt-karta').appendChild(platno);
     const crtaj = (sada: number) => {
       requestAnimationFrame(crtaj);
+      const w = platno.clientWidth, h = platno.clientHeight, gustoca = Math.min(2, devicePixelRatio || 1);
+      if (platno.width !== Math.round(w * gustoca) || platno.height !== Math.round(h * gustoca)) {
+        platno.width = Math.round(w * gustoca); platno.height = Math.round(h * gustoca);
+      }
+      ctx.setTransform(gustoca, 0, 0, gustoca, 0, 0); ctx.clearRect(0, 0, w, h);
+      if (ucitava || !viewer.world.getItemAt(0)) return;
+      const p = karta.pogledi[i];
+      // slika -> ekran je ravna preslikavanja, dovoljne su dvije tačke
+      const a = viewer.viewport.imageToViewerElementCoordinates(new OpenSeadragon.Point(0, 0));
   // desni klik i povlačenje (ili Ctrl + povlačenje): svakih POTEZ piksela jedan korak okretanja
   const karte = el('kt-karta'), POTEZ = 70;
   let potez: { id: number; x: number; koraka: number } | null = null;
