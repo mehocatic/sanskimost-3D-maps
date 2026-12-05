@@ -26,3 +26,9 @@ dg = bpy.context.evaluated_depsgraph_get()
 el_ = math.radians(k['karta']['elevacija'])
 kamere = [Vector((math.sin(math.radians(a)) * math.cos(el_), math.cos(math.radians(a)) * math.cos(el_), math.sin(el_)))
           for a in k['karta']['azimuti']]
+def vidljivost(p):
+    return sum(1 << i for i, d in enumerate(kamere) if not bpy.context.scene.ray_cast(dg, Vector(p) + d * 0.3, d)[0])
+treptaji = []
+for ob in D.objects:
+    if ob.name.startswith('Treptaj '):
+        p = ob.matrix_world.translation
