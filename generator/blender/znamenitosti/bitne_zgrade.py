@@ -389,6 +389,10 @@ def dzamija(osm, munara_vis=24.0, kupola=boja('#6f7a80')):
     tijelo(q, 0.68, 0.64, zb, z0 + munara_vis, BIJELO)
     tijelo(q, 0.9, 0.04, z0 + munara_vis, z0 + munara_vis + 5.2, kupola, 10)
     m.kutija(q.x, q.y, z0 + munara_vis + 5.0, 0.1, 0.1, 1.0, 0, ZUTA)
+    # noću: kandilji oko šerefe i pod vrhom munare, a u džamiji svijetle svi prozori
+    oznaka(col, 'Kandilj', (q.x, q.y, zb + 0.9), r=1.7)
+    oznaka(col, 'Kandilj', (q.x, q.y, z0 + munara_vis + 0.1), r=1.05)
+    oznaka(col, 'Džamija svjetlo', (c.x, c.y, z0), r=max((p - c).length for p in P) + 1.0)
     i = najbolja(P, (-0.6, 1)); ulaz(P, z0, i, boja('#6f7a80'), 2.8)
     pod([(x, -y) for x, y in ((c.x - 11, c.y - 11), (c.x + 11, c.y - 11), (c.x + 11, c.y + 11), (c.x - 11, c.y + 11))], PLOCE, 0.04, ocisti=False)
 
