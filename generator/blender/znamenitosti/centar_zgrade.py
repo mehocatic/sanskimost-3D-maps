@@ -217,3 +217,27 @@ for i, n, L, u, nn, blok, ploha, tacka in strane(O, z0, 30.0):
     pl = [Vector(tacka(a, 0, b)[:2]) for a, b in ((0.5, 0.1), (L - 0.5, 0.1), (L - 0.5, 4.6), (0.5, 4.6))]
     ploha_po_terenu(m, smjer_ccw(pl), lambda p: zt(p.x, p.y) + 0.09, CIGLA_PLOCNIK, 1.2)
 
+# =============================== roza zgrada između parka i džamije ================================
+R = tlocrt('w1080919896')
+z0 = tlo(R)
+zidovi(R, z0, 0, 3.7, KAMEN)
+zidovi(R, z0, 3.7, 9.6, ROZA)
+for i, n, L, u, nn, blok, ploha, tacka in strane(R, z0, 3.0):
+    for _ in range(int(L * 9)):                                       # lomljeni kamen u prizemlju
+        s = rnd.uniform(0.2, L - 0.55); z = rnd.uniform(0.08, 3.3)
+        ploha(s, s + rnd.uniform(0.25, 0.5), z, z + rnd.uniform(0.18, 0.32), rnd.choice((KAMEN_S, KAMEN_T, boja('#a4967e'), boja('#cbbd9f'))), 0.02 + rnd.random() * 0.02)
+    ploha(0, L, 3.55, 3.8, KAMEN_S, 0.07)
+    dugo = L > 20
+    for s in redom(L, 4.3 if dugo else 3.6, 0.6):
+        prozor(ploha, s, 0.35, 1.9, 0.65, 0.04, krila=3)
+        prozor(ploha, s, 1.75, 2.3, 1.3, 0.04, krila=2)
+    korak = 3.35 if dugo else 1.45
+    for s in redom(L, korak, 0.5):
+        for z in (4.35, 7.1):
+            if dugo: prozor(ploha, s, z, 2.55, 1.75, krila=2)
+            elif z > 6: prozor(ploha, s, z, 1.2, 1.7, krila=1)
+        if dugo: blok(s + korak / 2, 3.8, 0.5, 0.09, 5.8, ROZA_T)
+    ploha(0, L, 6.55, 6.75, ROZA_T, 0.04); ploha(0, L, 9.35, 9.65, BIJELO, 0.08)
+    if dugo:
+        for s in (L * 0.31, L * 0.69): greda(m, tacka(s, 0, 0.14), tacka(s, 9.5, 0.14), 0.12, CELIK)
+        blok(L * 0.9, 6.9, 0.9, 0.3, 0.6, boja('#d4d4d0'))
