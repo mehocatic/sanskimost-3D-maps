@@ -123,3 +123,17 @@ for k_ in range(6):                                      # klima i ventilacija n
     c = sredina(P).lerp(P[(k_ * 2) % len(P)], 0.55); m.kutija(c.x, c.y, z0 + H, 1.6, 1.1, 0.8, 1.1, LIM)
 for osm in ('w1081827661', 'w1081827662'):
     zgrada(osm, BOLNICA, 2, 3.0, prizemlje=BOLNICA_P, rkrov=CRIJEP)
+# parking istočno i zapadno od bolnice (satelit)
+pod([(-1222, -158), (-1211, -163), (-1196, -122), (-1207, -116)], ASFALT)
+auta_u_nizu((-1215, -155), (-1201, -121), popuna=0.75)
+pod([(-1346, -150), (-1337, -154), (-1318, -112), (-1327, -108)], ASFALT)
+auta_u_nizu((-1340, -147), (-1324, -114), popuna=0.75)
+
+# =============================================== Robot ==============================================
+SIVA = boja('#b9bcbe'); SIVA_T = boja('#55585d')
+P = tlocrt('w173434117'); z0 = min(zt(p.x, p.y) for p in P); H = 7.4; imena.append('w173434117')
+for i in range(len(P)):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    ploha(0, L, -0.8, 3.4, SIVA_T); ploha(0, L, 3.4, H, SIVA)
+    s = 3.0
+    while s < L: ploha(s - 0.03, s + 0.03, 3.4, H, LIM_T, 0.03); s += 3.0
