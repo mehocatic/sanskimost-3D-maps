@@ -203,6 +203,9 @@ m.kutija(*tacka(Ls * 0.45, 0, 1.6)[:2], z0 - 0.3, 5.0, 3.2, 0.45, math.atan2(u.y
 tekst(col, 'Natpis Vita Nova', 'VITA NOVA', tacka(Ls * 0.45, 3.75, 0.25), n, 0.5, 4.5, boja('#2f5f8f'), 0.0)
 imena.append('w1082193889')
 
+# parking ispred Vita Nove: kocka, ostrva, grmlje, auta, FIS tabla i bilbord (Street View s R405)
+pod([(-1728, -505.5), (-1700, -505.8), (-1684, -504.5), (-1676, -500), (-1673, -494), (-1686, -488), (-1702, -481),
+     (-1719, -476.5), (-1735, -479), (-1747, -486), (-1749, -494), (-1737, -501)], KOCKA, 0.12)
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
