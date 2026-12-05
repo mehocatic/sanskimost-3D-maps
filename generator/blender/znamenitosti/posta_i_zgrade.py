@@ -36,8 +36,6 @@ def mat(name, rgb, rough=0.8, metal=0.0, emit=0.0):
     if emit:
         b.inputs['Emission Color'].default_value = (*rgb, 1); b.inputs['Emission Strength'].default_value = emit
     m.diffuse_color = (*rgb, 1); return m
-M_BIJELA = mat('Pošta · bijela fasada', (0.90, 0.89, 0.85))
-M_OPEKA = mat('Pošta · žuta opeka', (0.80, 0.64, 0.42))
 M_STAKLO = mat('Trg zgrade · staklo', (0.12, 0.16, 0.19), 0.15, 0.3)
 M_KROV = mat('Trg zgrade · ravni krov', (0.48, 0.48, 0.47))
 M_CELIK = mat('Pošta · čelični stub', (0.70, 0.70, 0.72), 0.4, 0.7)
