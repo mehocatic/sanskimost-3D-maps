@@ -180,6 +180,10 @@ def kuglice(sc, ime, mjesta, rgb, jacina, r):
 
 def mrlje(sc, ime, rgb, jacina, elipse):
     """aditivne obojene mrlje svjetla: (x, y, visina(x, y), polumjer po x, polumjer po y)"""
+    V, F, A = [], [], []
+    N = 16
+    for x, y, zf, rx, ry in elipse:
+        i0 = len(V); V.append((x, y, zf(x, y))); A.append(1.0)
 def reflektori(sc, tacke):
     for i, (x, z, visina, snaga) in enumerate(tacke):
         l = D.lights.new('Reflektor %d' % i, 'POINT'); l.energy = snaga; l.color = (1.0, 0.70, 0.38)
