@@ -118,6 +118,10 @@ for vrh in ter.vertices:
     s_ = min(stanice[::2], key=lambda q: (mjesto(q)[0] - t).length_squared)
     vrh.co.z = min(vrh.co.z, voda_na(s_) - 0.35)
 ter.update()
+def ploha_gore(pts, rgb):
+    a, b, c = Vector(pts[0]), Vector(pts[1]), Vector(pts[2])
+    if (b - a).cross(c - a).z < 0: pts = pts[::-1]
+    m.poly(pts, rgb)
 
 # kameni temelj pod kućama koje stoje uz samu vodu
 for P in kuce:
