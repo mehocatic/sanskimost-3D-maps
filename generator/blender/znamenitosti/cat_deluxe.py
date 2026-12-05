@@ -364,6 +364,14 @@ for s_, y in ((1, Y1 + 0.7), (-1, Y0 - 0.7)):                                  #
         obje_strane(m, [(x_, y + s_ * 0.07, wz + 4.15), (x_ + 4.5, y + s_ * 0.07, wz + 4.55), (x_ + 4.5, y + s_ * 0.07, wz + 4.75), (x_, y + s_ * 0.07, wz + 4.35)], PLAVA)
     led_p.poly([(X0 - 0.7, y + s_ * 0.075, wz + 4.08), (X1 + 0.7, y + s_ * 0.075, wz + 4.08),
                 (X1 + 0.7, y + s_ * 0.075, wz + 4.16), (X0 - 0.7, y + s_ * 0.075, wz + 4.16)][::s_], PLAVA)
+tekst(col, 'Natpis CAT CarWash', 'CAT CarWash', ((X0 + X1) / 2, Y1 + 0.85, wz + 4.55), Vector((0, -1)), 0.55, 6.0, BIJELO, 1.0)
+for k_ in range(4):                                                            # usisivači uz hotel
+    q = L(-1618.0, -509.0 - k_ * 3.0); m.kutija(q.x, q.y, zt(q.x, q.y), 0.6, 0.6, 1.6, 0.0, boja('#d9dcdf'))
+    m.kutija(q.x, q.y, zt(q.x, q.y) + 1.6, 0.7, 0.7, 0.25, 0.0, PLAVA)
+for x in (X0 + 2.5, X1 - 2.5):
+    q = Vector((x, (Y0 + Y1) / 2)); auto(m, q, math.pi / 2, zt(q.x, q.y) + 0.14, rnd.choice(AUTA))
+imena.append('w1082193886')
+
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
