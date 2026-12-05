@@ -87,7 +87,8 @@ for x, z_, kut in K['vozila']:
     m.kutija(q.x, q.y, h + 1.55, 4.24, 2.49, 0.16, kut, BIJELO)
     q = p + u * 2.25; m.kutija(q.x, q.y, h + 1.1, 1.9, 2.4, 1.0, kut, CRVENA)
     m.kutija(q.x, q.y, h + 2.1, 1.8, 2.34, 0.75, kut, STAKLO); m.kutija(q.x, q.y, h + 2.85, 1.9, 2.4, 0.15, kut, CRVENA)
-    m.kutija(q.x, q.y, h + 3.0, 0.35, 1.5, 0.2, kut, boja('#2a62d8'))
+    rotacija(col, q, kut, h + 3.0, 0.5)
+    rotacija(col, p - u * 2.95, kut, h + 2.85, 0.8)
     for du in (-2.2, -0.7, 2.2):
         r = p + u * du; m.kutija(r.x, r.y, h, 1.0, 2.55, 0.95, kut, boja('#1d1d1f'))
     for dv in (-0.45, 0.45):                                               # ljestve na krovu
