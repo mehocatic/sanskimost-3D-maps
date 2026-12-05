@@ -201,3 +201,17 @@ for R in K['popis']:
         while x < a['h0'] - 0.5:
             c = C + ax * math.sqrt(max(1.0, (rv + 0.2) ** 2 - x * x)) + t * x
             crta(c - t * 0.3, c + t * 0.3, 0.3, dz + 0.016); x += 1.0
+    # ručno zadani trokuti i prelazi (kružni tokovi čiji kolovoz već postoji)
+    for T_ in R.get('trokuti_rucno', []):
+        trokut_ostrvo(B(T_[0]), B(T_[1]), B(T_[2]), R['vrsta'], dz)
+    for p0, p1 in R.get('prelazi_rucno', []):                 # prelaz od tačke do tačke preko kolovoza
+        a_, b_ = B(p0), B(p1); d = b_ - a_; t = d.normalized(); ax = Vector((-t.y, t.x))
+        zebra((a_ + b_) / 2, ax, t, d.length / 2, 0.0, dz)
+
+    for cid, udalj in R.get('prelazi_cesta', []):             # prelaz preko jednog kraka na zadanoj udaljenosti
+        q = presjek(cid, C, udalj); smjer = (presjek(cid, C, udalj + 1.5) - presjek(cid, C, udalj - 1.5))
+        if smjer.length < 0.1: continue
+        ax = smjer.normalized(); zebra(q, ax, Vector((-ax.y, ax.x)), ceste[cid]['sirina'] / 2 + 0.2, 0.0, dz)
+
+m.objekat(col, kit.mat_atribut('Kružni tokovi · boje', 0.85))
+log('kružnih tokova', len(K['popis']))
