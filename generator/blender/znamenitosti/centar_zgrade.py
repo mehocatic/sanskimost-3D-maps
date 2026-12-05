@@ -327,3 +327,15 @@ if _st:
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if unutra(PK, f.calc_center_median().xy)], context='FACES')
     bm.to_mesh(_st.data); bm.free()
 
+def crta_pk(a, b):
+    a, b = B(a), B(b); d = b - a; v = Vector((-d.y, d.x)).normalized() * 0.06
+    pk.poly([(q.x, q.y, zt(q.x, q.y) + 0.085) for q in (a - v, b - v, b + v, a + v)], boja('#e8e6df'))
+
+rp = random.Random(52)
+for x, od, do, gust in ((-19.6, 38.0, 98.0, 0.85), (-4.0, 61.0, 98.0, 0.7), (8.6, 40.0, 55.0, 0.7), (-4.0, 40.0, 55.0, 0.55)):
+    z = od
+    crta_pk((x - 2.6, z), (x + 2.6, z))
+    while z + 2.6 <= do:
+        if rp.random() < gust:
+            q = B((x, z + 1.3)); auto(pk, q, 0.0 + rp.uniform(-0.03, 0.03), zt(q.x, q.y) + 0.05, rp.choice(AUTA))
+        z += 2.6; crta_pk((x - 2.6, z), (x + 2.6, z))
