@@ -73,3 +73,19 @@ def ulaz(P, z0, i, nadstresnica=TAMNO, sirina=3.2, pomak=0.5):
     ploha(s - 0.04, s + 0.04, 0.05, 2.75, BIJELO, 0.15)
     blok(s, 3.0, sirina + 1.2, 1.4, 0.2, nadstresnica, 0.0)
 
+def zastava(p, rgb=PLAVA):
+    z = zt(p.x, p.y)
+    m.kutija(p.x, p.y, z, 0.12, 0.12, 6.5, 0, LIM_T)
+    m.kutija(p.x + 0.7, p.y, z + 5.3, 1.3, 0.05, 0.85, 0, rgb)
+    m.kutija(p.x + 0.75, p.y, z + 5.55, 0.45, 0.07, 0.35, 0.6, ZUTA)
+
+def auta_u_nizu(od, do, ang_dodatni=math.pi / 2, popuna=0.7, boje=None):
+    a, b = B(od), B(do); d = b - a; L = d.length; u = d / L; n = Vector((-u.y, u.x)); k_ = int(L // 2.8)
+    for j in range(k_ + 1):
+        p = a + u * (j * 2.8)
+        q0, q1 = p - n * 2.5, p + n * 2.5
+        m.poly([(v.x, v.y, zt(v.x, v.y) + 0.1) for v in (q0 - u * 0.06, q0 + u * 0.06, q1 + u * 0.06, q1 - u * 0.06)], CRTA)
+        if j < k_ and rnd.random() < popuna:
+            c = p + u * 1.4
+            auto(m, c, math.atan2(u.y, u.x) + ang_dodatni, zt(c.x, c.y) + 0.06, rnd.choice(boje or AUTA))
+
