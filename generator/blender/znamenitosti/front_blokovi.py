@@ -523,3 +523,27 @@ def klupa(x, z, ugao):
         q = c + Vector((math.cos(a_), math.sin(a_))) * s; m.kutija(q.x, q.y, h, 0.1, 0.45, 0.42, a_, TAMNO)
 for s in K['klupe']: klupa(*s)
 
+def ljuljaska(x, z):
+    c = B((x, z)); h = zt(c.x, c.y); r = boja('#b8403a')
+    for sx in (-1.9, 1.9):
+        for sy in (-0.7, 0.7): greda(m, (c.x + sx, c.y + sy, h), (c.x + sx, c.y, h + 2.4), 0.1, r)
+    greda(m, (c.x - 1.9, c.y, h + 2.4), (c.x + 1.9, c.y, h + 2.4), 0.11, r)
+    for sx in (-0.8, 0.8):
+        for t in (-0.22, 0.22): greda(m, (c.x + sx + t, c.y, h + 2.4), (c.x + sx + t, c.y, h + 0.55), 0.03, TAMNO)
+        m.kutija(c.x + sx, c.y, h + 0.5, 0.55, 0.28, 0.07, 0.0, boja('#2f6db0'))
+
+def tobogan(x, z):
+    c = B((x, z)); h = zt(c.x, c.y)
+    for sx in (-0.45, 0.45):
+        for sy in (-0.45, 0.45): m.kutija(c.x + sx, c.y + sy, h, 0.09, 0.09, 2.3, 0.0, boja('#2f6db0'))
+    m.kutija(c.x, c.y, h + 1.4, 1.1, 1.1, 0.1, 0.0, boja('#d8a23a'))
+    krov_dvije_vode(c, Vector((1, 0)), Vector((0, 1)), 0.6, 0.6, h + 2.3, 0.45, boja('#b8403a'), None, 0.12)
+    obje_strane(m, [(c.x + 0.5, c.y - 0.35, h + 1.45), (c.x + 0.5, c.y + 0.35, h + 1.45), (c.x + 3.2, c.y + 0.35, h + 0.2), (c.x + 3.2, c.y - 0.35, h + 0.2)], boja('#e0b23c'))
+    for t in range(5): m.kutija(c.x - 0.65 - t * 0.16, c.y, h + 1.15 - t * 0.27, 0.16, 0.7, 0.07, 0.0, boja('#8a5a36'))
+
+for q in ig['ljuljaske']: podloga(elipsa(q[0], q[1], 3.4, 2.6), 'pijesak', 0.01); ljuljaska(*q)
+for q in ig['tobogani']: podloga(elipsa(q[0] + 1.2, q[1], 3.2, 2.4), 'pijesak', 0.01); tobogan(*q)
+for q in ig['pjescanici']:
+    podloga(pravougaonik(q[0] - 1.5, q[1] - 1.5, q[0] + 1.5, q[1] + 1.5), 'pijesak', 0.012)
+    rubnjak(pravougaonik(q[0] - 1.6, q[1] - 1.6, q[0] + 1.6, q[1] + 1.6), 0.18, 0.24, '#9a6a42')
+
