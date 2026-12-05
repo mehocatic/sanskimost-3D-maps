@@ -124,3 +124,15 @@ for i, n, L, u, nn, blok, ploha, tacka in strane(JU, z0, 3.0):
     ploha(0, L, 12.1, 12.45, OPEKA_T, 0.05)
     for s in redom(L, 1.1, 0.05): blok(s, 12.4, 0.08, 0.08, 1.05, SMEDI, -0.1)
     blok(L / 2, 13.4, L, 0.08, 0.08, SMEDI, -0.1)
+# žuti znak pošte i natpisi
+for i, n, L, u, nn, blok, ploha, tacka in strane(SJ, z0, 20.0):
+    if n.x < -0.8:
+        blok(L * 0.5, 3.05, 4.2, 0.16, 0.75, ZUTA)
+        tekst(col, 'Natpis BH Pošta', 'BH POŠTA', tacka(L * 0.5, 3.42, 0.2), n, 0.55, 3.8, tuple(PLAVA), 0.4)
+        blok(L * 0.2, 3.05, 4.6, 0.12, 0.75, BIJELO)
+        tekst(col, 'Natpis BH Telecom', 'BH TELECOM', tacka(L * 0.2, 3.42, 0.16), n, 0.55, 4.3, tuple(PLAVA), 0.4)
+# antenski stub na južnom kraju
+cs = Vector((sum(p.x for p in JU) / len(JU), sum(p.y for p in JU) / len(JU))); zk = z0 + 12.4; H = 19.0
+def noga(t, i):
+    w = 1.9 - 1.35 * t; sx, sy = ((1, 1), (-1, 1), (-1, -1), (1, -1))[i % 4]
+    return (cs.x + sx * w, cs.y + sy * w, zk + t * H)
