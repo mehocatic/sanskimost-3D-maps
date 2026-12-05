@@ -168,9 +168,8 @@ zbot = min(zt((ST_X0 + ST_X1) / 2, TY_S - 0.2) or 1.4, ztop - 0.5)
 n = max(4, int(round((ztop - zbot) / 0.16))); rise = (ztop - zbot) / n; run = 0.34
 b = Batch('Hotel Sanus · stepenice s trotoara', M_KAMEN)
 for i in range(n):
-    x1 = sx + i * run; z = ztop - (i + 1) * rise
-    b.add(x1, x1 + run, SY0, SY1, zbot - 0.4, z + rise)
-b.add(sx, sx + n * run, SY1, SY1 + 0.35, zbot - 0.4, ztop + 0.9)    # bočni zid prema parku
+    b.add(ST_X0, ST_X1, TY_S + i * run, TY_S + (i + 1) * run, zbot - 0.4, zbot + (i + 1) * rise)
+b.add(ST_X0, ST_X1, TY_S + n * run, WY0 - 0.2, zbot - 0.4, ztop)
 b.done()
 SX1 = sx + n * run
 print('stepenice', n, 'od', round(ztop, 2), 'do', round(zbot, 2))
