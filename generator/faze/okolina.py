@@ -78,6 +78,9 @@ for x in np.arange(xa + 4.5, xb, korak):
         udio, h = na_krosnji(jx, jz)
         if h >= 3 and udio >= 0.12:
             dodaj(jx, jz, 'listopadno', rnd.uniform(0.42, 0.66), rnd.randrange(8))
+        elif 1 <= h < 5 and rnd.random() < 0.6:
+            dodaj(jx, jz, 'grm', rnd.uniform(0.7, 1.35), rnd.randrange(3))
+log('iz karte krošnji: stabala', glavnih, '| sitnog', len(stabla) - glavnih)
 # parkovi: gusto staro drveće i kad ga satelit od 10 m ne razluči, ali ne na stazama
 staze = [np.array(r['points'], float) for r in pod['roads'] if r['kind'] in ('footway', 'path')]
 def d_staza(x, z):
