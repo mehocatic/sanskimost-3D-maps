@@ -37,6 +37,10 @@ def d_at(A, x, z):
 gk = citaj(putanja(k['izvori']['krosnje']))
 KR = np.asarray(Image.open(os.path.join(os.path.dirname(putanja(k['izvori']['krosnje'])), gk['file'])))
 pokriv = ndimage.uniform_filter((KR >= 3).astype(np.float32), 5)      # udio krošnje oko piksela
+vrh = ndimage.maximum_filter(KR, 5)
+def na_krosnji(x, z):
+    lat = math.radians(44.7667 - z / 111195); lon = math.radians(16.667 + x / 78946)
+    c = int((6378137.0 * lon - gk['X0']) / gk['px'])
 
 stabla = []
 xa, xb = o['x']; za, zb = o['z']
