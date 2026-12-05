@@ -32,3 +32,7 @@ treptaji = []
 for ob in D.objects:
     if ob.name.startswith('Treptaj '):
         p = ob.matrix_world.translation
+        treptaji.append({'p': [round(p.x, 2), round(p.y, 2), round(p.z, 2)], 'boja': ob.name.split()[1].split('.')[0],
+                         'faza': int(ob.get('faza', 0)), 'vidi': vidljivost((p.x, p.y, p.z))})
+
+# policijski auto vozi ulicom pored policijske stanice (Muse Ćazima Ćatića), tamo i nazad desnom trakom
