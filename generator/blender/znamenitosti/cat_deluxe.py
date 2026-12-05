@@ -355,6 +355,15 @@ for x in boks:                                                                 #
     if x not in (X0 + 10.0, X0 + 13.4):
         m.kutija(x, (Y0 + Y1) / 2, wz, 0.12, Dw - 1.2, 2.4, 0.0, PLAVA_T)
         m.kutija(x, (Y0 + Y1) / 2, wz + 0.5, 0.14, Dw - 2.2, 1.3, 0.0, boja('#3a5a8c'))
+m.kutija(X0 + 11.7, (Y0 + Y1) / 2, wz, 3.4, Dw - 1.0, 3.0, 0.0, SIVA)         # tehnička kabina
+m.kutija(X0 + 11.7, Y1 - 0.48, wz, 1.0, 0.05, 2.2, 0.0, SIVA_T)
+m.kutija((X0 + X1) / 2, (Y0 + Y1) / 2, wz + 4.3, Lw + 1.4, Dw + 1.4, 0.25, 0.0, LIM)          # krov
+for s_, y in ((1, Y1 + 0.7), (-1, Y0 - 0.7)):                                  # vijenac: sivo, plava kosa pruga
+    m.kutija((X0 + X1) / 2, y, wz + 4.1, Lw + 1.4, 0.12, 0.95, 0.0, boja('#c3c8cd'))
+    for x_ in (X0 + 1.5, X1 - 6.0):
+        obje_strane(m, [(x_, y + s_ * 0.07, wz + 4.15), (x_ + 4.5, y + s_ * 0.07, wz + 4.55), (x_ + 4.5, y + s_ * 0.07, wz + 4.75), (x_, y + s_ * 0.07, wz + 4.35)], PLAVA)
+    led_p.poly([(X0 - 0.7, y + s_ * 0.075, wz + 4.08), (X1 + 0.7, y + s_ * 0.075, wz + 4.08),
+                (X1 + 0.7, y + s_ * 0.075, wz + 4.16), (X0 - 0.7, y + s_ * 0.075, wz + 4.16)][::s_], PLAVA)
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
