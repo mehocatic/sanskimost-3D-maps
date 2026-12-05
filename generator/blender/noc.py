@@ -33,7 +33,7 @@ def upali_prozore():
             if not staklo(c): continue
             s, t = slucaj(p.center.x, p.center.y, p.center.z)
             izlog = p.center.z - min(vz) < 3 and p.area > 2.5 and t % 3 == 0
-            if s > (0.8 if izlog else 0.42): continue
+            if s > (0.8 if izlog else 0.5): continue
             rgb = TOPLO[t % len(TOPLO)]; j = 0.65 + (t % 7) * 0.08
             for li in p.loop_indices: svj[li * 4:li * 4 + 4] = (rgb[0] * j, rgb[1] * j, rgb[2] * j, 1.0)
             broj += 1
