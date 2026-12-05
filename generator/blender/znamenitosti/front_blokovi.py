@@ -507,3 +507,19 @@ for i in range(int(48 / 0.9)):
         podloga(traka_(s, s + 0.82, pol + j * 0.62, pol + j * 0.62 + 0.55), 'ploce', 0.004 * ((i + j) % 2))
 rubnjak(traka_(-1.0, L + 1.0, pol + 4.0, pol + 4.15)[:], 0.16, 0.12)
 
+# --- park s dječijim igralištem (sjever) -------------------------------------------------------------
+ig = K['park']; x0, z0_, x1, z1_ = ig['povrsina']
+podloga(pravougaonik(x0, z0_, x1, z1_), 'trava')
+def staza_(p0, p1, sir=1.7):
+    p0, p1 = B(p0), B(p1); u = (p1 - p0).normalized(); n = Vector((-u.y, u.x)) * sir / 2
+    podloga(smjer_ccw([p0 - n, p1 - n, p1 + n, p0 + n]), 'sljunak', 0.006)
+for p0, p1 in ig['staze']: staza_(p0, p1)
+
+def klupa(x, z, ugao):
+    c = B((x, z)); h = zt(c.x, c.y); a_ = math.radians(ugao); n = Vector((-math.sin(a_), math.cos(a_)))
+    m.kutija(c.x, c.y, h + 0.42, 1.8, 0.5, 0.1, a_, boja('#8a5a36'))
+    q = c + n * 0.25; m.kutija(q.x, q.y, h + 0.62, 1.8, 0.09, 0.38, a_, boja('#8a5a36'))
+    for s in (-0.7, 0.7):
+        q = c + Vector((math.cos(a_), math.sin(a_))) * s; m.kutija(q.x, q.y, h, 0.1, 0.45, 0.42, a_, TAMNO)
+for s in K['klupe']: klupa(*s)
+
