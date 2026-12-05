@@ -636,6 +636,7 @@
   },
   "paneli": {
     "opis": "panelni stambeni blokovi (izgled po modelu balkanskog bloka): svi izduženi tlocrti u krugu [x, z, radijus]",
+    "osim": ["w1082192168", "w510371792", "w1081824435", "w1081827646"],
     "mjesta": [
       [-940, -260, 330]
     ],
