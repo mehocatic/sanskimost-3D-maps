@@ -459,3 +459,15 @@ def kontejneri(x, z, broj, ugao):
         for s in (-0.5, 0.5):
             r = q + d * s; m.kutija(r.x, r.y, z0, 0.18, 0.95, 0.22, a, boja('#222325'))
 
+# --- podloge: trava, šljunak, asfalt, beton, kamene ploče; rubnjaci ----------------------------------
+mt = kit.Mreza('Front · tlo')
+BOJE = {'asfalt': '#8d8f8b', 'sljunak': '#bdb5a2', 'beton': '#b4b1a8', 'ploce': '#a19b8e', 'suha_trava': '#b6bd7e',
+        'trava': '#8fb468', 'pijesak': '#cbb995', 'zemlja': '#a8977a'}
+VISINE = {'trava': 0.022, 'suha_trava': 0.026, 'zemlja': 0.028, 'pijesak': 0.03, 'sljunak': 0.032, 'asfalt': 0.036, 'beton': 0.04, 'ploce': 0.046}
+
+def podloga(P, vrsta, dz=0.0):
+    h = VISINE[vrsta] + dz
+    ploha_po_terenu(mt, P, lambda t: zt(t.x, t.y) + h, boja(BOJE[vrsta]), 2.2)
+
+def pravougaonik(x0, z0_, x1, z1_): return smjer_ccw([B((x0, z0_)), B((x1, z0_)), B((x1, z1_)), B((x0, z1_))])
+
