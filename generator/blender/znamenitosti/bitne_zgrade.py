@@ -100,3 +100,14 @@ i = najbolja(P, (0.72, -0.7)); ulaz(P, z0, i, boja('#5c8a4a'))
 natpis(P, z0, i, 'POLICIJA', 4.0, 6.0, 0.8, PLAVA)
 zastava(B(blizu_vani(P, i, 0.18, 2.5)))
 a_, b_ = blizu_vani(P, i, 0.0, 5.0), blizu_vani(P, i, 1.0, 5.0)
+auta_u_nizu(a_, b_, popuna=0.65, boje=[BIJELO, PLAVA, BIJELO, boja('#23262b')])
+
+# =============================================== sud ================================================
+P, z0, H = zgrada('w1080811899', boja('#e4e2da'), 3, 3.1, prizemlje=boja('#bdb9ae'), tip='ravni', rkrov=LIM_T, razmak=2.6)
+i = najbolja(P, (1, 0.1)); ulaz(P, z0, i)
+natpis(P, z0, i, 'OPĆINSKI SUD', 3.9, 7.0, 0.65, boja('#2f3d52'))
+zastava(B(blizu_vani(P, i, 0.15, 2.2)))
+
+# ====================================== dom zdravlja i bolnica ======================================
+BOLNICA = boja('#dbe3d6'); BOLNICA_P = boja('#b9c6b3')
+P, z0, H = zgrada('w447618600', BOLNICA, 2, 3.2, prizemlje=BOLNICA_P, rkrov=CRIJEP, prozor=1.8, razmak=2.7)
