@@ -396,6 +396,11 @@ ploha_krova(m, R, rz + RV, SIVA_T)
 sx_ = sum(q.x for q in R) / len(R)
 Rk = [p + Vector((-2.4, 0)) if p.x < sx_ else p for p in uvuci(R, -0.7)]        # dugi prepust na zapad
 ploca(Rk, rz + RV + 0.35, 0.3, LIM)                                                         # prepust krova
+for k_ in range(9):                                                                         # gume ispred
+    q = L(-1574.5 + (k_ % 3) * 0.9, -510.2 + (k_ // 3) * 0.0 - 0.4 * (k_ // 3)); h_ = zt(q.x, q.y)
+    for j in range(1 + rnd.randint(0, 3)): m.kutija(q.x, q.y, h_ + j * 0.24, 0.7, 0.7, 0.23, 0.3, GUMA)
+for x in (-1600.0, -1572.0): svjetiljka(x, rub_ceste(x) - 4.5, 'praona', 7.5, 0.4)
+imena.append('w1082193885')
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
