@@ -111,3 +111,15 @@ zastava(B(blizu_vani(P, i, 0.15, 2.2)))
 # ====================================== dom zdravlja i bolnica ======================================
 BOLNICA = boja('#dbe3d6'); BOLNICA_P = boja('#b9c6b3')
 P, z0, H = zgrada('w447618600', BOLNICA, 2, 3.2, prizemlje=BOLNICA_P, rkrov=CRIJEP, prozor=1.8, razmak=2.7)
+i = najbolja(P, (1, -0.5)); ulaz(P, z0, i, boja('#8b968a'), 4.0)
+natpis(P, z0, i, 'DOM ZDRAVLJA', 4.1, 9.0, 0.7, boja('#2e6b4a'))
+P, z0, H = zgrada('w447618599', BOLNICA, 3, 3.1, prizemlje=BOLNICA_P, tip='ravni', rkrov=boja('#b6babc'), prozor=1.8, razmak=2.5)
+i = najbolja(P, (1, -0.5)); ulaz(P, z0, i, boja('#8b968a'), 4.5)
+natpis(P, z0, i, 'OPĆA BOLNICA', 4.0, 9.0, 0.75, CRVENA)
+L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+blok(L * 0.5, 7.3, 1.9, 0.12, 1.9, BIJELO, 0.05); ploha(L * 0.5 - 0.25, L * 0.5 + 0.25, 7.5, 9.0, CRVENA, 0.2)
+ploha(L * 0.5 - 0.75, L * 0.5 + 0.75, 8.0, 8.5, CRVENA, 0.21)
+for k_ in range(6):                                      # klima i ventilacija na ravnom krovu
+    c = sredina(P).lerp(P[(k_ * 2) % len(P)], 0.55); m.kutija(c.x, c.y, z0 + H, 1.6, 1.1, 0.8, 1.1, LIM)
+for osm in ('w1081827661', 'w1081827662'):
+    zgrada(osm, BOLNICA, 2, 3.0, prizemlje=BOLNICA_P, rkrov=CRIJEP)
