@@ -227,9 +227,25 @@ imena.append('w1082193889')
 # parking ispred Vita Nove: kocka, ostrva, grmlje, auta, FIS tabla i bilbord (Street View s R405)
 pod([(-1728, -505.5), (-1700, -505.8), (-1684, -504.5), (-1679, -501)] + uz_cestu(PETLJA, -1684, -1749, -1.9)
     + [(-1748, -499), (-1737, -503)], KOCKA, 0.12)                       # do južnog ruba petlje; dalje je travnjak
-ostrvo(elipsa(-1722.0, -489.5, 3.2, 2.2))
-grm(-1722.0, -489.5, 0.9, CRVENI_GRM)
-p = L(-1722.0, -489.5); greda(m, (p.x, p.y, zt(p.x, p.y)), (p.x, p.y, zt(p.x, p.y) + 2.5), 0.12, boja('#5a4632'))
+# šadrvan na krugu parkinga: travnati prsten s cvijećem, prsten kamenih ploča, kameni bazen s vodom
+# i stub sa zdjelom u sredini; kamen u dva tona da se vide blokovi
+SX, SZ = -1722.0, -489.5
+ostrvo(elipsa(SX, SZ, 3.2, 2.2, 28))
+voda = kit.Mreza('CAT · voda šadrvana')
+KAMEN, KAMEN_T = boja('#cfc8b8'), boja('#b3ab99')
+def prsten(rx0, rz0, rx1, rz1, z0, z1, n, boje):
+    """eliptični prsten iz n blokova (vrh i vanjska strana), boje se smjenjuju"""
+    v0, v1 = elipsa(SX, SZ, rx0, rz0, n), elipsa(SX, SZ, rx1, rz1, n)
+    for i in range(n):
+        j = (i + 1) % n; c_ = boje[i % len(boje)]
+        a0, b0, a1, b1 = L(*v0[i]), L(*v0[j]), L(*v1[i]), L(*v1[j])
+        m.poly([(a1.x, a1.y, z1), (b1.x, b1.y, z1), (b0.x, b0.y, z1), (a0.x, a0.y, z1)], c_)
+        m.poly([(a1.x, a1.y, z0), (b1.x, b1.y, z0), (b1.x, b1.y, z1), (a1.x, a1.y, z1)], c_)
+        m.poly([(a0.x, a0.y, z1), (b0.x, b0.y, z1), (b0.x, b0.y, z0), (a0.x, a0.y, z0)], c_)
+c0 = L(SX, SZ); zs = zt(c0.x, c0.y)
+prsten(1.7, 1.05, 2.05, 1.35, zs + 0.1, zs + 0.62, 18, (KAMEN, KAMEN_T, KAMEN))       # rub bazena
+W = [L(*q) for q in elipsa(SX, SZ, 1.72, 1.07, 18)]
+voda.poly([(q.x, q.y, zs + 0.5) for q in W], (0.07, 0.20, 0.26))
 for x in range(-1718, -1687, 3): grm(x, -504.3, 0.45)                      # niski šimšir uz pročelje
 for x, z_, r_, c_ in ((-1712, -472.5, 0.9, CRVENI_GRM), (-1704, -474.5, 0.8, None), (-1696, -477.0, 0.9, CRVENI_GRM),
                       (-1720, -471.0, 0.8, None)):
@@ -443,6 +459,7 @@ imena.append('w1082193885')
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('CAT · trava', 0.9))
+voda.objekat(col, kit.mat_atribut('CAT · voda šadrvana', 0.06))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
 led_p.objekat(col, kit.mat_boja('Natpis CAT LED plava', PLAVA, 0.4, emit=0.4))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir CAT', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
