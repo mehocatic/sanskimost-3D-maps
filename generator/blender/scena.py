@@ -69,6 +69,10 @@ for kl, ime in inv.items():
 tlo_ = np.load(izlaz(o['ime'], 'tlo.npz'))
 POLJA = {1: (0.38, 0.30, 0.13), 2: (0.58, 0.58, 0.26), 3: (0.40, 0.52, 0.18), 4: (0.31, 0.58, 0.16), 5: (0.23, 0.42, 0.13)}
 otvoreno = (C == KL['trava']) | (C == KL['njiva'])
+polja = col_v[..., :3].copy()
+for t_, boja_ in POLJA.items():
+    m = otvoreno & (tlo_['ton'] == t_)
+    polja[m] = 0.35 * polja[m] + 0.65 * np.array(boja_, np.float32)
 col_v[..., :3] *= (1 + rnd.normal(0, 0.035, (ny, nx)))[..., None]
 ca = me.color_attributes.new('Boja', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', col_v.ravel())
 for p in me.polygons: p.use_smooth = True
