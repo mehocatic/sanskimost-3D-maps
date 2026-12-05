@@ -219,3 +219,14 @@ for k_ in range(6):                                       # klupe pod nadstrešn
     m.kutija(q.x, q.y, zt(q.x, q.y) + 0.4, 2.2, 0.5, 0.12, ang, boja('#8a5a32'))
 plato = [(407, 190), (420, 187), (436, 250), (424, 255)]
 pod([(398, 192), (411, 189), (430, 262), (416, 266)], ASFALT, 0.045)
+def autobus(p, ang_, rgb):
+    q = B(p); z = zt(q.x, q.y) + 0.06; ca, sa = math.cos(ang_), math.sin(ang_)
+    m.kutija(q.x, q.y, z + 0.5, 11.0, 2.5, 1.1, ang_, rgb)
+    m.kutija(q.x, q.y, z + 1.6, 10.8, 2.52, 1.0, ang_, STAKLO)
+    m.kutija(q.x, q.y, z + 2.6, 11.0, 2.5, 0.45, ang_, BIJELO)
+    for du in (-3.9, 3.6): m.kutija(q.x + ca * du, q.y + sa * du, z, 1.1, 2.6, 0.95, ang_, TAMNO)
+ang_bus = math.atan2(u.y, u.x)
+for t, rgb in ((0.22, boja('#e6e7e8')), (0.68, boja('#2b5ea8'))):
+    q = A_ + u * (L * t) + v * 6.0; autobus((q.x, -q.y), ang_bus, rgb)
+
+# ========================================= stadion NK Podgrmeč ======================================
