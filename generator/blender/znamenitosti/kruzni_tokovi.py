@@ -75,3 +75,12 @@ def trokut_ostrvo(A, B1, B2, vrsta, dz):
             s = p.lerp(q, 0.5) + (A - osn) * 0.1
             crta(p, s, 0.18, dz + 0.012); crta(s, q, 0.18, dz + 0.012)
 
+def zebra(S, ax, t, pola, rupa, dz, duz=2.8):
+    """prelaz preko kraka: S = sredina na osi, crte paralelne s osom; rupa = pola širine ostrva"""
+    s = -pola + 0.5
+    while s <= pola - 0.4:
+        if abs(s) > rupa + 0.3:
+            c = S + t * s
+            crta(c - ax * duz / 2, c + ax * duz / 2, 0.5, dz + 0.014)
+        s += 1.05
+
