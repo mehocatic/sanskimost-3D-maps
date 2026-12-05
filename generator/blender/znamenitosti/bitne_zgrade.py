@@ -100,7 +100,12 @@ i = najbolja(P, (0.72, -0.7)); ulaz(P, z0, i, boja('#5c8a4a'))
 natpis(P, z0, i, 'POLICIJA', 4.0, 6.0, 0.8, PLAVA)
 zastava(B(blizu_vani(P, i, 0.18, 2.5)))
 a_, b_ = blizu_vani(P, i, 0.0, 5.0), blizu_vani(P, i, 1.0, 5.0)
-auta_u_nizu(a_, b_, popuna=0.65, boje=[BIJELO, PLAVA, BIJELO, boja('#23262b')])
+auta_u_nizu(a_, b_, popuna=0.0)                        # samo crte parkinga, a na njima policijska kola
+a2, b2 = B(a_), B(b_); u_ = (b2 - a2).normalized(); br_ = int((b2 - a2).length // 2.8)
+for j in range(br_):
+    if j % 3 == 1: continue
+    c_ = a2 + u_ * (j * 2.8 + 1.4)
+    policijski_auto(col, m, c_, math.atan2(u_.y, u_.x) + math.pi / 2, zt(c_.x, c_.y) + 0.12)
 
 # =============================================== sud ================================================
 P, z0, H = zgrada('w1080811899', boja('#e4e2da'), 3, 3.1, prizemlje=boja('#bdb9ae'), tip='ravni', rkrov=LIM_T, razmak=2.6)
