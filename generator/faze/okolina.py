@@ -33,11 +33,10 @@ def d_at(A, x, z):
     i = int(round((z - z0) / S)); j = int(round((x - x0) / S))
     return float(A[i, j]) if 0 <= i < A.shape[0] and 0 <= j < A.shape[1] else 0.0
 
-def zelenilo(x, z):
-    c = int((x - bx0) / px_m); r = int((z - bz0) / px_m)
-    if not (0 <= r < img.shape[0] and 0 <= c < img.shape[1]): return 0.0
-    R_, G_, B_ = img[r, c]
-    return (G_ - max(R_, B_)) / 40.0 + (0.6 if G_ < 110 else 0.0)   # tamnozeleno = krošnja
+# karta visine krošnji: Web Mercator, metri visine po pikselu
+gk = citaj(putanja(k['izvori']['krosnje']))
+KR = np.asarray(Image.open(os.path.join(os.path.dirname(putanja(k['izvori']['krosnje'])), gk['file'])))
+pokriv = ndimage.uniform_filter((KR >= 3).astype(np.float32), 5)      # udio krošnje oko piksela
 
 stabla = []
 xa, xb = o['x']; za, zb = o['z']
