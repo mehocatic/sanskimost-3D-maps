@@ -195,7 +195,7 @@ kiosk('Kiosk 2', -19.6, -171.9, M_BIJELO, M_BIJELO, M_KIOSK_P)
 
 # --- ukloni generička stabla/rasvjetu unutar hotela i stepenica ---------------------------
 def inside(x, y):
-    return (TX0 - 0.5 <= x <= TX1 + 0.5 and TY0 <= y <= TY1 + 0.5) or (WX0 - 0.5 <= x <= SX1 + 0.5 and WY0 - 3.0 <= y <= WY1)
+    return (TX0 - 0.5 <= x <= TX1 + 0.5 and TY0 <= y <= TY1 + 0.5) or (WX0 - 0.5 <= x <= SX1 + 0.5 and TY_S - 0.5 <= y <= WY1)
 rm = 0
 for gname in ('Vegetacija', 'Rasvjeta'):
     p = D.objects.get(gname)
