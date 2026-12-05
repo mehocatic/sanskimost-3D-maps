@@ -213,6 +213,10 @@ def posebna(sc):
     def na_tlu(d):
         def zf(x, y):
             h = TB.ray_cast(Vector((x, y, 900)), Vector((0, 0, -1)))[0]; return (h.z if h else 0.0) + d
+        return zf
+    def ravno(z):
+        return lambda x, y: z
+    treptaji = {'plava': [], 'crvena': []}
 def reflektori(sc, tacke):
     for i, (x, z, visina, snaga) in enumerate(tacke):
         l = D.lights.new('Reflektor %d' % i, 'POINT'); l.energy = snaga; l.color = (1.0, 0.70, 0.38)
