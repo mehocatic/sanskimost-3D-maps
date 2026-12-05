@@ -186,3 +186,15 @@ for k_ in range(8):
 # tambur s kupolom
 def osmougao(c, r): return [(c[0] + r * math.cos((k_ + 0.5) * math.pi / 4 + ang), c[1] + r * math.sin((k_ + 0.5) * math.pi / 4 + ang)) for k_ in range(8)]
 T8 = [Vector(p) for p in osmougao(W(0.7, 0), 3.3)]
+for i in range(8):
+    L, t, n, blok, ploha, tacka = lice(T8, m, i, zc)
+    ploha(0, L, 7.4, 12.6, KREM); ploha(0, L, 12.3, 12.7, ZUTA, 0.12); ploha(0, L, 9.2, 9.45, ZUTA, 0.07)
+    blok(0.0, 7.4, 0.3, 0.12, 5.2, ZUTA)
+    q = tacka(L / 2, 0); lucni(q, t, n, 0.75, 2.4, zc + 9.7)
+sredina = W(0.7, 0)
+pojasevi = [(3.55, 12.7), (3.0, 13.7), (2.1, 14.6), (1.0, 15.2), (0.15, 15.45)]
+for (r0, h0), (r1, h1) in zip(pojasevi, pojasevi[1:]):
+    A = osmougao(sredina, r0); Bb = osmougao(sredina, r1)
+    for i in range(8):
+        j = (i + 1) % 8
+        obje_strane(m, [(*A[i], zc + h0), (*A[j], zc + h0), (*Bb[j], zc + h1), (*Bb[i], zc + h1)], LIM if i % 2 else LIM_T)
