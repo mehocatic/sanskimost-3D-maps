@@ -84,3 +84,29 @@ for k_ in range(5):                                                    # ograđe
 for x, z_, ang in ((-744, -262, 1.57), (-744, -259, 1.57), (-744, -251, 1.57), (-740, -230, 0.1), (-737, -230, 0.1)):
     p = B((x, z_)); auto(m, p, ang + 1.57, zt(p.x, p.y) + 0.12, rnd.choice(AUTA))
 
+# =============================================== Bingo ==============================================
+SZ, JZ, JI, SI = Vector((-753.42, -428.76)), Vector((-759.34, -350.84)), Vector((-722.12, -347.94)), Vector((-716.57, -426.64))
+a_, b_ = SZ.lerp(JZ, 0.40), SI.lerp(JI, 0.40)                          # granica: zgrada iza / supermarket
+M_ = tlocrt([list(a_), list(JZ), list(JI), list(b_)])                  # supermarket
+T = tlocrt([list(SZ), list(a_), list(b_), list(SI)])                   # bijelo-zelena zgrada iza
+z0 = min(zt(p.x, p.y) for p in M_ + T)
+zidovi(M_, z0, 0, 5.6, BIJELO)
+ploha_krova(m, M_, z0 + 5.45, KROV)
+for n, L, u, nn, blok, ploha, tacka in strane(M_, z0, 5.0):
+    juzno = n.y < -0.7; zapadno = n.x < -0.7
+    blok(L / 2, 3.7, L + 0.5, 0.45, 1.9, ATIKA)                        # svijetla atika
+    ploha(0, L, 3.7, 3.82, ZELENA_T, 0.47)
+    if juzno or zapadno:
+        ploha(0.8, L - 0.8, 0.15, 3.1, STAKLO, 0.05)
+        s = 0.8
+        while s < L - 0.8:
+            ploha(s - 0.06, s + 0.06, 0.15, 3.1, ATIKA, 0.09); s += 2.2
+    if juzno:
+        tekst(col, 'Natpis SUPERMARKET', 'SUPERMARKET', tacka(L * 0.27, 4.65, 0.52), n, 1.5, L * 0.46, tuple(ZELENA_T), 0.5)
+        tekst(col, 'Natpis INdigo', 'INdigo café', tacka(L * 0.83, 4.65, 0.52), n, 1.0, L * 0.26, tuple(TAMNO), 0.2)
+        blok(L * 0.3, 3.0, 8.0, 3.0, 0.3, KROV_T)                       # nadstrešnica ulaza
+        for s in (L * 0.3 - 3.8, L * 0.3 + 3.8): greda(m, tacka(s, 0, 2.9), tacka(s, 3.0, 2.9), 0.14, LIM)
+        obje_strane(m, [tacka(L * 0.68, 3.2, 0.5), tacka(L * 0.97, 3.2, 0.5), tacka(L * 0.97, 2.4, 3.2), tacka(L * 0.68, 2.4, 3.2)], CRVENA)
+        for k_ in range(4):                                             # stolovi kafića
+            p = Vector(tacka(L * 0.72 + k_ * 2.0, 0, 2.2)[:2]); zz = zt(p.x, p.y)
+            greda(m, (p.x, p.y, zz), (p.x, p.y, zz + 0.75), 0.08, TAMNO); m.kutija(p.x, p.y, zz + 0.75, 0.8, 0.8, 0.06, 0.4, LIM)
