@@ -13,3 +13,8 @@ if D.collections.get('Hamzibegova džamija'):
     for x, y in ((-152.9, -323.7), (-184.8, -315.5), (-165.9, -303.4), (-172.2, -335.5)):
         for z, r in ((30.9, 2.1), (39.0, 2.1), (43.9, 1.25)):
             oznaka(col, 'Kandilj', (x, y, z), r=r)
+    oznaka(col, 'Džamija svjetlo', (-169.0, -320.0, 3.8), r=24.0)
+# šest stubova rasvjete na Gradskom mostu
+if D.objects.get('Gradski most'):
+    for x, y in ((-127.9, -193.5), (-107.2, -187.4), (-105.3, -197.0), (-85.9, -183.1), (-84.3, -192.8), (-63.1, -189.1)):
+        oznaka(col, 'Most lampa', (x, y, 8.0), tlo=2.75, voda=-3.2)
