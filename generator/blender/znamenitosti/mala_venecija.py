@@ -81,3 +81,18 @@ def do_ceste(t):
             naj = min(naj, (t - a - d * k_).length)
     return naj
 
+_vrh = []
+for s_ in stanice:
+    p_, _, n_ = mjesto(s_); q_ = p_ - n_ * 5.6
+    _vrh.append(max(zt(q_.x, q_.y) + 0.15, voda_na(s_) + 0.9))
+_vrh = [sum(_vrh[max(0, i - 3):i + 4]) / len(_vrh[max(0, i - 3):i + 4]) for i in range(len(_vrh))]
+def vrh_zida(s):                                  # zaglađen vrh zida
+    t = min(max(s / KORAK, 0.0), len(_vrh) - 1.001); i = int(t)
+    return _vrh[i] + (_vrh[i + 1] - _vrh[i]) * (t - i)
+
+# kolovoz odvojaka koji tone u korito se briše (prelaze ga mostovi)
+def u_koritu(t):
+    if not -775 < t.x < -552: return False
+    i = min(range(len(osa)), key=lambda i: (osa[i] - t).length_squared)
+    if (osa[i] - t).length > 8.0: return False
+    return (t - osa[i]).dot(mjesto(duz[i])[2]) < 2.5
