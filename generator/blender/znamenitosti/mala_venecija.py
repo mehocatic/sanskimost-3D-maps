@@ -287,6 +287,9 @@ for x, tip, sirina in ((-585, 5, 1.7), (-628, 0, 1.8), (-707, 2, 1.5), (-748, 1,
     a = p + n * 4.7; b = p - n * 4.7
     if u_kuci(a, 0.5) or u_kuci(b, 0.5): continue
     most(a, b, tlo_na(s) + 0.14, tlo_na(s) + 0.14, sirina, tip); mostova += 1
+
+# kolski mostovi na zapadnim odvojcima ceste
+for od, do in (((-679.4, 366.0), (-686.6, 352.6)), ((-657.8, 355.8), (-666.6, 342.4))):
     a, b = B(od), B(do)
     za, zb = zt(a.x, a.y) + 0.16, max(zt(b.x, b.y) + 0.2, za - 1.2)
     most(a, b, za, zb, 4.0, 1 if k_ == 0 else 6); mostova += 1
