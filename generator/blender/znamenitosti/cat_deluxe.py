@@ -227,12 +227,11 @@ imena.append('w1082193889')
 # parking ispred Vita Nove: kocka, ostrva, grmlje, auta, FIS tabla i bilbord (Street View s R405)
 pod([(-1728, -505.5), (-1700, -505.8), (-1684, -504.5), (-1679, -501)] + uz_cestu(PETLJA, -1684, -1749, -1.9)
     + [(-1748, -499), (-1737, -503)], KOCKA, 0.12)                       # do južnog ruba petlje; dalje je travnjak
-# šadrvan na krugu parkinga: travnati prsten s cvijećem, prsten kamenih ploča, kameni bazen s vodom
-# i stub sa zdjelom u sredini; kamen u dva tona da se vide blokovi
+# okruglo ostrvo na parkingu: crveni grm i malo drvo u travi sa cvijećem, oko njega krug tamnije kocke
 SX, SZ = -1722.0, -489.5
 ostrvo(elipsa(SX, SZ, 3.2, 2.2, 28))
-voda = kit.Mreza('CAT · voda šadrvana')
-KAMEN, KAMEN_T = boja('#cfc8b8'), boja('#b3ab99')
+grm(SX, SZ, 0.9, CRVENI_GRM)
+p = L(SX, SZ); greda(m, (p.x, p.y, zt(p.x, p.y)), (p.x, p.y, zt(p.x, p.y) + 2.5), 0.12, boja('#5a4632'))
 def prsten(rx0, rz0, rx1, rz1, z0, z1, n, boje, po_terenu=False):
     """eliptični prsten iz n blokova (vrh i vanjska strana), boje se smjenjuju;
     po_terenu: z0 i z1 su visine iznad terena u svakoj tački, ne apsolutne"""
@@ -249,13 +248,6 @@ def prsten(rx0, rz0, rx1, rz1, z0, z1, n, boje, po_terenu=False):
         m.poly([(a1.x, a1.y, z1), (b1.x, b1.y, z1), (b0.x, b0.y, z1), (a0.x, a0.y, z1)], c_)
         m.poly([(a1.x, a1.y, z0), (b1.x, b1.y, z0), (b1.x, b1.y, z1), (a1.x, a1.y, z1)], c_)
         m.poly([(a0.x, a0.y, z1), (b0.x, b0.y, z1), (b0.x, b0.y, z0), (a0.x, a0.y, z0)], c_)
-c0 = L(SX, SZ); zs = zt(c0.x, c0.y)
-prsten(2.05, 1.35, 2.35, 1.62, zs + 0.17, zs + 0.19, 24, (KOCKA, KOCKA_T))            # staza od ploča oko bazena
-prsten(1.7, 1.05, 2.05, 1.35, zs + 0.1, zs + 0.62, 18, (KAMEN, KAMEN_T, KAMEN))       # rub bazena
-W = [L(*q) for q in elipsa(SX, SZ, 1.72, 1.07, 18)]
-voda.poly([(q.x, q.y, zs + 0.5) for q in W], (0.07, 0.20, 0.26))
-grm(SX, SZ, 0.9, CRVENI_GRM)
-p = L(SX, SZ); greda(m, (p.x, p.y, zt(p.x, p.y)), (p.x, p.y, zt(p.x, p.y) + 2.5), 0.12, boja('#5a4632'))
 CVIJECE = [boja(h) for h in ('#b8283a', '#d9a92e', '#ece8de', '#b8283a', '#8a3a7a')]
 for k in range(56):                                                                   # sitno cvijeće u dva reda uz ivičnjak
     t = 2 * math.pi * (k + 0.5) / 56; f_ = (0.84, 0.92)[k % 2]
@@ -475,7 +467,6 @@ imena.append('w1082193885')
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('CAT · trava', 0.9))
-voda.objekat(col, kit.mat_atribut('CAT · voda šadrvana', 0.06))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
 led_p.objekat(col, kit.mat_boja('Natpis CAT LED plava', PLAVA, 0.4, emit=0.4))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir CAT', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
