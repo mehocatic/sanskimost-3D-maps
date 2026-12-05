@@ -365,6 +365,20 @@ for rub_ in (lijevo_ + [ulaz_[0]], desno_):                         # prema hote
         P_ = [B(a_), B(b_)]
         d_ = P_[1] - P_[0]; c_ = (P_[0] + P_[1]) / 2
         m.kutija(c_.x, c_.y, zt(c_.x, c_.y) + 0.02, d_.length, 0.22, 0.2, math.atan2(d_.y, d_.x), IVICNJAK)
+# dva bijela paviljona s tamnim četverovodnim krovom na travnjaku desno od ulaza (Street View s R405)
+for px_, pz_ in ((-1664.0, -505.5), (-1664.5, -513.0)):
+    c_ = L(px_, pz_); h_ = zt(c_.x, c_.y); a_ = 2.1
+    m.kutija(c_.x, c_.y, h_, 4.6, 4.6, 0.15, 0.0, BETON)
+    for dx_ in (-a_, a_):
+        for dy_ in (-a_, a_): greda(m, (c_.x + dx_, c_.y + dy_, h_), (c_.x + dx_, c_.y + dy_, h_ + 2.5), 0.14, BIJELO)
+    for k_ in range(4):                                                    # bijele rešetke među stubovima
+        ug = k_ * math.pi / 2; ux, uy = math.cos(ug), math.sin(ug)
+        q = Vector((c_.x + ux * a_, c_.y + uy * a_))
+        m.kutija(q.x, q.y, h_ + 2.1, 0.08 if ux else 4.2, 4.2 if ux else 0.08, 0.4, 0.0, BIJELO)
+    krov_ = [Vector((c_.x + dx_, c_.y + dy_)) for dx_, dy_ in ((-2.6, -2.6), (2.6, -2.6), (2.6, 2.6), (-2.6, 2.6))]
+    for i_ in range(4):
+        p0, p1 = krov_[i_], krov_[(i_ + 1) % 4]
+        m.poly([(p0.x, p0.y, h_ + 2.5), (p1.x, p1.y, h_ + 2.5), (c_.x, c_.y, h_ + 4.0)], SIVA_T)
 
 # ============================================ CAT praona =============================================
 W = tlocrt('w1082193886'); wz = min(zt(p.x, p.y) for p in W)
