@@ -147,6 +147,10 @@ for i in range(len(stanice) - 1):
     # južna strana (prema cesti)
     if uz_cestu(p.x):
         traka(s0, s1, 2.55, dno_z, 3.1, vrh_z, TRAVA)
+        traka(s0, s1, 3.1, lambda s: vrh_z(s) - 0.14, max(3.2, min(do_ruba(s0, 5.2), do_ruba(s1, 5.2))), lambda s: vrh_z(s) - 0.14, TRAVA)
+        if not kraj_mosta:
+            q = p + n * 3.28
+            m.kutija(q.x, q.y, vrh_z((s0 + s1) / 2) - 0.25, KORAK + 0.05, 0.3, 0.34, ang, BIJELO if i % 2 else BETON)
 
 # kameni temelj pod kućama koje stoje uz samu vodu
 for P in kuce:
