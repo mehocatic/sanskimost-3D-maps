@@ -134,6 +134,10 @@ ton[(G_ - R_ >= 6) & (G_ < 52)] = 5                      # tamna livada
 lat = np.radians(44.7667 - gz / 111195); lon = np.radians(16.667 + gx / 78946)
 kc = np.clip(((6378137.0 * lon - gk['X0']) / gk['px']).astype(int), 0, KR.shape[1] - 1)
 kr = np.clip(((gk['Y0'] - 6378137.0 * np.log(np.tan(np.pi / 4 + lat / 2))) / gk['px']).astype(int), 0, KR.shape[0] - 1)
+ton[ndimage.distance_transform_edt(C != KL['zgrada']) * S < 22.0] = 0     # dvorišta ostaju travnata
+sjena = ndimage.gaussian_filter(pokriv[np.ix_(kr, kc)], 1.0)
+np.savez_compressed(izlaz(o['ime'], 'tlo.npz'), ton=ton, sjena=sjena.astype(np.float32))
+
 rasvjeta = [[x, z] for x, z in pod['lamps']]
 for c in ceste:
     if c['vrsta'] not in ('primary', 'secondary', 'tertiary') or c['most']: continue
