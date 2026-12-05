@@ -103,3 +103,24 @@ for i, n, L, u, nn, blok, ploha, tacka in strane(GORE, z0, 3.0):
 ploha_krova(m, GORE, z0 + 11.0, KROV_RAVNI)
 # južni dio od žute opeke
 zidovi(JU, z0, 0, 12.4, OPEKA)
+ploha_krova(m, JU, z0 + 12.4, KROV_RAVNI)
+for i, n, L, u, nn, blok, ploha, tacka in strane(JU, z0, 3.0):
+    for z in [0.6 + 0.42 * k_ for k_ in range(28)]: ploha(0, L, z, z + 0.05, OPEKA_T, 0.01)
+    juzni = n.y < -0.75                                               # zid prema fontani nosi ploču s imenima
+    zapadni = n.x < -0.6
+    if zapadni:
+        ploha(0.4, L - 0.4, 0.4, 2.9, STAKLO, 0.05)
+        for z in (3.9, 7.1):
+            blok(L / 2, z, L - 0.8, 0.7, 1.15, BIJELO)                # bijeli balkon-kutije
+            ploha(0.8, L - 0.8, z + 1.15, z + 2.5, STAKLO, 0.06)
+    elif juzni:
+        blok(L / 2 - 1.2, 5.0, L - 3.5, 0.8, 2.4, BIJELO)             # veliki bijeli isturen volumen
+        ploha(1.2, L - 3.6, 8.2, 9.9, STAKLO, 0.05)
+        for s in redom(L - 3.0, 1.5, 0.2): ploha(1.2 + s - 0.05, 1.2 + s + 0.05, 8.2, 9.9, BIJELO, 0.07)
+        ploha(L - 1.9, L - 1.2, 3.4, 11.4, STAKLO, 0.05)
+    else:
+        for z in (1.0, 4.3, 7.6):
+            for s in redom(L, 2.8): prozor(ploha, s, z, 1.3, 1.6)
+    ploha(0, L, 12.1, 12.45, OPEKA_T, 0.05)
+    for s in redom(L, 1.1, 0.05): blok(s, 12.4, 0.08, 0.08, 1.05, SMEDI, -0.1)
+    blok(L / 2, 13.4, L, 0.08, 0.08, SMEDI, -0.1)
