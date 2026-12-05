@@ -150,7 +150,8 @@ def _obj(kol, ime, bm, mats, mi_faces=None):
 
 def prototipovi(kol):
     """jedan model stabla / svjetiljke, crtan na stotinama mjesta kao instanca"""
-    out = {'listopadno': []}
+    import random as _r
+    out = {'listopadno': [], 'cetinar': [], 'grm': []}
     deb = mat_boja('Stablo · deblo', (0.33, 0.23, 0.15))
     zel = [mat_boja('Stablo · krošnja %d' % i, c) for i, c in enumerate([(0.22, 0.42, 0.15), (0.30, 0.50, 0.18), (0.18, 0.36, 0.13)])]
     for v, (r, h, n) in enumerate([(2.6, 3.0, 3), (3.1, 3.4, 2), (2.2, 2.6, 4)]):
