@@ -98,6 +98,10 @@ for ime, sir_ in (('Trotoari', 3.3), ('Oznake', 2.6), ('Kolovoz', 2.2)):
 cesta = [B(p) for p in next(r for r in podaci['roads'] if r['id'] == cfg['uz_cestu']['cesta'])['points']]
 def do_ceste(t):
     naj = 1e9
+    for a, b in zip(cesta[:-1], cesta[1:]):
+        d = b - a; k_ = max(0.0, min(1.0, (t - a).dot(d) / max(1e-6, d.length_squared)))
+        naj = min(naj, (t - a - d * k_).length)
+    return naj
 
 # kameni temelj pod kućama koje stoje uz samu vodu
 for P in kuce:
