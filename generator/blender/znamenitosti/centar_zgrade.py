@@ -312,3 +312,18 @@ valjak(o_, zo + 0.38, zo + 1.15, 0.45, 0.05, LISCE, 8)
 fontana, spomenik = B((65.0, 196.0)), B((68.5, 182.0))                 # ništa ne smije zaklanjati
 def smeta(p):
     return (p - c).length < 10.5 or (p - o_).length < 4.0 or (p - fontana).length < 7.5 or (p - spomenik).length < 9.0
+ocisti_zelenilo(lambda q: smeta(q) or unutra(R, q) or unutra(O, q) or unutra(SJ, q) or unutra(JU, q))
+
+m.objekat(col, kit.mat_atribut('Centar · boje', 0.82))
+# ================================ veliki parking zapadno od općine (satelit) =========================
+pk = kit.Mreza('Parking kod općine')
+PK = smjer_ccw([B(p) for p in ((-22.5, 35.5), (13.5, 37.5), (11.5, 57.0), (-1.0, 58.5), (-0.5, 101.0), (-23.0, 101.0))])
+ocisti_zelenilo(lambda t: unutra(PK, t))
+ploha_po_terenu(pk, PK, lambda p: zt(p.x, p.y) + 0.055, boja('#6f7174'), 1.5)
+import bmesh
+_st = D.objects.get('Staze')
+if _st:
+    bm = bmesh.new(); bm.from_mesh(_st.data)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if unutra(PK, f.calc_center_median().xy)], context='FACES')
+    bm.to_mesh(_st.data); bm.free()
+
