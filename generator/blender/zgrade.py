@@ -213,8 +213,15 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
                 for j in range(br):
                     c = a_ + ud * (kor * (j + 0.5))
                     if f == 0 and not vrata_ok and i == najduza and j == br // 2 and not radnja:
-                        vrata_ok = True; p0 = c - ud * 0.55 + out * 0.05; p1 = c + ud * 0.55 + out * 0.05
-                        pro.poly([(p0.x, p0.y, zb + 0.05), (p1.x, p1.y, zb + 0.05), (p1.x, p1.y, zb + 2.15), (p0.x, p0.y, zb + 2.15)], VRATA)
+                        vrata_ok = True; p0 = c - ud * 0.55 + out * 0.07; p1 = c + ud * 0.55 + out * 0.07
+                        pro.poly([(p0.x, p0.y, zb + 0.05), (p1.x, p1.y, zb + 0.05), (p1.x, p1.y, zb + 2.15), (p0.x, p0.y, zb + 2.15)], vrata_b)
+                        p0 = c - ud * 0.68 + out * 0.045; p1 = c + ud * 0.68 + out * 0.045
+                        okv.poly([(p0.x, p0.y, zb), (p1.x, p1.y, zb), (p1.x, p1.y, zb + 2.28), (p0.x, p0.y, zb + 2.28)], okvir_b)
+                        ang = math.atan2(ud.y, ud.x)
+                        if obicna and dnevni.random() < 0.55:               # nadstrešnica nad ulazom
+                            q = c + out * 0.45; bal.kutija(q.x, q.y, zb + 2.4, 1.9, 0.9, 0.14, ang, dnevni.choice([krov_b, (0.86, 0.85, 0.82)]))
+                        if obicna and dnevni.random() < 0.45:               # stepenica
+                            q = c + out * 0.35; bal.kutija(q.x, q.y, zb - 0.25, 1.7, 0.7, 0.35, ang, (0.62, 0.60, 0.56))
                         continue
                     z0 = zb + 0.95; z1 = z0 + vis_p
                     if z1 > min(top(a_), top(b_)) - 0.15: continue
