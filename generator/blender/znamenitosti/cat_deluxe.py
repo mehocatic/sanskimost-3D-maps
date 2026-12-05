@@ -86,6 +86,19 @@ def strana(P, smjer):
     s = Vector(smjer).normalized()
     return max(range(len(P)), key=lambda i: (P[(i + 1) % len(P)] - P[i]).length ** 0.3 * normala(P, i).dot(s))
 
+def omotac(P):
+    """konveksni omotač (za ploče balkona bez zubaca na stepenastoj sjevernoj strani)"""
+    T = sorted(P, key=lambda p: (p.x, p.y))
+    def x_(o, a, b): return (a - o).cross(b - o)
+    dole, gore = [], []
+    for p in T:
+        while len(dole) > 1 and x_(dole[-2], dole[-1], p) <= 0: dole.pop()
+        dole.append(p)
+    for p in reversed(T):
+        while len(gore) > 1 and x_(gore[-2], gore[-1], p) <= 0: gore.pop()
+        gore.append(p)
+    return dole[:-1] + gore[:-1]
+
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
