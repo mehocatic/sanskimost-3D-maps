@@ -71,3 +71,16 @@ pod(pravougaonik(-771, -283, -750, -250), BETON, 0.1)
 for x in (-769.5, -763.0, -756.5):
     for z_ in (-281.0, -273.0, -265.0, -257.0):
         pod(pravougaonik(x, z_, x + 5.0, z_ + 5.5), TRAVA, 0.12)
+# popločano oko okrugle zgrade od cigle
+pod(pravougaonik(-771, -250, -750, -217), BETON_T, 0.095)
+# ulaz u dvoranu: nadstrešnica na zapadnom zidu, stepenik i kante
+e = B((-731.5, -252.0)); ze = zt(e.x, e.y)
+m.kutija(e.x, e.y, ze + 3.2, 3.4, 9.0, 0.3, 0.0, KROV_T)
+for dz_ in (-4.0, 4.0): greda(m, (e.x - 1.5, e.y + dz_, ze), (e.x - 1.5, e.y + dz_, ze + 3.2), 0.16, LIM)
+m.kutija(e.x + 0.4, e.y, ze, 3.0, 8.4, 0.22, 0.0, BETON)
+m.kutija(e.x + 1.75, e.y, ze + 0.2, 0.12, 4.2, 2.7, 0.0, STAKLO)
+for k_ in range(5):                                                    # ograđeni agregati uz zid
+    p = B((-731.0, -279.0 + k_ * 3.4)); m.kutija(p.x, p.y, zt(p.x, p.y), 1.6, 2.4, 1.3, 0.0, BIJELO)
+for x, z_, ang in ((-744, -262, 1.57), (-744, -259, 1.57), (-744, -251, 1.57), (-740, -230, 0.1), (-737, -230, 0.1)):
+    p = B((x, z_)); auto(m, p, ang + 1.57, zt(p.x, p.y) + 0.12, rnd.choice(AUTA))
+
