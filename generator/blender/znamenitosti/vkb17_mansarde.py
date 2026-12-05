@@ -106,3 +106,14 @@ for i in range(len(P)):
         for f in range(3):
             if f == 0 and n.x > 0.7 and j % 2 == 0: ploha(s - 0.65, s + 0.65, 0.05, 2.3, TAMNO, 0.06)
             else: prozor(ploha, s, f * 3.0 + 0.95, 1.15, 1.35, 0.0, BIJELO)
+    if abs(n.y) > 0.7:                                   # zabat s prozorima
+        a_, b_ = P[i], P[(i + 1) % len(P)]; sred = (a_ + b_) / 2
+        m.poly([(a_.x, a_.y, z0 + H), (b_.x, b_.y, z0 + H), (sred.x, sred.y, z0 + H + rise)], CIGLA)
+        for ds in (-1.4, 1.4): prozor(ploha, L / 2 + ds, H + 0.45, 0.9, 1.1, 0.0, BIJELO)
+    if n.y > 0.7:                                        # balkoni na sjevernom zabatu
+        for f in (1, 2):
+            s = 3.0 if u.x > 0 else L - 3.0
+            blok(s, f * 3.0, 3.8, 1.3, 0.18, SERKLAZ)
+            blok(s, f * 3.0 + 1.1, 3.8, 0.07, 0.08, OGRADA, 1.25)
+            for t in range(12): blok(s - 1.85 + t * 0.335, f * 3.0 + 0.18, 0.05, 0.05, 0.92, OGRADA, 1.25)
+            ploha(s - 0.55, s + 0.55, f * 3.0 + 0.2, f * 3.0 + 2.35, STAKLO, 0.09)
