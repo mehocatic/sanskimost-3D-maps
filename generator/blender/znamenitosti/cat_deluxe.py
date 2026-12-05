@@ -254,11 +254,8 @@ prsten(2.05, 1.35, 2.35, 1.62, zs + 0.17, zs + 0.19, 24, (KOCKA, KOCKA_T))      
 prsten(1.7, 1.05, 2.05, 1.35, zs + 0.1, zs + 0.62, 18, (KAMEN, KAMEN_T, KAMEN))       # rub bazena
 W = [L(*q) for q in elipsa(SX, SZ, 1.72, 1.07, 18)]
 voda.poly([(q.x, q.y, zs + 0.5) for q in W], (0.07, 0.20, 0.26))
-for r_, z_a, z_b in ((0.26, 0.5, 1.05), (0.14, 1.25, 1.6)):                           # stub i gornji vrh
-    prsten(r_ * 0.01, r_ * 0.01, r_, r_, zs + z_a, zs + z_b, 8, (KAMEN_T, KAMEN))
-prsten(0.2, 0.2, 0.75, 0.75, zs + 1.05, zs + 1.25, 12, (KAMEN, KAMEN_T))             # zdjela
-voda.poly([(c0.x + 0.68 * math.cos(t), c0.y + 0.68 * math.sin(t), zs + 1.22) for t in (2 * math.pi * k / 12 for k in range(12))],
-          (0.10, 0.26, 0.32))
+grm(SX, SZ, 0.9, CRVENI_GRM)
+p = L(SX, SZ); greda(m, (p.x, p.y, zt(p.x, p.y)), (p.x, p.y, zt(p.x, p.y) + 2.5), 0.12, boja('#5a4632'))
 CVIJECE = [boja(h) for h in ('#b8283a', '#d9a92e', '#ece8de', '#b8283a', '#8a3a7a')]
 for k in range(56):                                                                   # sitno cvijeće u dva reda uz ivičnjak
     t = 2 * math.pi * (k + 0.5) / 56; f_ = (0.84, 0.92)[k % 2]
