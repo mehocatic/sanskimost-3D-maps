@@ -42,6 +42,7 @@ def upali_prozore():
             unutra = any((p.center.x - x) ** 2 + (p.center.y - y) ** 2 < r * r for x, y, r in bogomolje)
             if not unutra and s > (0.8 if izlog else 0.5): continue
             rgb = TOPLO[t % len(TOPLO)]; j = 0.65 + (t % 7) * 0.08
+            if unutra: rgb, j = TOPLO[1], 1.6
             for li in p.loop_indices: svj[li * 4:li * 4 + 4] = (rgb[0] * j, rgb[1] * j, rgb[2] * j, 1.0)
             broj += 1
         a = me.color_attributes.get('Svjetlo') or me.color_attributes.new('Svjetlo', 'FLOAT_COLOR', 'CORNER')
