@@ -50,7 +50,11 @@ def cetinarska(x, z): return sum_[int((z + 6000) / 55) % 220, int((x + 6000) / 5
 
 stabla = []
 xa, xb = o['x']; za, zb = o['z']
-korak = 6.0
+zabranjeno = (-1, KL['zgrada'], KL['cesta'], KL['voda'], KL['asfalt'], KL['makadam'], KL['igraliste'])
+zauzeto = set()
+def dodaj(x, z, vrsta, vel, var):
+    stabla.append([round(x, 2), round(z, 2), vrsta, round(vel, 2), var]); zauzeto.add((int(x // 4), int(z // 4)))
+korak = 5.0
 for x in np.arange(xa + 2, xb, korak):
     for z in np.arange(za + 2, zb, korak):
         jx = round(x + rnd.uniform(-2.2, 2.2), 2); jz = round(z + rnd.uniform(-2.2, 2.2), 2)   # provjera na spremljenim koordinatama
