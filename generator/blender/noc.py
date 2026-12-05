@@ -221,6 +221,10 @@ def posebna(sc):
         if o.name.startswith('Treptaj '):
             p = o.matrix_world.translation
             x, y = p.x + o.get('sx', 0.0) * 3.0, p.y + o.get('sy', 0.0) * 3.0     # svaka boja na svoju stranu
+            treptaji[o.name.split()[1].split('.')[0]].append((x, y, na_tlu(0.5), 4.2, 4.2))
+    mrlje(sc, 'Noć · odsjaj plavi', (0.03, 0.2, 1.0), 0.38, treptaji['plava'])
+    mrlje(sc, 'Noć · odsjaj crveni', (1.0, 0.04, 0.02), 0.34, treptaji['crvena'])
+
 def reflektori(sc, tacke):
     for i, (x, z, visina, snaga) in enumerate(tacke):
         l = D.lights.new('Reflektor %d' % i, 'POINT'); l.energy = snaga; l.color = (1.0, 0.70, 0.38)
