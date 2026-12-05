@@ -71,6 +71,11 @@ gradnji imaju `nedovrsena`, a kiosci pred školom su u `korzo.kiosci`.
 Kuće kojih nema u OSM-u dolaze iz `izvori.ms_tlocrti` (Microsoftovi tlocrti sa satelita, vidi `data/osm/README.md`);
 priprema ih `alati/ms_tlocrti.py` i `alati/ms_provjera.py`.
 
+`cat_deluxe` je dio Bulevara 7. korpusa kod CAT pumpe: Vita Nova (zaobljena bijela zgrada s balkonskim pojasevima,
+tirkiznim stubištem i parkingom), Hotel CAT Deluxe (nema ga u OSM-u, tlocrt po satelitu; smeđi paneli, zlatne LED trake,
+logo, tamna kula stubišta), CAT praona i radionica. Dvije male OSM kućice kod hotela ne postoje i nisu na karti.
+Brzi probni pogled na jedno mjesto, bez pločica: `alati/pregled_mjesta.py` (vidi zaglavlje skripte).
+
 Plaža Kožara (`kozara`, ležaljke na travi) i stolarija SAP (`sap`, varijanta `po_slici` ili `mini_office`) su moduli znamenitosti
 modelirani po fotografijama; postavke su u konfiguraciji.
 
