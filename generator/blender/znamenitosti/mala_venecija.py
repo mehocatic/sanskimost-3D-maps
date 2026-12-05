@@ -19,7 +19,7 @@ vm = kit.Mreza('Mala Venecija · voda')
 KAMEN = [boja(h) for h in ('#a8a296', '#97918a', '#b6b0a2', '#8e877b')]
 BETON = boja('#b4b1a8'); BETON_T = boja('#8f8c84'); BIJELO = boja('#e4e1d8'); SLJUNAK = boja('#bdb3a0')
 DRVO = [boja('#8a5a32'), boja('#79492a'), boja('#996a3e')]; METAL = boja('#2f3234'); ZELENA = boja('#2e5c3a')
-CIGLA = boja('#9c4c38'); RDJA = boja('#7c4a33')
+CIGLA = boja('#9c4c38'); RDJA = boja('#7c4a33'); TRAVA = boja('#7f9f52'); ZUTA_OGRADA = boja('#d3ae45')
 
 podaci = citaj(izlaz(o['ime'], 'podaci.json'))
 zdena = next(w for w in podaci['waterways'] if w['id'] == 'w207790312')
