@@ -242,6 +242,11 @@ def posebna(sc):
     for o in D.objects:
         if not o.name.startswith('Most lampa'): continue
         p = o.matrix_world.translation
+        glave.append((p.x, p.y, p.z + 0.1))
+        ploca.append((p.x, p.y, ravno(o['tlo'] + 0.45), 7.5, 7.5))
+        for strana in (-1, 1):                                 # dugi odsjaji na vodi s obje strane mosta
+            for dalje, rx, ry in ((8.5, 1.5, 3.6), (14.0, 1.1, 2.8), (18.5, 0.8, 2.0)):
+                odraz.append((p.x - strana * dalje * 0.2, p.y + strana * dalje, ravno(o['voda'] + 0.12), rx, ry))
 def reflektori(sc, tacke):
     for i, (x, z, visina, snaga) in enumerate(tacke):
         l = D.lights.new('Reflektor %d' % i, 'POINT'); l.energy = snaga; l.color = (1.0, 0.70, 0.38)
