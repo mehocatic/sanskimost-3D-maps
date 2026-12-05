@@ -229,6 +229,11 @@ def posebna(sc):
     for o in D.objects:
         if not o.name.startswith('Kandilj'): continue
         p = o.matrix_world.translation; r = o['r']; n = max(10, int(2 * math.pi * r / 0.7))
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            kandilji.append((p.x + (r + 0.15) * math.cos(a), p.y + (r + 0.15) * math.sin(a), p.z))
+            if i % 2 == 0:                                     # kratki niz koji visi ispod šerefe
+                vijenci.append((p.x + r * 0.95 * math.cos(a), p.y + r * 0.95 * math.sin(a), p.z - 0.55))
 def reflektori(sc, tacke):
     for i, (x, z, visina, snaga) in enumerate(tacke):
         l = D.lights.new('Reflektor %d' % i, 'POINT'); l.energy = snaga; l.color = (1.0, 0.70, 0.38)
