@@ -168,6 +168,10 @@ stabala = 0
 # dvoja kola hitne pomoći ispred ulaza doma zdravlja
 P_ = tlocrt('w447618600'); i_ = najbolja(P_, (1, -0.5))
 a_, b_ = P_[i_], P_[(i_ + 1) % len(P_)]; u_ = (b_ - a_).normalized(); n_ = normala(P_, i_); L_ = (b_ - a_).length
+pod([blizu_vani(P_, i_, 0.0, 0.2), blizu_vani(P_, i_, 1.0, 0.2), blizu_vani(P_, i_, 1.0, 7.0), blizu_vani(P_, i_, 0.0, 7.0)], PLOCE, 0.09)
+for s_ in (0.28, 0.74):
+    c_ = a_ + u_ * (L_ * s_) + n_ * 4.0
+    hitna_pomoc(col, m, c_, math.atan2(u_.y, u_.x), zt(c_.x, c_.y) + 0.14)
 
 # =============================================== Robot ==============================================
 SIVA = boja('#b9bcbe'); SIVA_T = boja('#55585d')
