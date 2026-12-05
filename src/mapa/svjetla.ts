@@ -92,3 +92,12 @@ function crtajAuto(ctx: CanvasRenderingContext2D, s: Stanje, put: Put, predjeno:
   // sjena, farovi noću, točkovi, karoserija s plavom trakom, kabina i rotacija
   ploha([tacka(-2.4, -1.1, 0.02), tacka(2.4, -1.1, 0.02), tacka(2.4, 1.1, 0.02), tacka(-2.4, 1.1, 0.02)], 'rgba(0,0,0,.28)');
   if (s.noc) {
+    const [x, y] = s.naEkran(tacka(6.5, 0, 0.1));
+    sjaj(ctx, x, y, Math.max(4, 6 * s.mjerilo), Math.max(2.5, 3.8 * s.mjerilo), '255,236,180', vidljivo ? 0.55 : 0.15);
+  }
+  for (const du of [-1.4, 1.4]) kvadar(du - 0.38, du + 0.38, 1.98, 0, 0.55, [32, 33, 36]);
+  kvadar(-2.15, 2.15, 1.86, 0.28, 0.95, [240, 240, 236]);
+  kvadar(-2.17, 2.17, 1.9, 0.52, 0.74, [31, 74, 156]);
+  kvadar(-1.3, 0.75, 1.72, 0.95, 1.5, [86, 106, 124]);
+  kvadar(-1.2, 0.6, 1.66, 1.5, 1.6, [244, 244, 240]);
+  kvadar(-0.5, -0.1, 0.62, 1.6, 1.84, bljesak(vrijeme, 0) > 0.5 ? [80, 150, 255] : [22, 40, 100], 0.35);
