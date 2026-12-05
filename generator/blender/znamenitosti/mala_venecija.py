@@ -130,3 +130,63 @@ for P in kuce:
         obje_strane(m, [(a.x, a.y, z0), (b.x, b.y, z0), (b.x, b.y, z1), (a.x, a.y, z1)], KAMEN[i % 4])
     ploha_krova(m, Q, z1, BETON)
 
+# ============================================== mostići =============================================
+def ploha_gore(pts, rgb):
+    a, b, c = Vector(pts[0]), Vector(pts[1]), Vector(pts[2])
+    if (b - a).cross(c - a).z < 0: pts = pts[::-1]
+    m.poly(pts, rgb)
+
+def most(a, b, za, zb, sir, tip):
+    d = b - a; L = d.length; u = d / L; v = Vector((-u.y, u.x)); ang = math.atan2(u.y, u.x)
+    luk = {3: 0.85, 4: 0.12, 5: 0.5}.get(tip, 0.0)
+    br = max(4, int(L / 0.55))
+    def z_na(t): return za + (zb - za) * t + luk * math.sin(math.pi * t)
+    rgb_pod = {0: BETON, 1: BETON_T, 2: None, 3: CIGLA, 4: BIJELO, 5: None, 6: BETON}[tip]
+    for i in range(br):
+        t = (i + 0.5) / br; c = a + d * t; z = z_na(t); dl = L / br
+        if tip in (2, 5):                                       # drvene daske
+            m.kutija(c.x, c.y, z - 0.12, dl - 0.07, sir, 0.12, ang, DRVO[i % 3] if tip == 2 else DRVO[(i * 2) % 3])
+            for st in (-1, 1):
+                q = c + v * st * (sir / 2 - 0.15)
+                m.kutija(q.x, q.y, z - 0.34, dl + 0.04, 0.18, 0.22, ang, DRVO[1])
+        else:
+            m.kutija(c.x, c.y, z - 0.3, dl + 0.04, sir, 0.3, ang, rgb_pod)
+            if tip == 3: m.kutija(c.x, c.y, z, dl - 0.05, sir - 0.4, 0.03, ang, KAMEN[i % 4])
+    for st in (-1, 1):
+        off = v * st * (sir / 2 - 0.08)
+        def T(t, h):
+            c = a + d * t + off; return (c.x, c.y, z_na(t) + h)
+        stub = max(2, int(L / 1.6))
+        if tip in (1, 2, 5):                                    # ograda od cijevi ili drveta
+            rgb = {1: METAL if rnd.random() < 0.5 else ZELENA, 2: DRVO[1], 5: RDJA}[tip]
+            deb = 0.07 if tip == 1 else 0.13
+            for i in range(stub + 1): greda(m, T(i / stub, -0.05), T(i / stub, 1.0), deb, rgb)
+            for i in range(stub * 2):
+                greda(m, T(i / (stub * 2), 1.0), T((i + 1) / (stub * 2), 1.0), deb, rgb)
+                greda(m, T(i / (stub * 2), 0.55), T((i + 1) / (stub * 2), 0.55), deb * 0.6, rgb)
+            if tip == 5:                                        # ukrštene letve
+                for i in range(stub): greda(m, T(i / stub, 0.05), T((i + 1) / stub, 0.95), 0.07, rgb)
+        elif tip == 3:                                          # puni zidani parapet
+            for i in range(br):
+                t = (i + 0.5) / br; c = a + d * t + off
+                m.kutija(c.x, c.y, z_na(t), L / br + 0.04, 0.22, 0.55, ang, CIGLA)
+                m.kutija(c.x, c.y, z_na(t) + 0.55, L / br + 0.05, 0.3, 0.1, ang, KAMEN[2])
+        elif tip == 4:                                          # bijeli stubići s lancem i stubovi kapije
+            for i in range(1, 4):
+                c = a + d * (i / 4) + off
+                m.kutija(c.x, c.y, z_na(i / 4), 0.16, 0.16, 0.65, ang, BIJELO)
+            for i in range(8): greda(m, T(0.25 / 8 * 0 + i / 8, 0.55), T((i + 1) / 8, 0.55), 0.05, METAL)
+            for t in (0.0, 1.0):
+                c = a + d * t + off
+                m.kutija(c.x, c.y, z_na(t) - 0.3, 0.45, 0.45, 1.55, ang, KAMEN[1])
+                m.kutija(c.x, c.y, z_na(t) + 1.25, 0.56, 0.56, 0.12, ang, BIJELO)
+        elif tip == 6:                                          # samo nizak rubnjak
+            c = a + d * 0.5 + off; greda(m, T(0.0, 0.1), T(1.0, 0.1), 0.2, KAMEN[2])
+    # upornjaci i stub u vodi
+    for t, h in ((0.02, za), (0.98, zb)):
+        c = a + d * t
+        m.kutija(c.x, c.y, h - 2.2, 0.7, sir + 0.25, 1.9, ang, KAMEN[3])
+    if tip != 3 and L > 8:
+        c = a + d * rnd.uniform(0.42, 0.58)
+        m.kutija(c.x, c.y, min(za, zb) - 3.5, 0.5, sir * 0.7, min(za, zb) - 0.3 - (min(za, zb) - 3.5), ang, BETON_T)
+
