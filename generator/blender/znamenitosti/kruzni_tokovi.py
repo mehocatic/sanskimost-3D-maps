@@ -186,3 +186,18 @@ for R in K['popis']:
             e.instance_collection = proto; e.location = (p.x, p.y, zt(p.x, p.y)); e.rotation_euler = (0, 0, a + math.pi)
             col.objects.link(e)
         log(R['ime'], 'kraka', len(kraci), '| oznake -%d trotoar -%d stabla -%d' % (n_o, n_t, n_s))
+    # trokuti, prelazi i linije za propuštanje
+    for a in kraci:
+        ax, t, b = a['ax'], a['t'], a['b']
+        dug = R.get('duzina', 7.0)
+        if R.get('trokuti', True):
+            trokut_ostrvo(C + ax * (rv + dug), C + ax * (rv + 0.7) + t * b, C + ax * (rv + 0.7) - t * b, R['vrsta'], dz)
+        s = rv + R.get('zebra', 4.0)
+        u_ = min(1.0, max(0.0, (s - rv - 2.0) / max(1.0, a['dalje'] - rv - 2.0)))
+        pola = a['h0'] + (a['h1'] - a['h0']) * u_ if kolovoz else R.get('pola_prelaza', 4.5)
+        rupa = b * max(0.0, (rv + dug - s) / (dug - 0.7)) if R.get('trokuti', True) else 0.0
+        zebra(C + ax * s, ax, t, pola, rupa, dz)
+        x = b + 0.5                                           # isprekidana linija na ulazu (desna strana)
+        while x < a['h0'] - 0.5:
+            c = C + ax * math.sqrt(max(1.0, (rv + 0.2) ** 2 - x * x)) + t * x
+            crta(c - t * 0.3, c + t * 0.3, 0.3, dz + 0.016); x += 1.0
