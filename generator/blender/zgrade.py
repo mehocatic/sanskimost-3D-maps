@@ -105,6 +105,18 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
         if panel: fas = PANEL_SIVA; krov_b = (0.62, 0.61, 0.58)
         if hala: fas = (0.76, 0.77, 0.76); krov_b = (0.70, 0.72, 0.73)
         fas = tuple(b.get('fasada', fas)); krov_b = tuple(b.get('krov', krov_b))
+        # --- izgled ove kuće (isti pri svakoj izgradnji, različit od susjeda) ---
+        dnevni = random.Random(int(hashlib.md5(('izgled ' + b['id']).encode()).hexdigest()[:8], 16))
+        obicna = not (panel or hala or b.get('detalj'))
+        stil_p = dnevni.choice(['obican', 'dvokrilni', 'dvokrilni', 'kriz', 'kapci', 'rolete', 'siroki']) if obicna else 'obican'
+        okvir_b = dnevni.choice(OKVIRI_B) if obicna else OKVIR
+        vrata_b = dnevni.choice(VRATA_B); kapci_b = dnevni.choice(KAPCI); ograda_b = dnevni.choice(OGRADE)
+        sokl = dnevni.choice(SOKLOVI) if obicna and not opeka and dnevni.random() < 0.55 else None
+        prizemlje = None; zabat = fas; vijenac = None
+        if obicna and not opeka:
+            if kuca and dnevni.random() < 0.18: prizemlje = tuple(min(1, c * 0.55 + d * 0.45) for c, d in zip(fas, dnevni.choice(SOKLOVI)))
+            if rise and dnevni.random() < 0.16: zabat = dnevni.choice([(0.46, 0.28, 0.15), (0.34, 0.20, 0.12), (0.92, 0.90, 0.85), (0.70, 0.50, 0.30)])
+            if dnevni.random() < 0.15: vijenac = (0.94, 0.93, 0.89)
         # --- zidovi (zabati prate krov) ---
         for i in range(n):
             a_, b_ = P[i], P[(i + 1) % n]
