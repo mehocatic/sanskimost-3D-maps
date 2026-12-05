@@ -29,3 +29,12 @@ function bljesak(vrijeme: number, faza: number) {
   return t < 0.16 || (t > 0.24 && t < 0.4) ? 1 : 0.08;
 }
 
+function svjetlo(ctx: CanvasRenderingContext2D, s: Stanje, p: Vektor, boja: 'plava' | 'crvena', upaljeno: number, vidljivo: boolean) {
+  const [x, y] = s.naEkran(p), [tx, ty] = s.naEkran([p[0], p[1], p[2] - 2.2]), m = s.mjerilo, nagib = s.gore[2] > 0 ? 0.62 : 1;
+  const slabije = vidljivo ? 1 : 0.3;
+  // odsjaj na tlu, oreol i sama lampa
+  sjaj(ctx, tx, ty, Math.max(4, (s.noc ? 9 : 4) * m), Math.max(2.5, (s.noc ? 9 : 4) * m * nagib), BOJE[boja], (s.noc ? 0.75 : 0.3) * upaljeno * slabije);
+  sjaj(ctx, x, y, Math.max(3, (s.noc ? 3 : 1.6) * m), Math.max(3, (s.noc ? 3 : 1.6) * m), BOJE[boja], (s.noc ? 1 : 0.75) * upaljeno * slabije);
+  if (vidljivo && upaljeno > 0.5) sjaj(ctx, x, y, Math.max(1.4, 0.7 * m), Math.max(1.4, 0.7 * m), '255,255,255', s.noc ? 0.95 : 0.7);
+}
+
