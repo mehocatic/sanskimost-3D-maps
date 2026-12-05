@@ -291,8 +291,7 @@ for x, tip, sirina in ((-585, 5, 1.7), (-628, 0, 1.8), (-707, 2, 1.5), (-748, 1,
 # kolski mostovi na zapadnim odvojcima ceste
 for od, do in (((-679.4, 366.0), (-686.6, 352.6)), ((-657.8, 355.8), (-666.6, 342.4))):
     a, b = B(od), B(do)
-    za, zb = zt(a.x, a.y) + 0.16, max(zt(b.x, b.y) + 0.2, za - 1.2)
-    most(a, b, za, zb, 4.0, 1 if k_ == 0 else 6); mostova += 1
+    most(a, b, zt(a.x, a.y) + 0.16, zt(b.x, b.y) + 0.16, 4.0, 6); mostova += 1
 
 # nastavak odvojka na sjevernoj obali, šljunak
 for od, do in (((-686.4, 352.8), (-692.0, 350.0)), ((-692.0, 350.0), (-699.0, 350.0)), ((-666.4, 342.7), (-668.5, 340.5))):
