@@ -393,3 +393,14 @@ for x0_, sm in ((238.9, 1), (257.6, -1)):
 pod([(216, 65), (228, 65), (230, 91), (218, 93)], boja('#7d6f9e'), 0.08, ocisti=False)
 linije([(216.8, 66), (227.3, 66), (229.1, 90.2), (218.7, 91.8)])
 linije([(219.8, 66), (224.4, 66), (224.7, 72), (220.1, 72)], boja('#e08a4a'))
+for x, z in ((222.2, 66.6), (223.8, 90.6)):
+    q = B((x, z)); zz = zt(q.x, q.y)
+    m.kutija(q.x, q.y, zz, 0.18, 0.18, 3.4, 0, TAMNO); m.kutija(q.x, q.y, zz + 2.9, 1.8, 0.1, 1.05, 0, BIJELO)
+    m.kutija(q.x, q.y - 0.1, zz + 3.05, 0.6, 0.06, 0.45, 0, CRVENA)
+pod([(242, 95), (253, 93), (257, 115), (245, 116)], boja('#6fa04c'), 0.09, ocisti=False)
+for r in range(4):                                         # zelene stepenaste klupe sjeverno
+    a_, b_ = B((236, 65 - r * 1.5)), B((266, 60.5 - r * 1.5)); c = (a_ + b_) / 2; d_ = b_ - a_
+    m.kutija(c.x, c.y, zt(c.x, c.y), d_.length, 0.6, 0.45 + r * 0.45, math.atan2(d_.y, d_.x), boja('#4f7a4a'))
+
+# ============================ ograđeni plac s halom uz Bulevar 5. korpusa ===========================
+plac = [(-955, 684), (-908, 699), (-854, 690), (-873, 741), (-917, 763), (-945, 733)]
