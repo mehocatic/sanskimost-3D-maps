@@ -263,7 +263,7 @@ for R in K['popis']:
         for i in range(8):
             a = math.pi / 8 + i * math.pi / 4
             p = C + Vector((math.cos(a), math.sin(a))) * (rv + 1.4)
-            if u_kraku(p) or u_zgradi(p) or not proto: continue
+            if u_kraku(p) or u_zgradi(p) or na_cesti(p, 0.4) or not proto: continue
             e = D.objects.new('Svjetiljka kruzni %s %d' % (R['ime'], i), None); e.instance_type = 'COLLECTION'
             e.instance_collection = proto; e.location = (p.x, p.y, zt(p.x, p.y)); e.rotation_euler = (0, 0, a + math.pi)
             col.objects.link(e)
