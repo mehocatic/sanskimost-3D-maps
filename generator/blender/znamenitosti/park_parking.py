@@ -140,6 +140,12 @@ for k in range(8):
     cyl(bm, (PX + math.cos(a_) * 1.9, PY + math.sin(a_) * 1.9, pz + 0.6), 0.08, 1.1, 6, 1, r2=0.02)
 cyl(bm, (PX, PY, pz + 0.6), 0.12, 1.8, 8, 1, r2=0.03)
 obj('Fontana kod Pošte', bm, [M_KAMEN, M_VODA, M_KOCKA])
+bm = bmesh.new()                                    # bijeli kameni stubići oko bazena
+for k in range(8):
+    a_ = k * math.pi / 4 + math.pi / 8
+    x, y = PX + math.cos(a_) * 5.0, PY + math.sin(a_) * 5.0
+    cube(bm, (x, y, zt(x, y) + 1.05), (0.45, 0.45, 2.1), a_)
+obj('Fontana kod Pošte · stubići', bm, M_BETON)
 
 # --- parking uz rijeku ----------------------------------------------------------------------
 PK = [(x, -z) for x, z in [(-47.1,188.1),(-35.0,186.9),(-25.4,191.6),(-13.4,203.0),(-12.5,205.0),(-47.1,218.7)]]
