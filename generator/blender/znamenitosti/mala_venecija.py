@@ -259,6 +259,12 @@ def ploca(s, sirina, ograda_rgb):
     p, u, n = mjesto(s)
     a = p + n * 3.45; b = p - n * (POLA + 0.75)
     z = tlo_na(s) + 0.2; c = (a + b) / 2; ang = math.atan2((b - a).y, (b - a).x)
+    m.kutija(c.x, c.y, z - 0.3, (b - a).length, sirina, 0.3, ang, BETON)
+    m.kutija(c.x, c.y, z, (b - a).length - 0.1, sirina - 0.25, 0.03, ang, boja('#c2beb2'))
+    m.kutija(p.x, p.y, dno_z(s) - 0.4, 0.55, 0.55, z - 0.3 - (dno_z(s) - 0.4), 0.78, BETON_T)
+    if ograda_rgb:
+        for st in (-1, 1):
+            v = u * st * (sirina / 2 - 0.1)
     a, b = B(od), B(do)
     za, zb = zt(a.x, a.y) + 0.16, max(zt(b.x, b.y) + 0.2, za - 1.2)
     most(a, b, za, zb, 4.0, 1 if k_ == 0 else 6); mostova += 1
