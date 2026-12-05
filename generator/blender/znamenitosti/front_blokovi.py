@@ -296,3 +296,34 @@ def tip_lokali(osm):
     krov_dvije_vode(c, d, p, pd, ps, z0 + H, 1.8, KROV_SMEDI, zid, 0.6)
     for a in (-pd * 0.6, 0.0, pd * 0.6): dimnjak(c, d, p, a, ps * 0.2, ps, z0 + H, 1.8)
 
+# --- tip F: nizovi kuća na kat s crvenim crijepom ----------------------------------------------------
+def tip_niz(osm, n_):
+    P, z0 = osnova(osm)
+    ys = [q.y for q in P]; y0, y1 = min(ys), max(ys)
+    br = max(3, round((y1 - y0) / 9.0)); korak = (y1 - y0) / br
+    def presjek(y):
+        xs = []
+        for i in range(len(P)):
+            a, b = P[i - 1], P[i]
+            if (a.y > y) != (b.y > y): xs.append(a.x + (b.x - a.x) * (y - a.y) / (b.y - a.y))
+        return min(xs), max(xs)
+    fasade = ['#e6e3da', '#cbc8bf', '#e3d3b4', '#e8e6e0', '#d9b98a', '#d7d3ca']
+    balkoni = ['#c4766a', '#d79a3c', '#b8544a', '#cdbfae', '#a86a4a']
+    for j in range(br):
+        ya, yb = y0 + j * korak, y0 + (j + 1) * korak
+        xa, xb = presjek((ya + yb) / 2)
+        Q = smjer_ccw([Vector((xa, ya)), Vector((xb, ya)), Vector((xb, yb)), Vector((xa, yb))])
+        zid = boja(fasade[(j + n_ * 2) % len(fasade)]); bal = boja(balkoni[(j * 2 + n_) % len(balkoni)])
+        H = 5.7 + (j % 2) * 0.35
+        for i, n, L, u, nn, blok, ploha, tacka in lica(Q, z0):
+            ploha(0, L, -0.8, H, zid)
+            if abs(n.x) < 0.7: continue
+            ploha(0, L, -0.8, 0.5, SOKL, 0.03)
+            prozor(ploha, L * 0.22, 1.0, 1.1, 1.2); prozor(ploha, L * 0.8, 3.75, 1.0, 1.2); prozor(ploha, L * 0.8, 1.0, 1.0, 1.2)
+            ploha(L * 0.46, L * 0.46 + 1.05, 0.05, 2.3, DRVO_T, 0.06); blok(L * 0.46 + 0.52, 2.45, 1.7, 0.8, 0.1, bal)
+            balkon(blok, ploha, L * 0.35, 2.85, L * 0.46, 0.95, True, bal)
+        c = Vector(((xa + xb) / 2, (ya + yb) / 2)); d = Vector((0, 1)); p = Vector((-1, 0))
+        ps = (xb - xa) / 2
+        krov_dvije_vode(c, d, p, korak / 2, ps, z0 + H, 2.1, CRIJEP if j % 3 else boja('#8a432f'), zid, 0.35)
+        dimnjak(c, d, p, korak * 0.2, ps * 0.3 * (1 if j % 2 else -1), ps, z0 + H, 2.1, boja('#b06a50'), 1.0)
+
