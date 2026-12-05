@@ -168,6 +168,13 @@ def zidovi_s_prozorima(P, z0, nivoi, staklo_ist=False, razmak=2.6, sir=1.5):
                 ploha(s - sw / 2, s + sw / 2, za, za + vis, STAKLO, 0.04)
                 if f == 0: ploha(s - sw / 2, s + sw / 2, za + vis * 0.55, za + vis * 0.6, BIJELO_S, 0.06)
 zidovi_s_prozorima(P, z0, ETAZE, staklo_ist=True)
+O = smjer_ccw(omotac(P)); SJ = -526.0                                 # balkoni samo s juga, zapada i istoka
+for zz in ETAZE[1:4]:                                    # balkonski pojasevi i staklene ograde oko etaža
+    Q = odsijeci_y(uvuci(O, -1.25), SJ)
+    ploca(Q, z0 + zz + 0.15, 0.32, BIJELO)
+    ograda(odsijeci_y(uvuci(O, -1.2), SJ), z0 + zz + 0.15, 1.0, OGRADA)
+ploca(uvuci(O, -0.35), z0 + 13.5 + 0.5, 0.6, BIJELO, vrh=KROV_S)  # krov četvrte etaže s atikom
+ograda(uvuci(O, -0.3), z0 + 14.0, 0.9, BIJELO)
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
