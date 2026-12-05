@@ -216,3 +216,14 @@ for i in range(4):
         obje_strane(m, [(c_[0] + t.x * math.cos(k_ * math.pi / 8) * rr + n.x * van, c_[1] + t.y * math.cos(k_ * math.pi / 8) * rr + n.y * van,
                          c_[2] + math.sin(k_ * math.pi / 8) * rr) for k_ in range(16)], rgb)
     for s in (L / 2 - 0.9, L / 2 + 0.9): lucni(tacka(s, 0), t, n, 0.85, 3.2, zc + 12.3)
+vrh = W(-9.2, -6.5)
+cet = [(p.x + (p.x - vrh[0]) * 0.12, p.y + (p.y - vrh[1]) * 0.12, zc + 17.25) for p in Z]
+for i in range(4): obje_strane(m, [cet[i], cet[(i + 1) % 4], (*vrh, zc + 21.6)], LIM if i % 2 else LIM_T)
+ploha_krova(m, Z, zc + 17.2, LIM)
+krst(vrh, zc + 21.4, 1.5)
+# ulaz na zapadnom pročelju: lučni portal s nadstrešnicom i stepenicama
+pz = W(-11.0, 0)
+lucni(pz, v, -u, 2.0, 3.6, zc + 0.5)
+for s in (-1, 1):
+    obje_strane(m, [W(-12.6, s * 1.9, zc + 4.2), W(-11.0, s * 1.9, zc + 4.2), W(-11.0, 0, zc + 5.2), W(-12.6, 0, zc + 5.2)], CRVENA)
+    greda(m, W(-12.4, s * 1.7, zc), W(-12.4, s * 1.7, zc + 4.2), 0.22, KREM)
