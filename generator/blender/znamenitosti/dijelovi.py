@@ -154,3 +154,7 @@ ROTACIJA = {'plava': '#2f6bff', 'crvena': '#ff2a1f'}
 def rotacija(col, p, ang, z, razmak=0.45, boje=('plava', 'crvena')):
     """rotaciono svjetlo na krovu vozila: dvije kutije poprijeko i oznaka za treptanje"""
     v = Vector((-math.sin(ang), math.cos(ang)))
+    for strana, ime in zip((1, -1), boje):
+        q = p + v * (razmak * strana)
+        mr = kit.Mreza('Rotacija ' + ime); mr.kutija(q.x, q.y, z, 0.42, 0.6, 0.26, ang, boja(ROTACIJA[ime]))
+        mr.objekat(col, kit.mat_boja('Rotacija ' + ime, boja(ROTACIJA[ime]), 0.35))
