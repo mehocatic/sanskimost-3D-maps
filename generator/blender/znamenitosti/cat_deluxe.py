@@ -223,8 +223,8 @@ tekst(col, 'Natpis Vita Nova', 'VITA NOVA', tacka(Ls * 0.45, 3.75, 0.25), n, 0.5
 imena.append('w1082193889')
 
 # parking ispred Vita Nove: kocka, ostrva, grmlje, auta, FIS tabla i bilbord (Street View s R405)
-pod([(-1728, -505.5), (-1700, -505.8), (-1684, -504.5), (-1676, -500), (-1673, -494), (-1686, -488), (-1702, -481),
-     (-1719, -476.5), (-1735, -479), (-1747, -486), (-1749, -494), (-1737, -501)], KOCKA, 0.12)
+pod([(-1728, -505.5), (-1700, -505.8), (-1684, -504.5), (-1679, -501)] + uz_cestu(PETLJA, -1684, -1749, -1.9)
+    + [(-1748, -499), (-1737, -503)], KOCKA, 0.12)                       # do južnog ruba petlje; dalje je travnjak
 ostrvo(elipsa(-1722.0, -489.5, 3.2, 2.2))
 ostrvo([(-1712, -486.5), (-1690, -492.5), (-1688.5, -491.2), (-1711, -485.0)], 0.17)
 grm(-1722.0, -489.5, 0.9, CRVENI_GRM)
