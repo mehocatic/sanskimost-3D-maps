@@ -77,6 +77,11 @@ for _ in range(2):                      # blago zaglađene međe, bez stepenica 
     p_ = polja.copy()
     p_[1:] += polja[:-1]; p_[:-1] += polja[1:]; p_[:, 1:] += polja[:, :-1]; p_[:, :-1] += polja[:, 1:]
     broj = np.full((ny, nx, 1), 5.0, np.float32); broj[0] -= 1; broj[-1] -= 1; broj[:, 0] -= 1; broj[:, -1] -= 1
+    polja = p_ / broj
+col_v[..., :3] = np.where(otvoreno[..., None], polja, col_v[..., :3])
+zelene = otvoreno | (C == KL['suma']) | (C == KL['park']) | (C == KL['naselje'])
+u_ = np.where(zelene, np.clip(tlo_['sjena'] * 1.3, 0, 1) * 0.8, 0)[..., None]
+col_v[..., :3] = col_v[..., :3] * (1 - u_) + np.array((0.09, 0.22, 0.07), np.float32) * u_
 col_v[..., :3] *= (1 + rnd.normal(0, 0.035, (ny, nx)))[..., None]
 ca = me.color_attributes.new('Boja', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', col_v.ravel())
 for p in me.polygons: p.use_smooth = True
