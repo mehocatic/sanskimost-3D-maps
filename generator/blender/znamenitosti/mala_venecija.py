@@ -55,3 +55,14 @@ for s in stanice:
     z = vodostaj(mjesto(s)[0])
     zadnja = z if z is not None else zadnja
     razine.append(zadnja)
+razine = [z if z is not None else next(v for v in razine if v is not None) for z in razine]
+razine = [sum(razine[max(0, i - 5):i + 6]) / len(razine[max(0, i - 5):i + 6]) for i in range(len(razine))]
+def voda_na(s): return razine[min(len(razine) - 1, max(0, int(round(s / KORAK))))]
+
+# zgrade i ceste u blizini
+kuce = [[B(p) for p in pts] for pts in tlocrti.values() if any(-800 < p[0] < -530 and 280 < p[1] < 430 for p in pts)]
+def u_kuci(t, rub=0.8):
+    return any(unutra(P, t + Vector(d)) for P in kuce for d in ((0, 0), (rub, 0), (-rub, 0), (0, rub), (0, -rub)))
+ocisti_zelenilo(lambda t: -775 < t.x < -552 and any((t - p).length < 7.5 for p in osa))
+
+# ============================================ voda i zid ============================================
