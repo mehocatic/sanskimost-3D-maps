@@ -113,7 +113,8 @@ def traka_vode(a, b, pola):
 PLITKI = [(cfg, np.array(osa_plitkog_potoka(pod, cfg), float)) for cfg in T.get('plitki_potoci', [])]
 H_tlo = H.copy()
 for w in pod['waterways']:               # potoci kao trake
-    pts = np.array(w['points']); wd = max(2.0, w.get('width', 3))
+    pts = np.array(w['points'], float); wd = max(2.0, w.get('width', 3))
+    raspon = next((cfg['x'] for cfg, _ in PLITKI if cfg['potok'] == w['id']), None)
     glavna = w.get('name') == T.get('glavna_rijeka')
     for a, b in zip(pts[:-1], pts[1:]):
         m = traka_vode(a, b, wd / 2); voda |= m
