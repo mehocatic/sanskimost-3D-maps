@@ -73,6 +73,10 @@ def do_ose(t):
     naj = 1e9
     for a, b in zip(osa[::3], osa[3::3]):
         d = b - a; k_ = max(0.0, min(1.0, (t - a).dot(d) / max(1e-6, d.length_squared)))
+        naj = min(naj, (t - a - d * k_).length)
+    return naj
+x_od, x_do = min(p.x for p in osa), max(p.x for p in osa)
+ocisti_zelenilo(lambda t: x_od - 8 < t.x < x_do + 8 and 240 < -t.y < 420 and do_ose(t) < 5.5)
 
 # ============================================ voda i zid ============================================
 for i in range(len(stanice) - 1):
