@@ -82,30 +82,7 @@ ocisti_zelenilo(lambda t: x_od - 8 < t.x < x_do + 8 and 240 < -t.y < 420 and do_
 gm = next(m_ for m_ in k['teren']['mostovi_potoka'] if m_['opis'].startswith('glavni most'))
 GA, GB = B(gm['od']), B(gm['do']); GZ = gm['kote'][0] - ZR
 
-ceste = [[B(p) for p in r['points']] for r in podaci['roads'] if r['id'] == 'w41066757']
-def do_ceste(t):
-    naj = 1e9
-    for c in ceste:
-        for a, b in zip(c[:-1], c[1:]):
-            d = b - a; k_ = max(0.0, min(1.0, (t - a).dot(d) / max(1e-6, d.length_squared)))
-            naj = min(naj, (t - a - d * k_).length)
-    return naj
-
-_vrh = []
-for s_ in stanice:
-    p_, _, n_ = mjesto(s_); q_ = p_ - n_ * 5.6
-    _vrh.append(max(zt(q_.x, q_.y) + 0.15, voda_na(s_) + 0.9))
-_vrh = [sum(_vrh[max(0, i - 3):i + 4]) / len(_vrh[max(0, i - 3):i + 4]) for i in range(len(_vrh))]
-def vrh_zida(s):                                  # zaglađen vrh zida
-    t = min(max(s / KORAK, 0.0), len(_vrh) - 1.001); i = int(t)
-    return _vrh[i] + (_vrh[i + 1] - _vrh[i]) * (t - i)
-
-# kolovoz odvojaka koji tone u korito se briše (prelaze ga mostovi)
-def u_koritu(t):
-    if not -775 < t.x < -552: return False
-    i = min(range(len(osa)), key=lambda i: (osa[i] - t).length_squared)
-    if (osa[i] - t).length > 8.0: return False
-    return (t - osa[i]).dot(mjesto(duz[i])[2]) < 2.5
+# trotoar, oznake i kolovoz koji bi lebdjeli nad koritom
 import bmesh
 for ime in ('Kolovoz', 'Trotoari', 'Oznake'):
     ob = D.objects.get(ime)
