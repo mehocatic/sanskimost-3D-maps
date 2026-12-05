@@ -124,7 +124,19 @@ def izgradi(zgrade, kol, h_at, glavne, zona, preskoci=(), boje=None):
             if rise and mjera(a_) * mjera(b_) < 0:
                 t = mjera(a_) / (mjera(a_) - mjera(b_)); dijelovi = [a_, a_ + (b_ - a_) * t, b_]
             for p, q in zip(dijelovi[:-1], dijelovi[1:]):
-                zid.poly([(p.x, p.y, low), (q.x, q.y, low), (q.x, q.y, top(q)), (p.x, p.y, top(p))], fas)
+                zid.poly([(p.x, p.y, low), (q.x, q.y, low), (q.x, q.y, min(eave, top(q))), (p.x, p.y, min(eave, top(p)))], fas)
+                if rise and (top(p) > eave + 0.02 or top(q) > eave + 0.02):          # zabat (nekad obložen drvetom)
+                    dg = [(p.x, p.y, eave), (q.x, q.y, eave)]
+                    if top(q) > eave + 0.02: dg.append((q.x, q.y, top(q)))
+                    if top(p) > eave + 0.02: dg.append((p.x, p.y, top(p)))
+                    zid.poly(dg, zabat)
+            out_ = Vector(((b_ - a_).y, -(b_ - a_).x)).normalized()
+            def pojas(z_od, z_do, rgb, van):
+                p0 = a_ + out_ * van; p1 = b_ + out_ * van
+                okv.poly([(p0.x, p0.y, z_od), (p1.x, p1.y, z_od), (p1.x, p1.y, z_do), (p0.x, p0.y, z_do)], rgb)
+            if prizemlje: pojas(base, base + min(2.9, eave - base - 0.3), prizemlje, 0.012)
+            if sokl: pojas(low, base + 0.55, sokl, 0.022)
+            if vijenac and eave - base > 4: pojas(base + 2.92, base + 3.08, vijenac, 0.03)
         # --- panel: dva oker pojasa s balkonima na dugim fasadama, siva sredina i krajevi ---
         if panel:
             for i in range(n):
