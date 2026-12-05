@@ -196,6 +196,10 @@ def mrlje(sc, ime, rgb, jacina, elipse):
     me = D.meshes.new(ime); me.from_pydata(V, [], F); me.update()
     a = me.attributes.new('Jacina', 'FLOAT', 'POINT'); a.data.foreach_set('value', A)
     m = D.materials.new(ime); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'Jacina'
+    mn = nt.nodes.new('ShaderNodeMath'); mn.operation = 'MULTIPLY'; mn.inputs[1].default_value = jacina
+    em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*rgb, 1)
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent'); zb = nt.nodes.new('ShaderNodeAddShader'); izl = nt.nodes.new('ShaderNodeOutputMaterial')
 def reflektori(sc, tacke):
     for i, (x, z, visina, snaga) in enumerate(tacke):
         l = D.lights.new('Reflektor %d' % i, 'POINT'); l.energy = snaga; l.color = (1.0, 0.70, 0.38)
