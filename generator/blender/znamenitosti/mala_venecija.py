@@ -170,10 +170,10 @@ for i in range(len(stanice) - 1):
 
 # kameni temelj pod kućama koje stoje uz samu vodu
 for P in kuce:
-    if min((q - p).length for q in P for p in osa) > 5.5: continue
-    Q = uvuci(P, -0.45)
-    i0 = min(range(len(osa)), key=lambda i: (osa[i] - P[0]).length_squared)
-    z0, z1 = voda_na(duz[i0]) - 0.8, voda_na(duz[i0]) + 0.75
+    if min(do_ose(q) for q in P) > 4.0: continue
+    Q = uvuci(P, -0.4)
+    s_ = stanica_na(P[0].x)
+    z0, z1 = dno_z(s_) - 0.4, tlo_na(s_) + 0.15
     for i in range(len(Q)):
         a, b = Q[i], Q[(i + 1) % len(Q)]
         obje_strane(m, [(a.x, a.y, z0), (b.x, b.y, z0), (b.x, b.y, z1), (a.x, a.y, z1)], KAMEN[i % 4])
