@@ -110,3 +110,14 @@ function crtajAuto(ctx: CanvasRenderingContext2D, s: Stanje, put: Put, predjeno:
   ctx.restore();
 }
 
+export function crtajSvjetla(ctx: CanvasRenderingContext2D, s: Stanje, sv: Svjetla, put: Put | null, vrijeme: number, mirno: boolean) {
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (const t of sv.treptaji) {
+    // svako vozilo treperi malo drugačije, da sva ne bljeskaju u isti čas
+    const kasni = ((Math.abs(Math.round(t.p[0] / 6) * 13 + Math.round(t.p[1] / 6) * 7) % 10) / 10);
+    svjetlo(ctx, s, t.p, t.boja, mirno ? 0.6 : bljesak(vrijeme + kasni, t.faza), !!((t.vidi >> s.pogled) & 1));
+  }
+  ctx.restore();
+  if (put) crtajAuto(ctx, s, put, mirno ? 0 : vrijeme * sv.voznja.brzina, mirno ? 0 : vrijeme);
+}
