@@ -40,3 +40,22 @@ def krov(P, z, tip, rgb, vis=2.2):
             L, u, n, blok, ploha, tacka = lice(P, m, i, z)
             blok(L / 2, 0.0, L + 0.15, 0.22, 0.45, BIJELO, -0.2)
 
+def zgrada(osm, zid, etaza, vis=3.1, prizemlje=None, tip='kosi', rkrov=CRIJEP, prozor=1.2, razmak=2.9, sokl=0.5):
+    P = tlocrt(osm); z0 = min(zt(p.x, p.y) for p in P); H = etaza * vis + sokl
+    for i in range(len(P)):
+        L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+        ploha(0, L, -0.8, sokl, SOKL)
+        ploha(0, L, sokl, sokl + vis, prizemlje or zid)
+        if etaza > 1: ploha(0, L, sokl + vis, H, zid)
+        br = int((L - 0.6) // razmak)
+        for f in range(etaza):
+            z = sokl + f * vis + 0.9
+            for j in range(br):
+                s = (L - br * razmak) / 2 + razmak * (j + 0.5)
+                ploha(s - prozor / 2 - 0.09, s + prozor / 2 + 0.09, z - 0.09, z + 1.59, BIJELO, 0.04)
+                ploha(s - prozor / 2, s + prozor / 2, z, z + 1.5, STAKLO, 0.07)
+                ploha(s - 0.03, s + 0.03, z, z + 1.5, BIJELO, 0.09)
+    krov(P, z0 + H, tip, rkrov)
+    imena.append(osm)
+    return P, z0, H
+
