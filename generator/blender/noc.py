@@ -19,6 +19,11 @@ def staklo(c):
     if r < 0.07 and g > 0.18 and b > 0.18: return True                 # tirkizno staklo
     return r >= 0.025 and 1.35 * r < b < 3.0 * r and g >= 0.6 * b and b < 0.45
 
+def dzamije():
+    """(x, y, polumjer) džamija: u njima svijetle svi prozori"""
+    return [(o.matrix_world.translation.x, o.matrix_world.translation.y, o['r']) for o in D.objects
+            if o.name.startswith('Džamija svjetlo')]
+
 def upali_prozore():
     broj = 0
     for me in D.meshes:
