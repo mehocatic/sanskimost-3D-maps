@@ -276,6 +276,9 @@ for R in K['popis']:
         ax, t, b = a['ax'], a['t'], a['b']
         dug = R.get('duzina', 7.0)
         if R.get('trokuti', True):
+            if not kolovoz:                                   # asfalt ispod trokuta, da ne proviruje trava
+                T3 = smjer_ccw([C + ax * (rv + dug + 0.8), C + ax * (rv + 0.2) + t * (b + 0.6), C + ax * (rv + 0.2) - t * (b + 0.6)])
+                ploha_po_terenu(m, T3, lambda p: zt(p.x, p.y) + dz - 0.008, ASFALT, 1.0)
             trokut_ostrvo(C + ax * (rv + dug), C + ax * (rv + 0.7) + t * b, C + ax * (rv + 0.7) - t * b, R['vrsta'], dz)
         s = rv + R.get('zebra', 4.0)
         u_ = min(1.0, max(0.0, (s - rv - 2.0) / max(1.0, a['dalje'] - rv - 2.0)))
