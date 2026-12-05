@@ -197,7 +197,10 @@ for od_, do_ in (((-1255.3, -175.4), (-1251.9, -167.4)), ((-1235.6, -179.5), (-1
     ocisti_zelenilo(lambda t, c_=c_: (t - c_).length < 5.0)
     parkinzi.append(smjer_ccw([c_ + Vector(d_) for d_ in ((-5, -5), (5, -5), (5, 5), (-5, 5))]))
     hitna_pomoc(col, m, c_, math.atan2(u_.y, u_.x), zt(c_.x, c_.y) + 0.14)
-parkinzi.append(smjer_ccw([B(blizu_vani(P_, i_, s_, d_)) for s_, d_ in ((-0.15, 0.0), (1.15, 0.0), (1.15, 12.0), (-0.15, 12.0))]))
+# ostrvo usred kružnog prilaza: samo trava i jedna klupa
+OSTRVO = smjer_ccw([B(p) for p in ((-1262, -184), (-1250, -165), (-1243, -163), (-1234, -167), (-1232, -174), (-1236, -190))])
+ocisti_zelenilo(lambda t: unutra(OSTRVO, t))
+parkinzi.append(OSTRVO)
 
 def gaj(pts, razmak, velicina=(0.7, 1.05)):
     global stabala
