@@ -247,6 +247,11 @@ prsten(2.05, 1.35, 2.35, 1.62, zs + 0.17, zs + 0.19, 24, (KOCKA, KOCKA_T))      
 prsten(1.7, 1.05, 2.05, 1.35, zs + 0.1, zs + 0.62, 18, (KAMEN, KAMEN_T, KAMEN))       # rub bazena
 W = [L(*q) for q in elipsa(SX, SZ, 1.72, 1.07, 18)]
 voda.poly([(q.x, q.y, zs + 0.5) for q in W], (0.07, 0.20, 0.26))
+for r_, z_a, z_b in ((0.26, 0.5, 1.05), (0.14, 1.25, 1.6)):                           # stub i gornji vrh
+    prsten(r_ * 0.01, r_ * 0.01, r_, r_, zs + z_a, zs + z_b, 8, (KAMEN_T, KAMEN))
+prsten(0.2, 0.2, 0.75, 0.75, zs + 1.05, zs + 1.25, 12, (KAMEN, KAMEN_T))             # zdjela
+voda.poly([(c0.x + 0.68 * math.cos(t), c0.y + 0.68 * math.sin(t), zs + 1.22) for t in (2 * math.pi * k / 12 for k in range(12))],
+          (0.10, 0.26, 0.32))
 for x in range(-1718, -1687, 3): grm(x, -504.3, 0.45)                      # niski šimšir uz pročelje
 for x, z_, r_, c_ in ((-1712, -472.5, 0.9, CRVENI_GRM), (-1704, -474.5, 0.8, None), (-1696, -477.0, 0.9, CRVENI_GRM),
                       (-1720, -471.0, 0.8, None)):
