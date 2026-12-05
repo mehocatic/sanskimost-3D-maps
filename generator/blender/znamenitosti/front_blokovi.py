@@ -547,3 +547,12 @@ for q in ig['pjescanici']:
     podloga(pravougaonik(q[0] - 1.5, q[1] - 1.5, q[0] + 1.5, q[1] + 1.5), 'pijesak', 0.012)
     rubnjak(pravougaonik(q[0] - 1.6, q[1] - 1.6, q[0] + 1.6, q[1] + 1.6), 0.18, 0.24, '#9a6a42')
 
+# --- živice i vrtovi ispred kuća u nizu ---------------------------------------------------------------
+for x0, z0_, x1, z1_ in K['zivice']:
+    sir, dub = x1 - x0, z1_ - z0_; br = max(1, int(max(sir, dub) / 1.2))
+    for j in range(br):
+        t = (j + 0.5) / br
+        c = B((x0 + sir * t, (z0_ + z1_) / 2) if sir >= dub else ((x0 + x1) / 2, z0_ + dub * t))
+        h = 0.95 + rnd.uniform(-0.12, 0.15)
+        m.kutija(c.x, c.y, zt(c.x, c.y), (sir / br + 0.15) if sir >= dub else sir, dub if sir >= dub else (dub / br + 0.15), h, 0.0, boja(rnd.choice(('#4f7a3a', '#5b8643', '#476f36'))))
+
