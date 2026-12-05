@@ -330,6 +330,9 @@ def rub_ceste(x):                                    # sjeverni rub trotoara Bul
     return -486.8 - 0.286 * (x + 1636.0) - 3.75 - 2.1
 pod([(-1660, -517.5), (HX0 - 3.6, -517.5), (HX0 - 3.6, -516.5), (-1622, -516.5), (-1620, -505), (-1621, rub_ceste(-1621) - 0.2),
      (-1660, rub_ceste(-1660) - 0.2)], KOCKA, 0.1)
+ostrvo([(-1668, -516.5), (-1652, -516.5), (-1652, -510.5), (-1653.2, -506), (-1656.5, -502), (-1661, -499.8), (-1668, -499.0)], 0.15)
+ostrvo([(-1650.5, rub_ceste(-1650) - 4.6), (-1640, rub_ceste(-1640) - 4.4), (-1630, rub_ceste(-1630) - 3.2), (-1624.5, rub_ceste(-1624.5) - 1.0),
+        (-1632, rub_ceste(-1632) - 1.0), (-1645, rub_ceste(-1645) - 1.2), (-1652.5, rub_ceste(-1652.5) - 2.6)], 0.16)
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
