@@ -140,3 +140,14 @@ tekst(col, 'Natpis splav', 'SPLAV NA SANI', (q.x + n_.x * 0.12, q.y + n_.y * 0.1
 a = T(-6.0, istok * W / 2)
 b = a + v * istok * 1.0
 while zt(b.x, b.y) < z - 0.1 and (b - a).length < 25: b = b + v * istok * 0.5
+b = b + v * istok * 1.0
+d = b - a; br = int(d.length / 0.5) + 1; sir = u * 0.8
+for i in range(br):
+    p0, p1 = a + d * (i / br), a + d * ((i + 0.88) / br)
+    z0_, z1_ = z + (zt(b.x, b.y) + 0.15 - z) * i / br, z + (zt(b.x, b.y) + 0.15 - z) * (i + 1) / br
+    obje_strane(m, [(p0.x - sir.x, p0.y - sir.y, z0_), (p0.x + sir.x, p0.y + sir.y, z0_),
+                    (p1.x + sir.x, p1.y + sir.y, z1_), (p1.x - sir.x, p1.y - sir.y, z1_)], DRVO[i % 3])
+for s_ in (-1, 1):
+    greda(m, (a.x + sir.x * s_, a.y + sir.y * s_, z + 0.95), (b.x + sir.x * s_, b.y + sir.y * s_, zt(b.x, b.y) + 1.1), 0.08, GRED)
+# manji splav sjeverno
+T, u, v, ang = okvir_((-21.0, 342.0), (0.42, 0.91))
