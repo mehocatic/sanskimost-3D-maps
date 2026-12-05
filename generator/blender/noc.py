@@ -163,6 +163,10 @@ def sjaj_materijal(ime, rgb, jacina):
     m = D.materials.new(ime); m.use_nodes = True; b = m.node_tree.nodes.get('Principled BSDF')
     b.inputs['Base Color'].default_value = (*rgb, 1)
     b.inputs['Emission Color'].default_value = (*rgb, 1); b.inputs['Emission Strength'].default_value = jacina
+    return m
+
+def kuglice(sc, ime, mjesta, rgb, jacina, r):
+    """mnogo malih svijetlećih osmostranih dijamanata u jednoj mreži"""
 def reflektori(sc, tacke):
     for i, (x, z, visina, snaga) in enumerate(tacke):
         l = D.lights.new('Reflektor %d' % i, 'POINT'); l.energy = snaga; l.color = (1.0, 0.70, 0.38)
