@@ -43,3 +43,15 @@ def mjesto(s):
     if n.y > 0: n = -n
     return osa[i] + u * (s - duz[i]), u, n
 
+sana = D.objects['Sana']
+SB = BVHTree.FromPolygons([sana.matrix_world @ v.co for v in sana.data.vertices], [list(p.vertices) for p in sana.data.polygons])
+def vodostaj(p):
+    h = SB.ray_cast(Vector((p.x, p.y, 500)), Vector((0, 0, -1))); return h[0].z if h[0] else None
+
+KORAK = 2.0
+stanice = [i * KORAK for i in range(int(LUK / KORAK) + 1)]
+razine, zadnja = [], None
+for s in stanice:
+    z = vodostaj(mjesto(s)[0])
+    zadnja = z if z is not None else zadnja
+    razine.append(zadnja)
