@@ -119,3 +119,22 @@ def u_zgradi(p):
         if u_poligonu(p, [B(q) for q in pts]): return True
     return False
 
+for R in K['popis']:
+    C = B(R['c']); rv = R['r_vanjski']; D_ = rv + R.get('duzina', 7.0) + 1.0
+    kolovoz = R.get('kolovoz', True); dz = 0.13 if kolovoz else R.get('dz', 0.14)
+    kraci = []
+    for par in R.get('kraci', []):
+        T_ = [presjek(c, C, D_) for c in par]
+        M_ = sum(T_, Vector((0, 0))) / len(T_); ax = (M_ - C).normalized(); t = Vector((-ax.y, ax.x))
+        razmak = abs((T_[0] - T_[-1]).dot(t)); w = max(ceste[c]['sirina'] for c in par)
+        h1 = razmak / 2 + w / 2                                 # pola širine na kraju proširenja
+        h0 = max(h1, R.get('pola_ulaza', 6.0)) + 1.2            # i na ulazu u krug
+        dalje = (M_ - C).length + 2.0
+        P = [C + ax * (rv - 2.5) + t * (h0 + 1.0), C + ax * (rv + 2.0) + t * h0, C + ax * dalje + t * h1,
+             C + ax * dalje - t * h1, C + ax * (rv + 2.0) - t * h0, C + ax * (rv - 2.5) - t * (h0 + 1.0)]
+        kraci.append({'ax': ax, 't': t, 'h0': h0, 'h1': h1, 'dalje': dalje, 'P': smjer_ccw(P),
+                      'b': min(2.6, max(1.5, razmak / 2 - w / 2 + 1.6))})
+    def na_kolovozu(p, rub=0.0, kraci=kraci, C=C, rv=rv):
+        return (p - C).length < rv + rub or any(u_poligonu(p, a['P']) for a in kraci)
+    def u_krugu(p, C=C, r=R.get('bez_oznaka', D_ + 1.0)): return (p - C).length < r
+
