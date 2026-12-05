@@ -47,7 +47,7 @@ def elipsa(cx, cz, rx, rz, n=20, ugao=0.0):
 
 def ostrvo(pts, dz=0.16, sir=0.22):
     """travnato ostrvo s betonskim ivičnjakom (pts lokalno)"""
-    P = pod(pts, TRAVA, dz)
+    P = pod(pts, TRAVA, dz, mreza=tlo)
     for i in range(len(P)):
         a, b = P[i], P[(i + 1) % len(P)]; d = b - a; c = (a + b) / 2
         if d.length < 0.05: continue
