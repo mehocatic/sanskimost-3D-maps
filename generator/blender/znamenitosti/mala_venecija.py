@@ -255,6 +255,10 @@ def ograda(a, b, z, rgb, visina=0.95, razmak=1.4, deb=0.07):
         greda(m, (a.x, a.y, z + h), (b.x, b.y, z + h), deb, rgb)
 
 def ploca(s, sirina, ograda_rgb):
+    """široka betonska ploča preko potoka s okruglim stubom u sredini"""
+    p, u, n = mjesto(s)
+    a = p + n * 3.45; b = p - n * (POLA + 0.75)
+    z = tlo_na(s) + 0.2; c = (a + b) / 2; ang = math.atan2((b - a).y, (b - a).x)
     a, b = B(od), B(do)
     za, zb = zt(a.x, a.y) + 0.16, max(zt(b.x, b.y) + 0.2, za - 1.2)
     most(a, b, za, zb, 4.0, 1 if k_ == 0 else 6); mostova += 1
