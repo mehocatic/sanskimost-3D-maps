@@ -113,6 +113,10 @@ def odsijeci(P, x_max=None, x_min=None, y_min=None):
         elif fa >= 0: out.append(a + (b - a) * (fa / (fa - fb)))
     return out
 
+def odsijeci_y(P, z_sjever):
+    """dio poligona južno od lokalnog z_sjever (Blender y <= -z_sjever)"""
+    return [Vector((p.x, -p.y)) for p in odsijeci([Vector((p.x, -p.y)) for p in P], y_min=z_sjever)]
+
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
