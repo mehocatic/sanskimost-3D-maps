@@ -350,3 +350,6 @@ for x, z in ((-22.0, 50.0), (-22.0, 80.0), (-0.9, 70.0), (-0.9, 92.0)):
     q = B((x, z)); zz = zt(q.x, q.y)
     pk.kutija(q.x, q.y, zz, 0.16, 0.16, 5.0, 0, boja('#6b6f73'))
     pk.kutija(q.x, q.y, zz + 4.9, 0.8, 0.35, 0.2, 0, boja('#f2ecd2'))
+pk.objekat(col, kit.mat_atribut('Parking kod općine', 0.85))
+
+log('centar: pošta, općina, roza zgrada, park, spomenici')
