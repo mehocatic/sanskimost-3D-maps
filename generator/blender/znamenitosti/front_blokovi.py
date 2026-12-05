@@ -212,3 +212,21 @@ def pročelje_traka(L, blok, ploha, tacka, H, zid, traka, sirina_trake, korak_po
                 if rnd.random() < 0.1: klima(blok, s + 0.9, z + 0.35)
         if zabati and j % 3 == 1: zabatic(L, blok, ploha, tacka, s, H, min(w, 2.6), 0.8, zid, krov)
 
+def tip_trake(osm, zid, traka, krov_kraj, dijelovi_krova, sirina_trake, korak_polja):
+    P, z0 = osnova(osm); H = 0.6 + 5 * KAT
+    for i, n, L, u, nn, blok, ploha, tacka in lica(P, z0):
+        ploha(0, L, -0.8, H, zid); ploha(0, L, -0.8, 0.6, SOKL, 0.03)
+        if L > 9: pročelje_traka(L, blok, ploha, tacka, H, zid, traka, sirina_trake, korak_polja, L > 14, krov_kraj)
+        elif L > 3:
+            for f in range(5): prozor(ploha, L / 2, 0.6 + f * KAT + 0.95, 1.0, 1.2)
+            blok(0.25, 0.6, 0.5, 0.12, H - 0.6, traka)
+    for tl in dijelovi_krova:
+        Q = tlocrt(tl)
+        c, d, p, pd, ps = okvir_zgrade(Q)
+        krov_dvije_vode(c, d, p, pd, ps, z0 + H, 2.0, KROV_TAMNI, krov_kraj, 0.55, kapa=min(3.2, pd * 0.3))
+        for strana in (-1, 1): solarni(c, d, p, -pd + 3.6, pd - 3.6, strana, ps + 0.55, z0 + H - 0.1, 2.05)
+        br = max(2, int(pd / 4))
+        for j in range(br):
+            a = -pd + 3.5 + (2 * pd - 7) * j / max(1, br - 1)
+            dimnjak(c, d, p, a, ps * 0.08 * (1 if j % 2 else -1), ps, z0 + H, 2.0, boja('#b9b4aa'), 1.2)
+
