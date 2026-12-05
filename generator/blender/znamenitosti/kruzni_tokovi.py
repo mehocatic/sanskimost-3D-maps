@@ -1,7 +1,8 @@
 # Faza znamenitosti (generator): svi kružni tokovi u gradu, po Google satelitu. Preko generičkih traka
 # (isprekidane linije kroz krug, trotoari i svjetiljke na kolovozu) crta se čist kolovoz u jednom komadu,
 # ostrvo s prelaznim pojasom, trokutasta ostrva na svakom ulazu/izlazu (izdignuta ili iscrtana),
-# pješački prelazi, linije za propuštanje, trotoar oko kruga i svjetiljke uz vanjski rub.
+# pješački prelazi, linije za propuštanje, trotoar od kraka do kraka (s ivičnjakom i zaobljenim uglom,
+# nikad preko kolovoza) i svjetiljke uz vanjski rub.
 # Krak = par jednosmjernih OSM krakova (konfiguracija kruzni_tokovi.popis).
 import bpy, bmesh, os, sys, math
 from mathutils import Vector
