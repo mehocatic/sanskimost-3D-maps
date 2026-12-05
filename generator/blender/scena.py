@@ -41,7 +41,7 @@ kit.h_at = h_at
 
 # --- teren --------------------------------------------------------------------------------------
 BOJE_TLA = {'trava': (0.36, 0.55, 0.22), 'voda': (0.26, 0.34, 0.30), 'park': (0.30, 0.52, 0.19),
-            'suma': (0.22, 0.40, 0.16), 'asfalt': (0.40, 0.40, 0.40), 'njiva': (0.62, 0.60, 0.33),
+            'suma': (0.22, 0.40, 0.16), 'asfalt': (0.40, 0.40, 0.40), 'njiva': (0.40, 0.45, 0.17),
             'groblje': (0.42, 0.54, 0.32), 'igraliste': (0.30, 0.55, 0.25), 'cesta': (0.13, 0.13, 0.135),
             'zgrada': (0.52, 0.50, 0.45), 'naselje': (0.45, 0.57, 0.29), 'pijesak': (0.80, 0.74, 0.55), 'makadam': (0.60, 0.54, 0.42)}
 inv = {v: kk for kk, v in KL.items()}
@@ -67,7 +67,7 @@ for kl, ime in inv.items():
     col_v[m, :3] = BOJE_TLA.get(ime, (0.5, 0.6, 0.35))
 # polja u više boja (smeđe, žute i zelene njive) i tamno tlo ispod krošnji (okolina.py -> tlo.npz)
 tlo_ = np.load(izlaz(o['ime'], 'tlo.npz'))
-POLJA = {1: (0.38, 0.30, 0.13), 2: (0.58, 0.58, 0.26), 3: (0.40, 0.52, 0.18), 4: (0.31, 0.58, 0.16), 5: (0.23, 0.42, 0.13)}
+POLJA = {1: (0.27, 0.22, 0.09), 2: (0.43, 0.43, 0.16), 3: (0.40, 0.52, 0.18), 4: (0.31, 0.58, 0.16), 5: (0.23, 0.42, 0.13)}
 otvoreno = (C == KL['trava']) | (C == KL['njiva'])
 polja = col_v[..., :3].copy()
 for t_, boja_ in POLJA.items():
