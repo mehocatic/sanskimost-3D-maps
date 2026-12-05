@@ -318,7 +318,7 @@ for j, (x, strana, vel) in enumerate([(-531, -1, 1.15), (-413, -1, 0.7), (-566, 
     if u_kuci(q, 1.2): continue
     e = D.objects.new('Mala Venecija · vrba %d' % j, None); e.instance_type = 'COLLECTION'
     e.instance_collection = listopadno[j % len(listopadno)]
-    e.location = (q.x, q.y, zt(q.x, q.y) - 0.2); e.scale = (vel, vel, vel * 0.85); e.rotation_euler = (0, 0, j * 1.7)
+    e.location = (q.x, q.y, zt(q.x, q.y) - 0.2); e.scale = (vel, vel, vel * 0.9); e.rotation_euler = (0, 0, j * 1.7)
     col.objects.link(e)
 
 m.objekat(col, kit.mat_atribut('Mala Venecija · gradnja', 0.85))
