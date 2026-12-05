@@ -122,6 +122,10 @@ stabla += [s for s in k.get('dodana_stabla', {}).get('mjesta', []) if xa < s[0] 
 ny, nx = C.shape
 gx = x0 + np.arange(nx) * S; gz = z0 + np.arange(ny) * S
 sat = ndimage.median_filter(img, size=(3, 3, 1))
+kol = np.clip(((gx - bx0) / px_m).astype(int), 0, img.shape[1] - 1)
+red = np.clip(((gz - bz0) / px_m).astype(int), 0, img.shape[0] - 1)
+v = sat[np.ix_(red, kol)]; R_, G_ = v[..., 0], v[..., 1]
+ton = np.zeros((ny, nx), np.uint8)                       # 0 = osnovna boja klase
 rasvjeta = [[x, z] for x, z in pod['lamps']]
 for c in ceste:
     if c['vrsta'] not in ('primary', 'secondary', 'tertiary') or c['most']: continue
