@@ -133,6 +133,12 @@ natpis(P, z0, i, 'APOTEKA', 2.6, 3.0, 0.45, boja('#2f7d4f'), BIJELO, pomak=0.82)
 # ulaz u hitnu: sjeverni dio istočnog pročelja, crvena nadstrešnica i natpis
 i_h, s_h = stranica_kod(P, (-1257, -172))
 ulaz(P, z0, i_h, CRVENA, 3.0, s_h)
+natpis(P, z0, i_h, 'HITNA POMOĆ', 4.1, 7.0, 0.62, BIJELO, CRVENA, pomak=s_h)
+for mjesto_ in ((-1245, -144), (-1262, -111)):          # sporedni ulazi doma zdravlja
+    i_, s_ = stranica_kod(P, mjesto_); ulaz(P, z0, i_, NADSTR, 1.8, s_)
+
+P, z0, H = zgrada('w447618599', BOLNICA, 3, 3.1, prizemlje=BOLNICA_P, tip='ravni', rkrov=boja('#b6babc'), prozor=1.8, razmak=2.5, okvir_=OKVIR_T)
+i = najbolja(P, (1, -0.5)); ulaz(P, z0, i, NADSTR, 4.5)
 natpis(P, z0, i, 'OPĆA BOLNICA', 4.0, 9.0, 0.75, CRVENA)
 L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
 blok(L * 0.5, 7.3, 1.9, 0.12, 1.9, BIJELO, 0.05); ploha(L * 0.5 - 0.25, L * 0.5 + 0.25, 7.5, 9.0, CRVENA, 0.2)
