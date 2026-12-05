@@ -89,3 +89,14 @@ def auta_u_nizu(od, do, ang_dodatni=math.pi / 2, popuna=0.7, boje=None):
             c = p + u * 1.4
             auto(m, c, math.atan2(u.y, u.x) + ang_dodatni, zt(c.x, c.y) + 0.06, rnd.choice(boje or AUTA))
 
+def blizu_vani(P, i, s, d):
+    """tačka (lokalno x, z) na udaljenosti d ispred i-te stranice, na dijelu s (0..1)"""
+    a, b = P[i], P[(i + 1) % len(P)]; q = a.lerp(b, s) + normala(P, i) * d
+    return (q.x, -q.y)
+
+# ============================================== policija ============================================
+P, z0, H = zgrada('w1080917692', BIJELO, 3, 3.0, prizemlje=boja('#7fa267'), rkrov=boja('#a33b2f'), prozor=1.35)
+i = najbolja(P, (0.72, -0.7)); ulaz(P, z0, i, boja('#5c8a4a'))
+natpis(P, z0, i, 'POLICIJA', 4.0, 6.0, 0.8, PLAVA)
+zastava(B(blizu_vani(P, i, 0.18, 2.5)))
+a_, b_ = blizu_vani(P, i, 0.0, 5.0), blizu_vani(P, i, 1.0, 5.0)
