@@ -230,3 +230,14 @@ def tip_trake(osm, zid, traka, krov_kraj, dijelovi_krova, sirina_trake, korak_po
             a = -pd + 3.5 + (2 * pd - 7) * j / max(1, br - 1)
             dimnjak(c, d, p, a, ps * 0.08 * (1 if j % 2 else -1), ps, z0 + H, 2.0, boja('#b9b4aa'), 1.2)
 
+# --- tip E1: blok sa zaobljenim balkonima i tamnoplavim ogradama -------------------------------------
+def zaobljen_balkon(blok, ploha, tacka, s, z, sir, dub):
+    prozor(ploha, s, z + 0.15, 1.5, 2.1, 0.55)
+    luk = [(s - sir / 2, 0.5), (s - sir * 0.4, 0.5 + dub * 0.65), (s - sir * 0.18, 0.5 + dub), (s + sir * 0.18, 0.5 + dub),
+           (s + sir * 0.4, 0.5 + dub * 0.65), (s + sir / 2, 0.5)]
+    for dz, r in ((0.0, PLOCA), (0.14, PLOCA)): m.poly([tacka(a, z + dz, b) for a, b in luk], r)
+    for (a, b), (c_, e) in zip(luk, luk[1:]):
+        obje_strane(m, [tacka(a, z, b), tacka(c_, z, e), tacka(c_, z + 0.18, e), tacka(a, z + 0.18, b)], PLOCA)
+        obje_strane(m, [tacka(a, z + 0.45, b), tacka(c_, z + 0.45, e), tacka(c_, z + 1.0, e), tacka(a, z + 1.0, b)], PLAVA)
+        obje_strane(m, [tacka(a, z + 1.1, b), tacka(c_, z + 1.1, e), tacka(c_, z + 1.18, e), tacka(a, z + 1.18, b)], PLAVA)
+
