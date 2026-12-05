@@ -309,31 +309,7 @@ for t in (0.2, 0.8):                                                          # 
     m.kutija(q.x, q.y, dno_z(stanice[sr]) - 0.5, 0.9, 7.6, GZ - 0.55 - (dno_z(stanice[sr]) - 0.5), ang, KAMEN[3])
 mostova += 1
 
-# pješački mostići, svaki drugačiji
-mjesta_x = [-757, -743, -729, -716, -702, -694, -673, -649, -638, -627, -614, -601, -589, -577, -564]
-tipovi = [2, 1, 0, 4, 5, 3, 1, 2, 4, 0, 3, 5, 6, 1, 2]
-for x, tip in zip(mjesta_x, tipovi):
-    s = min(stanice, key=lambda s_: abs(mjesto(s_)[0].x - x))
-    p, u, n = mjesto(s)
-    kos = u * rnd.uniform(-0.7, 0.7)
-    jug = 5.8
-    while jug > 3.0 and do_ceste(p + n * jug + kos) < 3.5: jug -= 0.3
-    a = p + n * jug + kos; b = p - n * 6.3 - kos
-    if u_kuci(a, 0.5) or u_kuci(b, 0.5): continue
-    za = max(zt(a.x, a.y) + 0.14, voda_na(s) + 0.75)
-    zb = max(zt(b.x, b.y) + 0.14, vrh_zida(s) + 0.16)
-    sir = {0: 1.5, 1: 1.7, 2: 1.4, 3: 2.2, 4: 2.4, 5: 1.6, 6: 2.6}[tip] * rnd.uniform(0.9, 1.15)
-    most(a, b, za, zb, sir, tip); mostova += 1
-    stazica(b, (b - a).normalized(), min(1.6, sir * 0.75))
-    # cvijeće ili saksije na ulazu
-    if rnd.random() < 0.5:
-        for st in (-1, 1):
-            q = b + u * st * (sir / 2 + 0.35)
-            z = zt(q.x, q.y)
-            m.kutija(q.x, q.y, z, 0.45, 0.45, 0.4, rnd.random(), CIGLA)
-            m.kutija(q.x, q.y, z + 0.4, 0.55, 0.55, 0.3, rnd.random(), boja(rnd.choice(['#b8322e', '#d79a2b', '#a8468c', '#4f8a3c'])))
-
-# vrbe i niže drveće uz vodu, između mostića
+# drveće uz vodu: veliko kod glavnog mosta, vrbe na travnatom zapadnom dijelu
 listopadno = [c_ for c_ in D.collections if c_.name.startswith('Proto · listopadno')]
 for j, (x, strana, vel) in enumerate([(-750, -1, 0.8), (-723, 1, 0.6), (-709, -1, 0.7), (-668, -1, 0.9), (-643, 1, 0.55),
                                       (-632, -1, 0.75), (-608, -1, 0.95), (-595, 1, 0.6), (-583, -1, 0.7), (-570, -1, 0.85)]):
