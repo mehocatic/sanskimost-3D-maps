@@ -61,6 +61,11 @@ for x in np.arange(xa + 2, xb, korak):
         if klasa(jx, jz) in zabranjeno: continue
         if d_at(dist_blok, jx, jz) < 2.2 or d_at(dist_zgr, jx, jz) < 3.0: continue
         udio, h = na_krosnji(jx, jz)
+        if udio < 0.35 or h < 3: continue
+        if udio < 0.55 and rnd.random() < 0.35: continue
+        vel = min(1.35, max(0.6, 0.55 + h / 22 + rnd.uniform(-0.15, 0.18)))
+        if rnd.random() < (0.55 if cetinarska(jx, jz) and klasa(jx, jz) == KL['suma'] else 0.05):
+            dodaj(jx, jz, 'cetinar', vel, rnd.randrange(2))
 # parkovi: gusto staro drveće i kad ga satelit od 10 m ne razluči, ali ne na stazama
 staze = [np.array(r['points'], float) for r in pod['roads'] if r['kind'] in ('footway', 'path')]
 def d_staza(x, z):
