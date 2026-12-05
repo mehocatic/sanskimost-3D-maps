@@ -137,6 +137,19 @@ def ograda(P, z, vis, rgb):
         a, b = P[i], P[(i + 1) % len(P)]
         obje_strane(m, [(a.x, a.y, z), (b.x, b.y, z), (b.x, b.y, z + vis), (a.x, a.y, z + vis)], rgb)
 
+# ============================================== Vita Nova ===========================================
+# OSM tlocrt, ali zapadni kraj je luk (Street View: zaobljeni balkoni), a ne ravna kosa stranica
+osm = [Vector(p) for p in tlocrti['w1082193889']]
+i0 = min(range(len(osm)), key=lambda i: (osm[i] - Vector((-1712.7, -506.3))).length)
+i1 = min(range(len(osm)), key=lambda i: (osm[i] - Vector((-1717.0, -527.5))).length)
+C_ = Vector((-1711.0, -517.0)); R_ = 11.2
+a0 = math.atan2(osm[i0].y - C_.y, osm[i0].x - C_.x); a1 = math.atan2(osm[i1].y - C_.y, osm[i1].x - C_.x)
+if a1 < a0: a1 += 2 * math.pi
+luk = [(C_.x + R_ * math.cos(a0 + (a1 - a0) * t / 14), C_.y + R_ * math.sin(a0 + (a1 - a0) * t / 14)) for t in range(15)]
+vn = [tuple(p) for p in osm[:i0]] + luk + [tuple(p) for p in osm[i1 + 1:]]
+P = tlocrt(vn); z0 = min(zt(p.x, p.y) for p in P)
+ocisti_zelenilo(lambda t: unutra(uvuci(P, -2.0), t))
+ETAZE = [0.0, 3.6, 6.9, 10.2, 13.5]                     # vrhovi: prizemlje 3.6, pa po 3.3 m
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
