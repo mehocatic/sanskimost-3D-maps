@@ -47,3 +47,16 @@ def redom(L, korak, rub=0.6):
     n = int((L - 2 * rub) // korak)
     return [(L - n * korak) / 2 + korak * (i + 0.5) for i in range(n)]
 
+def valjak(p, z0, z1, r0, r1, rgb, n=10):
+    A = [(p.x + math.cos(2 * math.pi * i / n) * r0, p.y + math.sin(2 * math.pi * i / n) * r0, z0) for i in range(n)]
+    G = [(p.x + math.cos(2 * math.pi * i / n) * r1, p.y + math.sin(2 * math.pi * i / n) * r1, z1) for i in range(n)]
+    for i in range(n):
+        j = (i + 1) % n; m.poly([A[i], A[j], G[j], G[i]], rgb)
+    m.poly(G, rgb)
+
+def disk(c, n, r, rgb, N=16):
+    """uspravan krug sa središtem c, normale n (vidljiv s obje strane)"""
+    t = Vector((-n.y, n.x, 0)).normalized(); g = Vector((0, 0, 1))
+    obje_strane(m, [tuple(Vector(c) + t * math.cos(2 * math.pi * i / N) * r + g * math.sin(2 * math.pi * i / N) * r)
+                    for i in range(N)], rgb)
+
