@@ -138,3 +138,16 @@ for R in K['popis']:
         return (p - C).length < rv + rub or any(u_poligonu(p, a['P']) for a in kraci)
     def u_krugu(p, C=C, r=R.get('bez_oznaka', D_ + 1.0)): return (p - C).length < r
 
+    n_o = obrisi_plohe('Oznake', u_krugu)
+    n_t = 0
+    if kolovoz:
+        n_t = obrisi_plohe('Trotoari', lambda p: na_kolovozu(p, 2.0))
+        obrisi_plohe('Kolovoz', lambda p: (p - C).length < rv - 1.0)
+        obrisi_plohe('Staze', lambda p: na_kolovozu(p, 0.5))
+        n_s = obrisi_instance('Vegetacija', lambda p: na_kolovozu(p, 2.5))
+        obrisi_tacke('Stabla · ', lambda p: na_kolovozu(p, 3.0))
+        obrisi_instance('Rasvjeta', lambda p: na_kolovozu(p, 1.0))
+        # kolovoz u jednom komadu
+        for a in kraci:
+            ploha_po_terenu(m, a['P'], lambda p: zt(p.x, p.y) + dz - 0.004, ASFALT, 1.6)
+        prsten(C, R['r_apron'], rv, dz, ASFALT)
