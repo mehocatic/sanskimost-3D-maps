@@ -40,3 +40,15 @@ def ograda(T, ang, od, do, z, rgb=CRNA):
         a, b = T(s0, t0), T(s1, t1)
         greda(m, (a.x, a.y, z + h), (b.x, b.y, z + h), 0.06, rgb)
 
+def sto(T, ang, s, t, z, suncobran=None):
+    kut(T, ang, s, t, z, 0.1, 0.1, 0.7, CRNA); kut(T, ang, s, t, z + 0.7, 0.85, 0.85, 0.07, KREM)
+    for ds, dt in ((0.75, 0), (-0.75, 0), (0, 0.75), (0, -0.75)):
+        kut(T, ang, s + ds, t + dt, z, 0.4, 0.4, 0.45, TAMNO)
+        kut(T, ang, s + ds * 1.22, t + dt * 1.22, z + 0.45, 0.4 if dt else 0.08, 0.08 if dt else 0.4, 0.45, TAMNO)
+    if suncobran:
+        q = T(s, t)
+        kut(T, ang, s, t, z + 0.7, 0.08, 0.08, 1.7, CRNA)
+        r = 1.25; vrh = (q.x, q.y, z + 2.75)
+        rub = [(q.x + r * math.cos(ang + i * math.pi / 3), q.y + r * math.sin(ang + i * math.pi / 3), z + 2.25) for i in range(6)]
+        for i in range(6): obje_strane(m, [rub[i], rub[(i + 1) % 6], vrh], suncobran)
+
