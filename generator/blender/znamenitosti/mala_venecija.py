@@ -22,7 +22,13 @@ DRVO = [boja('#8a5a32'), boja('#79492a'), boja('#996a3e')]; METAL = boja('#2f323
 CIGLA = boja('#9c4c38'); RDJA = boja('#7c4a33'); TRAVA = boja('#7f9f52'); ZUTA_OGRADA = boja('#d3ae45')
 
 podaci = citaj(izlaz(o['ime'], 'podaci.json'))
-zdena = next(w for w in podaci['waterways'] if w['id'] == 'w207790312')
+cfg = k['teren']['plitki_potoci'][0]
+ZR = k['z_ref']
+_t = np.load(izlaz(o['ime'], 'teren.npz'))
+def voda_u(p):
+    """nivo vode (Blender z) na mjestu p"""
+    j = int(round((p.x - float(_t['x0'])) / float(_t['korak']))); i = int(round((-p.y - float(_t['z0'])) / float(_t['korak'])))
+    return float(_t['W'][i, j]) - ZR
 
 # osa potoka u Muhićima, zaglađena i usitnjena na ~2 m
 osa = [B(p) for p in zdena['points'] if -772 < p[0] < -556 and p[1] > 300]
