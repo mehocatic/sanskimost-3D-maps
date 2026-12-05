@@ -48,3 +48,8 @@ put = []
 for p in glavna:
     q = Vector((p[0], -p[1]))
     if not put or (q - put[-1]).length > 5.0: put.append(q)
+def traka(tacke, d):
+    """put pomjeren udesno u smjeru vožnje"""
+    out = []
+    for i, p in enumerate(tacke):
+        t = (tacke[min(i + 1, len(tacke) - 1)] - tacke[max(i - 1, 0)]).normalized()
