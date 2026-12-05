@@ -57,3 +57,8 @@ def traka(tacke, d):
         z = zt(q.x, q.y) + 0.15
         out.append([round(q.x, 2), round(q.y, 2), round(z, 2), vidljivost((q.x, q.y, z + 1.5))])
     return out
+voznja = traka(put, 1.6) + traka(put[::-1], 1.6) if len(put) > 1 else []
+
+with open(putanja(os.path.join(k['karta']['izlaz'], 'svjetla.json')), 'w', encoding='utf-8') as f:
+    json.dump({'okvir': o['ime'], 'treptaji': treptaji, 'voznja': {'brzina': 9.0, 'put': voznja}}, f, separators=(',', ':'))
+log('Svjetla: %d rotacija, put policije %d tačaka' % (len(treptaji), len(voznja)))
