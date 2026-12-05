@@ -227,3 +227,18 @@ lucni(pz, v, -u, 2.0, 3.6, zc + 0.5)
 for s in (-1, 1):
     obje_strane(m, [W(-12.6, s * 1.9, zc + 4.2), W(-11.0, s * 1.9, zc + 4.2), W(-11.0, 0, zc + 5.2), W(-12.6, 0, zc + 5.2)], CRVENA)
     greda(m, W(-12.4, s * 1.7, zc), W(-12.4, s * 1.7, zc + 4.2), 0.22, KREM)
+for k_ in range(3):
+    q = W(-11.5 - k_ * 0.4, 0); m.kutija(q[0], q[1], zc, 0.45, 4.2, 0.5 - k_ * 0.16, ang, SOKL)
+lucni(W(-11.0, 0), v, -u, 1.8, 2.0, zc + 5.4)
+# travnjak, staza i crna ograda
+PL = [(54.5, 312.5), (88.5, 302.0), (90.0, 311.0), (91.5, 322.5), (62.5, 332.5)]
+pod([(54.8, 318.5), (61.3, 316.6), (62.9, 321.8), (56.4, 323.8)], boja('#bfb9ad'), 0.13)
+pl = [B(p) for p in PL]
+for i in range(len(pl)):
+    a, b = pl[i], pl[(i + 1) % len(pl)]; k_ = max(1, int((b - a).length / 1.4))
+    for j in range(k_):
+        p, q = a.lerp(b, j / k_), a.lerp(b, (j + 1) / k_)
+        zp, zq = zt(p.x, p.y), zt(q.x, q.y)
+        greda(m, (p.x, p.y, zp), (p.x, p.y, zp + 1.25), 0.1, OGRADA)
+        greda(m, (p.x, p.y, zp + 1.05), (q.x, q.y, zq + 1.05), 0.07, OGRADA)
+        greda(m, (p.x, p.y, zp + 0.25), (q.x, q.y, zq + 0.25), 0.07, OGRADA)
