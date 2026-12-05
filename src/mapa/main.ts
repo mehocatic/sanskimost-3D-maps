@@ -5,7 +5,7 @@ import './mapa.css';
 
 type Vektor = [number, number, number];
 type Pogled = { azimut: number; dzi: string; sirina: number; visina: number; m_po_pikselu: number; centar: Vektor; desno: Vektor; gore: Vektor; u0: number; v1: number };
-type Karta = { okvir: string; tlo: number; zum_m_po_pikselu: number; atribucija: string; pogledi: Pogled[] };
+type Karta = { noc?: boolean; okvir: string; tlo: number; zum_m_po_pikselu: number; atribucija: string; pogledi: Pogled[] };
 
 const OKVIR = new URLSearchParams(location.search).get('okvir') || 'grad';
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -29,11 +29,24 @@ async function pokreni() {
   const karta: Karta = await odgovor.json();
   el('kt-atribucija').textContent = karta.atribucija;
   let i = 0, ucitava = true;
+  // dan / noć: iste kamere, druge pločice (noćne imaju "-noc" u imenu); izbor se pamti
+  const izUrl = new URLSearchParams(location.search).get('noc');
+  let noc = !!karta.noc && (izUrl ? izUrl === '1' : localStorage.getItem('kt-noc') === '1');
+  let trajanje = 320;
+  const izvorPlocica = (p: Pogled) => `./${noc ? p.dzi.replace(`${OKVIR}-`, `${OKVIR}-noc-`) : p.dzi}`;
+  const oznaciDoba = () => {
+    document.body.classList.toggle('kt-nocna', noc);
+    const dugme = el('kt-doba'), opis = noc ? 'Uključi dan' : 'Uključi noć';
+    dugme.textContent = noc ? '☀' : '☾'; dugme.title = `${opis} (N)`; dugme.setAttribute('aria-label', opis);
+    dugme.setAttribute('aria-pressed', String(noc));
+  };
+  el('kt-doba').hidden = !karta.noc;
+  oznaciDoba();
   // najveće uvećanje: jedan piksel ekrana nikad ne pokriva manje od zum_m_po_pikselu metara
   const najvise = (p: Pogled) => p.m_po_pikselu / karta.zum_m_po_pikselu;
   const viewer = OpenSeadragon({
     element: el('kt-karta'),
-    tileSources: `./${karta.pogledi[0].dzi}`,
+    tileSources: izvorPlocica(karta.pogledi[0]),
     showNavigationControl: false,
     drawer: 'canvas',   // za animaciju okretanja treba slika trenutnog pogleda
     maxZoomPixelRatio: najvise(karta.pogledi[0]),
@@ -59,9 +72,19 @@ async function pokreni() {
   // okretanje: drugi unaprijed renderovan ugao, ista tačka u sredini i ista razmjera
   function okreni(korak: number) {
     if (ucitava) { red = Math.max(-3, Math.min(3, red + korak)); return; }
+    prikazi((i + korak + karta.pogledi.length) % karta.pogledi.length, 320);
+  }
+  // paljenje i gašenje svjetala: isti pogled se polako pretopi u noćni (ili dnevni)
+  function promijeniDoba() {
+    if (!karta.noc || ucitava) return;
+    noc = !noc; localStorage.setItem('kt-noc', noc ? '1' : '0'); oznaciDoba();
+    prikazi(i, 1100);
+  }
+  function prikazi(novi: number, ms: number) {
+    trajanje = ms;
     const p = karta.pogledi[i], c = viewer.viewport.viewportToImageCoordinates(viewer.viewport.getCenter(true));
     vratiNa = { tacka: naTlo(p, c.x, c.y, karta.tlo), mpp: p.m_po_pikselu / viewer.viewport.viewportToImageZoom(viewer.viewport.getZoom(true)) };
-    i = (i + korak + karta.pogledi.length) % karta.pogledi.length;
+    i = novi;
     ucitava = true;
     // slika starog pogleda ostaje preko karte dok se novi ne učita
     const izvor: HTMLCanvasElement = viewer.drawer.canvas, stara = document.createElement('canvas');
@@ -70,7 +93,7 @@ async function pokreni() {
     el('kt-karta').appendChild(stara);
     animacija = { stara, zaokret: ((karta.pogledi[i].azimut - p.azimut + 540) % 360) - 180 };
     viewer.maxZoomPixelRatio = najvise(karta.pogledi[i]);
-    viewer.open(`./${karta.pogledi[i].dzi}`);
+    viewer.open(izvorPlocica(karta.pogledi[i]));
   }
   // prijelaz: stari i novi pogled se zajedno zaokrenu po ravni tla, a stari pritom izblijedi
   function animiraj() {
@@ -99,9 +122,9 @@ async function pokreni() {
         if (!nova.getFullyLoaded() && sada - cekaOd < 1200) { requestAnimationFrame(korak); return; }
         pocetak = sada; stara.style.visibility = 'hidden';
       }
-      const t = Math.min(1, (sada - pocetak) / 320), e = 1 - (1 - t) ** 3;
+      const t = Math.min(1, (sada - pocetak) / trajanje), e = 1 - (1 - t) ** 3;
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
-      ctx.fillStyle = '#c9d3bd'; ctx.fillRect(0, 0, platno.width, platno.height);
+      ctx.fillStyle = noc ? '#0f1830' : '#c9d3bd'; ctx.fillRect(0, 0, platno.width, platno.height);
       crtaj(viewer.drawer.canvas, zaokret * (1 - e), 1);
       crtaj(slika, -zaokret * e, 1 - e);
       if (t < 1) requestAnimationFrame(korak); else kraj();
@@ -152,8 +175,10 @@ async function pokreni() {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key.toLowerCase() === 'q') okreni(1);
     if (e.key.toLowerCase() === 'e') okreni(-1);
+    if (e.key.toLowerCase() === 'n') promijeniDoba();
   });
   const uvecaj = (f: number) => { viewer.viewport.zoomBy(f); viewer.viewport.applyConstraints(); };
+  el('kt-doba').onclick = promijeniDoba;
   el('kt-lijevo').onclick = () => okreni(1);
   el('kt-desno').onclick = () => okreni(-1);
   el('kt-plus').onclick = () => uvecaj(1.6);
