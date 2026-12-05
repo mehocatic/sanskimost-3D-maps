@@ -201,6 +201,10 @@ for od_, do_ in (((-1255.3, -175.4), (-1251.9, -167.4)), ((-1235.6, -179.5), (-1
 OSTRVO = smjer_ccw([B(p) for p in ((-1262, -184), (-1250, -165), (-1243, -163), (-1234, -167), (-1232, -174), (-1236, -190))])
 ocisti_zelenilo(lambda t: unutra(OSTRVO, t))
 parkinzi.append(OSTRVO)
+kl_ = B((-1244.5, -175.0)); zk_ = zt(kl_.x, kl_.y)
+DRVO_K = boja('#8a5a32')
+m.kutija(kl_.x, kl_.y, zk_ + 0.42, 2.2, 0.6, 0.12, 0.5, DRVO_K)
+n_k = Vector((-math.sin(0.5), math.cos(0.5)))
 
 def gaj(pts, razmak, velicina=(0.7, 1.05)):
     global stabala
