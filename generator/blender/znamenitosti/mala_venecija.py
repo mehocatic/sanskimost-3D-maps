@@ -84,7 +84,7 @@ GA, GB = B(gm['od']), B(gm['do']); GZ = gm['kote'][0] - ZR
 
 # trotoar, oznake i kolovoz koji bi lebdjeli nad koritom
 import bmesh
-for ime in ('Kolovoz', 'Trotoari', 'Oznake'):
+for ime, sir_ in (('Trotoari', 3.3), ('Oznake', 2.6), ('Kolovoz', 2.2)):
     ob = D.objects.get(ime)
     if not ob: continue
     bm = bmesh.new(); bm.from_mesh(ob.data)
