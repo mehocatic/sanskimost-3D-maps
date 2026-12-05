@@ -471,3 +471,14 @@ def podloga(P, vrsta, dz=0.0):
 
 def pravougaonik(x0, z0_, x1, z1_): return smjer_ccw([B((x0, z0_)), B((x1, z0_)), B((x1, z1_)), B((x0, z1_))])
 
+def rubnjak(P, sirina=0.2, visina=0.14, rgb='#c7c4bb'):
+    for i in range(len(P)):
+        a, b = P[i], P[(i + 1) % len(P)]; L = (b - a).length
+        br = max(1, int(L / 1.5)); u = (b - a) / L
+        for j in range(br):
+            c = a + u * (L * (j + 0.5) / br)
+            mt.kutija(c.x, c.y, zt(c.x, c.y) - 0.05, L / br - 0.03, sirina, visina + 0.05, math.atan2(u.y, u.x), boja(rgb))
+
+def elipsa(x, z, rx, rz, n=20):
+    return smjer_ccw([B((x + rx * math.cos(2 * math.pi * i / n), z + rz * math.sin(2 * math.pi * i / n))) for i in range(n)])
+
