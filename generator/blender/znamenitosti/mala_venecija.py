@@ -32,3 +32,14 @@ for _ in range(2):
     osa = nova + [osa[-1]]
 duz = [0.0]
 for a, b in zip(osa[:-1], osa[1:]): duz.append(duz[-1] + (b - a).length)
+LUK = duz[-1]
+
+def mjesto(s):
+    """tačka na osi, smjer toka i normala prema cesti (jug)"""
+    s = min(max(s, 0.0), LUK - 0.01)
+    i = 0
+    while i < len(osa) - 2 and duz[i + 1] < s: i += 1
+    u = (osa[i + 1] - osa[i]).normalized(); n = Vector((-u.y, u.x))
+    if n.y > 0: n = -n
+    return osa[i] + u * (s - duz[i]), u, n
+
