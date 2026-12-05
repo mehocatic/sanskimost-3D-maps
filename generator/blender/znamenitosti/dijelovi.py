@@ -142,3 +142,7 @@ def ocisti_zelenilo(uslov):
         if van:
             bmesh.ops.delete(bm, geom=van, context='VERTS'); bm.to_mesh(ob.data)
         bm.free()
+
+# --- svjetla: oznake (prazni objekti) koje čitaju noćni render (noc.py) i stranica /mapa -------------
+def oznaka(col, ime, mjesto, **osobine):
+    e = D.objects.new(ime, None); e.location = mjesto; col.objects.link(e)
