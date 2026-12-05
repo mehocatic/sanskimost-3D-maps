@@ -211,7 +211,14 @@ for R in K['popis']:
     n_o = obrisi_plohe('Oznake', u_krugu)
     n_t = 0
     if kolovoz:
-        n_t = obrisi_plohe('Trotoari', lambda p: na_kolovozu(p, 2.0))
+        def u_koridoru(p, kraci=kraci, C=C):                  # sve do kraja kraka, uključujući pojas trotoara
+            for a in kraci:
+                s_ = (p - C).dot(a['ax'])
+                if not 0 < s_ < a['dalje']: continue
+                u_ = min(1.0, max(0.0, (s_ - rv - 2.0) / max(1.0, a['dalje'] - rv - 2.0)))
+                if abs((p - C).dot(a['t'])) < a['h0'] + (a['h1'] - a['h0']) * u_ + 3.0: return True
+            return False
+        n_t = obrisi_plohe('Trotoari', lambda p: (p - C).length < rv + 2.4 or u_koridoru(p))
         obrisi_plohe('Kolovoz', lambda p: (p - C).length < rv - 1.0)
         obrisi_plohe('Staze', lambda p: na_kolovozu(p, 0.5))
         n_s = obrisi_instance('Vegetacija', lambda p: na_kolovozu(p, 2.5))
