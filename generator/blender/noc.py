@@ -184,6 +184,10 @@ def mrlje(sc, ime, rgb, jacina, elipse):
     N = 16
     for x, y, zf, rx, ry in elipse:
         i0 = len(V); V.append((x, y, zf(x, y))); A.append(1.0)
+        for prsten, v in ((0.5, 0.5), (1.0, 0.0)):
+            for n in range(N):
+                a = 2 * math.pi * n / N
+                px, py = x + rx * prsten * math.cos(a), y + ry * prsten * math.sin(a)
 def reflektori(sc, tacke):
     for i, (x, z, visina, snaga) in enumerate(tacke):
         l = D.lights.new('Reflektor %d' % i, 'POINT'); l.energy = snaga; l.color = (1.0, 0.70, 0.38)
