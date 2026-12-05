@@ -180,6 +180,10 @@ def gaj(pts, razmak, velicina=(0.7, 1.05)):
     x = min(q.x for q in Q)
     while x < max(q.x for q in Q):
         y = min(q.y for q in Q)
+        while y < max(q.y for q in Q):
+            t = Vector((x + rnd.uniform(-0.35, 0.35) * razmak, y + rnd.uniform(-0.35, 0.35) * razmak)); y += razmak
+            if not unutra(Q, t) or any(unutra(P_, t) for P_ in parkinzi) or not slobodno(t, 2.0, 3.2): continue
+            e = D.objects.new('Bolnica · drvo %d' % stabala, None); e.instance_type = 'COLLECTION'
 
 # =============================================== Robot ==============================================
 SIVA = boja('#b9bcbe'); SIVA_T = boja('#55585d')
