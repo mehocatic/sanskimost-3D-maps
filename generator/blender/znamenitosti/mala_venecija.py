@@ -88,7 +88,10 @@ for ime, sir_ in (('Trotoari', 3.3), ('Oznake', 2.6), ('Kolovoz', 2.2)):
     ob = D.objects.get(ime)
     if not ob: continue
     bm = bmesh.new(); bm.from_mesh(ob.data)
-    van = [f for f in bm.faces if u_koritu(f.calc_center_median().xy) and do_ceste(f.calc_center_median().xy) > 4.5]
+    van = []
+    for f in bm.faces:
+        c = f.calc_center_median().xy
+        if x_od < c.x < x_do and 240 < -c.y < 420 and (c - (GA + GB) / 2).length > 10 and do_ose(c) < sir_: van.append(f)
     bmesh.ops.delete(bm, geom=van, context='FACES'); bm.to_mesh(ob.data); bm.free()
 
 s = 0.0
