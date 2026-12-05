@@ -43,6 +43,15 @@ def elipsa(cx, cz, rx, rz, n=20, ugao=0.0):
     return [(cx + rx * math.cos(t) * ca - rz * math.sin(t) * sa, cz + rx * math.cos(t) * sa + rz * math.sin(t) * ca)
             for t in (2 * math.pi * i / n for i in range(n))]
 
+def ostrvo(pts, dz=0.16, sir=0.22):
+    """travnato ostrvo s betonskim ivičnjakom (pts lokalno)"""
+    P = pod(pts, TRAVA, dz)
+    for i in range(len(P)):
+        a, b = P[i], P[(i + 1) % len(P)]; d = b - a; c = (a + b) / 2
+        if d.length < 0.05: continue
+        m.kutija(c.x, c.y, zt(c.x, c.y) + 0.02, d.length + 0.05, sir, dz + 0.04, math.atan2(d.y, d.x), IVICNJAK)
+    return P
+
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
