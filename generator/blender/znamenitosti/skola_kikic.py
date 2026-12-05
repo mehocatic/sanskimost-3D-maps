@@ -152,3 +152,26 @@ def krov2(a0, a1, b0, b1, z, uspon, uzduzno=True):
             obje_strane(m, [W(a0, b, z), W(a1, b, z), W(am, b, z + uspon - 0.1)], KREM)
             greda(m, W(a0, b, z), W(am, b, z + uspon), 0.22, ZUTA); greda(m, W(a1, b, z), W(am, b, z + uspon), 0.22, ZUTA)
 
+def lucni(p, t, n, sir, vis, z, rgb_okvir=ZUTA):
+    """lučni prozor na zidu: sredina dna p (x, y), smjer zida t, normala n"""
+    def oblik(s, h, van):
+        r = s / 2; pts = [(-r, 0), (r, 0), (r, h - r)]
+        pts += [(r * math.cos(k_ * math.pi / 8), h - r + r * math.sin(k_ * math.pi / 8)) for k_ in range(1, 8)]
+        pts += [(-r, h - r)]
+        return [(p[0] + t.x * a + n.x * van, p[1] + t.y * a + n.y * van, z + b) for a, b in pts]
+    obje_strane(m, oblik(sir + 0.34, vis + 0.17, 0.05), rgb_okvir)
+    obje_strane(m, oblik(sir, vis, 0.09), STAKLO)
+
+def tijelo(a0, a1, b0, b1, h):
+    P = smjer_ccw([Vector(W(a, b)) for a, b in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))])
+    for i in range(4):
+        L, t, n, blok, ploha, tacka = lice(P, m, i, zc)
+        ploha(0, L, 0, 0.8, SOKL, 0.02); ploha(0, L, 0.8, h, KREM)
+        ploha(0, L, h - 0.35, h, ZUTA, 0.06)
+        for s in (0.18, L - 0.18): blok(s, 0.8, 0.36, 0.1, h - 1.1, ZUTA)
+        broj = max(1, int((L - 1.2) // 3.2))
+        for k_ in range(broj):
+            s = (L - broj * 3.2) / 2 + 3.2 * (k_ + 0.5) if L > 4.4 else L / 2
+            q = tacka(s, 0)
+            lucni(q, t, n, 1.0, 3.4, zc + 1.9)
+
