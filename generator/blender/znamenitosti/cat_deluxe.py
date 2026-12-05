@@ -52,6 +52,19 @@ def ostrvo(pts, dz=0.16, sir=0.22):
         m.kutija(c.x, c.y, zt(c.x, c.y) + 0.02, d.length + 0.05, sir, dz + 0.04, math.atan2(d.y, d.x), IVICNJAK)
     return P
 
+def svjetiljka(x, z_, ime, vis=4.2, r=0.45):
+    """crni stub s okruglim tanjirom (kao ispred hotela); prazni objekat pali svjetlo noću"""
+    p = L(x, z_); z0 = zt(p.x, p.y)
+    greda(m, (p.x, p.y, z0), (p.x, p.y, z0 + vis), 0.12, KAPAK)
+    m.kutija(p.x, p.y, z0, 0.32, 0.32, 0.4, 0.0, KAPAK)
+    n = 14
+    for k_ in range(n):
+        a0, a1 = 2 * math.pi * k_ / n, 2 * math.pi * (k_ + 1) / n
+        q0 = (p.x + r * math.cos(a0), p.y + r * math.sin(a0)); q1 = (p.x + r * math.cos(a1), p.y + r * math.sin(a1))
+        tanjiri.poly([(p.x, p.y, z0 + vis + 0.1), (*q0, z0 + vis), (*q1, z0 + vis)][::-1], BIJELO)
+        tanjiri.poly([(p.x, p.y, z0 + vis - 0.05), (*q0, z0 + vis), (*q1, z0 + vis)], BIJELO)
+    oznaka(col, 'Svjetiljka ' + ime, (p.x, p.y, z0 + vis - 0.1))
+
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
