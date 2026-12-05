@@ -65,6 +65,10 @@ col_v = np.zeros((ny, nx, 4), np.float32); col_v[..., 3] = 1
 for kl, ime in inv.items():
     m = C == kl
     col_v[m, :3] = BOJE_TLA.get(ime, (0.5, 0.6, 0.35))
+# polja u više boja (smeđe, žute i zelene njive) i tamno tlo ispod krošnji (okolina.py -> tlo.npz)
+tlo_ = np.load(izlaz(o['ime'], 'tlo.npz'))
+POLJA = {1: (0.38, 0.30, 0.13), 2: (0.58, 0.58, 0.26), 3: (0.40, 0.52, 0.18), 4: (0.31, 0.58, 0.16), 5: (0.23, 0.42, 0.13)}
+otvoreno = (C == KL['trava']) | (C == KL['njiva'])
 col_v[..., :3] *= (1 + rnd.normal(0, 0.035, (ny, nx)))[..., None]
 ca = me.color_attributes.new('Boja', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', col_v.ravel())
 for p in me.polygons: p.use_smooth = True
