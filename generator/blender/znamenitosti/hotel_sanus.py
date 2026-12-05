@@ -141,11 +141,14 @@ ob = D.objects.new('Hotel Sanus · natpis HOTEL Sanus', cu); col.objects.link(ob
 ob.location = (-33.5, PY0 - 0.66, pz0 + 3.38); ob.rotation_euler = (math.pi / 2, 0, 0)
 # ograda terase, kamene vaze i kuglaste svjetiljke
 b = Batch('Hotel Sanus · ograda terase', M_OGRADA)
-b.add(WX0 - 0.2, WX0 - 0.1, WY0, PY0, pz0, pz0 + 1.0)
-b.add(WX0 - 0.2, WX1 - 6.0, WY0 - 0.2, WY0 - 0.1, pz0 + 0.95, pz0 + 1.0)
-b.add(WX1 + 0.1, WX1 + 0.2, PY0, WY0 + 6.0, pz0 + 0.95, pz0 + 1.0)
-for x in [WX0 + i * 1.5 for i in range(int((WX1 - 6 - WX0) / 1.5) + 1)]:
-    b.add(x - 0.03, x + 0.03, WY0 - 0.18, WY0 - 0.12, pz0, pz0 + 1.0)
+b.add(WX0 - 0.2, WX0 - 0.1, TY_S, PY0, pz0 + 0.95, pz0 + 1.0)
+b.add(WX0 - 0.2, ST_X0, TY_S, TY_S + 0.08, pz0 + 0.95, pz0 + 1.0)
+for x in [WX0 + i * 1.2 for i in range(int((ST_X0 - WX0) / 1.2) + 1)]:
+    b.add(x - 0.03, x + 0.03, TY_S + 0.01, TY_S + 0.07, pz0, pz0 + 1.0)
+for y in [TY_S + i * 1.5 for i in range(int((PY0 - TY_S) / 1.5) + 1)]:
+    b.add(WX0 - 0.18, WX0 - 0.12, y, y + 0.06, pz0, pz0 + 1.0)
+for x, y in ((-45.5, TY_S + 0.5), (-36.0, TY_S + 0.5), (-45.5, -165.0)):
+    b.add(x - 0.06, x + 0.06, y - 0.06, y + 0.06, pz0, pz0 + 3.0)
 b.done()
 b = Batch('Hotel Sanus · kamene žardinjere', M_KAMEN)
 for x in (-40.0, -37.5, -35.0, -32.5):
