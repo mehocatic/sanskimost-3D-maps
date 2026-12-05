@@ -48,3 +48,7 @@ def pisi(p, d):
 
 def log(*a):
     print('[%s]' % os.path.basename(sys.argv[0]).replace('.py', ''), *a, flush=True)
+
+def osa_plitkog_potoka(pod, cfg):
+    """tačke (x, z) plitkog potoka u zadanom rasponu x; uz cestu je paralelan s njom (sjeverno)"""
+    w = next(w for w in pod['waterways'] if w['id'] == cfg['potok'])
