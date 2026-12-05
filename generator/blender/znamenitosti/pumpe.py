@@ -7,6 +7,7 @@ from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from zajedno import konfig, putanja, log
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit
 
 D = bpy.data; k = konfig(); K = k['pumpe']
