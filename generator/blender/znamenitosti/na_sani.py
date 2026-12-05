@@ -63,3 +63,14 @@ def stubovi(T, ang, L, W, z, korak=3.5):
 # ======================================= terasa kluba Palazzo =======================================
 T, u, v, ang = okvir_((-48.8, 274.5), (0.34, 0.94))                       # duž obale
 L, W = 21.0, 10.0
+z = 0.45
+PT = smjer_ccw([T(s, t) for s, t in ((-L / 2 - 1, -W / 2 - 1), (L / 2 + 1, -W / 2 - 1), (L / 2 + 1, W / 2 + 1), (-L / 2 - 1, W / 2 + 1))])
+ocisti_zelenilo(lambda p: unutra(PT, p))
+stubovi(T, ang, L, W, z)
+paluba(T, ang, L, W, z)
+# v pokazuje prema rijeci ili kopnu; rijeka je zapadno (Blender -x)
+r = -1.0 if v.x > 0 else 1.0
+ograda(T, ang, (-L / 2, r * W / 2), (L / 2, r * W / 2), z)
+ograda(T, ang, (-L / 2, -r * W / 2), (-L / 2, r * W / 2), z)
+ograda(T, ang, (L / 2, -r * W / 2), (L / 2, r * W / 2), z)
+ograda(T, ang, (-L / 2, -r * W / 2), (-2.0, -r * W / 2), z)
