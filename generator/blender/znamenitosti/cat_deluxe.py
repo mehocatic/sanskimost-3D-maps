@@ -65,6 +65,22 @@ def svjetiljka(x, z_, ime, vis=4.2, r=0.45):
         tanjiri.poly([(p.x, p.y, z0 + vis - 0.05), (*q0, z0 + vis), (*q1, z0 + vis)], BIJELO)
     oznaka(col, 'Svjetiljka ' + ime, (p.x, p.y, z0 + vis - 0.1))
 
+GRMOVI = [c_ for c_ in D.collections if c_.name.startswith('Proto · grm')]
+def grm(x, z_, r=0.7, rgb=None):
+    """zeleni grm iz prototipa scene; crveni (žutika) kao zaobljena kupola od osmougla"""
+    p = L(x, z_); z0 = zt(p.x, p.y)
+    if rgb is None and GRMOVI:
+        e = D.objects.new('CAT · grm', None); e.instance_type = 'COLLECTION'
+        e.instance_collection = GRMOVI[rnd.randrange(len(GRMOVI))]
+        e.location = (p.x, p.y, z0 - 0.05); s_ = r * 0.9; e.scale = (s_, s_, s_); e.rotation_euler = (0, 0, rnd.random() * 6.3)
+        col.objects.link(e); return
+    prsteni = [(0.0, 0.75), (0.45, 1.0), (0.95, 0.8), (1.3, 0.35)]
+    def t(k_, h_, f): a = 2 * math.pi * k_ / 8 + 0.2; return (p.x + r * f * math.cos(a), p.y + r * f * math.sin(a), z0 + r * h_)
+    for j in range(len(prsteni) - 1):
+        for k_ in range(8):
+            m.poly([t(k_, *prsteni[j]), t(k_ + 1, *prsteni[j]), t(k_ + 1, *prsteni[j + 1]), t(k_, *prsteni[j + 1])], rgb or boja('#4f7f3a'))
+    for k_ in range(8): m.poly([(p.x, p.y, z0 + r * 1.3), t(k_, *prsteni[-1]), t(k_ + 1, *prsteni[-1])][::-1], rgb or boja('#4f7f3a'))
+
 
 m.objekat(col, kit.mat_atribut('CAT Deluxe · boje', 0.8))
 led.objekat(col, kit.mat_boja('Natpis CAT LED zlatna', ZLATO, 0.4, emit=0.6))
