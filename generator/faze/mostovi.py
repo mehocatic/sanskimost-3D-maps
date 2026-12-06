@@ -70,3 +70,31 @@ def ploce(pod, k, na_vodi, preskoci_id):
         # plitki potok (Mala Venecija) ima svoje mostiće u znamenitostima
         if any(x[0] < sredina[0] < x[1] and any(w['id'] == i and min(math.hypot(q[0] - sredina[0], q[1] - sredina[1]) for q in w['points']) < 40
                                                 for w in pod['waterways']) for i, x in plitki): continue
+        put = _produzi(pts[::-1], putevi, r['id'], 30.0)[::-1]
+        put = _produzi(put, putevi, r['id'], 30.0)
+        cs = _duzine(put); L = float(cs[-1])
+        pocetak = float(cs[next(i for i, p in enumerate(put) if kljuc(p) in (kljuc(r['points'][0]), kljuc(r['points'][-1])))])
+        duz_mosta = float(_duzine(r['points'])[-1])
+        s0 = pocetak + float(mokro[len(mokro) // 2])
+        pola = r.get('width') or 5.6
+        def mokro_na(s):
+            x, z = _na(put, cs, s); x1, z1 = _na(put, cs, min(L, s + 0.5)); x0, z0 = _na(put, cs, max(0, s - 0.5))
+            dx, dz = x1 - x0, z1 - z0; d = math.hypot(dx, dz) or 1.0
+            return any(na_vodi(x - dz / d * o, z + dx / d * o) for o in (-pola / 2, 0.0, pola / 2))
+        def kraj(smjer):
+            s = s0; zadnja = s0
+            while abs(s - s0) < cfg.get('najvise_pola', 15.0) and 0 < s < L:
+                s += 0.5 * smjer
+                if mokro_na(s): zadnja = s
+                elif abs(s - zadnja) > 3.0: break
+            return zadnja + smjer * cfg.get('rub', 2.0)
+        a, b = kraj(-1), kraj(1)
+        a = min(a, max(pocetak, s0 - 12.0)); b = max(b, min(pocetak + duz_mosta, s0 + 12.0))
+        if 'od' in p_: a = s0 - p_['od']
+        if 'do' in p_: b = s0 + p_['do']
+        a, b = max(0.0, a), min(L, b)
+        rez.append({'id': r['id'], 'vrsta': r['kind'], 'ime': r.get('name'), 'tacke': _isjecak(put, cs, a, b),
+                    'prelaz': _na(put, cs, s0), 'posebno': p_})
+    return rez
+
+
