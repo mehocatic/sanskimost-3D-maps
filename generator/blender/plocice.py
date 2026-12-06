@@ -17,6 +17,9 @@ t = np.load(izlaz(o['ime'], 'teren.npz')); hmin = float(t['H'].min()) - ZR; hmax
 el = math.radians(K['elevacija'])
 sunce = bpy.data.objects['Sunce']; sunce_rot = sunce.rotation_euler.copy()
 NOC = os.environ.get('NOC') == '1'
+# PODRUCJE="x0,z0,x1,z1" (lokalne koordinate): renderuj samo pločice koje taj pravougaonik dodiruje (ostale ostaju iz ranijeg rendera)
+PODRUCJE = [float(a) for a in os.environ['PODRUCJE'].split(',')] if os.environ.get('PODRUCJE') else None
+OBRUB = float(os.environ.get('OBRUB', '20'))      # m, rezerva oko područja (sjene, visoke zgrade)
 POD = 'plocice-noc' if NOC else 'plocice'
 if NOC:                                          # noćni pogledi: ista kamera, druga rasvjeta (blender/noc.py)
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -45,10 +48,15 @@ for azimut in K['azimuti']:
     sc.render.resolution_x = T; sc.render.resolution_y = T; sc.render.resolution_percentage = 100
     sc.render.film_transparent = True              # pozadina oko makete je providna (boja stranice)
     sc.render.image_settings.color_mode = 'RGBA'
+    zahvat = None
+    if PODRUCJE:     # okvir područja u ravni kamere (u, v), s visinama od tla do vrha scene
+        px = [Vector((x, -z, h)) for x in (PODRUCJE[0] - OBRUB, PODRUCJE[2] + OBRUB) for z in (PODRUCJE[1] - OBRUB, PODRUCJE[3] + OBRUB) for h in (hmin, hmax)]
+        pu = [(p - C).dot(desno) for p in px]; pv = [(p - C).dot(gore) for p in px]; zahvat = (min(pu), max(pu), min(pv), max(pv))
     dist = 7000.0   # kamera mora biti ispred cijelog okvira (5 x 4,4 km), inače se bliži dio odsiječe
     for r in range(ny):
         for c in range(nx):
             su = u0 + (c + 0.5) * res * T; sv = v1 - (r + 0.5) * res * T
+            if zahvat and (su + res * T / 2 < zahvat[0] or su - res * T / 2 > zahvat[1] or sv + res * T / 2 < zahvat[2] or sv - res * T / 2 > zahvat[3]): continue
             co.location = C + desno * su + gore * sv - pogled * dist
             sc.render.filepath = izlaz(o['ime'], POD, 'a%03d' % azimut, 'r%02d_k%02d.png' % (r, c))
             bpy.ops.render.render(write_still=True)
