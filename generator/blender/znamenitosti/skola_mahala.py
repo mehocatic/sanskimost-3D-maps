@@ -299,6 +299,9 @@ for zona_ in ([S(-5.0, 31.0), S(100.0, 31.0), T(-62.0, -R_V - 3.0), T(78.0, -R_V
               pravougaonik(K, -25.0, 25.0, -15.0, 15.0), pravougaonik(N, -15.0, 15.0, -9.0, 9.0)):
     Z_ = smjer_ccw([B(p) for p in zona_]); ocisti_zelenilo(lambda q, Z_=Z_: unutra(Z_, q))
 
+# ===================================== parking i dječije igralište ==================================
+pod(pravougaonik(S, 0.0, 40.0, -29.0, -3.0), ASFALT, 0.10)
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
