@@ -257,7 +257,7 @@ def preko_potoka(px, pz, h):
         na = (t > 0) & (t < 1) & (np.hypot(px - ax - t * dx, pz - az - t * dz) < m.get('pola', 9.0))
         h = np.where(na, m['h'][0] + (m['h'][1] - m['h'][0]) * t, h)
     return h
-H_prije = H.copy(); Wr = np.zeros_like(H); uz_nasip = np.zeros(H.shape, bool)
+H_prije = H.copy(); Wr = np.zeros_like(H); uz_nasip = np.zeros(H.shape, bool); uz_prilaz = np.zeros(H.shape, bool); trasa = np.zeros(H.shape, bool)
 zgrade_m = np.zeros(H.shape, bool)
 for b in pod['buildings']: zgrade_m |= maska(b['points'])
 zgrade_m = ndimage.binary_dilation(zgrade_m)           # nasip ne smije zatrpati kuće
