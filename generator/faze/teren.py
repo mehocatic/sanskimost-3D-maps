@@ -126,6 +126,31 @@ for w in pod['waterways']:               # potoci kao trake
             sir = traka_vode(a, b, T.get('sirina_glavne_rijeke', wd) / 2) & (poligoni_sane > 120)
             voda |= sir; sana |= sir
 
+# --- mostovi i ceste uz vodu ---------------------------------------------------------------------
+# ploče automatskih mostova određuju se prema vodi kakva je u podacima; zatim se pod cestama koje
+# idu uz potok voda povlači na obalu (uz osu potoka ostaje, da tok ne bude prekinut)
+def celija(x, z):
+    return (min(max(int(round((z - z0) / S)), 0), X.shape[0] - 1), min(max(int(round((x - x0) / S)), 0), X.shape[1] - 1))
+POSEBNI = set(k.get('rampe_mostova', {}).get('mostovi', {})) | {k['most']['osm']} | set(T['mostovi_auto'].get('bez', []))
+MOSTOVI = MO.ploce(pod, k, lambda x, z: bool(voda[celija(x, z)]), POSEBNI)
+sacuvaj = np.zeros(X.shape, bool)         # voda koju ne diramo: uz osu toka i oko mostova
+for w in pod['waterways']:
+    for a, b in zip(w['points'][:-1], w['points'][1:]): sacuvaj |= traka_vode(a, b, T['mostovi_auto'].get('uz_osu', 2.2))
+for r in pod['roads']:
+    if r.get('bridge'):
+        for a, b in zip(r['points'][:-1], r['points'][1:]): sacuvaj |= traka_vode(a, b, 8.0)
+for m in MOSTOVI:
+    for a, b in zip(m['tacke'][:-1], m['tacke'][1:]): sacuvaj |= traka_vode(a, b, 6.0)
+for m in T.get('mostovi_potoka', []): sacuvaj |= traka_vode(m['od'], m['do'], m.get('pola', 9.0))
+uz_cestu = np.zeros(X.shape, bool)
+for r in pod['roads']:
+    if r.get('bridge') or r['kind'] in ('footway', 'path'): continue
+    for a, b in zip(r['points'][:-1], r['points'][1:]):
+        uz_cestu |= traka_vode(a, b, (r.get('width') or 5.0) / 2 + T['mostovi_auto'].get('obala_uz_cestu', 1.5))
+povuci = voda & uz_cestu & ~sacuvaj
+voda &= ~povuci; sana &= ~povuci
+log('voda povučena ispod cesta na', int(povuci.sum()), 'ćelija')
+
 # --- 3. rijeka i obala ----------------------------------------------------------------------------
 # nivo vode: Sana teče prema sjeveru, pa nivo opada niz tok ('pad_rijeke' m/km duž z, 0 na mostu)
 W0 = T['nivo_vode']; nagib = T.get('pad_rijeke', 0.0) / 1000.0; zm = T.get('z_nivoa', 190.0)
