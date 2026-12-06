@@ -137,6 +137,9 @@ for i in range(len(H0)):
 a_, b_, c_, d_ = [B(p) for p in (S(43.8, 9.3), S(47.2, 9.3), S(47.2, 20.7), S(43.8, 20.7))]
 m.poly([(a_.x, a_.y, zH + 3.9), (b_.x, b_.y, zH + 3.25), (c_.x, c_.y, zH + 3.25), (d_.x, d_.y, zH + 3.9)][::-1], KROV)
 m.poly([(a_.x, a_.y, zH + 3.9), (b_.x, b_.y, zH + 3.25), (c_.x, c_.y, zH + 3.25), (d_.x, d_.y, zH + 3.9)], KROV_T)
+d0 = B(S(46.5, 9.0)); zd = zt(d0.x, d0.y)                              # dimnjak kotlovnice
+m.kutija(d0.x, d0.y, zd, 1.1, 1.1, 11.0, math.atan2(E1.y * -1, E1.x), DIMNJAK)
+m.kutija(d0.x, d0.y, zd + 11.0, 1.3, 1.3, 0.25, math.atan2(-E1.y, E1.x), SOKL)
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
