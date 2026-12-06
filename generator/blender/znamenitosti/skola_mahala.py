@@ -155,6 +155,11 @@ for i in range(len(PS)):
         ploha(L_ / 2 - 1.6, L_ / 2 + 1.6, 0.0, 2.6, STAKLO, 0.05)          # ulaz u salu
         ploha(L_ / 2 - 2.2, L_ / 2 + 2.2, 2.6, 2.85, TAMNO, 0.4)
 mansarda(m, PS, zS + 9.6, 0.7, 6.0, 0.25, BIJELO_S, vrh=BIJELO)
+# niži bijeli aneks uz salu
+PX = smjer_ccw([B(p) for p in pravougaonik(S, 19.5, 25.0, 21.5, 29.5)])
+zX = zidovi(PX, 4.2, BIJELO, sokl=0.5)
+trake_prozora(PX, zX, (0.0,), korak=2.0, sir=1.4, vis=1.3, najmanje=5.0)
+ploha_krova(m, uvuci(PX, -0.2), zX + 4.25, BIJELO_S)
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
