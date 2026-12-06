@@ -117,6 +117,7 @@ def krilo(s0, s1, t0, t1, h=7.4, krov=True, preskoci=()):
 
 # sjeverozapadno i jugoistočno krilo (dvije etaže), srednji spoj s ravnim krovom
 PA, zA = krilo(20.0, 60.0, 0.0, 9.5)
+PB, zB = krilo(20.0, 58.5, 20.5, 31.0)
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
