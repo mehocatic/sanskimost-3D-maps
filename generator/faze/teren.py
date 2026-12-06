@@ -282,7 +282,9 @@ for r in pod['roads']:
         h = gl((px, pz)); win = min(5, n)
         h = np.convolve(np.r_[[h[0]] * (win // 2), h, [h[-1]] * (win // 2)], np.ones(win) / win, 'valid')[:n]
         if r['kind'] not in ('footway', 'path'): h, wr = digni(pts, cs, s, h)
-    if r['kind'] not in ('footway', 'path'): h = preko_potoka(px, pz, h)
+    if r['kind'] not in ('footway', 'path'):
+        h = preko_potoka(px, pz, h)
+        h, wa = PRILAZI.digni(r['id'], px, pz, h); h = PRILAZI.ploca(px, pz, h)
     c_ = {'id': r['id'], 'vrsta': r['kind'], 'ime': r.get('name'), 'most': bool(r.get('bridge')),
           'sirina': sir, 'trotoar': tro, 'tacke': np.c_[px, pz, h].round(3).tolist()}
     if je_makadam(r): c_['makadam'] = True; c_['trotoar'] = tro = 0
