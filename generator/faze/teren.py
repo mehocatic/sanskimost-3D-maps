@@ -349,6 +349,13 @@ for r in pod['roads']:
         m_ = RM[r['id']]
         for a_, b_ in zip(r['points'][:-1], r['points'][1:]):
             H = np.where(traka_vode(a_, b_, m_['sirina'] / 2 + m_['trotoar'] + 1.5), np.minimum(H, m_['kota'] - 1.1), H)
+# pod pločama mostova preko potoka teren ne smije do kolovoza
+for m in MOSTOVI:
+    pola_ = next(c['sirina'] / 2 + c['trotoar'] for c in ceste if c['id'] == m['id'])
+    for i_, (a_, b_) in enumerate(zip(m['tacke'][:-1], m['tacke'][1:])):
+        if min(i_, len(m['tacke']) - 2 - i_) < pola_ + 1.0: continue      # krajevi ploče leže na tlu
+        kota_ = m['kote'][0] + (m['kote'][1] - m['kote'][0]) * (i_ + 0.5) / (len(m['tacke']) - 1)
+        H = np.where(traka_vode(a_, b_, pola_ + 1.0), np.minimum(H, kota_ - 0.25), H)
 # profili cesta se ponovo čitaju s konačnog terena (da cesta tačno leži na tlu); prilazi mostovima
 # zadržavaju izračunati glatki profil
 for c in ceste:
