@@ -184,6 +184,9 @@ for i in range(len(PV)):
     elif L_ > 2.5: ploha(L_ / 2 - 0.5, L_ / 2 + 0.5, 0.0, 2.2, TAMNO, 0.05)
 mansarda(m, PV, zV + 3.3, 1.5, 2.6, 0.45, CRVENI_KROV)
 
+# =============================================== stadion ============================================
+A_ = 20.0; R_U, R_V = 35.5, 42.5                                       # pola pravca, poluprečnici staze
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
