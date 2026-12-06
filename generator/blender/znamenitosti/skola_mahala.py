@@ -121,6 +121,13 @@ PB, zB = krilo(20.0, 58.5, 20.5, 31.0)
 PC = smjer_ccw([B(p) for p in pravougaonik(S, 20.0, 44.0, 9.5, 20.5)])
 zC = zidovi(PC, 7.0, ZID_G)
 ploha_krova(m, uvuci(PC, -0.15), zC + 7.05, KROV_T)
+for i in range(len(PC)):                                              # stakleni spoj prema dvorištu
+    L_, u, n, blok, ploha, tacka = lice(PC, m, i, zC)
+    sred = Vector(tacka(L_ / 2, 0)[:2])
+    if (sred - B(S(44.0, 15.0))).length < 2.0:
+        ploha(0.4, L_ - 0.4, 0.9, 6.6, STAKLO, 0.05)
+        for k_ in range(1, int(L_ // 1.6)): ploha(k_ * 1.6 - 0.05, k_ * 1.6 + 0.05, 0.9, 6.6, OKVIR, 0.07)
+        ploha(0.4, L_ - 0.4, 3.45, 3.6, OKVIR, 0.07)
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
