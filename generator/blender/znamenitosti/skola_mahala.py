@@ -41,6 +41,14 @@ def kvad(ps, dz, rgb, mreza=None):
     if (q[1] - q[0]).cross(q[2] - q[0]) < 0: q.reverse()
     (mreza or m).poly([(t.x, t.y, zt(t.x, t.y) + dz) for t in q], rgb)
 
+def linija(a, b, rgb, dz, sir=0.12):
+    a, b = B(a), B(b); d = b - a
+    if d.length < 0.05: return
+    n = Vector((-d.y, d.x)).normalized() * sir / 2; k_ = max(1, int(d.length / 3.0))
+    for i in range(k_):
+        p, q = a + d * (i / k_), a + d * ((i + 1) / k_)
+        m.poly([(v.x, v.y, zt(v.x, v.y) + dz) for v in (p - n, q - n, q + n, p + n)], rgb)
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
