@@ -67,6 +67,9 @@ if V.dot(Vector((0.668, 0.7435))) < 0: V = -V
 T = okvir(Vector((208.25, 1239.0)), U, V)
 BE1, BE2 = Vector((E1.x, -E1.y)), Vector((E2.x, -E2.y))                 # isti smjerovi u Blenderu
 
+# ================================================ škola =============================================
+def pravougaonik(f, a0, a1, b0, b1): return [f(a0, b0), f(a1, b0), f(a1, b1), f(a0, b1)]
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
