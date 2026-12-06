@@ -186,6 +186,16 @@ mansarda(m, PV, zV + 3.3, 1.5, 2.6, 0.45, CRVENI_KROV)
 
 # =============================================== stadion ============================================
 A_ = 20.0; R_U, R_V = 35.5, 42.5                                       # pola pravca, poluprečnici staze
+def oval(r, n=28, korak=4.0, a=A_):
+    pts = []
+    k_ = max(1, int(2 * a / korak))
+    for i in range(n + 1):
+        th = -math.pi / 2 + math.pi * i / n; pts.append((a + r * math.cos(th), r * math.sin(th)))
+    for j in range(1, k_): pts.append((a - 2 * a * j / k_, r))
+    for i in range(n + 1):
+        th = math.pi / 2 + math.pi * i / n; pts.append((-a + r * math.cos(th), r * math.sin(th)))
+    for j in range(1, k_): pts.append((-a + 2 * a * j / k_, -r))
+    return [T(*p) for p in pts]
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
