@@ -432,8 +432,10 @@ def hotel(H_):
         p = c + u * du; m.kutija(p.x, p.y, z0 + H, sx, sy, h, math.atan2(u.y, u.x), boja('#e3e4e1'))
     # jarbol za znak: sam znak (crvena oznaka koja se vrti i svijetli) je živi sloj na karti, vidi svjetla.py
     L, u, n, blok, ploha, tacka = lice(P, m, fi, z0)
-    blok(1.4, H, 0.18, 0.18, 0.95, METAL, -0.1)
-    t_ = tacka(1.4, H + 0.95, -0.05)
+    # znak stoji 3,4 m od ugla prema sredini krova, da ne visi preko ruba
+    q0 = Vector(tacka(1.4, H, -0.1)[:2]); q = q0 + (sred - q0).normalized() * 3.4
+    m.kutija(q.x, q.y, z0 + H, 0.18, 0.18, 0.95, math.atan2(u.y, u.x), METAL)
+    t_ = (q.x, q.y, z0 + H + 0.95)
     e_ = D.objects.new('Logo Hotel Centar', None); e_.location = t_; col.objects.link(e_)
     m.objekat(col, kit.mat_atribut('Korzo · hotel', 0.55))
 

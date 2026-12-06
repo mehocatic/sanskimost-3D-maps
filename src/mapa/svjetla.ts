@@ -114,7 +114,7 @@ function crtajAuto(ctx: CanvasRenderingContext2D, s: Stanje, put: Put, predjeno:
 // ----------------------------------------------------------------------- znak Hotela Centar na krovu
 // crvena oznaka (kao pin na karti) vrti se oko uspravne ose i svijetli; vrh pina je na tački p
 function crtajLogo(ctx: CanvasRenderingContext2D, s: Stanje, l: Logo, vrijeme: number, mirno: boolean) {
-  const R = 2.0, D = 4.0, vis = D + R;                       // polumjer glave, njen centar iznad vrha, ukupna visina
+  const R = 1.5, D = 3.0, vis = D + R;                       // polumjer glave, njen centar iznad vrha, ukupna visina
   const ugao = mirno ? 0.6 : vrijeme * 1.1;                   // oko jedan krug u 6 s
   const c = Math.cos(ugao), sn = Math.sin(ugao), plohe = Math.abs(c);
   const sjajnost = mirno ? 0.8 : 0.82 + 0.18 * Math.sin(vrijeme * 2.4);   // blago pulsira
@@ -140,7 +140,7 @@ function crtajLogo(ctx: CanvasRenderingContext2D, s: Stanje, l: Logo, vrijeme: n
   ctx.restore();
   // crveno postolje: ravan disk na krovu ispod pina
   const disk: [number, number][] = [];
-  for (let k = 0; k < 32; k++) { const f = (Math.PI * 2 * k) / 32; disk.push(s.naEkran([l.p[0] + 2.6 * Math.cos(f), l.p[1] + 2.6 * Math.sin(f), l.p[2] - 0.05])); }
+  for (let k = 0; k < 32; k++) { const f = (Math.PI * 2 * k) / 32; disk.push(s.naEkran([l.p[0] + 1.9 * Math.cos(f), l.p[1] + 1.9 * Math.sin(f), l.p[2] - 0.05])); }
   ctx.save();
   ctx.beginPath(); staza(disk); ctx.fillStyle = `rgb(${Math.round(150 * (0.7 + 0.3 * sjajnost))},10,12)`; ctx.fill();
   ctx.globalCompositeOperation = 'lighter';
