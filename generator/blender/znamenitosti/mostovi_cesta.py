@@ -121,3 +121,23 @@ for mo in mostovi:
             m.kutija(p.x, p.y, kota(s) - 0.03 - deb - 0.3, 1.0, 2 * pola - 0.4, 0.3, math.atan2(u.y, u.x), VIJENAC)
     for s in (L * i / 12 for i in range(13)): zauzeto.append((mjesto(s)[0], pola + 1.6))
 
+# potporni zidovi cesta uz potok: gdje je korito tik uz rub, zid od vode do kolovoza s niskim rubnjakom
+KAMEN = [boja(h) for h in ('#a8a296', '#97918a', '#b6b0a2')]
+zidova = 0
+for ob_ in citaj(izlaz(o['ime'], 'obale.json')):
+    t = ob_['tacke']; rub = ob_['sirina'] / 2 + ob_['trotoar'] + 0.1
+    for i, (p_, q_) in enumerate(zip(t[:-1], t[1:])):
+        a, b = B(p_), B(q_); d = b - a
+        if d.length < 0.2: continue
+        u = d.normalized(); n = Vector((-u.y, u.x)); ang = math.atan2(u.y, u.x)
+        z = (p_[2] + q_[2]) / 2 - ZR; w = (p_[3] + q_[3]) / 2 - ZR
+        for st in (-1, 1):
+            c = (a + b) / 2 + n * st * rub
+            if not (na_vodi(c) or na_vodi(c + n * st * 1.5)) or zt(*(c + n * st * 1.5)) > z - 0.5: continue
+            kraj = n * st * rub
+            if any(na_kolovozu(r, True) for r in (a + kraj, c, b + kraj)): continue        # spoj s drugom ulicom
+            m.kutija(c.x, c.y, w - 1.5, d.length + 0.06, 0.4, z - (w - 1.5), ang, KAMEN[(i // 2) % 3])
+            m.kutija(c.x, c.y, z, d.length + 0.08, 0.5, 0.2, ang, VIJENAC)
+            zidova += 1
+    zauzeto += [(B(p_), ob_['sirina'] / 2 + ob_['trotoar'] + 0.9) for p_ in t]      # bez drveća na kolovozu
+
