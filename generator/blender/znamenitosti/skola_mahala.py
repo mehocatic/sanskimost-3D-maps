@@ -247,6 +247,12 @@ for s_ in (-1, 1):
     for k_ in range(1, 8):
         p_ = st[0].lerp(st[1], k_ / 8); q_ = nz[0].lerp(nz[1], k_ / 8)
         greda(m, (p_.x, p_.y, zg + 2.44), (q_.x, q_.y, zg + 0.1), 0.025, BIJELO_S)
+# klupe za rezerve na jugoistočnoj strani
+for a in (-7.0, 7.0):
+    c = B(T(a, 28.0)); zc = zt(c.x, c.y); ang = math.atan2(-U.y, U.x)
+    m.kutija(c.x, c.y, zc + 0.1, 5.0, 1.2, 0.45, ang, TAMNO)
+    w_ = B(T(a, 28.7)); m.kutija(w_.x, w_.y, zc + 0.1, 5.0, 0.12, 2.0, ang, boja('#9fb6c8'))
+    m.kutija(c.x, c.y, zc + 2.1, 5.2, 1.6, 0.08, ang, boja('#9fb6c8'))
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
