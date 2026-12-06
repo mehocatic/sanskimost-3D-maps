@@ -200,6 +200,9 @@ def oval(r, n=28, korak=4.0, a=A_):
 pod(oval(R_V + 1.0), BEZ, 0.06, korak=3.0)                             # podloga (i čisti drveće)
 pod(oval(R_U), BEZ, 0.10, korak=3.0, ocisti=False)
 I_, O_ = oval(R_U), oval(R_V)
+for i in range(len(I_)):
+    j = (i + 1) % len(I_)
+    kvad([I_[i], I_[j], O_[j], O_[i]], 0.12, TARTAN)
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
