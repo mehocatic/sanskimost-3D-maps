@@ -56,7 +56,7 @@ for azimut in K['azimuti']:
     for r in range(ny):
         for c in range(nx):
             su = u0 + (c + 0.5) * res * T; sv = v1 - (r + 0.5) * res * T
-            if zahvat and (su + res * T / 2 < zahvat[0] or su - res * T / 2 > zahvat[1] or sv + res * T / 2 < zahvat[2] or sv - res * T / 2 > zahvat[3]): continue
+            if zahvati and not any(su + res * T / 2 >= a and su - res * T / 2 <= b and sv + res * T / 2 >= c_ and sv - res * T / 2 <= d for a, b, c_, d in zahvati): continue
             co.location = C + desno * su + gore * sv - pogled * dist
             sc.render.filepath = izlaz(o['ime'], POD, 'a%03d' % azimut, 'r%02d_k%02d.png' % (r, c))
             bpy.ops.render.render(write_still=True)
