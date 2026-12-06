@@ -29,6 +29,11 @@ ASFALT = boja('#6f7275'); PIJESAK = boja('#d9c79e'); ZELENA_O = boja('#283f30');
 DASKE = [boja(h) for h in ('#2f6db0', '#e3bd3a', '#f1efe8')]
 
 def L(p): return B(p)                                           # lokalno (x, z) -> Blender
+def pod(pts, rgb, dz, mreza=None, korak=2.0, ocisti=True):
+    P = smjer_ccw([B(p) for p in pts])
+    if ocisti: ocisti_zelenilo(lambda t: unutra(P, t))
+    ploha_po_terenu(mreza or m, P, lambda p: zt(p.x, p.y) + dz, rgb, korak)
+    return P
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
