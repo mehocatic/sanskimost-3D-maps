@@ -4,7 +4,8 @@
 type Vektor = [number, number, number];
 type Treptaj = { p: Vektor; boja: 'plava' | 'crvena'; faza: number; vidi: number };
 type Tacka = [number, number, number, number];   // x, y, z, vidi
-export type Svjetla = { treptaji: Treptaj[]; voznja: { brzina: number; put: Tacka[] } };
+type Logo = { p: Vektor; vidi: number };
+export type Svjetla = { treptaji: Treptaj[]; logo?: Logo[]; voznja: { brzina: number; put: Tacka[] } };
 export type Stanje = {
   noc: boolean; pogled: number; desno: Vektor; gore: Vektor;
   naEkran: (t: Vektor) => [number, number];   // tačka u prostoru -> piksel ekrana
@@ -110,6 +111,50 @@ function crtajAuto(ctx: CanvasRenderingContext2D, s: Stanje, put: Put, predjeno:
   ctx.restore();
 }
 
+// ----------------------------------------------------------------------- znak Hotela Centar na krovu
+// crvena oznaka (kao pin na karti) vrti se oko uspravne ose i svijetli; vrh pina je na tački p
+function crtajLogo(ctx: CanvasRenderingContext2D, s: Stanje, l: Logo, vrijeme: number, mirno: boolean) {
+  const R = 1.6, D = 3.2, vis = D + R;                       // polumjer glave, njen centar iznad vrha, ukupna visina
+  const ugao = mirno ? 0.6 : vrijeme * 1.1;                   // oko jedan krug u 6 s
+  const c = Math.cos(ugao), sn = Math.sin(ugao), plohe = Math.abs(c);
+  const sjajnost = mirno ? 0.8 : 0.82 + 0.18 * Math.sin(vrijeme * 2.4);   // blago pulsira
+  const stoj = (a: number, h: number): [number, number] => s.naEkran([l.p[0] + c * a, l.p[1] + sn * a, l.p[2] + h]);
+  const [sx, sy] = s.naEkran([l.p[0], l.p[1], l.p[2] + D]);   // sredina glave
+  const m = s.mjerilo;
+  // obris: vrh, pa luk glave
+  const beta = Math.acos(R / D), obris: [number, number][] = [stoj(0, 0)];
+  for (let k = 0; k <= 28; k++) {
+    const f = -Math.PI / 2 + beta + ((Math.PI * 2 - 2 * beta) * k) / 28;
+    obris.push(stoj(R * Math.cos(f), D + R * Math.sin(f)));
+  }
+  const rupa: [number, number][] = [];
+  for (let k = 0; k < 24; k++) { const f = (Math.PI * 2 * k) / 24; rupa.push(stoj(R * 0.46 * Math.cos(f), D + R * 0.46 * Math.sin(f))); }
+  const staza = (t: [number, number][]) => { t.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); };
+  // odsjaj na krovu i oreol; noću je jači
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  const noc = s.noc ? 1 : 0.55, v = ((l.vidi >> s.pogled) & 1) ? 1 : 0.35;
+  const [tx, ty] = s.naEkran([l.p[0], l.p[1], l.p[2] - 0.8]);
+  sjaj(ctx, tx, ty, Math.max(6, 7 * m), Math.max(3, 7 * m * (s.gore[2] > 0 ? 0.62 : 1)), '255,40,28', 0.55 * noc * sjajnost * v);
+  sjaj(ctx, sx, sy, Math.max(8, (s.noc ? 6.5 : 4.2) * m), Math.max(8, (s.noc ? 6.5 : 4.2) * m), '255,50,36', 0.7 * noc * sjajnost * v);
+  ctx.restore();
+  // tijelo: crveno, svjetlije kad je okrenuto licem prema kameri; središnji krug je prozračan
+  ctx.save();
+  const kroz = 0.55 + 0.45 * plohe, ton = (a: number) => Math.round(a * (s.noc ? 1 : 0.9) * kroz * sjajnost);
+  const g = ctx.createLinearGradient(sx, sy - vis * m * 0.5, sx, sy + vis * m * 0.9);
+  g.addColorStop(0, `rgb(${ton(255)},${ton(96)},${ton(70)})`); g.addColorStop(1, `rgb(${ton(214)},${ton(20)},${ton(18)})`);
+  ctx.beginPath(); staza(obris); staza(rupa);
+  ctx.fillStyle = g; ctx.fill('evenodd');
+  ctx.lineWidth = Math.max(1, 0.12 * m); ctx.strokeStyle = `rgba(255,190,170,${0.55 * sjajnost})`;
+  ctx.beginPath(); staza(obris); ctx.stroke();
+  ctx.restore();
+  // užareno jezgro prstena
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.beginPath(); staza(rupa); ctx.lineWidth = Math.max(1, 0.18 * m); ctx.strokeStyle = `rgba(255,230,210,${0.7 * sjajnost * (0.6 + 0.4 * plohe)})`; ctx.stroke();
+  ctx.restore();
+}
+
 export function crtajSvjetla(ctx: CanvasRenderingContext2D, s: Stanje, sv: Svjetla, put: Put | null, vrijeme: number, mirno: boolean) {
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
@@ -119,5 +164,6 @@ export function crtajSvjetla(ctx: CanvasRenderingContext2D, s: Stanje, sv: Svjet
     svjetlo(ctx, s, t.p, t.boja, mirno ? 0.6 : bljesak(vrijeme + kasni, t.faza), !!((t.vidi >> s.pogled) & 1));
   }
   ctx.restore();
+  for (const l of sv.logo ?? []) crtajLogo(ctx, s, l, vrijeme, mirno);
   if (put) crtajAuto(ctx, s, put, mirno ? 0 : vrijeme * sv.voznja.brzina, mirno ? 0 : vrijeme);
 }
