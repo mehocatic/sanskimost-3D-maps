@@ -147,3 +147,22 @@ class Prilazi:
                 if q not in dist: heapq.heappush(red, (d + l, q))
         return dist
 
+    def digni(self, rid, px, pz, h):
+        """vraća nove visine uzoraka ceste i udio prilaza (1 na kraju ploče, 0 daleko)"""
+        udio = np.zeros(len(h))
+        g = self.gusto.get(rid)
+        if not g: return h, udio
+        cs = _duzine(g); kl = [kljuc(p) for p in g]
+        s = _duzine(np.c_[px, pz])
+        s *= cs[-1] / max(s[-1], 1e-6)
+        zbir = np.zeros(len(h)); tezine = np.zeros(len(h))     # više krajeva: bliži odlučuje o koti
+        for dist, duz, kota in self.izvori:
+            di = np.array([dist.get(c, np.inf) for c in kl])
+            if not np.isfinite(di).any(): continue
+            d = np.interp(s, cs, np.where(np.isfinite(di), di, 10 * duz))
+            w = np.clip(1 - d / duz, 0, 1); w = w * w * (3 - 2 * w)
+            t = w / (d * d + 0.25)
+            zbir += t * kota; tezine += t; udio = np.maximum(udio, w)
+        cilj = np.where(tezine > 0, zbir / np.maximum(tezine, 1e-12), h)
+        return h + (cilj - h) * udio, udio
+
