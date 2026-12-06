@@ -91,6 +91,18 @@ def trake_prozora(P, z0, etaze, korak=2.6, sir=2.2, vis=1.5, dno=1.1, najmanje=8
                 ploha(s - sir / 2, s + sir / 2, z, z + vis, STAKLO, 0.06)
                 ploha(s - 0.04, s + 0.04, z, z + vis, OKVIR, 0.08)
 
+def cetverovodni(P, z, uspon, pre, rgb, sljeme=None):
+    """četverovodni krov nad pravougaonikom P (dulja strana P[0]-P[1])"""
+    a, b, c, d = uvuci(P, -pre)
+    du = (b - a).length; dv = (d - a).length; u_ = (b - a) / du; v_ = (d - a) / dv
+    k_ = min(dv / 2, du / 2)
+    r0 = a + u_ * k_ + v_ * dv / 2; r1 = b - u_ * k_ + v_ * dv / 2; zv = z + uspon
+    for p_, q_, r_, s_ in ((a, b, r1, r0), (c, d, r0, r1)):
+        m.poly([(p_.x, p_.y, z), (q_.x, q_.y, z), (r_.x, r_.y, zv), (s_.x, s_.y, zv)], rgb)
+    m.poly([(b.x, b.y, z), (c.x, c.y, z), (r1.x, r1.y, zv)], sljeme or rgb)
+    m.poly([(d.x, d.y, z), (a.x, a.y, z), (r0.x, r0.y, zv)], sljeme or rgb)
+    ploha_krova(m, [a, b, c, d], z - 0.02, KROV_T)
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
