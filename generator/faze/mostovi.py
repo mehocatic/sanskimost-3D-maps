@@ -166,3 +166,13 @@ class Prilazi:
         cilj = np.where(tezine > 0, zbir / np.maximum(tezine, 1e-12), h)
         return h + (cilj - h) * udio, udio
 
+    def ploca(self, px, pz, h, pola=4.0):
+        """uzorci iznad same ploče dobiju njenu visinu"""
+        for m in self.mostovi:
+            t = np.asarray(m['tacke']); cs = _duzine(m['tacke']); L = cs[-1]
+            ha, hb = m['kote']
+            for i, (x, z) in enumerate(zip(px, pz)):
+                if abs(x - t[0, 0]) > L + pola or abs(z - t[0, 1]) > L + pola: continue
+                d = np.hypot(t[:, 0] - x, t[:, 1] - z); j = int(d.argmin())
+                if d[j] < (pola if 0 < j < len(t) - 1 else 1.2): h[i] = ha + (hb - ha) * cs[j] / L
+        return h
