@@ -188,6 +188,21 @@ H = ispravi(H, R)                               # kontrolne tačke imaju prednos
 H = np.where(voda, dno, H)
 C[voda] = KLASE['voda']
 
+# visine ploča i prilaza (voda i obale su sada poznate)
+tlo_bez_cesta = H.copy()
+# na zapadnoj obali konačni teren dolazi iz Centar.blend (vidi niže); krajevi mostova mjere se prema njemu
+if T.get('iz_centra') and os.path.exists(izlaz(o['ime'], 'centar_teren.npz')):
+    Hs = np.load(izlaz(o['ime'], 'centar_teren.npz'))['Hc'].astype(float) + k['z_ref']
+    tlo_bez_cesta = np.where(maska(T['iz_centra']['podrucje']) & np.isfinite(Hs) & ~voda & (np.nan_to_num(Hs) > W + 0.3), np.nan_to_num(Hs), tlo_bez_cesta)
+def nivo_na(x, z): return float(W[celija(x, z)])
+def tlo_na(x, z): return float(ndimage.map_coordinates(tlo_bez_cesta, [[(z - z0) / S], [(x - x0) / S]], order=1, mode='nearest')[0])
+MO.visine(MOSTOVI, k, nivo_na, tlo_na)
+PRILAZI = MO.Prilazi(pod, MOSTOVI, k, tlo_na)
+MOSTOVI_ID = {m['id'] for m in MOSTOVI}
+blizu_vode = ndimage.binary_dilation(voda, iterations=2)
+na_obali = ndimage.binary_dilation(povuci, iterations=2)      # trase kojima je voda povučena
+obale = []                                                     # komadi cesta uz potok (za potporne zidove)
+
 # --- 4. ceste: izglađeni profil i poravnanje terena --------------------------------------------
 SIR = {'primary': 9, 'secondary': 8, 'tertiary': 6.5, 'residential': 5.6, 'living_street': 5, 'service': 4,
        'primary_link': 6, 'tertiary_link': 5, 'track': 3, 'footway': 1.8, 'path': 1.5}
