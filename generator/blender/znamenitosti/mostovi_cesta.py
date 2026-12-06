@@ -91,3 +91,9 @@ for mo in mostovi:
             else:                               # makadamski most: cijevi
                 m.kutija(p.x, p.y, z0 + 0.2, 0.12, 0.12, 0.85, ang, CIJEV)
                 greda(m, (p.x, p.y, z0 + 1.0), (q.x, q.y, z1 + 1.0), 0.1, CIJEV)
+    # krajnji stupovi ograde
+    for s in (0.0, L):
+        p, _, n = mjesto(s)
+        for st in (-1, 1):
+            q = p + n * st * (pola - 0.17)
+            if not na_kolovozu(q): m.kutija(q.x, q.y, kota(s) - 0.1, 0.42, 0.42, 1.25 if tip == 'beton' else 1.45, 0.0, BETON)
