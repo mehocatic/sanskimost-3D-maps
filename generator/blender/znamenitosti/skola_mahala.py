@@ -282,6 +282,8 @@ def ograda(pts, vis, daske=True, korak=3.0):
                             DASKE[(i * 7 + j) % 3])
 ograda(pravougaonik(K, -22.0, 22.0, -12.5, 12.5), 4.0)
 
+N = okvir(Vector((139.0, 1226.0)), Vector((17.0, -15.0)).normalized(), Vector((7.0, 9.0)).normalized())
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
