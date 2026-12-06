@@ -11,6 +11,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dijelovi import *
 from zajedno import log
 
+_stara = D.collections.get('Hipodrom i Bazeni Sanski Most')       # ponovno pokretanje na istoj sceni (pregled): ukloni staro
+if _stara:
+    for _o in list(_stara.objects): D.objects.remove(_o, do_unlink=True)
+    D.collections.remove(_stara)
 col = kolekcija('Hipodrom i Bazeni Sanski Most')
 rnd = random.Random(52)
 m = kit.Mreza('Hipodrom i bazeni')
