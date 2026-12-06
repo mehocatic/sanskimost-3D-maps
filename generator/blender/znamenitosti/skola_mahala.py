@@ -286,6 +286,7 @@ N = okvir(Vector((139.0, 1226.0)), Vector((17.0, -15.0)).normalized(), Vector((7
 pod(pravougaonik(N, -11.6, 11.6, -5.9, 5.9), TENIS_R, 0.12)
 pod(pravougaonik(N, -10.6, 10.6, -4.9, 4.9), TENIS, 0.13, ocisti=False)
 niz(pravougaonik(N, -10.6, 10.6, -4.9, 4.9), CRTA, 0.15, 0.08, zatvoren=True)
+for b_ in (-3.8, 3.8): linija(N(-10.6, b_), N(10.6, b_), CRTA, 0.15, 0.08)
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
