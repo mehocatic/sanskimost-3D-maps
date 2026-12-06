@@ -203,6 +203,15 @@ I_, O_ = oval(R_U), oval(R_V)
 for i in range(len(I_)):
     j = (i + 1) % len(I_)
     kvad([I_[i], I_[j], O_[j], O_[i]], 0.12, TARTAN)
+# sprinterski pravac: trake se nastavljaju preko krivina prema jugozapadu i sjeveroistoku
+for k_ in range(-15, 19):
+    kvad([T(k_ * 4.0, -R_V), T(k_ * 4.0 + 4.0, -R_V), T(k_ * 4.0 + 4.0, -R_U), T(k_ * 4.0, -R_U)], 0.125, TARTAN)
+for k_ in range(7):
+    r = R_U + k_ * (R_V - R_U) / 6
+    niz(oval(r), CRTA, 0.145, 0.07, zatvoren=True)
+    niz([T(-60.0, -r), T(76.0, -r)], CRTA, 0.15, 0.07)
+for a in (-60.0, 76.0, 0.0):                                           # start, cilj i kraj pravca
+    linija(T(a, -R_V), T(a, -R_U), CRTA, 0.15, 0.35 if a == 0.0 else 0.12)
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
