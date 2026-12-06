@@ -19,3 +19,8 @@ def na_vodi(p):
     i = int(round((-p.y - z0_) / S_)); j = int(round((p.x - x0_) / S_))
     return 0 <= i < C_.shape[0] and 0 <= j < C_.shape[1] and C_[i, j] == VODA
 
+col = kolekcija('Mostovi preko potoka')
+m = kit.Mreza('Mostovi · konstrukcija')
+BETON = boja('#bab6ac'); BETON_T = boja('#98948a'); VIJENAC = boja('#d2cfc5'); METAL = boja('#8d949a'); CIJEV = boja('#6f747a')
+GLAVNE = ('primary', 'secondary', 'tertiary', 'primary_link', 'tertiary_link')
+
