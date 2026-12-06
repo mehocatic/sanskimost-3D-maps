@@ -254,6 +254,9 @@ for a in (-7.0, 7.0):
     w_ = B(T(a, 28.7)); m.kutija(w_.x, w_.y, zc + 0.1, 5.0, 0.12, 2.0, ang, boja('#9fb6c8'))
     m.kutija(c.x, c.y, zc + 2.1, 5.2, 1.6, 0.08, ang, boja('#9fb6c8'))
 
+# ======================================= rukometni i teniski teren ==================================
+K = okvir(Vector((114.5, 1209.5)), E2, E1)                             # a uz dužu stranu, b poprijeko
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
