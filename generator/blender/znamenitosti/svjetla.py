@@ -35,6 +35,11 @@ for ob in D.objects:
         treptaji.append({'p': [round(p.x, 2), round(p.y, 2), round(p.z, 2)], 'boja': ob.name.split()[1].split('.')[0],
                          'faza': int(ob.get('faza', 0)), 'vidi': vidljivost((p.x, p.y, p.z))})
 
+# znak na krovu Hotela Centar: crvena oznaka koja se vrti i svijetli (crta je src/mapa/svjetla.ts)
+logo = [{'p': [round(ob.matrix_world.translation.x, 2), round(ob.matrix_world.translation.y, 2), round(ob.matrix_world.translation.z, 2)],
+         'vidi': vidljivost((ob.matrix_world.translation.x, ob.matrix_world.translation.y, ob.matrix_world.translation.z + 2.5))}
+        for ob in D.objects if ob.name.startswith('Logo ')]
+
 # policijski auto vozi ulicom pored policijske stanice (Muse Ćazima Ćatića), tamo i nazad desnom trakom
 ceste = {r['id']: r for r in citaj(izlaz(o['ime'], 'ceste.json'))}
 def dio(tacke, od, do):
@@ -60,5 +65,5 @@ def traka(tacke, d):
 voznja = traka(put, 1.6) + traka(put[::-1], 1.6) if len(put) > 1 else []
 
 with open(putanja(os.path.join(k['karta']['izlaz'], 'svjetla.json')), 'w', encoding='utf-8') as f:
-    json.dump({'okvir': o['ime'], 'treptaji': treptaji, 'voznja': {'brzina': 9.0, 'put': voznja}}, f, separators=(',', ':'))
+    json.dump({'okvir': o['ime'], 'treptaji': treptaji, 'logo': logo, 'voznja': {'brzina': 9.0, 'put': voznja}}, f, separators=(',', ':'))
 log('Svjetla: %d rotacija, put policije %d tačaka' % (len(treptaji), len(voznja)))

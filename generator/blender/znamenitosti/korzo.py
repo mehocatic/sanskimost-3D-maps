@@ -430,13 +430,11 @@ def hotel(H_):
     c, u, L, W, _ = obuhvat(P)
     for j, (du, sx, sy, h) in enumerate(((-5.0, 2.2, 1.4, 0.9), (-1.0, 1.2, 1.2, 0.6), (3.5, 3.0, 1.6, 0.7), (7.0, 1.0, 1.0, 1.1))):
         p = c + u * du; m.kutija(p.x, p.y, z0 + H, sx, sy, h, math.atan2(u.y, u.x), boja('#e3e4e1'))
-    # zlatni znak u obliku oznake na karti, na lijevom uglu krova
+    # jarbol za znak: sam znak (crvena oznaka koja se vrti i svijetli) je živi sloj na karti, vidi svjetla.py
     L, u, n, blok, ploha, tacka = lice(P, m, fi, z0)
-    blok(1.4, H, 0.18, 0.18, 0.9, METAL, -0.1)
-    krug = [(1.4 + 1.0 * math.cos(math.radians(a_)), H + 2.35 + 1.0 * math.sin(math.radians(a_))) for a_ in range(-45, 226, 18)]
-    obris = [tacka(1.4, H + 0.75, 0.05)] + [tacka(s_, z_, 0.05) for s_, z_ in krug]
-    m.poly(obris, zlato); m.poly(obris[::-1], zlato)
-    tekst('Hotel Centar · znak', 'C', tacka(1.4, H + 2.35, 0.14), n, 1.2, 1.3, boja('#1f2a47'), 0.4)
+    blok(1.4, H, 0.18, 0.18, 0.95, METAL, -0.1)
+    t_ = tacka(1.4, H + 0.95, -0.05)
+    e_ = D.objects.new('Logo Hotel Centar', None); e_.location = t_; col.objects.link(e_)
     m.objekat(col, kit.mat_atribut('Korzo · hotel', 0.55))
 
 def picerija(Q):
