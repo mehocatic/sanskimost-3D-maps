@@ -212,7 +212,8 @@ ceste = []; most = k['most']
 NEASFALT = {'gravel', 'fine_gravel', 'ground', 'unpaved', 'dirt', 'earth', 'compacted', 'sand', 'mud', 'grass'}
 ASFALTNO = {'asphalt', 'concrete', 'paved', 'paving_stones', 'sett'}
 def je_makadam(r):
-    if r.get('bridge') or r['kind'] in ('footway', 'path'): return False
+    if r['kind'] in ('footway', 'path'): return False
+    if r.get('bridge') and r['kind'] != 'track': return False
     p = (r.get('tags') or {}).get('surface')
     return p in NEASFALT or (r['kind'] == 'track' and p not in ASFALTNO)
 Hc = H.copy(); Wc = np.zeros_like(H); Hn = np.zeros_like(H)
