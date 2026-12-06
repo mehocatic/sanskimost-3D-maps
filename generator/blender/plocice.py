@@ -17,8 +17,8 @@ t = np.load(izlaz(o['ime'], 'teren.npz')); hmin = float(t['H'].min()) - ZR; hmax
 el = math.radians(K['elevacija'])
 sunce = bpy.data.objects['Sunce']; sunce_rot = sunce.rotation_euler.copy()
 NOC = os.environ.get('NOC') == '1'
-# PODRUCJE="x0,z0,x1,z1" (lokalne koordinate): renderuj samo pločice koje taj pravougaonik dodiruje (ostale ostaju iz ranijeg rendera)
-PODRUCJE = [float(a) for a in os.environ['PODRUCJE'].split(',')] if os.environ.get('PODRUCJE') else None
+# PODRUCJE="x0,z0,x1,z1[;x0,z0,x1,z1...]" (lokalne koordinate): renderuj samo pločice koje ti pravougaonici dodiruju (ostale ostaju iz ranijeg rendera)
+PODRUCJA = [[float(a) for a in r.split(',')] for r in os.environ.get('PODRUCJE', '').split(';') if r.strip()]
 OBRUB = float(os.environ.get('OBRUB', '20'))      # m, rezerva oko područja (sjene, visoke zgrade)
 POD = 'plocice-noc' if NOC else 'plocice'
 if NOC:                                          # noćni pogledi: ista kamera, druga rasvjeta (blender/noc.py)
