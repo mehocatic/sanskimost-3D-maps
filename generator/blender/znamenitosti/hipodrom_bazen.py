@@ -193,7 +193,7 @@ PRSTEN = [(1233.03, 2433.94), (1247.58, 2432.34), (1251.48, 2432.6), (1253.26, 2
           (1163.42, 2488.76), (1164.43, 2480.32), (1166.12, 2472.96), (1171.89, 2466.92), (1173.21, 2463.28), (1173.48, 2456.98), (1175.08, 2450.32),
           (1179.07, 2444.9), (1186.52, 2440.73), (1192.03, 2439.66), (1233.03, 2433.94)]
 pod(PRSTEN[:-1], (0.17, 0.40, 0.10), 0.03, mreza=tlo, korak=4.0)
-PL_SR = Q((425, 270), (465, 262), (472, 305), (545, 318), (560, 350), (556, 452), (548, 480), (520, 492), (440, 488), (424, 440))
+PL_SR = Q((425, 268), (466, 262), (474, 304), (548, 300), (548, 232), (640, 222), (676, 262), (692, 330), (668, 352), (606, 372), (600, 400), (562, 470), (548, 488), (520, 494), (440, 490), (424, 440))
 PL_NE = Q((680, 130), (745, 118), (785, 100), (805, 170), (800, 240), (790, 300), (765, 330), (742, 305), (705, 250), (682, 200))
 PL_SJ = Q((470, 172), (548, 168), (550, 250), (470, 250))
 for PL in (PL_SR, PL_NE, PL_SJ):
@@ -260,7 +260,7 @@ for dx, dy, r_, h_ in ((-3.5, 3.5, 4.2, 2.2), (3.5, -3.0, 3.6, 2.6)):
 DV = tlocrt('w1082302304'); zd = zidovi_obj(DV, 6.4, boja('#6a5547'), sokl=0.5)
 for i in range(len(DV)):
     prozori_niz(DV, i, zd, 3.0, 1.6, 3.2, 2.2, rgb=boja('#3d4954'), najmanje=8.0)
-mansarda(m, DV, zd + 6.4, 2.6, 4.4, 0.5, boja('#6f6258'), vrh=boja('#8c7f72'))
+mansarda(m, DV, zd + 6.4, 1.7, 2.6, 0.5, boja('#6f6258'), vrh=boja('#8c7f72'))
 c_d = Vector((sum(p.x for p in DV) / len(DV), sum(p.y for p in DV) / len(DV)))
 # rebra krova: tri tamna pojasa preko dvorane
 for k_ in (-8, -2, 4, 10):
@@ -272,6 +272,48 @@ zT = zt(c_t.x, c_t.y)
 valjak((c_t.x, -c_t.y), 5.4, zT - 0.3, 9.3, boja('#5d4639'), seg=20)
 valjak((c_t.x, -c_t.y), 6.0, zT + 8.9, 0.5, boja('#6f6258'), seg=20)
 valjak((c_t.x, -c_t.y), 6.0, zT + 9.4, 3.2, boja('#6f6258'), seg=20, r2=1.0)
+
+# mala zgrada (OSM w1082302303, WC i blagajna) umjesto kuće sa kosim krovom
+WC = tlocrt('w1082302303'); zw = zidovi_obj(WC, 3.3, BIJELO, sokl=0.4)
+for i in range(len(WC)): prozori_niz(WC, i, zw, 1.2, 1.3, 2.4, 1.2, najmanje=4.0)
+ploha_krova(m, uvuci(WC, -0.35), zw + 3.35, boja('#a9a49a'))
+
+# bijeli tobogan: kula (kvadratna, crveni krov) i bijela cijev koja se spušta do malog bazena za doskok
+TA = B(BAZ(752, 146)); zta = zt(TA.x, TA.y)
+for dx, dy in ((-1.4, -1.4), (1.4, -1.4), (1.4, 1.4), (-1.4, 1.4)):
+    greda(m, (TA.x + dx, TA.y + dy, zta), (TA.x + dx, TA.y + dy, zta + 8.0), 0.22, boja('#d8d4ca'))
+m.kutija(TA.x, TA.y, zta + 7.6, 3.4, 3.4, 0.25, 0.0, boja('#d8d4ca'))
+mansarda(m, [Vector((TA.x - 1.9, TA.y - 1.9)), Vector((TA.x + 1.9, TA.y - 1.9)), Vector((TA.x + 1.9, TA.y + 1.9)), Vector((TA.x - 1.9, TA.y + 1.9))],
+         zta + 8.7, 1.4, 1.5, 0.3, CRVENA_S)
+for k_ in range(0, 5):                                                 # stepenište na kuli
+    m.kutija(TA.x - 2.3, TA.y - 1.0 + k_ * 0.5, zta + k_ * 1.5, 1.2, 0.5, 0.2, 0.0, TAMNO)
+TB_ = B(BAZ(716, 226)); zb_ = zt(TB_.x, TB_.y)
+putanja = [(TA.x, TA.y, zta + 7.0), (TA.x - 1.5, TA.y + 2.5, zta + 6.2), (TA.x - 3.8, TA.y + 5.5, zta + 4.6),
+           (TA.x - 5.4, TA.y + 8.8, zta + 3.0), (TB_.x + 1.0, TB_.y - 2.0, zb_ + 1.4), (TB_.x, TB_.y, zb_ + 0.5)]
+for a_, b_ in zip(putanja[:-1], putanja[1:]): greda(m, a_, b_, 1.15, boja('#f2f1ec'))
+for a_ in putanja[1:-1]:
+    greda(m, (a_[0], a_[1], zt(a_[0], a_[1])), a_, 0.16, boja('#d8d4ca'))
+doskok = krug(BAZ(716, 234), 3.2, 16); bazen(doskok, 0.6)
+
+# plutajuće "gljive" u sjevernom bazenu
+def gljiva(c, r, rgb, vis=2.7):
+    p_ = B(c); z_ = zt(p_.x, p_.y) + 0.2
+    greda(m, (p_.x, p_.y, z_), (p_.x, p_.y, z_ + vis), 0.25, boja('#e9e4d6'))
+    valjak(c, r, z_ + vis - 0.7, 0.7, rgb, seg=14, r2=0.25)
+    valjak(c, r * 1.02, z_ + vis - 0.74, 0.06, boja('#f2f1ec'), seg=14)
+for c_px, r_, rgb in (((618, 262), 3.6, RUZICASTA), ((646, 302), 3.0, CRVENA_S), ((604, 330), 2.6, NARANDZASTA), ((640, 252), 2.4, RUZICASTA)):
+    gljiva(BAZ(*c_px), r_, rgb)
+
+# ograda: zeleno-tamna sa sjeverne strane (na satelitu duga sjena zida) i uz ulaz
+def ograda(pts, vis, korak=2.8, rgb=ZELENA_O, zatvoren=False):
+    n_ = len(pts) if zatvoren else len(pts) - 1
+    for i in range(n_):
+        a, b = B(pts[i]), B(pts[(i + 1) % len(pts)]); k_ = max(1, int((b - a).length / korak))
+        for j in range(k_):
+            p, q = a.lerp(b, j / k_), a.lerp(b, (j + 1) / k_); zp, zq = zt(p.x, p.y), zt(q.x, q.y)
+            greda(m, (p.x, p.y, zp), (p.x, p.y, zp + vis), 0.1, rgb)
+            obje_strane(m, [(p.x, p.y, zp + 0.2), (q.x, q.y, zq + 0.2), (q.x, q.y, zq + vis), (p.x, p.y, zp + vis)], rgb)
+ograda(Q((190, 121), (258, 152), (535, 129), (655, 107), (775, 101), (832, 44)), 2.4)
 # --- KRAJ ---
 
 m.objekat(col, kit.mat_atribut('Hipodrom i bazeni · boje', 0.85))
