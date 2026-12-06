@@ -173,6 +173,10 @@ for i in range(len(PA)):
         for d_ in (-2.5, 2.5):
             p_ = Vector(tacka(s_ + d_, 0, 2.4)[:2]); greda(m, (p_.x, p_.y, zA), (p_.x, p_.y, zA + 3.0), 0.12, TAMNO)
 
+# svlačionice sa crvenim krovom (OSM w1564983618) uz sprinterski pravac
+PV = tlocrt('w1564983618')
+zV = zidovi(PV, 3.3, BIJELO, sokl=0.5)
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
