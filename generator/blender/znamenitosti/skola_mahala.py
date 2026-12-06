@@ -103,6 +103,18 @@ def cetverovodni(P, z, uspon, pre, rgb, sljeme=None):
     m.poly([(d.x, d.y, z), (a.x, a.y, z), (r0.x, r0.y, zv)], sljeme or rgb)
     ploha_krova(m, [a, b, c, d], z - 0.02, KROV_T)
 
+def krilo(s0, s1, t0, t1, h=7.4, krov=True, preskoci=()):
+    P = smjer_ccw([B(p) for p in pravougaonik(S, s0, s1, t0, t1)])
+    z0 = zidovi(P, h, ZID)
+    trake_prozora(P, z0, (0.0, 3.5), preskoci=preskoci)
+    for i in range(len(P)):                                           # vijenac između etaža
+        L_, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+        ploha(0, L_, 3.25, 3.4, ZID_G, 0.02); ploha(0, L_, h - 0.25, h, ZID_G, 0.02)
+    if krov:
+        Q = [B(p) for p in pravougaonik(S, s0, s1, t0, t1)]
+        cetverovodni(smjer_ccw(Q) if True else Q, z0 + h, 1.6, 0.45, KROV)
+    return P, z0
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
