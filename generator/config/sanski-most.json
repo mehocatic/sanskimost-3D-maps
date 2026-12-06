@@ -236,7 +236,7 @@
       "vkb17_istok",
       "pumpe",
       "gimnazija",
-      "zdena", "lovac", "korzo", "zelena", "parking_konzum", "front", "vatrogasni", "vkb17_mansarde", "front_blokovi", "dvorana_bingo", "skola_kikic", "mala_venecija", "na_sani", "bitne_zgrade", "svjetla", "kruzni_tokovi",
+      "zdena", "lovac", "korzo", "zelena", "parking_konzum", "front", "vatrogasni", "vkb17_mansarde", "front_blokovi", "dvorana_bingo", "skola_kikic", "mala_venecija", "na_sani", "bitne_zgrade", "cat_deluxe", "svjetla", "kruzni_tokovi",
       "asfalt"
     ],
     "preskoci_centar": ["Zelena stambeno-poslovna zgrada w510397159", "Zgrada UniCredit banke w1080919898", "Parking kod Konzuma", "Parking kod Konzuma.001"],
@@ -339,6 +339,11 @@
       "w1082298685": "firma Betonara Seed (modul firme)",
       "dodana-novogradnja": "novogradnja 17. VKB (modul)",
       "w1418513564": "stolarija SAP",
+      "w1082193889": "Vita Nova (modul cat_deluxe)",
+      "w1082193886": "CAT praona (modul cat_deluxe)",
+      "w1082193885": "CAT radionica (modul cat_deluxe)",
+      "w722553891": "kućica kod hotela, ne postoji (modul cat_deluxe)",
+      "w722553892": "kućica kod hotela, ne postoji (modul cat_deluxe)",
       "w1081336449": "natkrivena tržnica (ručni model)"
     },
     "boje": {
