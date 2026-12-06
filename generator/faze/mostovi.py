@@ -22,3 +22,26 @@ def _na(pts, cs, s):
     return float(np.interp(s, cs, [p[0] for p in pts])), float(np.interp(s, cs, [p[1] for p in pts]))
 
 
+def _produzi(put, putevi, vlastiti, koliko):
+    """nastavlja polilinijom najravnije susjedne ceste dok se na kraju ne doda 'koliko' metara"""
+    dodano = 0.0; koristene = {vlastiti}
+    while dodano < koliko:
+        kraj = kljuc(put[-1])
+        sx, sz = put[-1][0] - put[-2][0], put[-1][1] - put[-2][1]; sl = math.hypot(sx, sz) or 1.0
+        najbolji = None
+        for r in putevi.get(kraj, []):
+            if r['id'] in koristene: continue
+            pts = r['points']; i = next(j for j, p in enumerate(pts) if kljuc(p) == kraj)
+            for dio in (pts[i:], pts[:i + 1][::-1]):
+                if len(dio) < 2: continue
+                dx, dz = dio[1][0] - dio[0][0], dio[1][1] - dio[0][1]
+                c = (sx * dx + sz * dz) / (sl * (math.hypot(dx, dz) or 1.0))
+                if c > 0.5 and (najbolji is None or c > najbolji[0]): najbolji = (c, dio, r['id'])
+        if not najbolji: break
+        for p in najbolji[1][1:]:
+            dodano += math.hypot(p[0] - put[-1][0], p[1] - put[-1][1]); put.append(list(p[:2]))
+            if dodano >= koliko: break
+        koristene.add(najbolji[2])
+    return put
+
+
