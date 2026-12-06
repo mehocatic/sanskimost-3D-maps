@@ -41,3 +41,32 @@ def na_kolovozu(t, s_trotoarom=False):
         if (t - a - d * u).length < pola - 0.1: return True
     return False
 
+zauzeto = []                                    # za uklanjanje drveća i svjetiljki: (tačka, poluprečnik)
+for mo in mostovi:
+    P = [B(p) for p in mo['tacke']]
+    duz = [0.0]
+    for a, b in zip(P[:-1], P[1:]): duz.append(duz[-1] + (b - a).length)
+    L = duz[-1]; ha, hb = (h - ZR for h in mo['kote']); voda = mo['voda'] - ZR
+    def mjesto(s):
+        s = min(max(s, 0.0), L)
+        i = 0
+        while i < len(P) - 2 and duz[i + 1] < s: i += 1
+        u = (P[i + 1] - P[i]).normalized()
+        return P[i] + u * (s - duz[i]), u, Vector((-u.y, u.x))
+    def kota(s): return ha + (hb - ha) * min(max(s / L, 0.0), 1.0)
+    glavna = mo['vrsta'] in GLAVNE
+    tip = mo.get('ograda') or ('metal' if glavna else 'cijev' if mo['makadam'] else 'beton')
+    pola = mo['sirina'] / 2 + mo['trotoar'] + 0.35            # polovina ploče
+    deb = 0.6 if glavna else 0.45
+    br = max(2, int(round(L / 2.0)))
+    for i in range(br):
+        s0, s1 = L * i / br, L * (i + 1) / br
+        (a, _, na), (b, _, nb) = mjesto(s0), mjesto(s1)
+        z0, z1 = kota(s0) - 0.03, kota(s1) - 0.03
+        la, ra = a + na * pola, a - na * pola; lb, rb = b + nb * pola, b - nb * pola
+        # ploča: gornja i donja ploha i dva boka
+        m.poly([(ra.x, ra.y, z0), (rb.x, rb.y, z1), (lb.x, lb.y, z1), (la.x, la.y, z0)], BETON)
+        m.poly([(la.x, la.y, z0 - deb), (lb.x, lb.y, z1 - deb), (rb.x, rb.y, z1 - deb), (ra.x, ra.y, z0 - deb)], BETON_T)
+        for p, q in ((la, lb), (rb, ra)):
+            zp, zq = (z0, z1) if p is la else (z1, z0)
+            obje_strane(m, [(p.x, p.y, zp - deb), (q.x, q.y, zq - deb), (q.x, q.y, zq), (p.x, p.y, zp)], BETON)
