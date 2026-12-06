@@ -250,7 +250,29 @@ def prazna_parcela(e):
         if unutra(P, q):
             OP.kutija(q.x, q.y, zt(q.x, q.y), rnd_.uniform(0.25, 0.6), rnd_.uniform(0.25, 0.6), rnd_.uniform(0.25, 0.75), rnd_.random() * 3, SUHO if rnd_.random() < 0.55 else ZIVICA2)
 
-VRSTE = {'zivica': zivica, 'kameni_zid': kameni_zid, 'ograda_crna': ograda_crna, 'bolardi': bolardi, 'kanta': kanta, 'klupa': klupa,
+def betonski_cvjetnjak(e):
+    """uzdignuta betonska leja uz polilinije [x, z]: siva ploča s trakama, gore žbunje i suha trava"""
+    P = [B(t) for t in e['tacke']]; vis = e.get('visina', 0.55); sir = e.get('sirina', 1.1); rnd_ = random.Random(len(P) * 13)
+    beton = boja('#a9a79f')
+    for a, b in zip(P, P[1:]):
+        d = b - a; L = d.length; ang = math.atan2(d.y, d.x); c = (a + b) / 2
+        zs = [zt(*(a + d * (i / 4))) for i in range(5)]; zlo = min(zs) - 0.4; z = max(zs) - 0.2       # leja stoji na kosini
+        OP.kutija(c.x, c.y, zlo, L, sir, z + vis - zlo, ang, beton)
+        OP.kutija(c.x, c.y, z + vis - 0.07, L + 0.04, sir + 0.08, 0.07, ang, boja('#c4c2ba'))
+        OP.kutija(c.x, c.y, z + vis, L - 0.1, sir - 0.2, 0.08, ang, ZEMLJA)
+        for j in range(int(L / 0.9)):
+            q = a + d * ((j + rnd_.random()) / max(1, int(L / 0.9))); zz = z + vis + 0.05
+            h = rnd_.uniform(0.3, 0.75); w = rnd_.uniform(0.35, 0.7)
+            OP.kutija(q.x, q.y, zz, w, w, h, rnd_.random() * 3, rnd_.choice((ZIVICA, ZIVICA2, SUHO, boja('#5a7a3a'), boja('#b08a4a'))))
+
+def stolice(e):
+    """nekoliko stolica ispred lokala: [x, z, boja]"""
+    for x, z_, rgb in e['stolice']:
+        c = B((x, z_)); zc = zt(c.x, c.y); ang = math.radians(e.get('ugao', 0))
+        OP.kutija(c.x, c.y, zc + 0.42, 0.42, 0.42, 0.05, ang, boja(rgb)); OP.kutija(c.x, c.y, zc, 0.05, 0.05, 0.42, ang, METAL)
+        OP.kutija(c.x - 0.2 * math.cos(ang), c.y - 0.2 * math.sin(ang), zc + 0.45, 0.05, 0.42, 0.4, ang, boja(rgb))
+
+VRSTE = {'betonski_cvjetnjak': betonski_cvjetnjak, 'stolice': stolice, 'zivica': zivica, 'kameni_zid': kameni_zid, 'ograda_crna': ograda_crna, 'bolardi': bolardi, 'kanta': kanta, 'klupa': klupa,
          'bijele_stolice': bijele_stolice, 'parking_sivi': parking_sivi, 'prazna_parcela': prazna_parcela}
 for e in K.get('oprema', []): VRSTE[e['vrsta']](e)
 OP.objekat(col, kit.mat_atribut('Prijedorska · oprema', 0.7)); PL.objekat(col, kit.mat_atribut('Prijedorska · plohe', 0.9))
