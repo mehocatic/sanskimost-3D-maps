@@ -257,6 +257,16 @@ for a in (-7.0, 7.0):
 # ======================================= rukometni i teniski teren ==================================
 K = okvir(Vector((114.5, 1209.5)), E2, E1)                             # a uz dužu stranu, b poprijeko
 pod(pravougaonik(K, -21.0, 21.0, -11.5, 11.5), RUKOMET, 0.12)
+for s_ in (-1, 1):
+    g = s_ * 20.0                                                      # golmanski prostor: 6 m od stativa
+    zona = [K(g - s_ * 6.0 * math.sin(f * math.pi / 16), -1.5 - 6.0 * math.cos(f * math.pi / 16)) for f in range(9)] +            [K(g - s_ * 6.0 * math.cos(f * math.pi / 16), 1.5 + 6.0 * math.sin(f * math.pi / 16)) for f in range(9)]
+    pod(zona, PLAVO, 0.135, korak=1.5, ocisti=False)
+    zg = zt(*B(K(g, 0)))
+    st = [B(K(g, -1.5)), B(K(g, 1.5))]
+    for p_ in st: greda(m, (p_.x, p_.y, zg), (p_.x, p_.y, zg + 2.0), 0.09, CRTA)
+    greda(m, (st[0].x, st[0].y, zg + 2.0), (st[1].x, st[1].y, zg + 2.0), 0.09, CRTA)
+niz(pravougaonik(K, -20.0, 20.0, -10.0, 10.0), CRTA, 0.15, zatvoren=True)
+linija(K(0, -10.0), K(0, 10.0), CRTA, 0.15)
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
