@@ -57,6 +57,11 @@ def okvir(o, e1, e2):
     def f(a, b): p = o + e1 * a + e2 * b; return (p.x, p.y)
     return f
 
+# okvir škole: s uz duga krila (prema sjeveroistoku), t poprijeko (prema jugoistoku), ishodište u
+# zapadnom uglu OSM tlocrta w226889071
+E1 = Vector((0.722, -0.692)).normalized(); E2 = Vector((-E1.y, E1.x))
+S = okvir(Vector((117.0, 1181.0)), E1, E2)
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
