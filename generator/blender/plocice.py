@@ -48,10 +48,10 @@ for azimut in K['azimuti']:
     sc.render.resolution_x = T; sc.render.resolution_y = T; sc.render.resolution_percentage = 100
     sc.render.film_transparent = True              # pozadina oko makete je providna (boja stranice)
     sc.render.image_settings.color_mode = 'RGBA'
-    zahvat = None
-    if PODRUCJE:     # okvir područja u ravni kamere (u, v), s visinama od tla do vrha scene
-        px = [Vector((x, -z, h)) for x in (PODRUCJE[0] - OBRUB, PODRUCJE[2] + OBRUB) for z in (PODRUCJE[1] - OBRUB, PODRUCJE[3] + OBRUB) for h in (hmin, hmax)]
-        pu = [(p - C).dot(desno) for p in px]; pv = [(p - C).dot(gore) for p in px]; zahvat = (min(pu), max(pu), min(pv), max(pv))
+    zahvati = []     # okviri područja u ravni kamere (u, v), s visinama od tla do vrha scene
+    for P in PODRUCJA:
+        px = [Vector((x, -z, h)) for x in (P[0] - OBRUB, P[2] + OBRUB) for z in (P[1] - OBRUB, P[3] + OBRUB) for h in (hmin, hmax)]
+        pu = [(p - C).dot(desno) for p in px]; pv = [(p - C).dot(gore) for p in px]; zahvati.append((min(pu), max(pu), min(pv), max(pv)))
     dist = 7000.0   # kamera mora biti ispred cijelog okvira (5 x 4,4 km), inače se bliži dio odsiječe
     for r in range(ny):
         for c in range(nx):
