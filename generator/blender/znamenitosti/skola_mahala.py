@@ -332,6 +332,8 @@ def ljuljacka(s, t):
         q = a.lerp(b, f); m.kutija(q.x, q.y, z_ + 0.45, 0.5, 0.25, 0.06, math.atan2(-E1.y, E1.x), TAMNO)
 sprava_tobogan(72.0, -16.0); sprava_tobogan(86.0, -10.0)
 ljuljacka(80.0, -20.0); ljuljacka(70.0, -8.0)
+for s, t, rgb in ((84.0, -18.5, '#3f9a4a'), (75.0, -11.5, '#e3bd3a'), (89.0, -15.0, '#c8373a')):
+    p_ = B(S(s, t)); m.kutija(p_.x, p_.y, zt(p_.x, p_.y) + 0.1, 1.2, 1.2, 0.6, 0.3, boja(rgb))
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
