@@ -312,6 +312,26 @@ for i in range(24):
     th = 2 * math.pi * i / 24; r = 1.0 + 0.12 * math.sin(3 * th + 0.7)
     igr.append(S(c.x + 15.0 * r * math.cos(th), c.y + 10.0 * r * math.sin(th)))
 pod(igr, PIJESAK, 0.10)
+def sprava_tobogan(s, t):
+    p_ = B(S(s, t)); z_ = zt(p_.x, p_.y); ang = math.atan2(-E1.y, E1.x)
+    m.kutija(p_.x, p_.y, z_, 2.2, 2.2, 1.6, ang, boja('#9a6a3c'))
+    m.kutija(p_.x, p_.y, z_ + 1.6, 2.4, 2.4, 0.15, ang, boja('#8a5a32'))
+    m.kutija(p_.x, p_.y, z_ + 2.6, 2.6, 2.6, 0.12, ang, boja('#c8373a'))
+    for du in (-1.1, 1.1):
+        for dv in (-1.1, 1.1):
+            q = p_ + BE1 * du + BE2 * dv; greda(m, (q.x, q.y, z_ + 1.6), (q.x, q.y, z_ + 2.6), 0.08, boja('#8a5a32'))
+    e = B(S(s + 3.6, t)); greda(m, (p_.x, p_.y, z_ + 1.6), (e.x, e.y, zt(e.x, e.y) + 0.2), 0.7, boja('#e3bd3a'))
+def ljuljacka(s, t):
+    a = B(S(s - 1.6, t)); b = B(S(s + 1.6, t)); z_ = zt(a.x, a.y)
+    for p_ in (a, b):
+        for d_ in (-0.8, 0.8):
+            q = p_ + BE2 * d_
+            greda(m, (q.x, q.y, z_), (p_.x, p_.y, z_ + 2.3), 0.09, boja('#2f6db0'))
+    greda(m, (a.x, a.y, z_ + 2.3), (b.x, b.y, z_ + 2.3), 0.1, boja('#2f6db0'))
+    for f in (0.3, 0.7):
+        q = a.lerp(b, f); m.kutija(q.x, q.y, z_ + 0.45, 0.5, 0.25, 0.06, math.atan2(-E1.y, E1.x), TAMNO)
+sprava_tobogan(72.0, -16.0); sprava_tobogan(86.0, -10.0)
+ljuljacka(80.0, -20.0); ljuljacka(70.0, -8.0)
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
