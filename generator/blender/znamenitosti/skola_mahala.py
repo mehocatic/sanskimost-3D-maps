@@ -144,6 +144,17 @@ m.kutija(d0.x, d0.y, zd + 11.0, 1.3, 1.3, 0.25, math.atan2(-E1.y, E1.x), SOKL)
 # bijela sportska sala (jugozapad) s trakom prozora visoko i ravnim svijetlim krovom
 PS = smjer_ccw([B(p) for p in pravougaonik(S, -1.0, 19.5, 1.5, 29.0)])
 zS = zidovi(PS, 9.6, BIJELO, sokl=0.8)
+for i in range(len(PS)):
+    L_, u, n, blok, ploha, tacka = lice(PS, m, i, zS)
+    if L_ > 22:
+        broj = int((L_ - 2) // 3.2); s0 = (L_ - broj * 3.2) / 2
+        for k_ in range(broj):
+            s = s0 + 3.2 * (k_ + 0.5); ploha(s - 1.35, s + 1.35, 6.4, 8.6, STAKLO, 0.05)
+        ploha(0, L_, 9.2, 9.6, BIJELO_S, 0.04)
+    else:
+        ploha(L_ / 2 - 1.6, L_ / 2 + 1.6, 0.0, 2.6, STAKLO, 0.05)          # ulaz u salu
+        ploha(L_ / 2 - 2.2, L_ / 2 + 2.2, 2.6, 2.85, TAMNO, 0.4)
+mansarda(m, PS, zS + 9.6, 0.7, 6.0, 0.25, BIJELO_S, vrh=BIJELO)
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
