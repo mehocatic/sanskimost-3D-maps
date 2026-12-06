@@ -221,6 +221,9 @@ for k_ in range(14):
         TRAVA_1 if k_ % 2 else TRAVA_2, 0.13, korak=3.0, ocisti=False)
 niz([T(-PU, -PB_), T(PU, -PB_), T(PU, PB_), T(-PU, PB_)], CRTA, 0.15, zatvoren=True)
 linija(T(0, -PB_), T(0, PB_), CRTA, 0.15)
+def luk(c, r, a0, a1, n=20):
+    return [T(c[0] + r * math.cos(a0 + (a1 - a0) * i / n), c[1] + r * math.sin(a0 + (a1 - a0) * i / n)) for i in range(n + 1)]
+niz(luk((0, 0), 9.15, 0, 2 * math.pi, 32), CRTA, 0.15)
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
