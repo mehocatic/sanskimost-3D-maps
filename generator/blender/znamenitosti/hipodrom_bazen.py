@@ -17,7 +17,7 @@ m = kit.Mreza('Hipodrom i bazeni')
 tlo = kit.Mreza('Hipodrom · trava'); kit.TRAVNATI.add('Hipodrom · trava')
 tanjiri = kit.Mreza('Hipodrom · tanjiri svjetiljki')
 
-STAZA = boja('#c3a577'); STAZA_T = boja('#b5976b'); STAZA_S = boja('#cfb98f'); SIVO = boja('#8d8b86')
+STAZA = boja('#cbb085'); STAZA_T = boja('#bda276'); STAZA_S = boja('#cfb98f'); SIVO = boja('#8d8b86')
 BIJELO = boja('#ecebe6'); BIJELO_S = boja('#dcdad3'); TAMNO = boja('#2c2c2e'); SOKL = boja('#8f8c86')
 ASFALT = boja('#6f7275'); SLJUNAK = boja('#d1c4a4'); SLJUNAK_T = boja('#bfb190'); CRTA = boja('#f1efe8')
 TERAKOTA = boja('#c7826a'); TERAKOTA_T = boja('#b97158'); TERAKOTA_S = boja('#d39a82')
@@ -86,7 +86,7 @@ SREDNJA = glatko([HIP(*p) for p in OVAL_PX], 10)                       # srednja
 if True:                                                               # smjer: u x-z "kazaljka na satu" (z prema jugu)
     s_ = sum(SREDNJA[i - 1][0] * SREDNJA[i][1] - SREDNJA[i][0] * SREDNJA[i - 1][1] for i in range(len(SREDNJA)))
     if s_ < 0: SREDNJA.reverse()
-SIR_STAZE = 7.0
+SIR_STAZE = 8.0
 VAN, UNUTRA = pomaknuta(SREDNJA, SIR_STAZE / 2), pomaknuta(SREDNJA, -SIR_STAZE / 2)
 if sum((Vector(v) - Vector((1133, 2284))).length for v in VAN) < sum((Vector(v) - Vector((1133, 2284))).length for v in UNUTRA):
     VAN, UNUTRA = UNUTRA, VAN
@@ -94,10 +94,60 @@ log('hipodrom: staza %d tačaka' % len(SREDNJA))
 
 # staza: pješčana traka između VAN i UNUTRA, s tamnijim tragom konja uz unutrašnji rub
 _P = smjer_ccw([B(p) for p in VAN]); ocisti_zelenilo(lambda t: unutra(_P, t))   # nema drveća ni grmlja na stazi i u sredini
-pod([(p[0], p[1]) for p in UNUTRA], (0.1, 0.3, 0.07), 0.05, mreza=tlo, korak=4.0, ocisti=False)   # livada u sredini
+pod([(p[0], p[1]) for p in UNUTRA], (0.15, 0.37, 0.09), 0.05, mreza=tlo, korak=4.0, ocisti=False)   # livada u sredini
+TRAG = [tuple(Vector(a).lerp(Vector(b), 0.30)) for a, b in zip(UNUTRA, VAN)]   # tamniji trag konja uz unutrašnji rub
 for i in range(len(VAN)):
     j = (i + 1) % len(VAN)
-    kvad([VAN[i], VAN[j], UNUTRA[j], UNUTRA[i]], 0.08, STAZA if i % 7 else STAZA_T)
+    kvad([VAN[i], VAN[j], TRAG[j], TRAG[i]], 0.08, STAZA)
+    kvad([TRAG[i], TRAG[j], UNUTRA[j], UNUTRA[i]], 0.085, STAZA_T)
+
+# ogoljele krpe u sredini livade (na satelitu: smeđe mrlje uz istočni i zapadni rub)
+for c_px, rx, ry, ang_ in (((735, 335), 32, 24, 0.5), ((690, 320), 20, 14, -0.4), ((300, 330), 18, 28, 0.9), ((380, 420), 20, 12, 0.3),
+                           ((765, 380), 18, 26, 0.2)):
+    pts = []
+    for i in range(18):
+        th = 2 * math.pi * i / 18; r = 1.0 + 0.18 * math.sin(3 * th + c_px[0])
+        x, y = rx * r * math.cos(th), ry * r * math.sin(th)
+        pts.append(HIP(c_px[0] + x * math.cos(ang_) - y * math.sin(ang_), c_px[1] + x * math.sin(ang_) + y * math.cos(ang_)))
+    pod(pts, boja('#86763f'), 0.07, korak=3.0, ocisti=False)
+
+# parking uz južnu stranu staze (šljunak, desetine automobila na satelitu)
+PARK = [HIP(*p) for p in [(375, 528), (440, 533), (500, 540), (556, 552), (556, 598), (532, 626), (498, 636), (452, 626), (416, 598), (390, 566)]]
+pod(PARK, SLJUNAK, 0.06, korak=3.0)
+PP = smjer_ccw([B(p) for p in PARK]); dpark = math.atan2(-398, 487)
+cars_ = []
+for _ in range(1500):
+    q = Vector((rnd.uniform(1040, 1160), -rnd.uniform(2415, 2510)))
+    if not unutra(PP, q): continue
+    if any((q - c).length < 4.6 for c in cars_) or len(cars_) >= 110: continue
+    cars_.append(q)
+    auto(m, q, dpark + rnd.choice((0, 0, math.pi / 2)) + rnd.uniform(-0.12, 0.12), zt(q.x, q.y) + 0.06, rnd.choice(AUTA))
+log('hipodrom: parking %d automobila' % len(cars_))
+
+# ---------------------------------------------- drveće u pojasevima (pikseli snimka hipodroma) ---------------
+LISTOPADNO = [c_ for c_ in D.collections if c_.name.startswith('Proto · listopadno')]
+CETINAR = D.collections.get('Proto · četinar')
+def sume(ime, poly_px, razmak, vel=(0.75, 1.1), mimo=(), cetinara=0.0):
+    """slučajno drveće po poligonu (razmak u m); mimo = popis (zatvorena kriva, širina) gdje se ne sadi"""
+    P = smjer_ccw([B(HIP(*p)) for p in poly_px]); ocisti_zelenilo(lambda t: unutra(P, t))
+    xs = [p.x for p in P]; ys = [p.y for p in P]; grupe = {}
+    k_ = 0
+    for gx in range(int(min(xs)), int(max(xs)), int(razmak)):
+        for gy in range(int(min(ys)), int(max(ys)), int(razmak)):
+            q = Vector((gx + rnd.uniform(0, razmak), gy + rnd.uniform(0, razmak)))
+            if not unutra(P, q): continue
+            if any(unutra(Z, q) for Z in mimo): continue
+            proto = CETINAR if (CETINAR and rnd.random() < cetinara) else LISTOPADNO[rnd.randrange(len(LISTOPADNO))]
+            grupe.setdefault(proto, []).append((q.x, q.y, zt(q.x, q.y) - 0.1, rnd.uniform(*vel), rnd.uniform(0, 6.28))); k_ += 1
+    for pr, tacke in grupe.items(): kit.instance_na_tackama(col, 'Hipodrom · stabla ' + ime + ' ' + pr.name[-3:], tacke, pr)
+    return k_
+Z_STAZA = [smjer_ccw([B(p) for p in pomaknuta(SREDNJA, 5.5)])]
+brojac = 0
+brojac += sume('sjever', [(400, 0), (470, 0), (560, 40), (640, 36), (760, 66), (855, 160), (872, 230), (840, 232), (770, 170), (690, 108), (560, 92), (470, 120), (405, 160), (380, 130)], 6.0, mimo=Z_STAZA)
+brojac += sume('zapad', [(70, 300), (120, 255), (200, 215), (290, 190), (300, 232), (250, 292), (190, 340), (120, 366), (65, 332)], 6.0, mimo=Z_STAZA)
+brojac += sume('industrija', [(180, 0), (300, 0), (330, 40), (260, 70), (190, 40)], 7.5, mimo=Z_STAZA)
+brojac += sume('m15', [(300, 525), (345, 520), (470, 640), (650, 800), (640, 828), (590, 828), (440, 700), (330, 590)], 8.0)
+log('hipodrom: %d stabala u pojasevima' % brojac)
 # --- KRAJ ---
 
 m.objekat(col, kit.mat_atribut('Hipodrom i bazeni · boje', 0.85))
