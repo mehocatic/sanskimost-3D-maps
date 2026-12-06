@@ -283,6 +283,7 @@ def ograda(pts, vis, daske=True, korak=3.0):
 ograda(pravougaonik(K, -22.0, 22.0, -12.5, 12.5), 4.0)
 
 N = okvir(Vector((139.0, 1226.0)), Vector((17.0, -15.0)).normalized(), Vector((7.0, 9.0)).normalized())
+pod(pravougaonik(N, -11.6, 11.6, -5.9, 5.9), TENIS_R, 0.12)
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
