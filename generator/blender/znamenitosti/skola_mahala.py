@@ -301,6 +301,13 @@ for zona_ in ([S(-5.0, 31.0), S(100.0, 31.0), T(-62.0, -R_V - 3.0), T(78.0, -R_V
 
 # ===================================== parking i dječije igralište ==================================
 pod(pravougaonik(S, 0.0, 40.0, -29.0, -3.0), ASFALT, 0.10)
+for k_ in range(17):
+    s = 0.5 + k_ * 2.5
+    linija(S(s, -29.0), S(s, -24.0), CRTA, 0.13, 0.1); linija(S(s, -8.0), S(s, -3.5), CRTA, 0.13, 0.1)
+for k_ in rnd.sample(range(16), 9):
+    s = 0.5 + k_ * 2.5 + 1.25; red = rnd.choice(((-26.5), (-5.8)))
+    p_ = B(S(s, red)); auto(m, p_, math.atan2(E2.y * -1, E2.x), zt(p_.x, p_.y) + 0.1, rnd.choice(AUTA))
+c = Vector((78.0, -14.0)); igr = []
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
