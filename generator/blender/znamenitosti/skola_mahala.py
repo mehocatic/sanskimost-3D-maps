@@ -115,6 +115,9 @@ def krilo(s0, s1, t0, t1, h=7.4, krov=True, preskoci=()):
         cetverovodni(smjer_ccw(Q) if True else Q, z0 + h, 1.6, 0.45, KROV)
     return P, z0
 
+# sjeverozapadno i jugoistočno krilo (dvije etaže), srednji spoj s ravnim krovom
+PA, zA = krilo(20.0, 60.0, 0.0, 9.5)
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
