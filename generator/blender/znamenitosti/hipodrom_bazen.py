@@ -127,9 +127,9 @@ log('hipodrom: parking %d automobila' % len(cars_))
 # ---------------------------------------------- drveće u pojasevima (pikseli snimka hipodroma) ---------------
 LISTOPADNO = [c_ for c_ in D.collections if c_.name.startswith('Proto · listopadno')]
 CETINAR = D.collections.get('Proto · četinar')
-def sume(ime, poly_px, razmak, vel=(0.75, 1.1), mimo=(), cetinara=0.0):
+def sume(ime, poly_px, razmak, vel=(0.75, 1.1), mimo=(), cetinara=0.0, f=HIP):
     """slučajno drveće po poligonu (razmak u m); mimo = popis (zatvorena kriva, širina) gdje se ne sadi"""
-    P = smjer_ccw([B(HIP(*p)) for p in poly_px]); ocisti_zelenilo(lambda t: unutra(P, t))
+    P = smjer_ccw([B(f(*p)) for p in poly_px]); ocisti_zelenilo(lambda t: unutra(P, t))
     xs = [p.x for p in P]; ys = [p.y for p in P]; grupe = {}
     k_ = 0
     for gx in range(int(min(xs)), int(max(xs)), int(razmak)):
@@ -314,6 +314,37 @@ def ograda(pts, vis, korak=2.8, rgb=ZELENA_O, zatvoren=False):
             greda(m, (p.x, p.y, zp), (p.x, p.y, zp + vis), 0.1, rgb)
             obje_strane(m, [(p.x, p.y, zp + 0.2), (q.x, q.y, zq + 0.2), (q.x, q.y, zq + vis), (p.x, p.y, zp + vis)], rgb)
 ograda(Q((190, 121), (258, 152), (535, 129), (655, 107), (775, 101), (832, 44)), 2.4)
+
+# ulazna rotonda (okrugla kućica sa slamnatim krovom na mjestu gdje staza s parkinga ulazi) i ležaljke
+UL = BAZ(372, 352); zU = zt(*B(UL))
+valjak(UL, 3.6, zU - 0.2, 2.6, boja('#b89a74'), seg=14)
+valjak(UL, 4.6, zU + 2.4, 0.3, boja('#7a5a3a'), seg=14, r2=4.4)
+valjak(UL, 4.6, zU + 2.7, 2.6, boja('#8a6a42'), seg=14, r2=0.4)
+for i in range(14):                                                    # bijele ležaljke uz južne bazene
+    q = B(BAZ(430 + i * 8.5, 438 + (i % 2) * 3.0)); m.kutija(q.x, q.y, zt(q.x, q.y) + 0.1, 1.9, 0.7, 0.35, -0.9, boja('#f2f1ec'))
+for i in range(8):                                                     # i uz sjeverni bazen
+    q = B(BAZ(690 + (i % 4) * 8.0, 250 + (i // 4) * 9.0)); m.kutija(q.x, q.y, zt(q.x, q.y) + 0.1, 1.9, 0.7, 0.35, 0.6, boja('#2f6db0'))
+
+# svjetiljke (noću svijetle)
+def svjetiljka(c, ime, vis=5.0):
+    p_ = B(c); z0 = zt(p_.x, p_.y)
+    greda(m, (p_.x, p_.y, z0), (p_.x, p_.y, z0 + vis), 0.12, TAMNO)
+    for k_ in range(12):
+        a0, a1 = 2 * math.pi * k_ / 12, 2 * math.pi * (k_ + 1) / 12
+        q0 = (p_.x + 0.4 * math.cos(a0), p_.y + 0.4 * math.sin(a0)); q1 = (p_.x + 0.4 * math.cos(a1), p_.y + 0.4 * math.sin(a1))
+        tanjiri.poly([(p_.x, p_.y, z0 + vis + 0.1), (*q0, z0 + vis), (*q1, z0 + vis)][::-1], BIJELO)
+        tanjiri.poly([(p_.x, p_.y, z0 + vis - 0.05), (*q0, z0 + vis), (*q1, z0 + vis)], BIJELO)
+    oznaka(col, 'Svjetiljka ' + ime, (p_.x, p_.y, z0 + vis - 0.1))
+for k_, c_px in enumerate(((450, 300), (520, 470), (600, 480), (700, 345), (730, 150), (600, 200), (360, 420))):
+    svjetiljka(BAZ(*c_px), 'bazen %d' % (k_ + 1))
+for k_, c_px in enumerate(((420, 560), (470, 580), (500, 610), (445, 545))):
+    svjetiljka(HIP(*c_px), 'hipodrom parking %d' % (k_ + 1))
+
+# drveće unutar ograde i uz stazu, pješčano dvorište na sjeverozapadu i šljunak kod farme
+brojac += sume('bazen', [(250, 345), (340, 395), (380, 470), (450, 545), (540, 605), (555, 684), (250, 684)], 8.0, f=BAZ, vel=(0.7, 1.0))
+brojac += sume('bazen istok', [(800, 90), (900, 150), (860, 320), (790, 300), (805, 170)], 9.0, f=BAZ, vel=(0.7, 1.0))
+pod([HIP(*p) for p in [(255, 0), (385, 0), (420, 40), (404, 118), (336, 172), (282, 184), (250, 112)]], boja('#c9b48e'), 0.03, korak=4.0)
+log('hipodrom i bazeni: %d stabala ukupno' % brojac)
 # --- KRAJ ---
 
 m.objekat(col, kit.mat_atribut('Hipodrom i bazeni · boje', 0.85))
