@@ -1,0 +1,34 @@
+# Faza znamenitosti (generator): OŠ "Mahala" i Sportsko-rekreativni centar Mahala (OSM sports_centre
+# w1564983626), po Esri satelitu, snimcima dronom (usksport.ba, novembar 2023) i fotografiji škole
+# (Wikimedia Commons, maj 2023).
+# - škola: dva duga dvoetažna krila sa sivim limenim četverovodnim krovovima i trakama prozora, srednji
+#   spoj sa staklenim hodnikom prema dvorištu, bijela sportska sala na jugozapadu i niži bijeli aneks
+# - stadion: umjetna trava 93 x 48 m s linijama i golovima, tartan staza s 6 traka i produženim
+#   sprinterskim pravcem prema školi, svijetli pojas između staze i terena, klupe za rezerve
+# - crveni rukometni teren s plavim golmanskim prostorima i ogradom s obojenim daskama, plavi teniski
+#   teren, svlačionice s crvenim krovom, parking ispred škole i dječije igralište s pijeskom
+import bpy, os, sys, math, random
+from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dijelovi import *
+from zajedno import log
+
+col = kolekcija('OŠ Mahala i sportski centar')
+rnd = random.Random(41)
+m = kit.Mreza('OŠ Mahala i SRC')
+tlo = kit.Mreza('OŠ Mahala · trava'); kit.TRAVNATI.add('OŠ Mahala · trava')
+tanjiri = kit.Mreza('OŠ Mahala · tanjiri svjetiljki')
+
+ZID = boja('#dcd8cf'); ZID_G = boja('#c9c5bb'); SOKL = boja('#8f8c86'); BIJELO = boja('#ecebe6')
+BIJELO_S = boja('#e2e1db'); STAKLO = boja('#4d6072'); KROV = boja('#6b7177'); KROV_T = boja('#5c6268')
+OKVIR = boja('#f2f1ec'); DIMNJAK = boja('#a9a49a'); TAMNO = boja('#2c2c2e')
+TARTAN = boja('#b5523f'); TARTAN_T = boja('#a8483a'); BEZ = boja('#d6c8a6'); CRTA = boja('#f1efe8')
+TRAVA_1, TRAVA_2 = (0.10, 0.30, 0.07), (0.13, 0.36, 0.09)            # umjetna trava u dva tona (linearno)
+RUKOMET = boja('#b04a3c'); PLAVO = boja('#2f6db0'); TENIS = boja('#2a5aa0'); TENIS_R = boja('#3f78b8')
+ASFALT = boja('#6f7275'); PIJESAK = boja('#d9c79e'); ZELENA_O = boja('#283f30'); CRVENI_KROV = boja('#b4553a')
+DASKE = [boja(h) for h in ('#2f6db0', '#e3bd3a', '#f1efe8')]
+
+m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
+tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
+tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
+log('OŠ Mahala i Sportsko-rekreativni centar Mahala: w226889071, w1564983618, stadion, tereni')
