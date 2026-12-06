@@ -49,6 +49,9 @@ def linija(a, b, rgb, dz, sir=0.12):
         p, q = a + d * (i / k_), a + d * ((i + 1) / k_)
         m.poly([(v.x, v.y, zt(v.x, v.y) + dz) for v in (p - n, q - n, q + n, p + n)], rgb)
 
+def niz(pts, rgb, dz, sir=0.12, zatvoren=False):
+    for i in range(len(pts) - (0 if zatvoren else 1)): linija(pts[i], pts[(i + 1) % len(pts)], rgb, dz, sir)
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
