@@ -345,6 +345,20 @@ brojac += sume('bazen', [(250, 345), (340, 395), (380, 470), (450, 545), (540, 6
 brojac += sume('bazen istok', [(800, 90), (900, 150), (860, 320), (790, 300), (805, 170)], 9.0, f=BAZ, vel=(0.7, 1.0))
 pod([HIP(*p) for p in [(255, 0), (385, 0), (420, 40), (404, 118), (336, 172), (282, 184), (250, 112)]], boja('#c9b48e'), 0.03, korak=4.0)
 log('hipodrom i bazeni: %d stabala ukupno' % brojac)
+
+# cilj: crno-bijela traka poprijeko preko staze na južnoj ravnini i bijeli stubići uz unutrašnji rub svakih ~120 m
+def tacka_staze(frac):
+    i = int(frac * len(SREDNJA)) % len(SREDNJA); return i
+ic = min(range(len(SREDNJA)), key=lambda i: (Vector(SREDNJA[i]) - Vector(HIP(600, 514))).length)
+for k_ in range(8):
+    a_ = Vector(UNUTRA[ic]).lerp(Vector(VAN[ic]), k_ / 8); b_ = Vector(UNUTRA[(ic + 1) % len(VAN)]).lerp(Vector(VAN[(ic + 1) % len(VAN)]), (k_ + 1) / 8)
+    c_ = Vector(UNUTRA[(ic + 3) % len(VAN)]).lerp(Vector(VAN[(ic + 3) % len(VAN)]), (k_ + 1) / 8); d_ = Vector(UNUTRA[(ic + 3) % len(VAN)]).lerp(Vector(VAN[(ic + 3) % len(VAN)]), k_ / 8)
+    kvad([tuple(a_), tuple(Vector(UNUTRA[(ic + 3) % len(VAN)]).lerp(Vector(VAN[(ic + 3) % len(VAN)]), k_ / 8)), tuple(Vector(UNUTRA[(ic + 3) % len(VAN)]).lerp(Vector(VAN[(ic + 3) % len(VAN)]), (k_ + 1) / 8)),
+          tuple(Vector(UNUTRA[ic]).lerp(Vector(VAN[ic]), (k_ + 1) / 8))], 0.10, TAMNO if k_ % 2 else CRTA)
+for i in range(0, len(SREDNJA), 40):
+    q = B(UNUTRA[i]); zq = zt(q.x, q.y)
+    greda(m, (q.x, q.y, zq), (q.x, q.y, zq + 1.3), 0.12, CRTA)
+    greda(m, (q.x, q.y, zq + 1.0), (q.x, q.y, zq + 1.3), 0.14, boja('#d2453c'))
 # --- KRAJ ---
 
 m.objekat(col, kit.mat_atribut('Hipodrom i bazeni · boje', 0.85))
