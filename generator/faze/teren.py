@@ -268,7 +268,7 @@ for r in pod['roads']:
     if L < 1: continue
     n = max(2, int(L / 2) + 1); s = np.linspace(0, L, n); cs = np.r_[0, np.cumsum(seg)]
     px = np.interp(s, cs, pts[:, 0]); pz = np.interp(s, cs, pts[:, 1])
-    wr = np.zeros(n)
+    wr = np.zeros(n); wa = np.zeros(n)          # prilazi visokim mostovima i mostovima preko potoka
     sir = r.get('width') or SIR.get(r['kind'], 4); tro = TROT.get(r['kind'], 0) if r['kind'] not in ('footway', 'path', 'track') else 0
     if r['id'] in RM:                                   # visoki mostovi: kota i širina iz konfiguracije
         h = np.full(n, RM[r['id']]['kota']); sir = RM[r['id']]['sirina']; tro = RM[r['id']]['trotoar']
