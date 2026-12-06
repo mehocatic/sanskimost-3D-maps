@@ -289,6 +289,7 @@ niz(pravougaonik(N, -10.6, 10.6, -4.9, 4.9), CRTA, 0.15, 0.08, zatvoren=True)
 for b_ in (-3.8, 3.8): linija(N(-10.6, b_), N(10.6, b_), CRTA, 0.15, 0.08)
 for a in (-5.8, 5.8): linija(N(a, -3.8), N(a, 3.8), CRTA, 0.15, 0.08)
 linija(N(-5.8, 0), N(5.8, 0), CRTA, 0.15, 0.08)
+p0, p1 = B(N(0, -5.4)), B(N(0, 5.4)); zn = zt(p0.x, p0.y)
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
