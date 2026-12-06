@@ -10,7 +10,7 @@ from zajedno import log
 
 K = k['zelena']; col = kolekcija('Zelena zgrada')
 ZID = boja('#a3b274'); TAMNOZEL = boja('#76874a'); BIJELO = boja('#e9e8e2'); KREM = boja('#d8d3c2')
-STAKLO = boja('#5d7183'); IZLOG = boja('#39454f'); KROV = boja('#4a3b36'); SIVO = boja('#8e9093')
+STAKLO = boja('#5d7183'); IZLOG = boja('#39454f'); KROV = boja('#7d4a3b')        # crvenosmeđi crijep (satelit: obasjana strana je rozo-smeđa); SIVO = boja('#8e9093')
 TIRKIZ = boja('#2f8f86'); TIRKIZ2 = boja('#3aa097'); OKVIR = boja('#cfd8d6')
 G, PRVI, KAT = 3.8, 3.2, 3.0
 rnd = random.Random(7)
@@ -93,7 +93,7 @@ def krilo(W_):
                 z = 0.4
                 while z < G - 0.6: blok(L / 2, z, L * 0.82, 0.02, 0.04, boja('#7d8185'), 0.12); z += 0.22
         blok(L / 2, H - 0.2, L + 0.3, 0.35, 0.3, KREM)
-    mansarda(m, P, z0 + H + 0.1, 2.4, 2.0, 0.7, KROV, boja('#5b4a44'))
+    mansarda(m, P, z0 + H + 0.1, 2.4, 2.0, 0.7, KROV, boja('#8a5646'))
     gore = uvuci(P, 1.0)
     for i in ulica:                                                # mali krovni prozori i dimnjaci
         L, u, n, blok, ploha, tacka = lice(gore, m, i, z0)
@@ -144,7 +144,7 @@ for i in range(len(P)):
                 ploha(s - 0.6, s + 0.6, z, z + 1.55, BIJELO, 0.05); ploha(s - 0.5, s + 0.5, z + 0.1, z + 1.45, STAKLO, 0.08)
     blok(L / 2, DNO - 0.2, L + 0.3, 0.45, 0.35, KREM)
     blok(L / 2, H - 0.4, L + 0.4, 0.5, 0.5, boja('#33403f'))
-ploha_krova(t, P, z0 + H + 0.05, boja('#7f8a88'))
+ploha_krova(t, P, z0 + H + 0.05, boja('#b6b6b1'))     # ravan krov tornja: svijetli šljunak/beton
 i = max(okruglo, key=lambda i: (P[(i + 1) % len(P)] - P[i]).length)
 L, u, n, blok, ploha, tacka = lice(P, t, i, z0)
 blok(L / 2, G - 0.55, min(L - 0.3, 6.0), 0.15, 0.8, boja('#f4f3f0'), 0.1)
