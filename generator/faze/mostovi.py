@@ -98,3 +98,15 @@ def ploce(pod, k, na_vodi, preskoci_id):
     return rez
 
 
+def visine(mostovi, k, nivo, tlo):
+    """kota ploče na oba kraja: 'svijetlo' iznad vode, a nikad ispod tla na kraju"""
+    cfg = k['teren']['mostovi_auto']
+    for m in mostovi:
+        p_ = m['posebno']; v = m['vrsta']
+        sv = p_.get('svijetlo', cfg['svijetlo']['glavne' if v in GLAVNE else v if v in cfg['svijetlo'] else 'ostale'])
+        voda = nivo(*m['prelaz']); m['voda'] = voda
+        ha, hb = (max(voda + sv, tlo(*m['tacke'][i])) for i in (0, -1))
+        if 'kota' in p_: ha = hb = p_['kota']
+        m['kote'] = [float(ha), float(hb)]
+
+
