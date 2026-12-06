@@ -141,6 +141,10 @@ d0 = B(S(46.5, 9.0)); zd = zt(d0.x, d0.y)                              # dimnjak
 m.kutija(d0.x, d0.y, zd, 1.1, 1.1, 11.0, math.atan2(E1.y * -1, E1.x), DIMNJAK)
 m.kutija(d0.x, d0.y, zd + 11.0, 1.3, 1.3, 0.25, math.atan2(-E1.y, E1.x), SOKL)
 
+# bijela sportska sala (jugozapad) s trakom prozora visoko i ravnim svijetlim krovom
+PS = smjer_ccw([B(p) for p in pravougaonik(S, -1.0, 19.5, 1.5, 29.0)])
+zS = zidovi(PS, 9.6, BIJELO, sokl=0.8)
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
