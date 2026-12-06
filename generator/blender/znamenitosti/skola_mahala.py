@@ -61,6 +61,11 @@ def okvir(o, e1, e2):
 # zapadnom uglu OSM tlocrta w226889071
 E1 = Vector((0.722, -0.692)).normalized(); E2 = Vector((-E1.y, E1.x))
 S = okvir(Vector((117.0, 1181.0)), E1, E2)
+# okvir stadiona: u uz dužu osu terena (prema jugozapadu), b poprijeko (prema jugoistoku), sredina terena
+U = Vector((-0.7435, 0.668)).normalized(); V = Vector((-U.y, U.x))
+if V.dot(Vector((0.668, 0.7435))) < 0: V = -V
+T = okvir(Vector((208.25, 1239.0)), U, V)
+BE1, BE2 = Vector((E1.x, -E1.y)), Vector((E2.x, -E2.y))                 # isti smjerovi u Blenderu
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
