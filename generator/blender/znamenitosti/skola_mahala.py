@@ -268,6 +268,20 @@ for s_ in (-1, 1):
 niz(pravougaonik(K, -20.0, 20.0, -10.0, 10.0), CRTA, 0.15, zatvoren=True)
 linija(K(0, -10.0), K(0, 10.0), CRTA, 0.15)
 
+def ograda(pts, vis, daske=True, korak=3.0):
+    for i in range(len(pts)):
+        a, b = B(pts[i]), B(pts[(i + 1) % len(pts)]); k_ = max(1, int((b - a).length / korak))
+        for j in range(k_):
+            p, q = a.lerp(b, j / k_), a.lerp(b, (j + 1) / k_)
+            zp, zq = zt(p.x, p.y), zt(q.x, q.y)
+            greda(m, (p.x, p.y, zp), (p.x, p.y, zp + vis), 0.09, ZELENA_O)
+            for h_ in (vis * 0.5, vis):
+                greda(m, (p.x, p.y, zp + h_), (q.x, q.y, zq + h_), 0.05, ZELENA_O)
+            if daske:
+                obje_strane(m, [(p.x, p.y, zp + 0.05), (q.x, q.y, zq + 0.05), (q.x, q.y, zq + 1.0), (p.x, p.y, zp + 1.0)],
+                            DASKE[(i * 7 + j) % 3])
+ograda(pravougaonik(K, -22.0, 22.0, -12.5, 12.5), 4.0)
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
