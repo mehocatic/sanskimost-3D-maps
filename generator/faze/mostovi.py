@@ -45,3 +45,8 @@ def _produzi(put, putevi, vlastiti, koliko):
     return put
 
 
+def _isjecak(pts, cs, a, b, korak=1.0):
+    n = max(2, int((b - a) / korak) + 1)
+    return [_na(pts, cs, s) for s in np.linspace(a, b, n)]
+
+
