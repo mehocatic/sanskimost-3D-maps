@@ -198,10 +198,80 @@ PL_NE = Q((680, 130), (745, 118), (785, 100), (805, 170), (800, 240), (790, 300)
 PL_SJ = Q((470, 172), (548, 168), (550, 250), (470, 250))
 for PL in (PL_SR, PL_NE, PL_SJ):
     pod(PL, TERAKOTA, 0.07, korak=3.0)
-# fuge na pločama (blago tamnije linije svakih 6 m uzduž osa slike)
-for k_ in range(0, 60):
-    x_ = 1170 + k_ * 3.0
-    pass
+
+# ---------------------------------------------- bazeni ------------------------------------------------
+def bazen(C, r_ob=0.9, voda=VODA, sjaj=VODA_S):
+    """voda s obodom: svijetli obod, voda, svjetlija sredina"""
+    ob = van(C, r_ob); pod(ob, OBOD, 0.12, korak=3.0)
+    pod(C, voda, 0.20, korak=2.0, ocisti=False)
+    return C
+def kruzni_bazen(c, r, r_ob=1.0):
+    return bazen(krug(c, r, 28), r_ob)
+# sjeverni veliki bazen s pješčanim otokom (otok r ~ 6 m, ploča s obodom)
+BAZ_SJ = Q((550, 236), (606, 228), (646, 230), (670, 262), (666, 306), (642, 338), (606, 346), (580, 340), (558, 318), (548, 280))
+bazen(BAZ_SJ)
+otok = BAZ(582, 306); pod(krug(otok, 7.4, 24), OBOD, 0.26, korak=2.5, ocisti=False); pod(krug(otok, 6.4, 24), SLJUNAK, 0.28, korak=2.5, ocisti=False)
+# dva spojena okrugla bazena na zapadu i mali okrugli na jugoistoku
+for c_px, r_px in (((483, 392), 28), ((510, 427), 31), ((582, 410), 20)):
+    kruzni_bazen(BAZ(*c_px), r_px * 0.2)
+# obojeni ležaljke-suncobrani oko bazena
+def suncobran(c, rgb, r=1.6, vis=2.4):
+    p_ = B(c); z_ = zt(p_.x, p_.y)
+    greda(m, (p_.x, p_.y, z_), (p_.x, p_.y, z_ + vis), 0.08, TAMNO)
+    valjak(c, r, z_ + vis - 0.45, 0.45, rgb, seg=10, r2=0.12)
+for i in range(11):
+    suncobran(BAZ(436 + i * 11, 460 - (i % 3) * 3), (CRVENA_S, ZUTA, PLAVA_S, BIJELO)[i % 4])
+for i in range(7):
+    suncobran(BAZ(715 + i * 10, 138 + (i % 2) * 14), (CRVENA_S, BIJELO, ZUTA)[i % 3])
+
+# ---------------------------------------------- zgrade aquaparka ----------------------------------------
+def prozori_niz(P, i, z0, z, vis, korak, sir, rgb=STAKLO, najmanje=6.0):
+    L_, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    if L_ < najmanje: return
+    broj = int((L_ - 1.0) // korak); s0 = (L_ - broj * korak) / 2
+    for k_ in range(broj):
+        s = s0 + korak * (k_ + 0.5); ploha(s - sir / 2, s + sir / 2, z, z + vis, rgb, 0.05)
+
+# recepcija (sjever): niska bijela zgrada, ravan svijetli krov, natkrivena terasa prema bazenu
+REC = smjer_ccw([B(p) for p in Q((545, 123), (665, 114), (666, 181), (546, 187))])
+zr = zidovi_obj(REC, 4.0, BIJELO, sokl=0.5)
+for i in range(len(REC)):
+    prozori_niz(REC, i, zr, 1.0, 2.0, 3.2, 2.2)
+ploha_krova(m, uvuci(REC, -0.5), zr + 4.05, boja('#cfc9bb'))
+for i in range(len(REC)):                                              # atika
+    L_, u, n, blok, ploha, tacka = lice(REC, m, i, zr); ploha(0, L_, 3.7, 4.3, BIJELO_S, 0.1)
+# kiosk / trafostanica zapadno od recepcije
+KIO = smjer_ccw([B(p) for p in Q((436, 140), (478, 138), (479, 170), (437, 172))])
+zk = zidovi_obj(KIO, 3.2, boja('#8f8a82'), sokl=0.4)
+ploha_krova(m, uvuci(KIO, -0.3), zk + 3.25, boja('#4a4d52'))
+
+# zgrada "srce" (OSM w832503969): smeđi paneli, crveno-smeđi krov s dva zaobljena tornja
+SRCE = tlocrt('w832503969'); zs = zidovi_obj(SRCE, 5.6, boja('#a3694c'), sokl=0.5)
+for i in range(len(SRCE)):
+    prozori_niz(SRCE, i, zs, 1.6, 1.8, 3.0, 1.5, najmanje=5.0)
+mansarda(m, SRCE, zs + 5.6, 1.7, 1.8, 0.5, boja('#8b3f2f'), vrh=boja('#7a3628'))
+c_s = Vector((sum(p.x for p in SRCE) / len(SRCE), sum(p.y for p in SRCE) / len(SRCE)))
+for dx, dy, r_, h_ in ((-3.5, 3.5, 4.2, 2.2), (3.5, -3.0, 3.6, 2.6)):
+    q_ = c_s + Vector((dx, dy))
+    valjak((q_.x, -q_.y), r_, zs + 7.3, h_, boja('#7a3628'), seg=14)
+    kupola((q_.x, -q_.y), r_, zs + 7.3 + h_, boja('#a04a37'), sy=0.55, seg=14, rgb2=boja('#8b3f2f'))
+
+# dvoranski bazen (OSM w1082302304): tamnosmeđi zidovi, krov od membrane s dva zaobljena ravna sljemena
+DV = tlocrt('w1082302304'); zd = zidovi_obj(DV, 6.4, boja('#6a5547'), sokl=0.5)
+for i in range(len(DV)):
+    prozori_niz(DV, i, zd, 3.0, 1.6, 3.2, 2.2, rgb=boja('#3d4954'), najmanje=8.0)
+mansarda(m, DV, zd + 6.4, 2.6, 4.4, 0.5, boja('#6f6258'), vrh=boja('#8c7f72'))
+c_d = Vector((sum(p.x for p in DV) / len(DV), sum(p.y for p in DV) / len(DV)))
+# rebra krova: tri tamna pojasa preko dvorane
+for k_ in (-8, -2, 4, 10):
+    a_ = c_d + Vector((-1, 1)).normalized() * k_ - Vector((1, 1)).normalized() * 14
+    b_ = c_d + Vector((-1, 1)).normalized() * k_ + Vector((1, 1)).normalized() * 14
+# toranj tobogana (OSM w1082302305): okrugla smeđa kula sa stožastim krovom
+TOR = tlocrt('w1082302305'); c_t = Vector((sum(p.x for p in TOR) / len(TOR), sum(p.y for p in TOR) / len(TOR)))
+zT = zt(c_t.x, c_t.y)
+valjak((c_t.x, -c_t.y), 5.4, zT - 0.3, 9.3, boja('#5d4639'), seg=20)
+valjak((c_t.x, -c_t.y), 6.0, zT + 8.9, 0.5, boja('#6f6258'), seg=20)
+valjak((c_t.x, -c_t.y), 6.0, zT + 9.4, 3.2, boja('#6f6258'), seg=20, r2=1.0)
 # --- KRAJ ---
 
 m.objekat(col, kit.mat_atribut('Hipodrom i bazeni · boje', 0.85))
