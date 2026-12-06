@@ -304,7 +304,10 @@ for r in pod['roads']:
         t = np.clip(((sx - ax) * dx + (sz - az) * dz) / LL, 0, 1)
         dd = np.hypot(sx - ax - t * dx, sz - az - t * dz)
         m = dd < best; best[m] = dd[m]; bh[m] = (h[q] + (h[q + 1] - h[q]) * t)[m]; bw[m] = (wr[q] + (wr[q + 1] - wr[q]) * t)[m]
-    w = 1 - np.clip((best - half) / band, 0, 1); w = w * w * (3 - 2 * w)
+        ba[m] = (wa[q] + (wa[q + 1] - wa[q]) * t)[m]
+    # uz mostove preko potoka nasip se širi samo na samom prilazu, ne cijelom dužinom ceste
+    sirok = band if wr.max() > 0.05 else np.where(ba > 0.05, band, 3.0)
+    w = 1 - np.clip((best - half) / sirok, 0, 1); w = w * w * (3 - 2 * w)
     upd = w > Wc[i0:i1, j0:j1]
     Wc[i0:i1, j0:j1][upd] = w[upd]; Hn[i0:i1, j0:j1][upd] = bh[upd]
     slobodno = C[i0:i1, j0:j1] != KLASE['voda']
