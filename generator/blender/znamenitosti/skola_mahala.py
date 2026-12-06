@@ -176,6 +176,13 @@ for i in range(len(PA)):
 # svlačionice sa crvenim krovom (OSM w1564983618) uz sprinterski pravac
 PV = tlocrt('w1564983618')
 zV = zidovi(PV, 3.3, BIJELO, sokl=0.5)
+for i in range(len(PV)):
+    L_, u, n, blok, ploha, tacka = lice(PV, m, i, zV)
+    if L_ > 5:
+        for k_ in range(int(L_ // 3.0)):
+            s = 1.5 + k_ * 3.0; ploha(s - 0.5, s + 0.5, 1.9, 2.6, STAKLO, 0.05)
+    elif L_ > 2.5: ploha(L_ / 2 - 0.5, L_ / 2 + 0.5, 0.0, 2.2, TAMNO, 0.05)
+mansarda(m, PV, zV + 3.3, 1.5, 2.6, 0.45, CRVENI_KROV)
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
