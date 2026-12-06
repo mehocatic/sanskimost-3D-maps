@@ -224,6 +224,29 @@ linija(T(0, -PB_), T(0, PB_), CRTA, 0.15)
 def luk(c, r, a0, a1, n=20):
     return [T(c[0] + r * math.cos(a0 + (a1 - a0) * i / n), c[1] + r * math.sin(a0 + (a1 - a0) * i / n)) for i in range(n + 1)]
 niz(luk((0, 0), 9.15, 0, 2 * math.pi, 32), CRTA, 0.15)
+for s_ in (-1, 1):
+    g = s_ * PU
+    niz([T(g, -20.15), T(g - s_ * 16.5, -20.15), T(g - s_ * 16.5, 20.15), T(g, 20.15)], CRTA, 0.15)
+    niz([T(g, -9.16), T(g - s_ * 5.5, -9.16), T(g - s_ * 5.5, 9.16), T(g, 9.16)], CRTA, 0.15)
+    th = math.acos(5.5 / 9.15)
+    if s_ > 0: niz(luk((g - 11.0, 0), 9.15, math.pi - th, math.pi + th, 10), CRTA, 0.15)
+    else: niz(luk((g + 11.0, 0), 9.15, -th, th, 10), CRTA, 0.15)
+    for b_ in (-1, 1):                                                 # kornerski lukovi prema unutra
+        a0, a1 = math.atan2(0, -s_), math.atan2(-b_, 0)
+        if a1 - a0 > math.pi: a1 -= 2 * math.pi
+        if a0 - a1 > math.pi: a1 += 2 * math.pi
+        niz(luk((g, b_ * PB_), 1.0, a0, a1, 4), CRTA, 0.15)
+    # gol: stative, prečka, mreža unazad
+    zg = zt(*B(T(g, 0)))
+    st = [B(T(g, -3.66)), B(T(g, 3.66))]; nz = [B(T(g + s_ * 1.6, -3.66)), B(T(g + s_ * 1.6, 3.66))]
+    for p_ in st: greda(m, (p_.x, p_.y, zg), (p_.x, p_.y, zg + 2.44), 0.12, CRTA)
+    greda(m, (st[0].x, st[0].y, zg + 2.44), (st[1].x, st[1].y, zg + 2.44), 0.12, CRTA)
+    for p_, q_ in zip(st, nz):
+        greda(m, (p_.x, p_.y, zg + 2.44), (q_.x, q_.y, zg + 0.1), 0.04, BIJELO_S)
+    greda(m, (nz[0].x, nz[0].y, zg + 0.1), (nz[1].x, nz[1].y, zg + 0.1), 0.04, BIJELO_S)
+    for k_ in range(1, 8):
+        p_ = st[0].lerp(st[1], k_ / 8); q_ = nz[0].lerp(nz[1], k_ / 8)
+        greda(m, (p_.x, p_.y, zg + 2.44), (q_.x, q_.y, zg + 0.1), 0.025, BIJELO_S)
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
