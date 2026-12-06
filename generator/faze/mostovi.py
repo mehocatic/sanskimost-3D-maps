@@ -14,3 +14,11 @@ PJESACKE = ('footway', 'path')
 kljuc = lambda p: (round(float(p[0]), 1), round(float(p[1]), 1))
 
 
+def _duzine(pts):
+    return np.r_[0, np.cumsum([math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts[:-1], pts[1:])])]
+
+
+def _na(pts, cs, s):
+    return float(np.interp(s, cs, [p[0] for p in pts])), float(np.interp(s, cs, [p[1] for p in pts]))
+
+
