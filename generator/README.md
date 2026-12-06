@@ -76,6 +76,10 @@ tirkiznim stubištem i parkingom), Hotel CAT Deluxe (nema ga u OSM-u, tlocrt po 
 logo, tamna kula stubišta), CAT praona i radionica. Dvije male OSM kućice kod hotela ne postoje i nisu na karti.
 Brzi probni pogled na jedno mjesto, bez pločica: `alati/pregled_mjesta.py` (vidi zaglavlje skripte).
 
+`skola_mahala` je OŠ "Mahala" sa Sportsko-rekreativnim centrom Mahala (satelit, snimci dronom iz 2023. i fotografija
+škole): dva siva dvoetažna krila, bijela sala, stadion s umjetnom travom i tartan stazom sa sprinterskim pravcem,
+crveni rukometni i plavi teniski teren, svlačionice, parking i dječije igralište.
+
 Plaža Kožara (`kozara`, ležaljke na travi) i stolarija SAP (`sap`, varijanta `po_slici` ili `mini_office`) su moduli znamenitosti
 modelirani po fotografijama; postavke su u konfiguraciji.
 
