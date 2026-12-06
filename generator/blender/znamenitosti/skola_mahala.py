@@ -70,6 +70,13 @@ BE1, BE2 = Vector((E1.x, -E1.y)), Vector((E2.x, -E2.y))                 # isti s
 # ================================================ škola =============================================
 def pravougaonik(f, a0, a1, b0, b1): return [f(a0, b0), f(a1, b0), f(a1, b1), f(a0, b1)]
 
+def zidovi(P, h, zid, sokl=0.6, z0=None):
+    z0 = min(zt(p.x, p.y) for p in P) if z0 is None else z0
+    for i in range(len(P)):
+        L_, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+        ploha(0, L_, -0.6, sokl, SOKL); ploha(0, L_, sokl, h, zid)
+    return z0
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
