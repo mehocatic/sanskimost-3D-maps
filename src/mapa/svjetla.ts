@@ -114,7 +114,7 @@ function crtajAuto(ctx: CanvasRenderingContext2D, s: Stanje, put: Put, predjeno:
 // ----------------------------------------------------------------------- znak Hotela Centar na krovu
 // crvena oznaka (kao pin na karti) vrti se oko uspravne ose i svijetli; vrh pina je na tački p
 function crtajLogo(ctx: CanvasRenderingContext2D, s: Stanje, l: Logo, vrijeme: number, mirno: boolean) {
-  const R = 1.6, D = 3.2, vis = D + R;                       // polumjer glave, njen centar iznad vrha, ukupna visina
+  const R = 2.0, D = 4.0, vis = D + R;                       // polumjer glave, njen centar iznad vrha, ukupna visina
   const ugao = mirno ? 0.6 : vrijeme * 1.1;                   // oko jedan krug u 6 s
   const c = Math.cos(ugao), sn = Math.sin(ugao), plohe = Math.abs(c);
   const sjajnost = mirno ? 0.8 : 0.82 + 0.18 * Math.sin(vrijeme * 2.4);   // blago pulsira
@@ -135,23 +135,31 @@ function crtajLogo(ctx: CanvasRenderingContext2D, s: Stanje, l: Logo, vrijeme: n
   ctx.globalCompositeOperation = 'lighter';
   const noc = s.noc ? 1 : 0.55, v = ((l.vidi >> s.pogled) & 1) ? 1 : 0.35;
   const [tx, ty] = s.naEkran([l.p[0], l.p[1], l.p[2] - 0.8]);
-  sjaj(ctx, tx, ty, Math.max(6, 7 * m), Math.max(3, 7 * m * (s.gore[2] > 0 ? 0.62 : 1)), '255,40,28', 0.55 * noc * sjajnost * v);
-  sjaj(ctx, sx, sy, Math.max(8, (s.noc ? 6.5 : 4.2) * m), Math.max(8, (s.noc ? 6.5 : 4.2) * m), '255,50,36', 0.7 * noc * sjajnost * v);
+  sjaj(ctx, tx, ty, Math.max(6, 6 * m), Math.max(3, 6 * m * (s.gore[2] > 0 ? 0.62 : 1)), '255,40,28', 0.5 * noc * sjajnost * v);
+  sjaj(ctx, sx, sy, Math.max(8, (s.noc ? 6.5 : 4.2) * m), Math.max(8, (s.noc ? 6.5 : 4.2) * m), '255,205,90', 0.6 * noc * sjajnost * v);
   ctx.restore();
-  // tijelo: crveno, svjetlije kad je okrenuto licem prema kameri; središnji krug je prozračan
+  // crveno postolje: ravan disk na krovu ispod pina
+  const disk: [number, number][] = [];
+  for (let k = 0; k < 32; k++) { const f = (Math.PI * 2 * k) / 32; disk.push(s.naEkran([l.p[0] + 2.6 * Math.cos(f), l.p[1] + 2.6 * Math.sin(f), l.p[2] - 0.05])); }
+  ctx.save();
+  ctx.beginPath(); staza(disk); ctx.fillStyle = `rgb(${Math.round(150 * (0.7 + 0.3 * sjajnost))},10,12)`; ctx.fill();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineWidth = Math.max(1, 0.25 * m); ctx.strokeStyle = `rgba(255,50,36,${0.8 * sjajnost})`; ctx.stroke();
+  ctx.restore();
+  // tijelo: zlatnožuto, svjetlije kad je okrenuto licem prema kameri; središnji krug je prozračan
   ctx.save();
   const kroz = 0.55 + 0.45 * plohe, ton = (a: number) => Math.round(a * (s.noc ? 1 : 0.9) * kroz * sjajnost);
   const g = ctx.createLinearGradient(sx, sy - vis * m * 0.5, sx, sy + vis * m * 0.9);
-  g.addColorStop(0, `rgb(${ton(255)},${ton(96)},${ton(70)})`); g.addColorStop(1, `rgb(${ton(214)},${ton(20)},${ton(18)})`);
+  g.addColorStop(0, `rgb(${ton(255)},${ton(236)},${ton(150)})`); g.addColorStop(1, `rgb(${ton(226)},${ton(160)},${ton(38)})`);
   ctx.beginPath(); staza(obris); staza(rupa);
   ctx.fillStyle = g; ctx.fill('evenodd');
-  ctx.lineWidth = Math.max(1, 0.12 * m); ctx.strokeStyle = `rgba(255,190,170,${0.55 * sjajnost})`;
+  ctx.lineWidth = Math.max(1, 0.12 * m); ctx.strokeStyle = `rgba(255,244,200,${0.6 * sjajnost})`;
   ctx.beginPath(); staza(obris); ctx.stroke();
   ctx.restore();
   // užareno jezgro prstena
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  ctx.beginPath(); staza(rupa); ctx.lineWidth = Math.max(1, 0.18 * m); ctx.strokeStyle = `rgba(255,230,210,${0.7 * sjajnost * (0.6 + 0.4 * plohe)})`; ctx.stroke();
+  ctx.beginPath(); staza(rupa); ctx.lineWidth = Math.max(1, 0.18 * m); ctx.strokeStyle = `rgba(255,248,215,${0.7 * sjajnost * (0.6 + 0.4 * plohe)})`; ctx.stroke();
   ctx.restore();
 }
 
