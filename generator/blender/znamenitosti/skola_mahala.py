@@ -35,6 +35,12 @@ def pod(pts, rgb, dz, mreza=None, korak=2.0, ocisti=True):
     ploha_po_terenu(mreza or m, P, lambda p: zt(p.x, p.y) + dz, rgb, korak)
     return P
 
+def kvad(ps, dz, rgb, mreza=None):
+    """četverougao (lokalne tačke) na terenu, okrenut prema gore"""
+    q = [B(p) for p in ps]
+    if (q[1] - q[0]).cross(q[2] - q[0]) < 0: q.reverse()
+    (mreza or m).poly([(t.x, t.y, zt(t.x, t.y) + dz) for t in q], rgb)
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
