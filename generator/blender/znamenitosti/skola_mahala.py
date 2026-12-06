@@ -161,6 +161,18 @@ zX = zidovi(PX, 4.2, BIJELO, sokl=0.5)
 trake_prozora(PX, zX, (0.0,), korak=2.0, sir=1.4, vis=1.3, najmanje=5.0)
 ploha_krova(m, uvuci(PX, -0.2), zX + 4.25, BIJELO_S)
 
+# ulaz sa sjeverozapada (staza s ulice dolazi na s ~ 41): nadstrešnica i staklena vrata
+for i in range(len(PA)):
+    L_, u, n, blok, ploha, tacka = lice(PA, m, i, zA)
+    sred = Vector(tacka(L_ / 2, 0)[:2])
+    if (sred - B(S(40.0, 0.0))).length < 3.0:
+        s_ = (B(S(41.0, 0.0)) - Vector(tacka(0, 0)[:2])).length
+        ploha(s_ - 1.6, s_ + 1.6, 0.0, 2.7, STAKLO, 0.08)
+        ploha(s_ - 0.05, s_ + 0.05, 0.0, 2.7, OKVIR, 0.1)
+        blok(s_, 3.0, 5.5, 2.6, 0.22, BIJELO_S)
+        for d_ in (-2.5, 2.5):
+            p_ = Vector(tacka(s_ + d_, 0, 2.4)[:2]); greda(m, (p_.x, p_.y, zA), (p_.x, p_.y, zA + 3.0), 0.12, TAMNO)
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
