@@ -50,3 +50,23 @@ def _isjecak(pts, cs, a, b, korak=1.0):
     return [_na(pts, cs, s) for s in np.linspace(a, b, n)]
 
 
+def ploce(pod, k, na_vodi, preskoci_id):
+    """geometrija ploča: [{id, vrsta, tacke [(x, z)], sirina_ceste ...}]; na_vodi(x, z) -> bool"""
+    cfg = k['teren']['mostovi_auto']; posebno = cfg.get('mostovi', {})
+    ceste = [r for r in pod['roads'] if r['kind'] not in PJESACKE and len(r['points']) > 1]
+    putevi = {}
+    for r in ceste:
+        for p in r['points']: putevi.setdefault(kljuc(p), []).append(r)
+    plitki = [(c['potok'], c['x']) for c in k['teren'].get('plitki_potoci', [])]
+    rez = []
+    for r in ceste:
+        p_ = posebno.get(r['id'], {})
+        if not r.get('bridge') or r['id'] in preskoci_id or p_.get('preskoci'): continue
+        pts = [list(p[:2]) for p in r['points']]; cs = _duzine(pts); L = float(cs[-1])
+        ss = np.arange(0, L + 0.25, 0.5)
+        mokro = [s for s in ss if na_vodi(*_na(pts, cs, s))]
+        if not mokro: continue
+        sredina = _na(pts, cs, mokro[len(mokro) // 2])
+        # plitki potok (Mala Venecija) ima svoje mostiće u znamenitostima
+        if any(x[0] < sredina[0] < x[1] and any(w['id'] == i and min(math.hypot(q[0] - sredina[0], q[1] - sredina[1]) for q in w['points']) < 40
+                                                for w in pod['waterways']) for i, x in plitki): continue
