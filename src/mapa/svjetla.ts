@@ -135,7 +135,7 @@ function crtajLogo(ctx: CanvasRenderingContext2D, s: Stanje, l: Logo, vrijeme: n
   ctx.globalCompositeOperation = 'lighter';
   const noc = s.noc ? 1 : 0.55, v = ((l.vidi >> s.pogled) & 1) ? 1 : 0.35;
   const [tx, ty] = s.naEkran([l.p[0], l.p[1], l.p[2] - 0.8]);
-  sjaj(ctx, tx, ty, Math.max(6, 6 * m), Math.max(3, 6 * m * (s.gore[2] > 0 ? 0.62 : 1)), '255,40,28', 0.5 * noc * sjajnost * v);
+  sjaj(ctx, tx, ty, Math.max(5, 3.6 * m), Math.max(2.5, 3.6 * m * (s.gore[2] > 0 ? 0.62 : 1)), '255,40,28', 0.14 * noc * sjajnost * v);
   sjaj(ctx, sx, sy, Math.max(8, (s.noc ? 6.5 : 4.2) * m), Math.max(8, (s.noc ? 6.5 : 4.2) * m), '255,205,90', 0.6 * noc * sjajnost * v);
   ctx.restore();
   // crveno postolje: ravan disk na krovu ispod pina
@@ -144,7 +144,7 @@ function crtajLogo(ctx: CanvasRenderingContext2D, s: Stanje, l: Logo, vrijeme: n
   ctx.save();
   ctx.beginPath(); staza(disk); ctx.fillStyle = `rgb(${Math.round(150 * (0.7 + 0.3 * sjajnost))},10,12)`; ctx.fill();
   ctx.globalCompositeOperation = 'lighter';
-  ctx.lineWidth = Math.max(1, 0.25 * m); ctx.strokeStyle = `rgba(255,50,36,${0.8 * sjajnost})`; ctx.stroke();
+  ctx.lineWidth = Math.max(1, 0.2 * m); ctx.strokeStyle = `rgba(255,50,36,${0.45 * sjajnost})`; ctx.stroke();
   ctx.restore();
   // tijelo: zlatnožuto, svjetlije kad je okrenuto licem prema kameri; središnji krug je prozračan
   ctx.save();
@@ -161,6 +161,12 @@ function crtajLogo(ctx: CanvasRenderingContext2D, s: Stanje, l: Logo, vrijeme: n
   ctx.globalCompositeOperation = 'lighter';
   ctx.beginPath(); staza(rupa); ctx.lineWidth = Math.max(1, 0.18 * m); ctx.strokeStyle = `rgba(255,248,215,${0.7 * sjajnost * (0.6 + 0.4 * plohe)})`; ctx.stroke();
   ctx.restore();
+  // mala crvena tačka u sredini pina koja blago svijetli
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  sjaj(ctx, sx, sy, Math.max(3, 1.5 * m), Math.max(3, 1.5 * m), '255,40,28', 0.55 * sjajnost * (0.6 + 0.4 * plohe) * v);
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(sx, sy, Math.max(1, 0.32 * m), 0, Math.PI * 2); ctx.fillStyle = `rgba(235,30,26,${0.95 * sjajnost})`; ctx.fill();
 }
 
 export function crtajSvjetla(ctx: CanvasRenderingContext2D, s: Stanje, sv: Svjetla, put: Put | null, vrijeme: number, mirno: boolean) {
