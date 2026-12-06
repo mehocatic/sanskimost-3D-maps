@@ -365,7 +365,48 @@ for c in ceste:
     c['tacke'] = a.round(3).tolist()
 for c in ceste:
     if c['vrsta'] in ('footway', 'path'): continue
-    a = np.array(c['tacke']); a[:, 2] = preko_potoka(a[:, 0], a[:, 1], a[:, 2]); c['tacke'] = a.round(3).tolist()
+    a = np.array(c['tacke']); a[:, 2] = preko_potoka(a[:, 0], a[:, 1], a[:, 2])
+    if c['most'] and c['id'] not in MOSTOVI_ID: c['tacke'] = a.round(3).tolist(); continue
+    # cesta uz vodu drži se iznad nje (mreža terena se prema koritu spušta pod kolovoz)
+    najmanje = np.array([W[celija(x, z)] + T['mostovi_auto'].get('nad_vodom', 0.5) if blizu_vode[celija(x, z)] else -1e9 for x, z in a[:, :2]])
+    if not c.get('rampa'): a[:, 2] = np.maximum(a[:, 2], najmanje)
+    # cesta uz potok dobija miran profil (teren uz korito je nazubljen)
+    uz = np.array([bool(na_obali[celija(x, z)]) for x, z in a[:, :2]]) & (not c['most'] and not c.get('rampa'))
+    if uz.any():
+        udio_ = ndimage.uniform_filter1d(ndimage.maximum_filter1d(uz.astype(float), 7), 7, mode='nearest')
+        miran = ndimage.uniform_filter1d(ndimage.uniform_filter1d(a[:, 2], 11, mode='nearest'), 7, mode='nearest')
+        nad = np.array([W[celija(x, z)] + T['mostovi_auto'].get('nad_vodom', 0.5) for x, z in a[:, :2]])
+        a[:, 2] = a[:, 2] + (np.maximum(miran, np.where(uz, nad, miran)) - a[:, 2]) * udio_
+    # prilazi mostovima i same ploče: cesta se samo diže, nikad ne tone pod teren
+    h, udio = PRILAZI.digni(c['id'], a[:, 0], a[:, 1], a[:, 2].copy())
+    if udio.max() > 0.01: a[:, 2] = h if c['most'] else np.maximum(a[:, 2], h)
+    a[:, 2] = PRILAZI.ploca(a[:, 0], a[:, 1], a[:, 2])
+    # makadamski priključak na podignutu cestu ostaje tik pod asfaltom
+    if c.get('makadam') and not c['most']: a[:, 2] -= 0.06 * (udio > 0.02)
+    # tlo pod cestom uz potok se poravna s njenim profilom, a komad se zapamti za potporni zid
+    if uz.any():
+        pola_ = c['sirina'] / 2 + c['trotoar']
+        komad = []
+        for i_ in range(len(a)):
+            if not uz[max(0, i_ - 2):i_ + 3].any():
+                if len(komad) > 1: obale.append({'tacke': komad, 'sirina': c['sirina'], 'trotoar': c['trotoar']})
+                komad = []; continue
+            komad.append([float(v) for v in a[i_].round(3)] + [float(W[celija(*a[i_, :2])])])
+            if i_ + 1 < len(a):
+                m_ = traka_vode(a[i_, :2], a[i_ + 1, :2], pola_ + 0.5) & ~voda
+                H = np.where(m_, (a[i_, 2] + a[i_ + 1, 2]) / 2 - 0.03, H)
+        if len(komad) > 1: obale.append({'tacke': komad, 'sirina': c['sirina'], 'trotoar': c['trotoar']})
+    c['tacke'] = a.round(3).tolist()
+pisi(izlaz(o['ime'], 'mostovi.json'), [{n: v for n, v in m.items() if n != 'posebno'} | {
+    'ograda': m['posebno'].get('ograda'), 'sirina': next(c['sirina'] for c in ceste if c['id'] == m['id']),
+    'trotoar': next(c['trotoar'] for c in ceste if c['id'] == m['id']),
+    'makadam': next(c.get('makadam', False) for c in ceste if c['id'] == m['id'])} for m in MOSTOVI])
+# na raskrsnicama uz potok susjedni profil zna podići tlo: pod kolovozom ostaje ispod ceste
+for ob_ in obale:
+    for p_, q_ in zip(ob_['tacke'][:-1], ob_['tacke'][1:]):
+        H = np.where(traka_vode(p_[:2], q_[:2], ob_['sirina'] / 2 + 0.5 * S), np.minimum(H, (p_[2] + q_[2]) / 2 - 0.03), H)
+pisi(izlaz(o['ime'], 'obale.json'), obale)
+log('automatskih mostova', len(MOSTOVI), '| komada ceste uz potok', len(obale))
 
 # zgrade u pokrivaču (za drveće i provjere)
 for b in pod['buildings']:
