@@ -290,6 +290,8 @@ for b_ in (-3.8, 3.8): linija(N(-10.6, b_), N(10.6, b_), CRTA, 0.15, 0.08)
 for a in (-5.8, 5.8): linija(N(a, -3.8), N(a, 3.8), CRTA, 0.15, 0.08)
 linija(N(-5.8, 0), N(5.8, 0), CRTA, 0.15, 0.08)
 p0, p1 = B(N(0, -5.4)), B(N(0, 5.4)); zn = zt(p0.x, p0.y)
+for p_ in (p0, p1): greda(m, (p_.x, p_.y, zn), (p_.x, p_.y, zn + 1.07), 0.08, TAMNO)
+obje_strane(m, [(p0.x, p0.y, zn + 0.2), (p1.x, p1.y, zn + 0.2), (p1.x, p1.y, zn + 0.95), (p0.x, p0.y, zn + 0.95)], boja('#3a3d42'))
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
