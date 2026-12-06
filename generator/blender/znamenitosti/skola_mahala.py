@@ -215,6 +215,11 @@ for a in (-60.0, 76.0, 0.0):                                           # start, 
 
 # teren: pruge umjetne trave, linije, golovi
 PU, PB_ = 46.5, 24.25
+for k_ in range(14):
+    a0 = -PU + k_ * 2 * PU / 14
+    pod([T(a0, -PB_), T(a0 + 2 * PU / 14, -PB_), T(a0 + 2 * PU / 14, PB_), T(a0, PB_)],
+        TRAVA_1 if k_ % 2 else TRAVA_2, 0.13, korak=3.0, ocisti=False)
+niz([T(-PU, -PB_), T(PU, -PB_), T(PU, PB_), T(-PU, PB_)], CRTA, 0.15, zatvoren=True)
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
