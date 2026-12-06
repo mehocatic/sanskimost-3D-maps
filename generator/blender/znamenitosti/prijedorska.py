@@ -53,7 +53,7 @@ def setaliste():
     unutarnji = []
     for p, n in zip(linija, N):
         d = min(udaljenost_do_poligona(p, P) for P in zgrade)
-        w = max(0.9, min(sir, d - 0.25)); unutarnji.append(w)
+        w = max(0.9, min(S.get('najvise', 9.0), d - 0.05)); unutarnji.append(w)      # staza ide do zidova zgrade
     # visina staze: teren uz zgradu, zaglađen (tlo uz potok je isjeckano)
     zs = [zt(*(p + n * 1.5)) for p, n in zip(linija, N)]
     h = []
@@ -97,13 +97,15 @@ def setaliste():
         s += ck
     # zelena ograda uz rijeku (vanjski rub): stubovi, gornja i srednja šina, šipke
     zel = boja(S['ograda']); vis = S['visina_ograde']
+    kraj_ograde = s_[-1] - S.get('bez_ograde_na_kraju', 0.0)
     s = 0.0
-    while s <= s_[-1]:
+    while s <= kraj_ograde:
         c, z, _ = tacka(s, 0.0)
         ogr.kutija(c.x, c.y, z, 0.07, 0.07, vis + 0.04, 0.0, zel)
         s += 1.8
     for i in range(len(linija) - 1):
         a, b = linija[i], linija[i + 1]; d = (b - a); L = d.length; ang = math.atan2(d.y, d.x)
+        if s_[i] > kraj_ograde: break
         for zz, deb in ((vis, 0.07), (vis * 0.5, 0.04), (0.12, 0.04)):
             c = (a + b) / 2; zc = (h[i] + h[i + 1]) / 2
             ogr.kutija(c.x, c.y, zc + zz - deb / 2, L + 0.03, deb, deb, ang, zel)
@@ -121,6 +123,24 @@ def setaliste():
             zid.poly([(a.x, a.y, h[i] + 0.03), (b.x, b.y, h[i + 1] + 0.03), (b.x, b.y, tb), (a.x, a.y, ta)], boja('#a7a59f'))
     mat = kit.mat_atribut('Prijedorska · šetalište', 0.85)
     cik.objekat(col, mat); zid.objekat(col, mat); ogr.objekat(col, kit.mat_atribut('Prijedorska · ograda', 0.5))
+    # stepenice na jugozapadnom uglu zgrade: silaze s kote staze do ceste Braće Muhić
+    for st in S.get('stepenice', []):
+        a, b = B(st['od']), B(st['do']); d = (b - a); L = d.length; u = d.normalized(); ang = math.atan2(u.y, u.x)
+        ztop = h[-1] + 0.03; zbot = zt(b.x, b.y); n = max(3, int(math.ceil((ztop - zbot) / 0.17))); tread = L / n
+        beton = boja('#aeaca5'); bs = kit.Mreza('Prijedorska · stepenice')
+        for i in range(n):
+            c = a + u * (tread * (i + 0.5)); zi = ztop - 0.17 * i
+            bs.kutija(c.x, c.y, zbot - 0.3, tread + 0.02, st['sirina'], zi - zbot + 0.3 - 0.17, ang, beton)
+            bs.kutija(c.x, c.y, zi - 0.17, tread + 0.02, st['sirina'], 0.17, ang, boja('#b9b7b0'))
+        nrm = Vector((-u.y, u.x))
+        for side in (-1, 1):
+            q0 = a + nrm * (side * st['sirina'] / 2); q1 = b + nrm * (side * st['sirina'] / 2)
+            for t in range(0, int(L / 1.5) + 2):
+                q = q0 + (q1 - q0) * min(1.0, t * 1.5 / L); zq = ztop - (ztop - zbot) * min(1.0, t * 1.5 / L)
+                bs.kutija(q.x, q.y, zq, 0.06, 0.06, 1.0, ang, zel)
+            for dz in (1.0, 0.5):
+                greda(bs, (q0.x, q0.y, ztop + dz), (q1.x, q1.y, zbot + dz), 0.05, zel)
+        bs.objekat(col, kit.mat_atribut('Prijedorska · stepenice', 0.85))
     # staza ne smije stajati u stablima
     ocisti_zelenilo(lambda p: any((p - q).length < 1.6 for q in linija[::2]))
     log('Prijedorska: šetalište %.0f m, %d tačaka' % (s_[-1], len(linija)))
