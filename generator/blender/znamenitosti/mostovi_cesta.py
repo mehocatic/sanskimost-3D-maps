@@ -97,3 +97,27 @@ for mo in mostovi:
         for st in (-1, 1):
             q = p + n * st * (pola - 0.17)
             if not na_kolovozu(q): m.kutija(q.x, q.y, kota(s) - 0.1, 0.42, 0.42, 1.25 if tip == 'beton' else 1.45, 0.0, BETON)
+    # upornjaci na rubu vode i stubovi u koritu
+    mokro = [s for s in (L * i / 80 for i in range(81)) if na_vodi(mjesto(s)[0])]
+    if mokro:
+        w0, w1 = mokro[0], mokro[-1]
+        dno = voda - 1.8
+        def stub(s, duzina, sir, rgb):
+            p, u, _ = mjesto(s)
+            m.kutija(p.x, p.y, dno, duzina, sir, kota(s) - 0.03 - deb - dno, math.atan2(u.y, u.x), rgb)
+        for s, smjer in ((max(0.8, w0 - 0.3), 1), (min(L - 0.8, w1 + 0.3), -1)):
+            stub(s, 1.3, 2 * pola + 0.25, BETON_T)
+            p, u, n = mjesto(s)
+            for st in (-1, 1):                  # krilni zidovi prema obali
+                q = p - u * smjer * 1.3 + n * st * (pola + 0.02)
+                if any(na_kolovozu(q + u * d) for d in (-1.2, 0.0, 1.2)): continue
+                m.kutija(q.x, q.y, dno, 2.4, 0.35, kota(s) - 0.25 - dno, math.atan2(u.y, u.x), BETON_T)
+        raspon = w1 - w0
+        broj = 0 if raspon < 5.0 else 1 if raspon < 14.0 else 2
+        for i in range(broj):
+            s = w0 + raspon * (i + 1) / (broj + 1)
+            stub(s, 0.7, 2 * pola - 1.0, BETON)
+            p, u, _ = mjesto(s)
+            m.kutija(p.x, p.y, kota(s) - 0.03 - deb - 0.3, 1.0, 2 * pola - 0.4, 0.3, math.atan2(u.y, u.x), VIJENAC)
+    for s in (L * i / 12 for i in range(13)): zauzeto.append((mjesto(s)[0], pola + 1.6))
+
