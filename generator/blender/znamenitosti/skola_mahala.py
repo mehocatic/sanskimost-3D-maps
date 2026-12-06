@@ -213,6 +213,9 @@ for k_ in range(7):
 for a in (-60.0, 76.0, 0.0):                                           # start, cilj i kraj pravca
     linija(T(a, -R_V), T(a, -R_U), CRTA, 0.15, 0.35 if a == 0.0 else 0.12)
 
+# teren: pruge umjetne trave, linije, golovi
+PU, PB_ = 46.5, 24.25
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
