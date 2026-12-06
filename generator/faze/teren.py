@@ -292,7 +292,7 @@ for r in pod['roads']:
     if wr.max() > 0.01: c_['rampa'] = True
     ceste.append(c_)
     if r.get('bridge') or r['kind'] in ('footway', 'path'): continue
-    half = sir / 2 + tro + 0.5; band = 7.0 if wr.max() > 0.05 else 3.0   # širi nasip uz mostove
+    half = sir / 2 + tro + 0.5; band = 7.0 if max(wr.max(), wa.max()) > 0.05 else 3.0   # širi nasip uz mostove
     xa, xb = px.min() - half - band, px.max() + half + band; za, zb = pz.min() - half - band, pz.max() + half + band
     i0, i1 = max(0, int((za - z0) / S)), min(H.shape[0], int((zb - z0) / S) + 2)
     j0, j1 = max(0, int((xa - x0) / S)), min(H.shape[1], int((xb - x0) / S) + 2)
