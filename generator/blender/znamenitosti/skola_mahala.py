@@ -52,6 +52,11 @@ def linija(a, b, rgb, dz, sir=0.12):
 def niz(pts, rgb, dz, sir=0.12, zatvoren=False):
     for i in range(len(pts) - (0 if zatvoren else 1)): linija(pts[i], pts[(i + 1) % len(pts)], rgb, dz, sir)
 
+def okvir(o, e1, e2):
+    """lokalni okvir: tačka o + e1 * a + e2 * b, rezultat lokalno (x, z)"""
+    def f(a, b): p = o + e1 * a + e2 * b; return (p.x, p.y)
+    return f
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
