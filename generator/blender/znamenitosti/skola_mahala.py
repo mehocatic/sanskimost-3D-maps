@@ -77,6 +77,20 @@ def zidovi(P, h, zid, sokl=0.6, z0=None):
         ploha(0, L_, -0.6, sokl, SOKL); ploha(0, L_, sokl, h, zid)
     return z0
 
+def trake_prozora(P, z0, etaze, korak=2.6, sir=2.2, vis=1.5, dno=1.1, najmanje=8.0, preskoci=()):
+    """trake prozora s bijelim okvirima po etažama na stranama dužim od 'najmanje'"""
+    for i in range(len(P)):
+        L_, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+        if L_ < najmanje or i in preskoci: continue
+        broj = int((L_ - 1.0) // korak); s0 = (L_ - broj * korak) / 2
+        for e in etaze:
+            z = dno + e
+            ploha(s0 - 0.12, s0 + broj * korak + 0.12, z - 0.12, z + vis + 0.12, OKVIR, 0.03)
+            for k_ in range(broj):
+                s = s0 + korak * (k_ + 0.5)
+                ploha(s - sir / 2, s + sir / 2, z, z + vis, STAKLO, 0.06)
+                ploha(s - 0.04, s + 0.04, z, z + vis, OKVIR, 0.08)
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
