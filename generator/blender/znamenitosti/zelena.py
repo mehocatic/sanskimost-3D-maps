@@ -10,7 +10,7 @@ from zajedno import log
 
 K = k['zelena']; col = kolekcija('Zelena zgrada')
 ZID = boja('#a3b274'); TAMNOZEL = boja('#76874a'); BIJELO = boja('#e9e8e2'); KREM = boja('#d8d3c2')
-STAKLO = boja('#5d7183'); IZLOG = boja('#39454f'); KROV = boja('#7d4a3b')        # crvenosmeđi crijep (satelit: obasjana strana je rozo-smeđa); SIVO = boja('#8e9093')
+STAKLO = boja('#5d7183'); IZLOG = boja('#39454f'); KROV = boja('#7d4a3b'); SIVO = boja('#8e9093')    # KROV: crvenosmeđi crijep (satelit: obasjana strana je rozo-smeđa)
 TIRKIZ = boja('#2f8f86'); TIRKIZ2 = boja('#3aa097'); OKVIR = boja('#cfd8d6')
 G, PRVI, KAT = 3.8, 3.2, 3.0
 rnd = random.Random(7)
