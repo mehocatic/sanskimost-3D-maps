@@ -126,3 +126,132 @@ def setaliste():
     log('Prijedorska: šetalište %.0f m, %d tačaka' % (s_[-1], len(linija)))
 
 setaliste()
+
+# --- ulična oprema uz Prijedorsku (Street View, avgust 2024): žive ograde, kameni cvjetnjaci, crne ograde, klupe,
+# kante, crni stalci, bijele stolice pod tamnim tendama, sive kocke parkinga, ograđene prazne parcele ----------
+osa = [B(p) for p in k['korzo']['osa']]
+S_ = [0.0]
+for a, b in zip(osa, osa[1:]): S_.append(S_[-1] + (b - a).length)
+
+def na_osi(s):
+    s = max(0.0, min(S_[-1] - 0.01, s))
+    for i in range(len(osa) - 1):
+        if S_[i] <= s <= S_[i + 1]:
+            d = (osa[i + 1] - osa[i]).normalized(); return osa[i] + d * (s - S_[i]), d
+    return osa[-1], (osa[-1] - osa[-2]).normalized()
+
+def tacka_ulice(s, v):
+    """Blender tačka i smjer ulice: s duž ose Korza (m od kružnog toka), v bočno (+ prema jugozapadnoj strani, - prema sjeveroistočnoj)"""
+    p, d = na_osi(s); return p + Vector((-d.y, d.x)) * v, math.atan2(d.y, d.x)
+
+OP = kit.Mreza('Prijedorska · oprema'); PL = kit.Mreza('Prijedorska · plohe')
+ZIVICA = boja('#3f6f2e'); ZIVICA2 = boja('#55802f'); KAMEN = boja('#a59f92'); KAMEN2 = boja('#8f897d'); ZEMLJA = boja('#6b5a45')
+CRNO = boja('#26282b'); SIVO_ = boja('#9c9a94'); BIJELO_ = boja('#e8e6e0'); KANTA = boja('#3d4a44'); SUHO = boja('#9a8f58')
+
+def na_tlu(p): return zt(p.x, p.y)
+
+def zivica(e):
+    s0, s1 = e['s']; v = e['v']; sir = e.get('sirina', 0.9); vis = e.get('visina', 0.85); rnd_ = random.Random(int(s0 * 7))
+    s = s0
+    while s < s1:
+        L = min(1.1, s1 - s); p, ang = tacka_ulice(s + L / 2, v); z = na_tlu(p) + 0.2
+        OP.kutija(p.x, p.y, z, L + 0.05, sir, vis * rnd_.uniform(0.85, 1.05), ang, ZIVICA if rnd_.random() < 0.6 else ZIVICA2)
+        s += L
+    p, ang = tacka_ulice((s0 + s1) / 2, v); z = na_tlu(p) + 0.2
+    if e.get('rub', True):          # betonski ivičnjak oko žive ograde
+        for dv in (-sir / 2 - 0.08, sir / 2 + 0.08):
+            q, _ = tacka_ulice((s0 + s1) / 2, v + dv); OP.kutija(q.x, q.y, z - 0.02, s1 - s0, 0.1, 0.12, ang, boja('#cfcdc5'))
+
+def kameni_zid(e):
+    """niski kameni cvjetnjak ili klupa od kamena: šetnjom po dužini, zemlja i trava gore"""
+    s0, s1 = e['s']; v = e['v']; sir = e.get('sirina', 0.7); vis = e.get('visina', 0.55)
+    p, ang = tacka_ulice((s0 + s1) / 2, v); z = na_tlu(p) + 0.2; L = s1 - s0
+    OP.kutija(p.x, p.y, z, L, sir, vis, ang, KAMEN)
+    for i in range(int(L / 0.9)):                         # sugestija pločastog kamena: tamnije fuge
+        q, _ = tacka_ulice(s0 + 0.45 + i * 0.9, v); OP.kutija(q.x, q.y, z + 0.18, 0.03, sir + 0.02, 0.03, ang, KAMEN2)
+        OP.kutija(q.x, q.y, z + 0.38, 0.03, sir + 0.02, 0.03, ang, KAMEN2)
+    if e.get('trava', True): OP.kutija(p.x, p.y, z + vis, L - 0.1, sir - 0.12, 0.06, ang, ZIVICA2)
+
+def ograda_crna(e):
+    """metalna ograda s uspravnim šipkama između stubova: tačke [x, z]"""
+    P = [B(t) for t in e['tacke']]; vis = e.get('visina', 1.1); rgb = boja(e.get('boja', '#2c2e31'))
+    for a, b in zip(P, P[1:]):
+        d = b - a; L = d.length; ang = math.atan2(d.y, d.x); n = max(1, int(L / 0.14)); za = na_tlu(a)
+        for j in range(n + 1):
+            q = a + d * (j / n); OP.kutija(q.x, q.y, na_tlu(q), 0.03, 0.03, vis - 0.05, ang, rgb)
+        zc = na_tlu((a + b) / 2) + 0.02
+        for zz in (vis - 0.06, 0.12):
+            c = (a + b) / 2; OP.kutija(c.x, c.y, zc + zz, L, 0.05, 0.05, ang, rgb)
+        for j in range(int(L / 2.5) + 2):
+            q = a + d * min(1.0, j * 2.5 / L); OP.kutija(q.x, q.y, na_tlu(q), 0.09, 0.09, vis + 0.08, ang, rgb)
+    if e.get('podnozje'):
+        for a, b in zip(P, P[1:]):
+            c = (a + b) / 2; OP.kutija(c.x, c.y, na_tlu(c), (b - a).length, 0.12, 0.28, math.atan2((b - a).y, (b - a).x), boja('#a9a69e'))
+
+def bolardi(e):
+    """crni metalni stalci s okruglom pločom (uz terase i uz ivicu pločnika)"""
+    for s in e['s']:
+        p, ang = tacka_ulice(s, e['v']); z = na_tlu(p) + 0.2
+        OP.kutija(p.x, p.y, z, 0.1, 0.1, 1.0, ang, CRNO); OP.kutija(p.x, p.y, z + 1.0, 0.38, 0.38, 0.05, ang, CRNO)
+
+def kanta(e):
+    for s in e['s']:
+        p, ang = tacka_ulice(s, e['v']); z = na_tlu(p) + 0.2
+        OP.kutija(p.x, p.y, z, 0.42, 0.42, 0.85, ang, KANTA); OP.kutija(p.x, p.y, z + 0.85, 0.46, 0.46, 0.06, ang, CRNO)
+
+def klupa(e):
+    for s in e['s']:
+        p, ang = tacka_ulice(s, e['v']); z = na_tlu(p) + 0.2; sm = 1 if e['v'] > 0 else -1
+        a_ = ang + (math.pi if sm < 0 else 0)
+        OP.kutija(p.x, p.y, z + 0.42, 1.7, 0.45, 0.06, ang, boja('#7b5a3a'))
+        q, _ = tacka_ulice(s, e['v'] + 0.22 * sm); OP.kutija(q.x, q.y, z + 0.6, 1.7, 0.05, 0.4, ang, boja('#7b5a3a'))
+        for ds in (-0.7, 0.7):
+            q, _ = tacka_ulice(s + ds, e['v']); OP.kutija(q.x, q.y, z, 0.08, 0.4, 0.45, ang, METAL)
+
+def bijele_stolice(e):
+    """bašta: bijele plastične stolice i stolovi pod tamnom tendom na stubovima (kafić u prizemlju)"""
+    s0, s1 = e['s']; v0, v1 = e['v']; rnd_ = random.Random(int(s0 * 3 + v0))
+    tenda = boja(e.get('tenda', '#34363a')); h = e.get('h', 2.6)
+    pa, ang = tacka_ulice(s0, v0); pb, _ = tacka_ulice(s1, v0); pc, _ = tacka_ulice(s1, v1); pd, _ = tacka_ulice(s0, v1)
+    z = zt(*((pa + pc) / 2)) + 0.2
+    krov = [(q.x, q.y, z + h) for q in (pa, pb, pc, pd)]; krov2 = [(q.x, q.y, z + h - 0.35) for q in (pa, pb, pc, pd)]
+    OP.poly(krov, tenda); OP.poly(krov[::-1], tenda)
+    for q in (pa, pb, pc, pd): OP.kutija(q.x, q.y, z, 0.07, 0.07, h, ang, METAL)
+    s = s0 + 1.0
+    while s < s1 - 0.6:
+        v = v0 + (v1 - v0) * 0.5
+        c, _ = tacka_ulice(s, v); OP.kutija(c.x, c.y, z, 0.7, 0.7, 0.72, ang, boja('#2d2d30'))
+        for ds, dv in ((0.6, 0), (-0.6, 0), (0, 0.6), (0, -0.6)):
+            q, _ = tacka_ulice(s + ds, v + dv); OP.kutija(q.x, q.y, z, 0.42, 0.42, 0.45, ang, BIJELO_)
+            OP.kutija(q.x, q.y, z + 0.45, 0.42, 0.06, 0.38, ang, BIJELO_)
+        s += 2.2
+
+def parking_sivi(e):
+    """parkirna mjesta od sivih betonskih kocki (uz pločnik od crvene opeke), s bijelim linijama"""
+    s0, s1 = e['s']; v0, v1 = e['v']; p, ang = tacka_ulice((s0 + s1) / 2, (v0 + v1) / 2)
+    L = s1 - s0; sir = abs(v1 - v0)
+    cell = 0.45
+    rnd_ = random.Random(int(s0)); nl = int(L / cell); nw = int(sir / cell)
+    for i in range(nl):
+        for j in range(nw):
+            q, _ = tacka_ulice(s0 + (i + 0.5) * cell, min(v0, v1) + (j + 0.5) * cell)
+            zq = zt(q.x, q.y) + 0.205; r = rnd_.choice((0.58, 0.62, 0.55))
+            PL.kutija(q.x, q.y, zq, cell - 0.03, cell - 0.03, 0.01, ang, (r * 0.66, r * 0.65, r * 0.62))
+    for i in range(int(L / 2.5) + 1):
+        a_, _ = tacka_ulice(s0 + i * 2.5, min(v0, v1)); b_, _ = tacka_ulice(s0 + i * 2.5, max(v0, v1))
+        c = (a_ + b_) / 2; PL.kutija(c.x, c.y, zt(c.x, c.y) + 0.215, 0.08, sir, 0.004, ang, BIJELO_)
+
+def prazna_parcela(e):
+    """prazna parcela uz ulicu: suha trava i korov u unutrašnjosti poligona [x, z], zelena auto kao u Street Viewu"""
+    P = [B(t) for t in e['tacke']]; rnd_ = random.Random(5)
+    xs = [p.x for p in P]; ys = [p.y for p in P]
+    for _ in range(int(abs(sum(P[i - 1].x * P[i].y - P[i].x * P[i - 1].y for i in range(len(P)))) / 2 * 0.55)):
+        q = Vector((rnd_.uniform(min(xs), max(xs)), rnd_.uniform(min(ys), max(ys))))
+        if unutra(P, q):
+            OP.kutija(q.x, q.y, zt(q.x, q.y), rnd_.uniform(0.25, 0.6), rnd_.uniform(0.25, 0.6), rnd_.uniform(0.25, 0.75), rnd_.random() * 3, SUHO if rnd_.random() < 0.55 else ZIVICA2)
+
+VRSTE = {'zivica': zivica, 'kameni_zid': kameni_zid, 'ograda_crna': ograda_crna, 'bolardi': bolardi, 'kanta': kanta, 'klupa': klupa,
+         'bijele_stolice': bijele_stolice, 'parking_sivi': parking_sivi, 'prazna_parcela': prazna_parcela}
+for e in K.get('oprema', []): VRSTE[e['vrsta']](e)
+OP.objekat(col, kit.mat_atribut('Prijedorska · oprema', 0.7)); PL.objekat(col, kit.mat_atribut('Prijedorska · plohe', 0.9))
+log('Prijedorska: oprema %d stavki' % len(K.get('oprema', [])))
