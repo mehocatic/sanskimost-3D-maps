@@ -110,3 +110,30 @@ def visine(mostovi, k, nivo, tlo):
         m['kote'] = [float(ha), float(hb)]
 
 
+class Prilazi:
+    """podiže ceste uz most: po udaljenosti cestom od kraja ploče visina prelazi u kotu kraja"""
+
+    def __init__(self, pod, mostovi, k, tlo):
+        cfg = k['teren']['mostovi_auto']
+        self.mostovi = mostovi; self.graf = {}; self.gusto = {}
+        for r in pod['roads']:
+            if r['kind'] in PJESACKE or len(r['points']) < 2: continue
+            g = [tuple(r['points'][0][:2])]
+            for a, b in zip(r['points'][:-1], r['points'][1:]):
+                d = math.hypot(b[0] - a[0], b[1] - a[1]); n = max(1, math.ceil(d / 2.0))
+                g += [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(1, n + 1)]
+            self.gusto[r['id']] = g
+            for a, b in zip(g[:-1], g[1:]):
+                d = math.hypot(b[0] - a[0], b[1] - a[1])
+                self.graf.setdefault(kljuc(a), []).append((kljuc(b), d)); self.graf.setdefault(kljuc(b), []).append((kljuc(a), d))
+        cvorovi = np.array(list(self.graf))
+        self.izvori = []
+        for m in mostovi:
+            for i, h in zip((0, -1), m['kote']):
+                e = m['tacke'][i]
+                porast = max(0.0, h - tlo(*e))
+                duz = min(cfg.get('rampa_najvise', 36.0), max(cfg.get('rampa_najmanje', 12.0), porast * cfg.get('rampa_po_metru', 16.0)))
+                du = np.hypot(cvorovi[:, 0] - e[0], cvorovi[:, 1] - e[1])
+                poceci = [(float(du[j]), tuple(cvorovi[j])) for j in np.nonzero(du < 2.2)[0]]
+                self.izvori.append((self._dijkstra(poceci, duz), duz, h))
+
