@@ -315,8 +315,11 @@ for r in pod['roads']:
     C[i0:i1, j0:j1][(best < sir / 2) & slobodno] = KLASE['makadam' if c_.get('makadam') else 'cesta']
     Wr[i0:i1, j0:j1] = np.maximum(Wr[i0:i1, j0:j1], np.where(best < half + 1.0, bw, 0))
     uz_nasip[i0:i1, j0:j1] |= (best < half + band) & (wr.max() > 0.05)
+    uz_prilaz[i0:i1, j0:j1] |= (best < half + sirok) & (ba > 0.05)
+    trasa[i0:i1, j0:j1] |= best < half + 0.5 * S
 H = H + (Hn - H) * Wc
-H = np.where(zgrade_m & uz_nasip, H_prije, H)
+# uz kuće se nasip ne sipa; na samoj trasi prilaza ipak, da trava ne viri kroz cestu
+H = np.where(zgrade_m & (uz_nasip | (uz_prilaz & ~trasa)), H_prije, H)
 H = ispravi(H, 30.0)                            # završno: tačke iz Street Viewa su na cestama
 H = np.where(voda, dno, np.maximum(H, W + 0.3))
 # poravnanja iz konfiguracije (npr. parking ispod ceste, s oštrom ivicom = potporni zid)
