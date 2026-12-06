@@ -141,3 +141,9 @@ for ob_ in citaj(izlaz(o['ime'], 'obale.json')):
             zidova += 1
     zauzeto += [(B(p_), ob_['sirina'] / 2 + ob_['trotoar'] + 0.9) for p_ in t]      # bez drveća na kolovozu
 
+m.objekat(col, kit.mat_atribut('Mostovi · beton', 0.8))
+log('potpornih zidova', zidova)
+if zauzeto:
+    T_ = np.array([(p.x, p.y, r) for p, r in zauzeto])
+    ocisti_zelenilo(lambda t: bool((np.hypot(T_[:, 0] - t.x, T_[:, 1] - t.y) < T_[:, 2]).any()))
+log('mostova preko potoka', len(mostovi))
