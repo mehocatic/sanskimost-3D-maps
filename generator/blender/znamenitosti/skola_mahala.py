@@ -335,6 +335,18 @@ ljuljacka(80.0, -20.0); ljuljacka(70.0, -8.0)
 for s, t, rgb in ((84.0, -18.5, '#3f9a4a'), (75.0, -11.5, '#e3bd3a'), (89.0, -15.0, '#c8373a')):
     p_ = B(S(s, t)); m.kutija(p_.x, p_.y, zt(p_.x, p_.y) + 0.1, 1.2, 1.2, 0.6, 0.3, boja(rgb))
 
+# svjetiljke uz parking (noću svijetle)
+def svjetiljka(s, t, ime, vis=5.0):
+    p_ = B(S(s, t)); z0 = zt(p_.x, p_.y)
+    greda(m, (p_.x, p_.y, z0), (p_.x, p_.y, z0 + vis), 0.12, TAMNO)
+    for k_ in range(12):
+        a0, a1 = 2 * math.pi * k_ / 12, 2 * math.pi * (k_ + 1) / 12
+        q0 = (p_.x + 0.4 * math.cos(a0), p_.y + 0.4 * math.sin(a0)); q1 = (p_.x + 0.4 * math.cos(a1), p_.y + 0.4 * math.sin(a1))
+        tanjiri.poly([(p_.x, p_.y, z0 + vis + 0.1), (*q0, z0 + vis), (*q1, z0 + vis)][::-1], BIJELO)
+        tanjiri.poly([(p_.x, p_.y, z0 + vis - 0.05), (*q0, z0 + vis), (*q1, z0 + vis)], BIJELO)
+    oznaka(col, 'Svjetiljka ' + ime, (p_.x, p_.y, z0 + vis - 0.1))
+for k_, s in enumerate((4.0, 20.0, 36.0)): svjetiljka(s, -16.0, 'OŠ Mahala parking %d' % (k_ + 1))
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
