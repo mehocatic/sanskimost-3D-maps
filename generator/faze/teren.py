@@ -14,6 +14,7 @@ import numpy as np
 from scipy import ndimage
 from matplotlib.path import Path
 from zajedno import *
+import mostovi as MO
 
 k = konfig(); o = okvir(k); T = k['teren']
 pod = citaj(izlaz(o['ime'], 'podaci.json'))
