@@ -147,6 +147,33 @@ def setaliste():
 
 setaliste()
 
+# --- trotoar uz istočnu fasadu zelene zgrade (UniCredit): spaja trotoar mosta i šetalište -----------------------
+def trotoar_zgrade():
+    T = K.get('trotoar_zgrade')
+    if not T: return
+    zgrade = [tlocrt(W['tlocrt']) for W in k['zelena']['krila']] + [tlocrt(k['zelena']['toranj']['tlocrt'])]
+    linija = zagladi([B(p) for p in T['linija']], 0.9)
+    N = []
+    for p, n in zip(linija, normale(linija)):
+        d0 = min(udaljenost_do_poligona(p, P) for P in zgrade)
+        d1 = min(udaljenost_do_poligona(p + n * 1.0, P) for P in zgrade)
+        N.append(n if d1 >= d0 else -n)               # normala uvijek od zgrade prema cesti
+    w = T['sirina']; vis = T.get('visina', 0.14)
+    sl = kit.Mreza('Prijedorska · trotoar uz zgradu'); rnd = random.Random(5)
+    sive = [boja(c) for c in ('#b4b1aa', '#a9a6a0', '#bbb8b1')]; ivica = boja('#c9c6bf')
+    for i in range(len(linija) - 1):
+        a, b = linija[i], linija[i + 1]
+        q = [a, b, b + N[i + 1] * w, a + N[i] * w]
+        sl.poly([(v.x, v.y, zt(v.x, v.y) + vis) for v in q][::-1], rnd.choice(sive))
+        # ivičnjak prema cesti
+        c0 = a + N[i] * w; c1 = b + N[i + 1] * w
+        sl.poly([(c0.x, c0.y, zt(c0.x, c0.y) + vis), (c1.x, c1.y, zt(c1.x, c1.y) + vis),
+                 (c1.x, c1.y, zt(c1.x, c1.y) - 0.02), (c0.x, c0.y, zt(c0.x, c0.y) - 0.02)][::-1], ivica)
+    sl.objekat(col, kit.mat_atribut('Prijedorska · trotoar uz zgradu', 0.9))
+    log('Prijedorska: trotoar uz zgradu %d tačaka' % len(linija))
+
+trotoar_zgrade()
+
 # --- ulična oprema uz Prijedorsku (Street View, avgust 2024): žive ograde, kameni cvjetnjaci, crne ograde, klupe,
 # kante, crni stalci, bijele stolice pod tamnim tendama, sive kocke parkinga, ograđene prazne parcele ----------
 osa = [B(p) for p in k['korzo']['osa']]
