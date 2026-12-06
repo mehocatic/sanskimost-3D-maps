@@ -148,6 +148,60 @@ brojac += sume('zapad', [(70, 300), (120, 255), (200, 215), (290, 190), (300, 23
 brojac += sume('industrija', [(180, 0), (300, 0), (330, 40), (260, 70), (190, 40)], 7.5, mimo=Z_STAZA)
 brojac += sume('m15', [(300, 525), (345, 520), (470, 640), (650, 800), (640, 828), (590, 828), (440, 700), (330, 590)], 8.0)
 log('hipodrom: %d stabala u pojasevima' % brojac)
+
+# ================================================ aquapark ==========================================
+def Q(*pts): return [BAZ(*p) for p in pts]
+def van(C, d):
+    """zatvorena kriva C (lokalne tačke) pomaknuta prema van za d metara, bez obzira na smjer obilaska"""
+    s_ = sum(C[i - 1][0] * C[i][1] - C[i][0] * C[i - 1][1] for i in range(len(C)))
+    out = pomaknuta(C, d)
+    return out if s_ > 0 else pomaknuta(C, -d)
+def krug(c, r, n=20): return [(c[0] + r * math.cos(2 * math.pi * i / n), c[1] + r * math.sin(2 * math.pi * i / n)) for i in range(n)]
+def valjak(c, r, z0, h, rgb, seg=16, r2=None):
+    """uspravan valjak (ili krnji stožac ako je zadan r2), plašt i poklopac"""
+    r2 = r if r2 is None else r2; p0 = B(c); pts = []
+    for i in range(seg):
+        a0, a1 = 2 * math.pi * i / seg, 2 * math.pi * (i + 1) / seg
+        m.poly([(p0.x + r * math.cos(a0), p0.y + r * math.sin(a0), z0), (p0.x + r * math.cos(a1), p0.y + r * math.sin(a1), z0),
+                (p0.x + r2 * math.cos(a1), p0.y + r2 * math.sin(a1), z0 + h), (p0.x + r2 * math.cos(a0), p0.y + r2 * math.sin(a0), z0 + h)][::-1], rgb)
+        m.poly([(p0.x, p0.y, z0 + h), (p0.x + r2 * math.cos(a0), p0.y + r2 * math.sin(a0), z0 + h), (p0.x + r2 * math.cos(a1), p0.y + r2 * math.sin(a1), z0 + h)][::-1], rgb)
+def kupola(c, r, z0, rgb, sy=0.6, seg=16, prstenova=4, rgb2=None):
+    """polukugla (spljoštena sa sy) nad tačkom c"""
+    p0 = B(c)
+    for k in range(prstenova):
+        a0 = math.pi / 2 * k / prstenova; a1 = math.pi / 2 * (k + 1) / prstenova
+        for i in range(seg):
+            b0, b1 = 2 * math.pi * i / seg, 2 * math.pi * (i + 1) / seg
+            P = [(p0.x + r * math.cos(a0) * math.cos(b0), p0.y + r * math.cos(a0) * math.sin(b0), z0 + r * sy * math.sin(a0)),
+                 (p0.x + r * math.cos(a0) * math.cos(b1), p0.y + r * math.cos(a0) * math.sin(b1), z0 + r * sy * math.sin(a0)),
+                 (p0.x + r * math.cos(a1) * math.cos(b1), p0.y + r * math.cos(a1) * math.sin(b1), z0 + r * sy * math.sin(a1)),
+                 (p0.x + r * math.cos(a1) * math.cos(b0), p0.y + r * math.cos(a1) * math.sin(b0), z0 + r * sy * math.sin(a1))]
+            if k == prstenova - 1: P = P[:3] if False else [P[0], P[1], (p0.x, p0.y, z0 + r * sy)]
+            m.poly(P[::-1], (rgb2 if rgb2 and i % 2 else rgb))
+
+def zidovi_obj(P, h, rgb, sokl=0.4, rgb_sokl=None, z0=None):
+    z0 = min(zt(p.x, p.y) for p in P) if z0 is None else z0
+    for i in range(len(P)):
+        L_, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+        ploha(0, L_, -0.6, sokl, rgb_sokl or SOKL); ploha(0, L_, sokl, h, rgb)
+    return z0
+
+# tlo: livada unutar ograde (prsten staze OSM w832503964), pa terakota ploče, bazeni
+PRSTEN = [(1233.03, 2433.94), (1247.58, 2432.34), (1251.48, 2432.6), (1253.26, 2433.32), (1255.92, 2435.18), (1275.53, 2460.66), (1275.8, 2462.16),
+          (1274.9, 2463.67), (1250.24, 2486.67), (1230.72, 2505.93), (1224.6, 2513.64), (1208.54, 2532.55), (1205.88, 2535.66), (1202.06, 2537.61),
+          (1198.33, 2538.05), (1194.88, 2536.1), (1174.65, 2521.1), (1162.41, 2510.9), (1161.61, 2509.47), (1161.51, 2507.96), (1161.34, 2506.19),
+          (1163.42, 2488.76), (1164.43, 2480.32), (1166.12, 2472.96), (1171.89, 2466.92), (1173.21, 2463.28), (1173.48, 2456.98), (1175.08, 2450.32),
+          (1179.07, 2444.9), (1186.52, 2440.73), (1192.03, 2439.66), (1233.03, 2433.94)]
+pod(PRSTEN[:-1], (0.17, 0.40, 0.10), 0.03, mreza=tlo, korak=4.0)
+PL_SR = Q((425, 270), (465, 262), (472, 305), (545, 318), (560, 350), (556, 452), (548, 480), (520, 492), (440, 488), (424, 440))
+PL_NE = Q((680, 130), (745, 118), (785, 100), (805, 170), (800, 240), (790, 300), (765, 330), (742, 305), (705, 250), (682, 200))
+PL_SJ = Q((470, 172), (548, 168), (550, 250), (470, 250))
+for PL in (PL_SR, PL_NE, PL_SJ):
+    pod(PL, TERAKOTA, 0.07, korak=3.0)
+# fuge na pločama (blago tamnije linije svakih 6 m uzduž osa slike)
+for k_ in range(0, 60):
+    x_ = 1170 + k_ * 3.0
+    pass
 # --- KRAJ ---
 
 m.objekat(col, kit.mat_atribut('Hipodrom i bazeni · boje', 0.85))
