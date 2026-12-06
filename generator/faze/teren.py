@@ -298,7 +298,7 @@ for r in pod['roads']:
     j0, j1 = max(0, int((xa - x0) / S)), min(H.shape[1], int((xb - x0) / S) + 2)
     if i0 >= i1 or j0 >= j1: continue
     sx, sz = X[i0:i1, j0:j1], Z[i0:i1, j0:j1]
-    best = np.full(sx.shape, 1e9); bh = np.zeros(sx.shape); bw = np.zeros(sx.shape)
+    best = np.full(sx.shape, 1e9); bh = np.zeros(sx.shape); bw = np.zeros(sx.shape); ba = np.zeros(sx.shape)
     for q in range(n - 1):
         ax, az, bx, bz = px[q], pz[q], px[q + 1], pz[q + 1]; dx, dz = bx - ax, bz - az; LL = max(1e-6, dx * dx + dz * dz)
         t = np.clip(((sx - ax) * dx + (sz - az) * dz) / LL, 0, 1)
