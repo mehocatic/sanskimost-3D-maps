@@ -256,6 +256,7 @@ for a in (-7.0, 7.0):
 
 # ======================================= rukometni i teniski teren ==================================
 K = okvir(Vector((114.5, 1209.5)), E2, E1)                             # a uz dužu stranu, b poprijeko
+pod(pravougaonik(K, -21.0, 21.0, -11.5, 11.5), RUKOMET, 0.12)
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
