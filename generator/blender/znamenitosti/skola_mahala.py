@@ -308,6 +308,10 @@ for k_ in rnd.sample(range(16), 9):
     s = 0.5 + k_ * 2.5 + 1.25; red = rnd.choice(((-26.5), (-5.8)))
     p_ = B(S(s, red)); auto(m, p_, math.atan2(E2.y * -1, E2.x), zt(p_.x, p_.y) + 0.1, rnd.choice(AUTA))
 c = Vector((78.0, -14.0)); igr = []
+for i in range(24):
+    th = 2 * math.pi * i / 24; r = 1.0 + 0.12 * math.sin(3 * th + 0.7)
+    igr.append(S(c.x + 15.0 * r * math.cos(th), c.y + 10.0 * r * math.sin(th)))
+pod(igr, PIJESAK, 0.10)
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
