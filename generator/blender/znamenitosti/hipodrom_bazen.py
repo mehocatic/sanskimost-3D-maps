@@ -234,33 +234,40 @@ def prozori_niz(P, i, z0, z, vis, korak, sir, rgb=STAKLO, najmanje=6.0):
     for k_ in range(broj):
         s = s0 + korak * (k_ + 0.5); ploha(s - sir / 2, s + sir / 2, z, z + vis, rgb, 0.05)
 
-# recepcija (sjever): niska bijela zgrada, ravan svijetli krov, natkrivena terasa prema bazenu
-REC = smjer_ccw([B(p) for p in Q((545, 123), (665, 114), (666, 181), (546, 187))])
-zr = zidovi_obj(REC, 4.0, BIJELO, sokl=0.5)
-for i in range(len(REC)):
-    prozori_niz(REC, i, zr, 1.0, 2.0, 3.2, 2.2)
-ploha_krova(m, uvuci(REC, -0.5), zr + 4.05, boja('#cfc9bb'))
-for i in range(len(REC)):                                              # atika
-    L_, u, n, blok, ploha, tacka = lice(REC, m, i, zr); ploha(0, L_, 3.7, 4.3, BIJELO_S, 0.1)
+# tribina (sjever, "nešto kao tribina"): stepenasta sjedišta plavo-bijelih redova okrenuta prema bazenu, iza niska
+# bijela zgrada s ravnim krovom i malom crvenom kulicom
+TX0, TX1 = 1203.0, 1227.0; ZF, ZB = 2444.4, 2429.8; UGAO = 0.075
+tc = Vector(((TX0 + TX1) / 2, -(ZF + ZB) / 2))
+def tr(dx, dz): return Vector((tc.x + dx * math.cos(UGAO) - (-dz) * math.sin(UGAO), tc.y + dx * math.sin(UGAO) + (-dz) * math.cos(UGAO)))
+zr = zt(tc.x, tc.y)
+RED, DUB, VIS = 8, 1.5, 0.5
+for k_ in range(RED):
+    dz = (ZF - ZB) / 2 - (k_ + 0.5) * DUB - 3.0                       # od prednje ivice prema nazad (lokalno z opada)
+    q = tr(0, dz); m.kutija(q.x, q.y, zr, TX1 - TX0, DUB, 0.4 + VIS * (k_ + 1), UGAO, BIJELO_S if k_ % 2 else boja('#d8d4ca'))
+    q2 = tr(0, dz + DUB * 0.15); m.kutija(q2.x, q2.y, zr + 0.4 + VIS * (k_ + 1), TX1 - TX0 - 0.6, DUB * 0.55, 0.12, UGAO, boja('#2f6db0') if k_ % 2 == 0 else boja('#4f8fd0'))
+qz = tr(0, (ZF - ZB) / 2 - RED * DUB - 4.2); m.kutija(qz.x, qz.y, zr, TX1 - TX0, 3.0, 0.4 + VIS * RED + 1.0, UGAO, BIJELO)
+m.kutija(qz.x, qz.y, zr + 0.4 + VIS * RED + 1.0, TX1 - TX0 + 0.6, 3.6, 0.2, UGAO, boja('#cfc9bb'))
+qk = tr(0, (ZF - ZB) / 2 - RED * DUB - 4.2); m.kutija(qk.x, qk.y, zr + 0.4 + VIS * RED + 1.2, 2.4, 2.4, 1.6, UGAO, BIJELO)
+valjak((qk.x, -qk.y), 1.9, zr + 0.4 + VIS * RED + 2.8, 1.4, CRVENA_S, seg=4, r2=0.1)
 # kiosk / trafostanica zapadno od recepcije
 KIO = smjer_ccw([B(p) for p in Q((436, 140), (478, 138), (479, 170), (437, 172))])
 zk = zidovi_obj(KIO, 3.2, boja('#8f8a82'), sokl=0.4)
 ploha_krova(m, uvuci(KIO, -0.3), zk + 3.25, boja('#4a4d52'))
 
 # zgrada "srce" (OSM w832503969): smeđi paneli, crveno-smeđi krov s dva zaobljena tornja
-SRCE = tlocrt('w832503969'); zs = zidovi_obj(SRCE, 5.6, boja('#a3694c'), sokl=0.5)
+SRCE = tlocrt('w832503969'); zs = zidovi_obj(SRCE, 3.8, boja('#efe9dc'), sokl=0.4)
 for i in range(len(SRCE)):
-    prozori_niz(SRCE, i, zs, 1.6, 1.8, 3.0, 1.5, najmanje=5.0)
-mansarda(m, SRCE, zs + 5.6, 2.2, 2.4, 1.3, boja('#8a4630'), vrh=boja('#7a3b28'))
+    prozori_niz(SRCE, i, zs, 0.9, 2.2, 2.6, 1.6, rgb=boja('#5a6b78'), najmanje=4.0)
+mansarda(m, SRCE, zs + 3.8, 2.4, 3.2, 1.4, boja('#9a4d33'), vrh=boja('#8a4330'))
 c_s = Vector((sum(p.x for p in SRCE) / len(SRCE), sum(p.y for p in SRCE) / len(SRCE)))
 
 # dvoranski bazen (OSM w1082302304): tamnosmeđi zidovi, krov od membrane s dva zaobljena ravna sljemena
-DV = tlocrt('w1082302304'); zd = zidovi_obj(DV, 6.4, boja('#e9e7e0'), sokl=0.5)
+DV = tlocrt('w1082302304'); zd = zidovi_obj(DV, 5.6, boja('#eceae3'), sokl=0.5)
 for i in range(len(DV)):
-    prozori_niz(DV, i, zd, 3.0, 1.6, 3.2, 2.2, rgb=boja('#3d4954'), najmanje=8.0)
-mansarda(m, DV, zd + 6.4, 1.4, 2.2, 0.9, boja('#1d1d21'), vrh=boja('#222226'))
+    prozori_niz(DV, i, zd, 0.8, 3.6, 2.6, 2.3, rgb=boja('#7fa6c4'), najmanje=3.0)
+mansarda(m, DV, zd + 5.6, 1.1, 1.6, 0.9, boja('#1d1d21'), vrh=boja('#242428'))
 niz_ = [B(p) for p in DV]
-for i_ in range(len(DV)): m.poly([(niz_[i_].x, niz_[i_].y, zd + 6.4), (niz_[(i_+1)%len(DV)].x, niz_[(i_+1)%len(DV)].y, zd + 6.4), (niz_[(i_+1)%len(DV)].x, niz_[(i_+1)%len(DV)].y, zd + 6.1), (niz_[i_].x, niz_[i_].y, zd + 6.1)][::-1], boja('#4a9cff'))
+for i_ in range(len(DV)): m.poly([(niz_[i_].x, niz_[i_].y, zd + 5.6), (niz_[(i_+1)%len(DV)].x, niz_[(i_+1)%len(DV)].y, zd + 5.6), (niz_[(i_+1)%len(DV)].x, niz_[(i_+1)%len(DV)].y, zd + 5.3), (niz_[i_].x, niz_[i_].y, zd + 5.3)][::-1], boja('#4a9cff'))
 c_d = Vector((sum(p.x for p in DV) / len(DV), sum(p.y for p in DV) / len(DV)))
 # rebra krova: tri tamna pojasa preko dvorane
 for k_ in (-8, -2, 4, 10):
