@@ -70,3 +70,24 @@ for mo in mostovi:
         for p, q in ((la, lb), (rb, ra)):
             zp, zq = (z0, z1) if p is la else (z1, z0)
             obje_strane(m, [(p.x, p.y, zp - deb), (q.x, q.y, zq - deb), (q.x, q.y, zq), (p.x, p.y, zp)], BETON)
+        # vijenac i ograda na oba ruba
+        for st in (-1, 1):
+            p, q = a + na * st * (pola - 0.17), b + nb * st * (pola - 0.17)
+            c = (p + q) / 2
+            if na_kolovozu(c) or na_kolovozu(p) or na_kolovozu(q): continue
+            d = q - p; ang = math.atan2(d.y, d.x); l = d.length + 0.03; zc = (z0 + z1) / 2 + 0.03
+            m.kutija(c.x, c.y, zc - 0.12, l, 0.34, 0.34, ang, VIJENAC)
+            if tip == 'beton':                  # obična betonska ograda: stupići i puna greda
+                m.kutija(p.x, p.y, z0 + 0.2, 0.26, 0.26, 0.78, ang, VIJENAC)
+                greda(m, (p.x, p.y, z0 + 0.82), (q.x, q.y, z1 + 0.82), 0.2, VIJENAC)
+                greda(m, (p.x, p.y, z0 + 0.5), (q.x, q.y, z1 + 0.5), 0.1, BETON)
+            elif tip == 'metal':                # čelična ograda s gustim šipkama
+                m.kutija(p.x, p.y, z0 + 0.2, 0.14, 0.14, 1.05, ang, CIJEV)
+                greda(m, (p.x, p.y, z0 + 1.22), (q.x, q.y, z1 + 1.22), 0.12, METAL)
+                greda(m, (p.x, p.y, z0 + 0.42), (q.x, q.y, z1 + 0.42), 0.07, METAL)
+                for j in range(1, 6):
+                    r = p.lerp(q, j / 6); zr = z0 + (z1 - z0) * j / 6
+                    m.kutija(r.x, r.y, zr + 0.42, 0.05, 0.05, 0.8, ang, METAL)
+            else:                               # makadamski most: cijevi
+                m.kutija(p.x, p.y, z0 + 0.2, 0.12, 0.12, 0.85, ang, CIJEV)
+                greda(m, (p.x, p.y, z0 + 1.0), (q.x, q.y, z1 + 1.0), 0.1, CIJEV)
