@@ -207,22 +207,20 @@ def bazen(C, r_ob=0.9, voda=VODA, sjaj=VODA_S):
     return C
 def kruzni_bazen(c, r, r_ob=1.0):
     return bazen(krug(c, r, 28), r_ob)
-# sjeverni veliki bazen s pješčanim otokom (otok r ~ 6 m, ploča s obodom)
-BAZ_SJ = Q((550, 236), (606, 228), (646, 230), (670, 262), (666, 306), (642, 338), (606, 346), (580, 340), (558, 318), (548, 280))
-bazen(BAZ_SJ)
-otok = BAZ(582, 306); pod(krug(otok, 7.4, 24), OBOD, 0.26, korak=2.5, ocisti=False); pod(krug(otok, 6.4, 24), SLJUNAK, 0.28, korak=2.5, ocisti=False)
-# dva spojena okrugla bazena na zapadu i mali okrugli na jugoistoku
-for c_px, r_px in (((483, 392), 28), ((510, 427), 31), ((582, 410), 20)):
-    kruzni_bazen(BAZ(*c_px), r_px * 0.2)
+# veliki bazen (laguna) oko gljiva i kafića, po ljetnom satelitu s punim bazenima; mali okrugli bazen za djecu
+LAGUNA = [HIP(*p) for p in [(626, 574), (668, 573), (672, 588), (692, 600), (694, 624), (676, 630), (655, 626), (645, 620), (636, 626), (628, 632),
+                            (623, 645), (626, 660), (615, 668), (600, 664), (596, 648), (605, 635), (615, 625), (620, 608), (627, 592)]]
+bazen(glatko(LAGUNA, 4), 1.0)
+kruzni_bazen(HIP(643, 653), 4.3)
 # obojeni ležaljke-suncobrani oko bazena
 def suncobran(c, rgb, r=1.6, vis=2.4):
     p_ = B(c); z_ = zt(p_.x, p_.y)
     greda(m, (p_.x, p_.y, z_), (p_.x, p_.y, z_ + vis), 0.08, TAMNO)
     valjak(c, r, z_ + vis - 0.45, 0.45, rgb, seg=10, r2=0.12)
 for i in range(11):
-    suncobran(BAZ(436 + i * 11, 460 - (i % 3) * 3), (CRVENA_S, ZUTA, PLAVA_S, BIJELO)[i % 4])
+    suncobran(BAZ(436 + i * 11, 460 - (i % 3) * 3), (boja('#7fc4d6'), boja('#2a4f86'), BIJELO, boja('#7fc4d6'))[i % 4])
 for i in range(7):
-    suncobran(BAZ(715 + i * 10, 138 + (i % 2) * 14), (CRVENA_S, BIJELO, ZUTA)[i % 3])
+    suncobran(BAZ(715 + i * 10, 138 + (i % 2) * 14), (boja('#7fc4d6'), boja('#2a4f86'), BIJELO)[i % 3])
 
 # ---------------------------------------------- zgrade aquaparka ----------------------------------------
 def prozori_niz(P, i, z0, z, vis, korak, sir, rgb=STAKLO, najmanje=6.0):
@@ -249,18 +247,16 @@ ploha_krova(m, uvuci(KIO, -0.3), zk + 3.25, boja('#4a4d52'))
 SRCE = tlocrt('w832503969'); zs = zidovi_obj(SRCE, 5.6, boja('#a3694c'), sokl=0.5)
 for i in range(len(SRCE)):
     prozori_niz(SRCE, i, zs, 1.6, 1.8, 3.0, 1.5, najmanje=5.0)
-mansarda(m, SRCE, zs + 5.6, 1.7, 1.8, 0.5, boja('#8b3f2f'), vrh=boja('#7a3628'))
+mansarda(m, SRCE, zs + 5.6, 2.2, 2.4, 1.3, boja('#8a4630'), vrh=boja('#7a3b28'))
 c_s = Vector((sum(p.x for p in SRCE) / len(SRCE), sum(p.y for p in SRCE) / len(SRCE)))
-for dx, dy, r_, h_ in ((-3.5, 3.5, 4.2, 2.2), (3.5, -3.0, 3.6, 2.6)):
-    q_ = c_s + Vector((dx, dy))
-    valjak((q_.x, -q_.y), r_, zs + 7.3, h_, boja('#7a3628'), seg=14)
-    kupola((q_.x, -q_.y), r_, zs + 7.3 + h_, boja('#a04a37'), sy=0.55, seg=14, rgb2=boja('#8b3f2f'))
 
 # dvoranski bazen (OSM w1082302304): tamnosmeđi zidovi, krov od membrane s dva zaobljena ravna sljemena
-DV = tlocrt('w1082302304'); zd = zidovi_obj(DV, 6.4, boja('#6a5547'), sokl=0.5)
+DV = tlocrt('w1082302304'); zd = zidovi_obj(DV, 6.4, boja('#e9e7e0'), sokl=0.5)
 for i in range(len(DV)):
     prozori_niz(DV, i, zd, 3.0, 1.6, 3.2, 2.2, rgb=boja('#3d4954'), najmanje=8.0)
-mansarda(m, DV, zd + 6.4, 1.7, 2.6, 0.5, boja('#6f6258'), vrh=boja('#8c7f72'))
+mansarda(m, DV, zd + 6.4, 1.4, 2.2, 0.9, boja('#1d1d21'), vrh=boja('#222226'))
+niz_ = [B(p) for p in DV]
+for i_ in range(len(DV)): m.poly([(niz_[i_].x, niz_[i_].y, zd + 6.4), (niz_[(i_+1)%len(DV)].x, niz_[(i_+1)%len(DV)].y, zd + 6.4), (niz_[(i_+1)%len(DV)].x, niz_[(i_+1)%len(DV)].y, zd + 6.1), (niz_[i_].x, niz_[i_].y, zd + 6.1)][::-1], boja('#4a9cff'))
 c_d = Vector((sum(p.x for p in DV) / len(DV), sum(p.y for p in DV) / len(DV)))
 # rebra krova: tri tamna pojasa preko dvorane
 for k_ in (-8, -2, 4, 10):
@@ -269,9 +265,9 @@ for k_ in (-8, -2, 4, 10):
 # toranj tobogana (OSM w1082302305): okrugla smeđa kula sa stožastim krovom
 TOR = tlocrt('w1082302305'); c_t = Vector((sum(p.x for p in TOR) / len(TOR), sum(p.y for p in TOR) / len(TOR)))
 zT = zt(c_t.x, c_t.y)
-valjak((c_t.x, -c_t.y), 5.4, zT - 0.3, 9.3, boja('#5d4639'), seg=20)
-valjak((c_t.x, -c_t.y), 6.0, zT + 8.9, 0.5, boja('#6f6258'), seg=20)
-valjak((c_t.x, -c_t.y), 6.0, zT + 9.4, 3.2, boja('#6f6258'), seg=20, r2=1.0)
+valjak((c_t.x, -c_t.y), 5.4, zT - 0.3, 4.3, boja('#ecebe6'), seg=20)
+valjak((c_t.x, -c_t.y), 6.6, zT + 3.6, 0.5, boja('#1d1d21'), seg=20)
+valjak((c_t.x, -c_t.y), 6.6, zT + 4.1, 1.8, boja('#1d1d21'), seg=20, r2=0.8)
 
 # mala zgrada (OSM w1082302303, WC i blagajna) umjesto kuće sa kosim krovom
 WC = tlocrt('w1082302303'); zw = zidovi_obj(WC, 3.3, BIJELO, sokl=0.4)
@@ -301,8 +297,8 @@ def gljiva(c, r, rgb, vis=2.7):
     greda(m, (p_.x, p_.y, z_), (p_.x, p_.y, z_ + vis), 0.25, boja('#e9e4d6'))
     valjak(c, r, z_ + vis - 0.7, 0.7, rgb, seg=14, r2=0.25)
     valjak(c, r * 1.02, z_ + vis - 0.74, 0.06, boja('#f2f1ec'), seg=14)
-for c_px, r_, rgb in (((618, 262), 3.6, RUZICASTA), ((646, 302), 3.0, CRVENA_S), ((604, 330), 2.6, NARANDZASTA), ((640, 252), 2.4, RUZICASTA)):
-    gljiva(BAZ(*c_px), r_, rgb)
+for c_px, r_, rgb in (((638, 610), 4.0, RUZICASTA), ((648, 604), 3.0, RUZICASTA), ((624, 632), 3.4, CRVENA_S), ((622, 675), 3.0, RUZICASTA), ((633, 674), 2.6, RUZICASTA)):
+    gljiva(HIP(*c_px), r_, rgb)
 
 # ograda: zeleno-tamna sa sjeverne strane (na satelitu duga sjena zida) i uz ulaz
 def ograda(pts, vis, korak=2.8, rgb=ZELENA_O, zatvoren=False):
