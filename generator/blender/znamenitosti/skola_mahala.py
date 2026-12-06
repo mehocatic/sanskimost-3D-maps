@@ -28,6 +28,8 @@ RUKOMET = boja('#b04a3c'); PLAVO = boja('#2f6db0'); TENIS = boja('#2a5aa0'); TEN
 ASFALT = boja('#6f7275'); PIJESAK = boja('#d9c79e'); ZELENA_O = boja('#283f30'); CRVENI_KROV = boja('#b4553a')
 DASKE = [boja(h) for h in ('#2f6db0', '#e3bd3a', '#f1efe8')]
 
+def L(p): return B(p)                                           # lokalno (x, z) -> Blender
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
