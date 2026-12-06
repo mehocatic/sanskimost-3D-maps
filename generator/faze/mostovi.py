@@ -137,3 +137,13 @@ class Prilazi:
                 poceci = [(float(du[j]), tuple(cvorovi[j])) for j in np.nonzero(du < 2.2)[0]]
                 self.izvori.append((self._dijkstra(poceci, duz), duz, h))
 
+    def _dijkstra(self, poceci, najdalje):
+        dist = {}; red = [(d, (float(p[0]), float(p[1]))) for d, p in poceci]; heapq.heapify(red)
+        while red:
+            d, p = heapq.heappop(red)
+            if p in dist or d > najdalje: continue
+            dist[p] = d
+            for q, l in self.graf.get(p, []):
+                if q not in dist: heapq.heappush(red, (d + l, q))
+        return dist
+
