@@ -128,6 +128,9 @@ for i in range(len(PC)):                                              # stakleni
         ploha(0.4, L_ - 0.4, 0.9, 6.6, STAKLO, 0.05)
         for k_ in range(1, int(L_ // 1.6)): ploha(k_ * 1.6 - 0.05, k_ * 1.6 + 0.05, 0.9, 6.6, OKVIR, 0.07)
         ploha(0.4, L_ - 0.4, 3.45, 3.6, OKVIR, 0.07)
+# niski stakleni hodnik s kosim krovom između krila (vidi se na fotografiji sa sjevera)
+H0 = smjer_ccw([B(p) for p in pravougaonik(S, 44.0, 46.8, 9.5, 20.5)])
+zH = zidovi(H0, 3.2, STAKLO, sokl=0.5)
 
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
