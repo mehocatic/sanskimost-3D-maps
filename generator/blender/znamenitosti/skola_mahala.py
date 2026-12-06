@@ -197,6 +197,8 @@ def oval(r, n=28, korak=4.0, a=A_):
     for j in range(1, k_): pts.append((-a + 2 * a * j / k_, -r))
     return [T(*p) for p in pts]
 
+pod(oval(R_V + 1.0), BEZ, 0.06, korak=3.0)                             # podloga (i čisti drveće)
+
 m.objekat(col, kit.mat_atribut('OŠ Mahala · boje', 0.8))
 tlo.objekat(col, kit.mat_atribut('OŠ Mahala · trava', 0.9))
 tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir OŠ Mahala', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
