@@ -105,3 +105,13 @@ def svjetiljka(w, s, ime, vis=8.0):
 for j, (w, s) in enumerate(((-20, -12.8), (2, -12.8), (30, -13), (52, -13), (70, -12), (30, 168), (66, 168), (-9, 70), (-9, 120))):
     svjetiljka(w, s, 'REMUS %d' % (j + 1))
 
+# ------------------------------------------------ pročelje: krila od lima i zakrivljeno staklo --------------
+H = 9.0                                  # visina uredskog dijela
+G0, G1, ISPUPCENJE = 19.0, 49.0, 4.6     # staklo po w i koliko izlazi pred krila
+def luk(t): return (G0 + (G1 - G0) * t, -1.2 - (ISPUPCENJE - 1.2) * math.sin(math.pi * t))
+N = 20
+LUK = [luk(j / N) for j in range(N + 1)]
+
+HALA = poli([(0, 0), (G0, 0)] + LUK + [(G1, 0), (71.4, 0), (73.0, 8.0), (64.0, 10.0), (64.0, 66.0), (0, 66.0)])
+z0 = z_tla(HALA); ocisti_zelenilo(lambda t: unutra(HALA, t))
+
