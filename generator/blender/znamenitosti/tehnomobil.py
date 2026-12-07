@@ -199,3 +199,15 @@ for zz in (0.7, 1.5):
 for v in (SIR / 2 - 1.5, SIR / 2 + 1.5):
     a = T.p(1.5, v); greda(m, (a.x, a.y, zn + 1.5), (a.x, a.y, zn + 2.5), 0.07, TAMNO)
 
+# ---------------------------------------- srednje krilo ------------------------------------------------------
+SH, SV, SU = 6.8, 2.0, 48.0
+P = T.rect(ZU, SU, 0.6, SIR - 0.6)
+z0s = zgrada(P, BIJELI_ZID, SH)
+for strana in ((0, -1), (0, 1)):
+    lc = T.lice(P, strana, z0s)
+    red_prozora(lc, 0.6, lc[0] - 0.6, 0.9, 2.5, 2.5, 1.5)
+    red_prozora(lc, 0.6, lc[0] - 0.6, 4.0, 5.5, 2.3, 1.1)
+    lc[4](0, lc[0], 3.1, 3.35, SIVA_T, 0.04)
+dvovodni(T, ZU, SU, 0.6, SIR - 0.6, z0s + SH, SV, boja('#807d7a'), BIJELI_ZID, prez=0.05)
+for u in (29.0, 36.5, 44.0): dimnjak(T, u, SIR / 2 - 2.0, z0s + SH + 0.6)
+
