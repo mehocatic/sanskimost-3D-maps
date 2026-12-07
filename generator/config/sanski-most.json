@@ -7,6 +7,8 @@
   },
   "z_ref": 158.9,
   "okviri": {
+    "opcina": {"opis": "pregled cijele opcine (gruba karta, proba slojeva)", "x": [-26000, 13000], "z": [-10500, 14000], "korak": 25.0, "m_po_pikselu": 4.0, "kamera_udaljenost": 60000},
+    "blihe": {"opis": "detaljno ostrvo: vodopad Blihe", "x": [-11930, -10530], "z": [-3180, -1780], "korak": 2.0, "m_po_pikselu": 0.35},
     "proba-trg-ljiljana": {
       "opis": "Probni okvir 700 x 700 m oko Trga Ljiljana (uključuje most, Mahalu i džamiju)",
       "x": [
