@@ -149,5 +149,21 @@ for s, t in ((-6.5, 9.0), (-6.5, LV - 9.0)):              # dvije male nadstreš
             r = q + vv * du + uu * dv; m.kutija(r.x, r.y, z, 0.1, 0.1, 2.1, a_, LIM)
     m.kutija(q.x, q.y, z + 0.45, 4.4, 0.45, 0.1, a_, boja('#8a5a32'))
 
+# ------------------------------- istočni zid s reklamama i južni zid -------------------------------
+zid(m, [lok(-3.0, LV + 3.0), lok(LU + 3.0, LV + 3.0)], 2.0, 0.25, boja('#cfc9b6'), boja('#b8b2a0'))
+REKLAME = (('SANSKI MOST', '#1f4a8c'), ('MEGA CENTAR', '#b9332b'), ('SANA', '#1e6b46'), ('BINGO', '#c0392b'),
+           ('ELIOS', '#24365e'), ('REMUS', '#3a3d42'), ('KORT', '#4e9a34'), ('HIFA', '#d9731f'))
+s = 8.0
+for red, hx in REKLAME:
+    q = T(s, LV + 2.8); z = zt(q.x, q.y); nn = -vv
+    m.kutija(q.x, q.y, z + 0.7, 8.0, 0.1, 1.1, math.atan2(uu.y, uu.x), boja(hx))
+    tekst(col, 'Reklama ' + red, red, (q.x + nn.x * 0.12, q.y + nn.y * 0.12, z + 1.25), nn, 0.7, 7.2, tuple(BIJELO))
+    s += 12.5
+zid(m, [lok(LU + 4.0, -2.0), lok(LU + 4.0, LV + 3.0)], 2.2, 0.3, boja('#4a4d50'), boja('#5a5d60'))
+# jedan visoki stub rasvjete uz istočnu stranu
+q = T(LU * 0.42, LV + 1.4); z = zt(q.x, q.y)
+m.kutija(q.x, q.y, z, 0.35, 0.35, 16.0, 0, LIM)
+m.kutija(q.x, q.y, z + 16.0, 2.2, 0.6, 0.8, math.atan2(uu.y, uu.x), TAMNO)
+
 m.objekat(col, kit.mat_atribut('Stadion Podgrmeč · boje', 0.85))
 log('stadion Podgrmeč')
