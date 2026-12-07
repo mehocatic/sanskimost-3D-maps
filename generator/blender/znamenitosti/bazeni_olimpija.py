@@ -278,3 +278,35 @@ luk = [a.lerp(b, t / 12) for t in range(13)]
 for t, (p, q) in enumerate(zip(luk[:-1], luk[1:])):
     greda(m, (p.x, p.y, zk + 3.0 + 1.3 * math.sin(math.pi * t / 12)), (q.x, q.y, zk + 3.0 + 1.3 * math.sin(math.pi * (t + 1) / 12)), 0.45, SMEDJE)
 
+# ============================================ tuje i ograde ===============================================
+def tuje(od, do, razmak=2.2, vis=4.4, r=0.95):
+    a, b = Vector(od), Vector(do); br = int((b - a).length // razmak)
+    for j in range(br + 1):
+        q = a.lerp(b, j / max(1, br)); p = B((q.x, q.y)); z = zt(p.x, p.y); h = vis * rnd.uniform(0.85, 1.12)
+        valjak((q.x, q.y), r * 0.75, z, h * 0.3, TUJA, 7, r2=r)
+        valjak((q.x, q.y), r, z + h * 0.3, h * 0.7, TUJA if j % 3 else TUJA_S, 7, r2=0.08)
+tuje((-3178.0, -546.0), (-3123.5, -524.8))                  # red između parkinga i bazena
+tuje((-3197.0, -497.0), (-3191.0, -478.0), 2.4, 3.6, 0.8)    # uz tobogane
+tuje((-3113.0, -484.0), (-3123.0, -462.0), 3.0, 3.2, 0.8)    # istočni rub
+
+def ograda(tacke, vis, rgb, zid=None, korak=2.8):
+    for a_, b_ in zip(tacke[:-1], tacke[1:]):
+        a, b = B(a_), B(b_); br = max(1, int((b - a).length / korak))
+        for j in range(br):
+            p, q = a.lerp(b, j / br), a.lerp(b, (j + 1) / br); zp, zq = zt(p.x, p.y), zt(q.x, q.y)
+            if zid:
+                c = (p + q) / 2; d = q - p
+                m.kutija(c.x, c.y, (zp + zq) / 2 - 0.2, d.length, 0.35, 0.75, math.atan2(d.y, d.x), zid)
+                m.kutija(p.x, p.y, zp, 0.55, 0.55, vis + 0.35, math.atan2(d.y, d.x), zid)
+            else:
+                greda(m, (p.x, p.y, zp), (p.x, p.y, zp + vis), 0.1, rgb)
+            for h in ((vis, vis * 0.75) if zid else (vis, vis * 0.6, vis * 0.25)):
+                greda(m, (p.x, p.y, zp + h), (q.x, q.y, zq + h), 0.07, rgb)
+# žičana ograda oko dvorišta
+ograda([(-3180.0, -546.0), (-3191.0, -537.0), (-3200.0, -519.0), (-3217.0, -476.0), (-3217.0, -458.0), (-3188.0, -446.0), (-3122.0, -445.0), (-3112.0, -449.0),
+        (-3092.0, -495.0), (-3092.5, -507.0)], 2.1, boja('#7c8084'))
+# nizak betonski zid sa stubovima uz cestu (parking) i kameno-željezna ograda livade istočno
+ograda([(-3173.0, -562.5), (-3154.0, -558.5)], 0.9, TAMNO, zid=BETON, korak=4.0)
+ograda([(-3144.0, -556.5), (-3135.0, -554.0), (-3084.0, -536.0)], 0.9, TAMNO, zid=BETON, korak=4.0)
+ograda([(-3078.0, -533.5), (-3045.0, -520.5)], 1.3, TAMNO, zid=ZIDIC, korak=3.4)
+
