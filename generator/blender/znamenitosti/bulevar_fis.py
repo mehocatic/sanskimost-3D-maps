@@ -85,5 +85,27 @@ for i in range(len(P)):
         ploha(s - 1.0, s + 1.0, 3.0, 4.1, STAKLO, 0.06)
 ploha_krova(m, P, z0 + 5.25, KROV)
 
+# --------------------------------- tehnički pregled sa solarima ------------------------------------
+podloga(m, [(440.5, 196.0), (487.0, 195.0), (492.0, 221.0), (446.0, 223.0)], ASFALT, 0.065)
+for zc in (207.3, 214.9):                                  # dvije hale istok-zapad, plava čela prema bulevaru
+    Q = tlocrt([(456.0, zc - 3.1), (483.0, zc - 3.1), (483.0, zc + 3.1), (456.0, zc + 3.1)])
+    z0 = min(zt(p.x, p.y) for p in Q)
+    ocisti_zelenilo(lambda t: unutra(Q, t))
+    zap = max(range(4), key=lambda i: normala(Q, i).dot(Vector((-1, 0))))
+    for i in range(4):
+        L, u, n, blok, ploha, tacka = lice(Q, m, i, z0)
+        ploha(0, L, -0.8, 4.2, BIJELO)
+        ploha(0, L, 3.6, 4.2, PLAVA, 0.05)
+    L, u, n, blok, ploha, tacka = lice(Q, m, zap, z0)
+    ploha(0, L, -0.1, 4.6, PLAVA, 0.07)
+    ploha(1.1, L - 1.1, 0.05, 3.3, TAMNO, 0.1)
+    ploha_krova(m, Q, z0 + 4.25, KROV)
+    for k_ in range(11):                                   # solarni paneli u nizu
+        x = 458.6 + k_ * 2.2; q = B((x, zc))
+        m.kutija(q.x, q.y, z0 + 4.3, 1.9, 3.4, 0.14, 0.0, boja('#22324e'))
+q = B((453.5, 211.0)); zz = zt(q.x, q.y)
+m.kutija(q.x, q.y, zz, 0.2, 0.2, 3.2, 0, SIVA_T); m.kutija(q.x, q.y, zz + 3.2, 0.2, 4.6, 0.9, 0, PLAVA)
+tekst(col, 'Natpis tehnički', 'TEHNIČKI PREGLED', (q.x - 0.14, q.y, zz + 3.65), Vector((-1, 0)), 0.5, 4.3, tuple(BIJELO), 1.0)
+
 m.objekat(col, kit.mat_atribut('Bulevar FIS · boje', 0.75))
 log('Bulevar kod FIS-a')
