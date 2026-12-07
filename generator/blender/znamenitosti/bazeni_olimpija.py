@@ -162,3 +162,13 @@ zl = spirala(S100(46, 318), 3.0, 7.0, 3.6, 0.9, -0.6, ZELENA_S)
 cijev([(*S100(128, 362), 8.2), (*S100(95, 318), 7.6)] + zl + [(*S100(40, 372), 3.0), (*S100(52, 420), 2.0), (*S100(90, 452), 1.1), (*S100(172, 482), 0.6)], 1.05, boja('#3f9e4a'))
 cijev([(*S100(140, 384), 8.2), (*S100(108, 400), 6.4), (*S100(90, 424), 5.0), (*S100(104, 446), 3.8), (*S100(138, 440), 2.8),
        (*S100(150, 458), 1.8), (*S100(160, 478), 1.0), (*S100(180, 486), 0.6)], 1.1, NARANDZA)
+# skakaonica na zapadnom kraju velikog bazena: tri podesta i crveni paneli
+c = G(-2.4, 12.5); z = kula(c, 10.0, 3.0, (3.0, 6.0, 10.0))
+p = B(c)
+for du, h_ in ((2.4, 3.0), (2.8, 6.0), (2.4, 10.0)):        # daske prema vodi
+    a = p + Vector((EU.x, -EU.y)) * du
+    m.kutija(a.x, a.y, z + h_, 2.6, 1.0, 0.14, math.atan2(-EU.y, EU.x), BIJELO)
+for dv, h_ in ((-1.65, 9.0), (1.65, 6.4)):                  # reklamni paneli
+    q = p + Vector((EV.x, -EV.y)) * dv
+    m.kutija(q.x, q.y, z + 0.3, 1.7, 0.1, h_, math.atan2(-EU.y, EU.x), CRVENA)
+
