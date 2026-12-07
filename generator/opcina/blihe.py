@@ -250,7 +250,7 @@ vodene = kit.Mreza('Tokovi'); vodeni_put = []
 
 # --- voda: vir, potok, rijeka iznad slapa --------------------------------------------------------
 C_VOD = kolekcija('Voda')
-mat_vir = kit.mat_boja('Blihe · vir', (0.05, 0.36, 0.40), 0.10)
+mat_vir = kit.mat_boja('Blihe · vir', (0.025, 0.17, 0.19), 0.08)
 mat_pjena = kit.mat_boja('Blihe · pjena', (0.90, 0.95, 0.96), 0.55, 0, 0.35)
 mat_mlaz = kit.mat_boja('Blihe · mlaz', (0.80, 0.90, 0.94), 0.35, 0, 0.45)
 
@@ -260,7 +260,12 @@ def objekat(ime, verts, faces, mat, kol=C_VOD):
     o_ = D.objects.new(ime, m); kol.objects.link(o_); return o_
 
 
-rub = [W(26 + 35.5 * math.cos(u), 22.5 * math.sin(u), DNO - 0.7) for u in np.linspace(0, math.tau, 48, endpoint=False)]
+def rub_vira(u):
+    f = math.sqrt(1 + 0.16 * math.sin(3 * u + 0.7) + 0.09 * math.sin(5 * u)) * 1.02
+    return W(15 + 22 * math.cos(u) * f, 15 * math.sin(u) * f, DNO - 0.6)
+
+
+rub = [rub_vira(u) for u in np.linspace(0, math.tau, 72, endpoint=False)]
 objekat('Vir', rub, [tuple(range(len(rub)))], mat_vir)
 
 
@@ -272,8 +277,13 @@ def traka_vode(tacke, sirina, ime, mat):
     objekat(ime, v, f, mat)
 
 
-traka_vode([(s, 4 * math.sin(s / 23.0), DNO - max(0, s - 55) * 0.13 - 0.8) for s in np.arange(55, 300, 4.0)], 9.0, 'Potok', mat_vir)
-traka_vode([(s, 0.0, VRH - 1.0 + (USNA - s) * 0.02) for s in list(np.arange(-190, USNA - 6.0, 4.0)) + [USNA - 6.0]], 10.0, 'Bliha', mat_vir)
+def tlo(s, q):
+    return h_at(*iz_toka(s, q)) + ZR
+
+
+mat_plicak = kit.mat_boja('Blihe · plićak', (0.08, 0.24, 0.22), 0.12)
+traka_vode([(s_, float(meandar(s_)), tlo(s_, float(meandar(s_))) + 0.55) for s_ in np.arange(33, 380, 2.5)], 4.6, 'Potok', mat_plicak)
+traka_vode([(s_, 0.0, VRH - 1.0 + (USNA - s_) * 0.02) for s_ in list(np.arange(-260, USNA - 6.0, 4.0)) + [USNA - 6.0]], 8.0, 'Bliha', mat_vir)
 
 # dalje od slapa rijeka prati OSM tok
 for w in pod['vode']:
@@ -285,7 +295,7 @@ for w in pod['vode']:
     for x, z in gusto + [(1e9, 1e9)]:
         vani = False
         if xs[0] + 4 < x < xs[-1] - 4 and zs[0] + 4 < z < zs[-1] - 4:
-            s, t_ = u_tok(x, z); vani = not (-190 < s < 300 and abs(t_) < 90)
+            s, t_ = u_tok(x, z); vani = not (-260 < s < 380 and abs(t_) < 90)
         if vani: dio.append((x, z)); continue
         if len(dio) > 1:
             kit.traka(vodene, [(x_, -z_, h_at(x_, z_)) for x_, z_ in dio], 9.0 if w['v'] == 'river' else 5.0, 0.5, (0.05, 0.36, 0.40), pratiteren=True)
@@ -293,25 +303,33 @@ for w in pod['vode']:
         dio = []
 vodene.objekat(C_VOD, kit.mat_atribut('Blihe · tok', 0.12))
 
-# --- mlazovi ------------------------------------------------------------------------------------
-for t_, sir, domet in ((-5.5, 2.4, 9.0), (-1.2, 4.6, 11.0), (4.0, 1.8, 8.0), (1.8, 0.7, 13.0), (-8.0, 0.6, 7.0)):
-    v, N = [], 26
+# --- slap: dva glavna mlaza koja se pri dnu spajaju, bočni curci, pjena i vodena prašina ----------
+def mlaz(q0, q1, sir0, sir1, domet, mat, pomak=0.0, od=0.0):
+    v, N = [], 34
     for i in range(N + 1):
-        u = i / N
-        s = USNA - 6.0 + (domet + 4.0) * math.sqrt(u)
+        u = od + (1 - od) * i / N
+        s_ = USNA - 6.0 + (domet + 4.0) * math.sqrt(u) + pomak
         z = VRH - 0.8 - (PAD - 0.2) * u
-        w = sir * (0.55 + 0.9 * u) * (1 + 0.25 * noise.noise(Vector((u * 9, t_, 0))))
-        tt = t_ + 0.8 * noise.noise(Vector((u * 5, t_ * 3, 1)))
-        v += [W(s, tt - w / 2, z), W(s + 0.2, tt, z + 0.1), W(s, tt + w / 2, z)]
+        w = (sir0 + (sir1 - sir0) * u ** 1.5) * (1 + 0.30 * noise.noise(Vector((u * 11, q0, pomak))))
+        tt = q0 + (q1 - q0) * u * u + 0.7 * noise.noise(Vector((u * 5, q0 * 3, 1)))
+        v += [W(s_, tt - w / 2, z), W(s_ + 0.5, tt, z + 0.1), W(s_, tt + w / 2, z)]
     f = []
     for i in range(N):
         q = 3 * i
         f += [(q, q + 3, q + 4, q + 1), (q + 1, q + 4, q + 5, q + 2)]
-    objekat('Mlaz', v, f, mat_mlaz)
+    objekat('Mlaz', v, f, mat)
 
 
-def grudva(centar, r, mat, spljosti=0.7, hrapavo=0.25, kol=C_VOD, ime='Grudva'):
-    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=r)
+mat_veo = kit.mat_boja('Blihe · veo', (0.55, 0.72, 0.80), 0.40, 0, 0.12)
+mlaz(-2.8, -1.4, 3.6, 7.5, 10.0, mat_mlaz)
+mlaz(2.6, 1.0, 2.0, 5.0, 9.0, mat_mlaz)
+mlaz(-0.4, -0.5, 4.0, 9.0, 8.0, mat_veo, -0.9, 0.18)
+mlaz(-5.2, -6.0, 0.7, 2.0, 7.0, mat_veo)
+mlaz(5.4, 4.6, 0.4, 1.4, 11.0, mat_mlaz, 0.0, 0.05)
+
+
+def grudva(centar, r, mat, spljosti=0.7, hrapavo=0.25, kol=C_VOD, ime='Grudva', podjela=2):
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=podjela, radius=r)
     for v in bm.verts:
         v.co *= 1 + hrapavo * noise.noise(v.co * 0.7 + Vector(centar) * 0.13) * 2
         v.co.z *= spljosti
@@ -320,30 +338,29 @@ def grudva(centar, r, mat, spljosti=0.7, hrapavo=0.25, kol=C_VOD, ime='Grudva'):
     kol.objects.link(D.objects.new(ime, m))
 
 
-for _ in range(70):                              # pjena i kapljice u podnožju
-    grudva(W(R.uniform(1, 11), R.gauss(-1.5, 4.5), DNO - 0.4), R.uniform(0.5, 1.8), mat_pjena, 0.55, 0.2)
+for _ in range(110):                             # pjena u podnožju
+    sp = abs(R.gauss(0, 4.0))
+    grudva(W(5 + sp * R.uniform(0.3, 1.4), R.gauss(-0.8, 2.6 + sp * 0.4), DNO - 0.6), R.uniform(0.4, 1.3) * max(0.35, 1 - sp / 14), mat_pjena, 0.45, 0.3)
+mat_prasina = kit.mat_boja('Blihe · prašina', (0.80, 0.88, 0.92), 1.0, 0, 0.25)
+mat_prasina.node_tree.nodes.get('Principled BSDF').inputs['Alpha'].default_value = 0.16
+mat_prasina.surface_render_method = 'BLENDED'
+for _ in range(16):
+    grudva(W(R.uniform(3, 11), R.gauss(-1, 3.5), DNO + R.uniform(0.5, 6)), R.uniform(2.0, 4.2), mat_prasina, 0.8, 0.3, C_VOD, 'Prasina', 3)
 
-# --- mahovinasta niša iza slapa -----------------------------------------------------------------
-mahovine = [kit.mat_boja('Blihe · mahovina %d' % i, c, 0.95) for i, c in enumerate([(0.12, 0.26, 0.06), (0.22, 0.36, 0.08), (0.08, 0.17, 0.05)])]
+# --- kamenje po sprudu i uz vir -----------------------------------------------------------------
 C_STI = kolekcija('Stijene')
-for _ in range(240):
-    u = R.uniform(-1, 1); v = R.random()
-    visina = 22 * math.sqrt(max(0, 1 - u * u))
-    grudva(W(USNA - 1.5 + 4.5 * (1 - v) * (1 - u * u), u * 13, DNO + v * visina), R.uniform(0.9, 2.2), mahovine[R.randrange(3)], 0.8, 0.3, C_STI, 'Mahovina')
-grudva(W(USNA - 0.2, -2.0, DNO + 2.5), 5.5, kit.mat_boja('Blihe · sjena', (0.035, 0.06, 0.05), 1.0), 0.9, 0.2, C_STI, 'Nisa')
-
-# --- blokovi stijena uz vir i na rubu ----------------------------------------------------------
-kamen = [kit.mat_boja('Blihe · kamen %d' % i, tuple(float(c) for c in b), 0.95) for i, b in enumerate(SLOJEVI)]
-for _ in range(520):
-    if R.random() < 0.6:                          # obala vira i potoka
-        s = R.uniform(0, 150); strana = R.choice((-1, 1))
-        t_ = strana * (R.uniform(22, 31) if s < 55 else R.uniform(7, 20)); r = R.uniform(0.6, 3.0)
-    else:                                         # rub amfiteatra
-        u = R.uniform(math.pi * 0.5, math.pi * 1.5)
-        s = SC + (RAD + R.uniform(3, 9)) * math.cos(u); t_ = (RAD + R.uniform(3, 9)) * math.sin(u) / 1.08; r = R.uniform(1.0, 3.4)
-    if abs(t_) < 9 and s < USNA + 4: continue
-    x, z = iz_toka(s, t_)
-    grudva((x, -z, h_at(x, z) + r * 0.15), r, kamen[R.choice((0, 0, 1, 2, 4))], 0.75, 0.35, C_STI, 'Kamen')
+kamen = [kit.mat_boja('Blihe · kamen %d' % i, c, 0.95) for i, c in enumerate([(0.34, 0.33, 0.28), (0.24, 0.24, 0.21), (0.45, 0.43, 0.36), (0.14, 0.17, 0.11)])]
+for _ in range(420):
+    if R.random() < 0.72:                         # korito
+        s_ = R.uniform(30, 175); q = float(meandar(s_)) + R.choice((-1, 1)) * R.uniform(2.0, 6.0); r = R.uniform(0.35, 1.1)
+    else:                                         # obala vira
+        u = R.uniform(-math.pi * 0.85, math.pi * 0.85)
+        s_ = 15 + 24 * math.cos(u) + R.uniform(-1, 2); q = 17 * math.sin(u) + R.uniform(-1.5, 1.5); r = R.uniform(0.5, 1.7)
+    if s_ < 55 and -17 < q < -9: continue         # mjesto za šetnicu i vidikovac
+    x, z = iz_toka(s_, q)
+    grudva((x, -z, h_at(x, z) + r * 0.15), r, kamen[R.choice((0, 0, 1, 2, 3))], 0.65, 0.45, C_STI, 'Kamen', 1)
+x, z = iz_toka(37, -4)
+grudva((x, -z, h_at(x, z) + 1.0), 3.0, kamen[2], 0.65, 0.35, C_STI, 'Gromada', 2)      # velika svijetla gromada na ušću vira
 
 # --- drvena staza s ogradom i putevi iz OSM-a ----------------------------------------------------
 sm = kit.Mreza('Staza'); drvo = (0.30, 0.17, 0.08)
