@@ -1,0 +1,201 @@
+"""Zajednički dijelovi detaljnih ostrva: teren, stijene, kamenje, kuće, putevi i raslinje.
+
+Koordinate: lokalne (x istok, z jug), visine nadmorske; u Blenderu je tačka (x, -z, visina - z_ref).
+"""
+import bpy, bmesh, math, os, sys, random
+import numpy as np
+from mathutils import Vector, noise
+OVDJE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(OVDJE, '..', 'faze'))
+sys.path.insert(0, os.path.join(OVDJE, '..', 'blender'))
+from zajedno import konfig, okvir, izlaz, citaj, log
+import kit
+
+
+def glatko(v):
+    v = np.clip(v, 0, 1); return v * v * (3 - 2 * v)
+
+
+def mijesaj(a, b, f):
+    f = min(max(f, 0.0), 1.0)
+    return tuple(x + (y - x) * f for x, y in zip(a, b))
+
+
+def u_poligonu(x, z, poli):
+    unutra = False
+    for (ax, az), (bx, bz) in zip(poli, poli[1:] + poli[:1]):
+        if (az > z) != (bz > z) and x < ax + (bx - ax) * (z - az) / (bz - az): unutra = not unutra
+    return unutra
+
+
+def udaljenost(X, Z, linija):
+    """udaljenost svake tačke mreže od izlomljene linije [(x, z), ...]"""
+    d = np.full(X.shape, 1e9)
+    for (ax, az), (bx, bz) in zip(linija[:-1], linija[1:]):
+        ex, ez = bx - ax, bz - az; L2 = ex * ex + ez * ez or 1.0
+        f = np.clip(((X - ax) * ex + (Z - az) * ez) / L2, 0, 1)
+        d = np.minimum(d, np.hypot(X - ax - f * ex, Z - az - f * ez))
+    return d
+
+
+def zgusni(linija, korak):
+    out = []
+    for (ax, az), (bx, bz) in zip(linija[:-1], linija[1:]):
+        m = max(1, int(math.ceil(math.hypot(bx - ax, bz - az) / korak)))
+        out += [(ax + (bx - ax) * i / m, az + (bz - az) * i / m) for i in range(m)]
+    return out + [linija[-1]]
+
+
+class Ostrvo:
+    def __init__(s, ime, sjeme=7):
+        s.ime = ime; s.k = konfig(); s.o = okvir(s.k, ime); s.ZR = s.k['z_ref']
+        t = np.load(izlaz(ime, 'teren.npz'))
+        s.H0 = t['H'].astype(float); s.C = t['C']; s.S = float(t['korak']); s.x0 = float(t['x0']); s.z0 = float(t['z0'])
+        s.ny, s.nx = s.H0.shape
+        s.xs = s.x0 + np.arange(s.nx) * s.S; s.zs = s.z0 + np.arange(s.ny) * s.S
+        s.X, s.Z = np.meshgrid(s.xs, s.zs)
+        s.pod = citaj(izlaz('opcina', 'podaci.json'))
+        s.R = random.Random(sjeme)
+        s.H = s.H0.copy()
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        s.sc = bpy.context.scene
+        s.zauzeto = np.zeros((s.ny, s.nx), bool)
+        s.grupe = {}
+        s._kolekcije = {}
+        kit.h_at = s.h_at
+
+    # --- osnovno -----------------------------------------------------------------------------
+    def kolekcija(s, ime):
+        if ime not in s._kolekcije:
+            c = bpy.data.collections.new(ime); s.sc.collection.children.link(c); s._kolekcije[ime] = c
+        return s._kolekcije[ime]
+
+    def indeks(s, x, z):
+        return (min(max(int((z - s.z0) / s.S + 0.5), 0), s.ny - 1), min(max(int((x - s.x0) / s.S + 0.5), 0), s.nx - 1))
+
+    def h_at(s, x, z):
+        """visina terena u Blenderu (već umanjena za z_ref)"""
+        fx = (x - s.x0) / s.S; fz = (z - s.z0) / s.S
+        j = min(max(int(fx), 0), s.nx - 2); i = min(max(int(fz), 0), s.ny - 2)
+        u = min(max(fx - j, 0), 1); v = min(max(fz - i, 0), 1); H = s.H
+        return float(H[i, j] * (1 - u) * (1 - v) + H[i, j + 1] * u * (1 - v) + H[i + 1, j] * (1 - u) * v + H[i + 1, j + 1] * u * v) - s.ZR
+
+    def P(s, x, z, h):
+        return (x, -z, h - s.ZR)
+
+    def sum_polje(s, maska, frekv, z=0.0):
+        out = np.zeros((s.ny, s.nx))
+        for i, j in zip(*np.nonzero(maska)):
+            out[i, j] = noise.noise(Vector((s.X[i, j] * frekv, s.Z[i, j] * frekv, z)))
+        return out
+
+    def objekat(s, ime, verts, faces, mat, kol):
+        m = bpy.data.meshes.new(ime); m.from_pydata(verts, [], faces); m.update(); m.materials.append(mat)
+        o = bpy.data.objects.new(ime, m); s.kolekcija(kol).objects.link(o); return o
+
+    def objekat_boje(s, ime, verts, faces, boje, mat, kol):
+        o = s.objekat(ime, verts, faces, mat, kol)
+        a = o.data.color_attributes.new('Boja', 'FLOAT_COLOR', 'POINT')
+        a.data.foreach_set('color', [x for c in boje for x in (*c, 1.0)])
+        return o
+
+    # --- teren -------------------------------------------------------------------------------
+    def osnovne_boje(s):
+        col = np.ones((s.ny, s.nx, 4), np.float32); col[..., :3] = (0.34, 0.54, 0.20)
+        col[s.C == 10, :3] = (0.19, 0.37, 0.13); col[s.C == 40, :3] = (0.45, 0.50, 0.20)
+        return col
+
+    def teren(s, col):
+        ny, nx = s.ny, s.nx
+        co = np.zeros((ny, nx, 3), np.float32); co[..., 0] = s.X; co[..., 1] = -s.Z; co[..., 2] = s.H - s.ZR
+        idx = np.arange(nx * ny).reshape(ny, nx)
+        a = idx[:-1, :-1].ravel(); b = idx[:-1, 1:].ravel(); c = idx[1:, 1:].ravel(); d = idx[1:, :-1].ravel()
+        me = bpy.data.meshes.new('Teren'); me.vertices.add(nx * ny); me.vertices.foreach_set('co', co.ravel())
+        n = len(a)
+        me.loops.add(n * 4); me.loops.foreach_set('vertex_index', np.c_[a, d, c, b].ravel())
+        me.polygons.add(n); me.polygons.foreach_set('loop_start', np.arange(0, n * 4, 4)); me.polygons.foreach_set('loop_total', np.full(n, 4))
+        me.update(calc_edges=True)
+        ca = me.color_attributes.new('Boja', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', col.ravel())
+        me.materials.append(kit.mat_atribut('Teren · pokrivač', 0.95))
+        s.kolekcija('Teren').objects.link(bpy.data.objects.new('Teren', me))
+
+    # --- predmeti ----------------------------------------------------------------------------
+    def grudva(s, centar, r, mat, spljosti=0.7, hrapavo=0.35, kol='Stijene', podjela=1):
+        bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=podjela, radius=r)
+        for v in bm.verts:
+            v.co *= 1 + hrapavo * noise.noise(v.co * 0.7 + Vector(centar) * 0.13) * 2
+            v.co.z *= spljosti
+            v.co += Vector(centar)
+        m = bpy.data.meshes.new('Kamen'); bm.to_mesh(m); bm.free(); m.materials.append(mat)
+        s.kolekcija(kol).objects.link(bpy.data.objects.new('Kamen', m))
+
+    def kuca(s, m, x, z, sx, sy, ang, visina=5.0, zid=(0.80, 0.76, 0.66), krov=(0.50, 0.11, 0.06), sljeme=2.6):
+        z0 = s.h_at(x, z) - 0.5; ca, sa = math.cos(ang), math.sin(ang)
+
+        def p(u, v, h): return (x + u * ca - v * sa, -z + u * sa + v * ca, z0 + h)
+        m.kutija(x, -z, z0, sx, sy, visina, ang, zid, dno=False)
+        u, v = sx / 2 + 0.6, sy / 2 + 0.6
+        m.poly([p(-u, -v, visina), p(u, -v, visina), p(u, 0, visina + sljeme), p(-u, 0, visina + sljeme)], krov)
+        m.poly([p(u, v, visina), p(-u, v, visina), p(-u, 0, visina + sljeme), p(u, 0, visina + sljeme)], krov)
+        for e in (-sx / 2, sx / 2):
+            m.poly([p(e, -sy / 2, visina), p(e, sy / 2, visina), p(e, 0, visina + sljeme)], zid)
+        for e in np.arange(-sx / 2 + 1.5, sx / 2 - 0.8, 2.4):
+            for w in (-sy / 2, sy / 2):
+                m.kutija(*p(e, w, 0)[:2], z0 + visina - 2.2, 1.1, 0.16, 1.2, ang, (0.05, 0.09, 0.12))
+
+    def covjek(s, m, x, z, h, boja):
+        m.kutija(x, -z, h - s.ZR, 0.55, 0.40, 1.35, s.R.uniform(0, 3.1), boja)
+        m.kutija(x, -z, h - s.ZR + 1.4, 0.34, 0.34, 0.34, 0.0, (0.55, 0.32, 0.20))
+
+    def zauzmi(s, tacke, radijus):
+        n = int(math.ceil(radijus / s.S))
+        for x, z in tacke:
+            i, j = s.indeks(x, z)
+            s.zauzeto[max(0, i - n):i + n + 1, max(0, j - n):j + n + 1] = True
+
+    def u_okviru(s, x, z, rub=4.0):
+        return s.xs[0] + rub < x < s.xs[-1] - rub and s.zs[0] + rub < z < s.zs[-1] - rub
+
+    def putevi(s, preskoci=()):
+        """putevi iz OSM-a: staze i makadam svijetli, asfalt siv (bez linija)"""
+        m = kit.Mreza('Putevi')
+        for c in s.pod['ceste']:
+            p = [(x, z) for x, z in c['t'] if s.u_okviru(x, z, 0)]
+            if len(p) < 2 or c['v'] in preskoci: continue
+            g = zgusni(p, 2.5); s.zauzmi(g, 2.5)
+            sirina = {'path': 1.8, 'footway': 1.8, 'track': 3.0}.get(c['v'], 4.6)
+            boja = (0.62, 0.52, 0.36) if c['v'] in ('path', 'footway', 'track') else (0.23, 0.23, 0.22)
+            kit.traka(m, [(x, -z, s.h_at(x, z)) for x, z in g], sirina, 0.25, boja, pratiteren=True)
+        m.objekat(s.kolekcija('Putevi'), kit.mat_atribut(s.ime + ' · put', 0.9))
+
+    # --- raslinje ----------------------------------------------------------------------------
+    def sadi(s, vrsta, x, z, vel, h=None):
+        if not hasattr(s, 'protos'):
+            c = s.kolekcija('Prototipovi'); s.protos = kit.prototipovi(c)
+            s.sc.view_layers[0].layer_collection.children['Prototipovi'].exclude = True
+        v = s.R.randrange(len(s.protos[vrsta]))
+        z_ = s.h_at(x, z) - 0.2 if h is None else h - s.ZR
+        s.grupe.setdefault((vrsta, v), []).append((x, -z, z_, vel, s.R.uniform(0, 6.28)))
+
+    def suma(s, korak=4.9, uslov=None, cetinari=0.08):
+        """stabla po klasama ESA WorldCover; uslov(x, z, i, j) vraća množilac veličine ili 0 za bez stabla"""
+        R = s.R
+        for zz in np.arange(s.zs[0] + 2, s.zs[-1] - 2, korak):
+            for xx in np.arange(s.xs[0] + 2, s.xs[-1] - 2, korak):
+                x = xx + R.uniform(-2, 2); z = zz + R.uniform(-2, 2)
+                i, j = s.indeks(x, z)
+                if s.zauzeto[i, j]: continue
+                f = uslov(x, z, i, j) if uslov else 1.0
+                if not f: continue
+                if s.C[i, j] in (30, 40) and R.random() < 0.88: continue
+                if s.C[i, j] in (50, 80) and R.random() < 0.8: continue
+                guste = noise.noise(Vector((x * 0.028, z * 0.028, 1.0)))
+                s.sadi('cetinar' if R.random() < cetinari else 'listopadno', x, z, f * max(0.6, 1.02 + 0.55 * guste + R.uniform(-0.2, 0.2)))
+
+    def zavrsi(s):
+        for (vrsta, v), lista in s.grupe.items():
+            kit.instance_na_tackama(s.kolekcija('Vegetacija'), '%s %d' % (vrsta, v), lista, s.protos[vrsta][v])
+        log('stabala i grmova', sum(len(l) for l in s.grupe.values()))
+        kit.svjetlo(s.sc, s.k['sunce'])
+        bpy.ops.wm.save_as_mainfile(filepath=izlaz(s.ime, 'scena.blend'))
+        log('spremljeno')
