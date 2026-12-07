@@ -58,8 +58,10 @@ ZID_I = [(-5587.5, -2018.0), (-5592.5, -2008.0), (-5617.0, -1958.0), uv(52, 34)]
 OGRADA_J = [uv(52, 34), uv(-56, 34)]
 OGRADA_Z = [uv(-56, 34), (-5692.0, -2062.5)]
 STADION = OGRADA_S + ZID_I[1:] + [uv(-56, 34)]
-PARKING = [uv(-33, 56), uv(55, 56), uv(56, 78), uv(57.5, 101), uv(56, 110), s2(215, 525), s2(190, 430), s2(170, 350)]
-SLJUNAK = [uv(-33, 56), uv(55, 56), uv(56, 78), uv(56.5, 98), uv(42, 103), uv(18, 100), uv(2, 95), s2(190, 430), s2(170, 350)]
+PARKING = [uv(-33, 56), uv(55, 56), uv(56, 78), uv(56, 92), (-5652.0, -1896.0), (-5651.7, -1891.5), (-5656.7, -1887.9),
+           (-5658.3, -1879.0), (-5680.0, -1882.0), (-5678.6, -1890.0), (-5678.0, -1896.8), (-5682.9, -1906.6), (-5687.4, -1916.1),
+           s2(190, 430), s2(170, 350)]                          # šljunak do same R405 (korisnikove crte), bez trave na ulazu
+SLJUNAK = PARKING
 DVORISTE = [uv(-40, 34), uv(52, 34), uv(52, 56), uv(-33, 56), uv(-40, 45)]
 FABRIKA = [s3(345, 245), s3(600, 262), s3(668, 405), s3(500, 375), s3(345, 355)]
 GUSTIS = [(-5822, -2043), (-5772, -1997), (-5733, -1952), (-5700, -1922), (-5698, -1895), (-5822, -1903)]
@@ -555,6 +557,9 @@ for s_, ang_ in ((1, ang_t), (-1, ang_t + math.pi)):
     for k in (-1.85, 1.85):                                   # grbovi u uglovima table
         c_ = (SX + e_t[0] * k + n_t[0] * 0.15 * s_, SZ + e_t[1] * k + n_t[1] * 0.15 * s_)
         plocha([P(c_[0] + e_t[0] * 0.28 * math.cos(math.tau * i / 12), c_[1] + e_t[1] * 0.28 * math.cos(math.tau * i / 12), 3.45 + 0.28 * math.sin(math.tau * i / 12)) for i in range(12)], ZELENA)
+plocha([P(SX + 1.4 + 4.8 * math.cos(math.tau * i / 24) * e_t[0] + 2.2 * math.sin(math.tau * i / 24) * n_t[0],
+          SZ - 0.9 + 4.8 * math.cos(math.tau * i / 24) * e_t[1] + 2.2 * math.sin(math.tau * i / 24) * n_t[1], 0.07) for i in range(24)],
+       (0.30, 0.45, 0.16))                                     # travnato ostrvo oko table i jarbola
 JX, JZ = SX + 3.6, SZ - 2.4
 stub(JX, JZ, -0.3, 1.8, 0.24, ZELENA)
 stub(JX, JZ, 1.5, 6.5, 0.18, (0.60, 0.60, 0.58))
