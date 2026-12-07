@@ -11,6 +11,7 @@ from mathutils import Vector, noise
 from mathutils.geometry import tessellate_polygon
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ostrvo import Ostrvo, kit, glatko, mijesaj, u_poligonu, udaljenost, zgusni, citaj, log, OVDJE
+from zajedno import u_lokalno
 
 o = Ostrvo('stari-majdan', 41)
 R = o.R; X, Z = o.X, o.Z
@@ -576,6 +577,80 @@ for x, z in zgusni(ZIVICA, 1.05):
 o.zauzmi([(x, z) for x in range(-4871, -4801, 3) for z in range(-6858, -6824, 3) if u_poligonu(x, z, PARK)], 2.0)
 LIPE = [(-4857, -6850), (-4846, -6851), (-4837, -6851.5), (-4855, -6832), (-4843, -6833), (-4800.5, -6845), (-4868, -6831), (-4857, -6827.5), (-4836, -6844)]
 for x, z in LIPE: o.sadi('listopadno', x, z, R.uniform(0.85, 1.15))
+
+# --- bijela dvospratnica uz trg (škola i mjesna zajednica): balkon nad ulazom, zastava -------------------------------
+SK_U, SK_V = (0.991, -0.129), (0.129, 0.991)
+SK = (-4822.0, -6814.1)
+S0 = h_put(*SK) + 0.1
+zgrada(SK, SK_U, 36.4, 12.8, S0, 6.6, krov=(0.25, 0.075, 0.045), sljeme=2.8, cetverovodni=True)
+zgrada((-4832.6, -6803.6), SK_V, 13.0, 12.4, S0, 6.55, krov=(0.25, 0.075, 0.045), sljeme=2.75, cetverovodni=True)
+fx, fz = SK[0] - SK_V[0] * 6.4, SK[1] - SK_V[1] * 6.4         # sredina sjevernog pročelja
+sj = (-SK_V[0], -SK_V[1])
+kvad(fx + sj[0] * 0.7, fz + sj[1] * 0.7, S0 + 3.2, 8.4, 1.4, 0.22, ugao(*SK_U), (0.66, 0.65, 0.60))
+ograda([(fx - SK_U[0] * 4.1 + sj[0] * 1.35, fz - SK_U[1] * 4.1 + sj[1] * 1.35), (fx + SK_U[0] * 4.1 + sj[0] * 1.35, fz + SK_U[1] * 4.1 + sj[1] * 1.35)],
+       2.0, 0.95, (0.16, 0.16, 0.17), None, 0.3, lambda x, z: S0 + 3.0)
+for s_ in (-3.9, 3.9): kvad(fx + SK_U[0] * s_ + sj[0] * 1.25, fz + SK_U[1] * s_ + sj[1] * 1.25, S0, 0.24, 0.24, 3.2, ugao(*SK_U), (0.72, 0.71, 0.66))
+prozor((fx + sj[0] * 0.04, fz + sj[1] * 0.04), SK_U, sj, S0 + 0.05, 2.4, 2.7, (0.06, 0.05, 0.04), False, (0.45, 0.44, 0.40))
+zastava(fx - SK_U[0] * 6.5 + sj[0] * 3.0, fz - SK_U[1] * 6.5 + sj[1] * 3.0, True)
+ravna([(-4842, -6819.5), (-4804, -6824.4), (-4803.2, -6831.0), (-4842, -6823.8)], (0.44, 0.43, 0.39), 0.12)
+# klupske kućice kod igrališta
+zgrada((-4789.5, -6801.5), (0.94, 0.34), 21.0, 10.5, h_put(-4789.5, -6801.5), 3.6, zid=(0.78, 0.74, 0.62), krov=(0.42, 0.10, 0.05), sljeme=2.4, spratova=1)
+zgrada((-4810.0, -6782.0), (0.995, -0.1), 19.0, 13.0, h_put(-4810.0, -6782.0), 3.8, krov=(0.45, 0.11, 0.05), sljeme=2.6, spratova=1, cetverovodni=True)
+
+# --- ugao kod hrama: bijeli dio s četverovodnim krovom i nedovršeni dio od opeke s natpisom ---------------------------
+zgrada((-4882.4, -6851.0), (1.0, 0.0), 12.4, 11.4, h_put(-4882.4, -6851.0), 6.6, krov=(0.15, 0.12, 0.10), sljeme=2.5, cetverovodni=True)
+zgrada((-4883.6, -6838.0), (0.0, 1.0), 14.4, 10.2, h_put(-4883.6, -6838.0), 6.0, zid=(0.50, 0.17, 0.08), krov=(0.24, 0.08, 0.05), sljeme=2.6,
+       sokl=(0.40, 0.36, 0.30), prozor_boja=(0.04, 0.03, 0.025))
+kvad(-4878.4, -6838.0, h_put(-4878.4, -6838.0) + 3.0, 0.14, 9.0, 0.75, 0.0, (0.80, 0.76, 0.66))
+for k in range(7): kvad(-4878.3, -6841.4 + k * 1.15, h_put(-4878.4, -6838.0) + 3.15, 0.1, 0.7, 0.45, 0.0, (0.55, 0.05, 0.03))
+# poslovne zgrade uz kružni tok, sjeverno od R404
+zgrada((-4857.3, -6888.5), (0.372, -0.928), 24.0, 9.6, h_put(-4857.3, -6888.5), 6.0, zid=(0.80, 0.76, 0.64), krov=(0.30, 0.08, 0.04), sljeme=2.5)
+zgrada((-4844.5, -6879.4), (0.364, -0.931), 15.0, 11.6, h_put(-4844.5, -6879.4), 6.2, zid=(0.82, 0.81, 0.76), krov=(0.14, 0.13, 0.13), sljeme=2.4, cetverovodni=True)
+POSEBNE = [(-4923.9, -6857.6), (-4882.4, -6851.0), (-4883.6, -6838.0), (-4857.3, -6888.5), (-4844.5, -6879.4), (-4822.0, -6814.1),
+           (-4832.6, -6803.6), (-4789.5, -6801.5), (-4810.0, -6782.0), (-4916.4, -6837.0), (-4809.0, -6871.5)]
+for c in POSEBNE:
+    o.zauzmi([(c[0] + a, c[1] + b) for a in range(-9, 10, 3) for b in range(-9, 10, 3)], 2.0)
+
+# --- kružni tok, razdjelna ostrva i pješački prelazi ------------------------------------------------------------
+OSTRVA = [[(-4873, -6906), (-4880, -6905), (-4884, -6893), (-4882, -6886), (-4876, -6886), (-4873, -6888), (-4869, -6899), (-4871, -6905)],
+          [(-4877, -6875), (-4885, -6876), (-4888, -6872), (-4883, -6871), (-4878, -6870), (-4876, -6872)],
+          [(-4864, -6869), (-4868, -6869), (-4865, -6868), (-4849.5, -6864), (-4849, -6865)]]
+for poli in OSTRVA:
+    ravna(poli, (0.27, 0.44, 0.13), 0.5, h_fn=h_put)
+    for a, b in zip(poli, poli[1:] + poli[:1]):
+        greda(a, b, h_put((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), 0.32, 0.55, (0.62, 0.61, 0.56))
+for x, z, boja in ((-4877, -6896, (0.55, 0.05, 0.04)), (-4874, -6900, (0.80, 0.60, 0.04)), (-4879, -6891, (0.80, 0.78, 0.72))):
+    valjak((x, z), 1.1, 0.7, h_put(x, z) + 0.45, h_put(x, z) + 0.8, boja, 10)
+
+
+def znak(x, z, boja, r=0.45):
+    h = h_put(x, z) + 0.3
+    kvad(x, z, h, 0.09, 0.09, 2.2, 0.0, (0.40, 0.41, 0.42))
+    for u in (0.0, math.pi / 2):
+        prozor((x, z), (math.cos(u), math.sin(u)), (-math.sin(u), math.cos(u)), h + 2.0, r * 2, r * 2, boja, True)
+
+
+for x, z in ((-4894.5, -6862.5), (-4861.0, -6911.0), (-4858.0, -6866.5)): znak(x, z, (0.02, 0.09, 0.45))
+znak(-4898.8, -6873.5, (0.55, 0.02, 0.02))
+
+
+def zebra(lat, lon):
+    cx, cz = u_lokalno(o.k, lat, lon)
+    najb = None
+    for c in o.pod['ceste']:
+        if c['v'] not in STILOVI: continue
+        for a, b in zip(c['t'][:-1], c['t'][1:]):
+            ex, ez = b[0] - a[0], b[1] - a[1]; L2 = ex * ex + ez * ez or 1
+            f = max(0, min(1, ((cx - a[0]) * ex + (cz - a[1]) * ez) / L2))
+            d = math.hypot(cx - a[0] - f * ex, cz - a[1] - f * ez)
+            if najb is None or d < najb[0]: najb = (d, ex / math.sqrt(L2), ez / math.sqrt(L2), STILOVI[c['v']][0])
+    _, ux, uz, sirina = najb
+    for s_ in np.arange(-sirina / 2 + 0.45, sirina / 2 - 0.2, 0.9):
+        kvad(cx - uz * s_, cz + ux * s_, h_put(cx, cz) + 0.37, 2.6, 0.45, 0.02, ugao(ux, uz), (0.78, 0.77, 0.72))
+
+
+for lat, lon in ((44.8287956, 16.6054945), (44.8283975, 16.6050127), (44.8284229, 16.6053383), (44.8285127, 16.605377), (44.8284228, 16.6057656)):
+    zebra(lat, lon)
 
 # --- kraj ----------------------------------------------------------------------------------------------
 m.objekat(o.kolekcija('Majdan'), kit.mat_atribut('Majdan · zidovi', 0.85))
