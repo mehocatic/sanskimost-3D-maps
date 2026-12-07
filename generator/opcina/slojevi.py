@@ -13,7 +13,7 @@ from zajedno import konfig, okvir, izlaz, citaj, pisi, putanja, u_lokalno, log
 k = konfig(); ZR = k['z_ref']
 MAPA = putanja(k['karta']['izlaz'])
 # okvir: (uvlačenje ruba, širina pretapanja) u metrima; pločice s pretopljenim rubom pravi rubovi.py
-PRETAPANJE = {'grad': (30.0, 260.0), 'blihe': (10.0, 170.0), 'bobijasko-oko': (10.0, 110.0), 'korcanica': (10.0, 120.0), 'kamengrad': (10.0, 150.0), 'stadion-rudara': (10.0, 120.0)}
+PRETAPANJE = {'grad': (20.0, 110.0), 'blihe': (10.0, 70.0), 'bobijasko-oko': (10.0, 50.0), 'korcanica': (10.0, 60.0), 'kamengrad': (10.0, 60.0), 'stadion-rudara': (10.0, 50.0)}
 SLOJEVI = list(PRETAPANJE)
 MJESTA = [('grad', 'Sanski Most', 44.76559, 16.66702, 225), ('blihe', 'Vodopad Blihe', 44.78899, 16.52476, 135),
           ('kamengrad', 'Kamengrad i musala', 44.78558, 16.57185, 225), ('stari-majdan', 'Stari Majdan', 44.82787, 16.60498, None),
