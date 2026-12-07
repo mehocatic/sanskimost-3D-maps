@@ -362,26 +362,99 @@ for _ in range(420):
 x, z = iz_toka(37, -4)
 grudva((x, -z, h_at(x, z) + 1.0), 3.0, kamen[2], 0.65, 0.35, C_STI, 'Gromada', 2)      # velika svijetla gromada na ušću vira
 
-# --- drvena staza s ogradom i putevi iz OSM-a ----------------------------------------------------
-sm = kit.Mreza('Staza'); drvo = (0.30, 0.17, 0.08)
-tacke = [(s, 13 + 3 * math.sin(s / 31.0) + max(0, 80 - s) * 0.12) for s in np.arange(58, 260, 3.0)]
-prethodna = None
-for s, t_ in tacke:
-    x, z = iz_toka(s, t_); y = -z; h = h_at(x, z) + 0.9
-    if prethodna:
-        px, py, ph, pk = prethodna
-        ang = math.atan2(y - py, x - px); L = math.hypot(x - px, y - py)
-        sm.kutija((x + px) / 2, (y + py) / 2, (h + ph) / 2 - 0.3, L + 0.4, 2.6, 0.3, ang, drvo)
-        for strana in (-1.25, 1.25):
-            ox, oy = -math.sin(ang) * strana, math.cos(ang) * strana
-            sm.kutija(x + ox, y + oy, h, 0.2, 0.2, 1.2, ang, drvo)
-            sm.kutija((x + px) / 2 + ox, (y + py) / 2 + oy, (h + ph) / 2 + 1.05, L + 0.2, 0.14, 0.14, ang, drvo)
-    prethodna = (x, y, h, 0)
+# --- drvena šetnica desno od potoka, vidikovac i stepenice na gornju platformu --------------------------
+sm = kit.Mreza('Staza')
+DASKE = [(0.52, 0.38, 0.19), (0.45, 0.32, 0.16), (0.58, 0.43, 0.23)]
+OGRADA, GREDA = (0.62, 0.44, 0.20), (0.24, 0.15, 0.07)
+staza_tacke = []
+
+
+def na_tlu(s_, q, iznad):
+    x, z = iz_toka(s_, q); return (x, -z, h_at(x, z) + iznad)
+
+
+def stub(x, y, vrh):
+    dole = h_at(x, -y) - 0.6
+    if vrh > dole: sm.kutija(x, y, dole, 0.28, 0.28, vrh - dole, 0.0, GREDA)
+
+
+def ograda(a, b):
+    """stubići, rukohvat i srednja letva duž ivice od a do b"""
+    L = math.hypot(b[0] - a[0], b[1] - a[1]); m_ = max(1, round(L / 2.2)); ang = math.atan2(b[1] - a[1], b[0] - a[0])
+    for i in range(m_ + 1):
+        f = i / m_; sm.kutija(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f, 0.22, 0.22, 1.25, ang, OGRADA)
+    for i in range(m_):
+        f0, f1 = i / m_, (i + 1) / m_
+        p0 = [a[k_] + (b[k_] - a[k_]) * f0 for k_ in range(3)]; p1 = [a[k_] + (b[k_] - a[k_]) * f1 for k_ in range(3)]
+        for h_, deb in ((1.20, 0.22), (0.65, 0.14)):
+            sm.kutija((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, (p0[2] + p1[2]) / 2 + h_, L / m_ + 0.1, deb, 0.16, ang, OGRADA)
+
+
+def dionica(a, b, sirina=3.0):
+    """ravna dionica šetnice: poprečne daske, grede, stubovi i obje ograde"""
+    L = math.hypot(b[0] - a[0], b[1] - a[1]); ang = math.atan2(b[1] - a[1], b[0] - a[0]); m_ = max(1, int(L / 0.7))
+    ox, oy = -math.sin(ang), math.cos(ang)
+    for i in range(m_):
+        f = (i + 0.5) / m_
+        sm.kutija(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f - 0.22, L / m_ + 0.03, sirina, 0.22, ang, DASKE[R.randrange(3)])
+    for strana in (-sirina / 2, sirina / 2):
+        a_ = (a[0] + ox * strana, a[1] + oy * strana, a[2]); b_ = (b[0] + ox * strana, b[1] + oy * strana, b[2])
+        ograda(a_, b_)
+        for i in range(int(L / 3.0) + 1):
+            f = i * 3.0 / max(L, 3.0); stub(a_[0] + (b_[0] - a_[0]) * f, a_[1] + (b_[1] - a_[1]) * f, a_[2] + (b_[2] - a_[2]) * f - 0.2)
+
+
+trasa = [(156, -7.0), (126, -8.0), (98, -9.0), (72, -10.5), (54, -12.0), (44, -12.5)]
+vis = [na_tlu(s_, q, 1.1) for s_, q in trasa]
+for a_, b_ in zip(vis[:-1], vis[1:]):
+    dionica(a_, b_)
+for (s0, q0), (s1, q1) in zip(trasa[:-1], trasa[1:]):
+    staza_tacke += [iz_toka(s0 + (s1 - s0) * f, q0 + (q1 - q0) * f) for f in np.linspace(0, 1, 12)]
+Z1 = vis[-1][2]
+
+
+def platforma(s_, q, z, ds, dq, otvori=()):
+    uglovi = [(s_ - ds, q - dq), (s_ + ds, q - dq), (s_ + ds, q + dq), (s_ - ds, q + dq)]
+    pts = [(*na_tlu(a_, b_, 0)[:2], z) for a_, b_ in uglovi]
+    sm.poly(pts, DASKE[0])
+    for i in range(4):
+        a_, b_ = pts[i], pts[(i + 1) % 4]
+        sm.poly([(a_[0], a_[1], z - 0.35), (b_[0], b_[1], z - 0.35), b_, a_], GREDA)
+        if i not in otvori: ograda(a_, b_)
+        stub(a_[0], a_[1], z - 0.2)
+    staza_tacke.extend(iz_toka(s_ + i_, q + j_) for i_ in (-ds, 0, ds) for j_ in (-dq, 0, dq))
+
+
+platforma(41.0, -12.5, Z1, 3.0, 3.0, otvori=(0, 1))          # donji vidikovac uz vir
+# stepenice udesno uz padinu pa gornja platforma
+x0_, y0_ = na_tlu(40.0, -15.5, 0)[:2]; x1_, y1_ = na_tlu(35.0, -22.0, 0)[:2]
+Z2 = max(Z1 + 3.6, na_tlu(34.0, -23.0, 1.0)[2])
+ang = math.atan2(y1_ - y0_, x1_ - x0_); L = math.hypot(x1_ - x0_, y1_ - y0_); NS = 12
+for i in range(NS):
+    f = (i + 0.5) / NS
+    sm.kutija(x0_ + (x1_ - x0_) * f, y0_ + (y1_ - y0_) * f, Z1 + (Z2 - Z1) * (i + 1) / NS - 0.2, L / NS + 0.08, 2.4, 0.2, ang, DASKE[i % 3])
+for strana in (-1.2, 1.2):
+    ox, oy = -math.sin(ang) * strana, math.cos(ang) * strana
+    ograda((x0_ + ox, y0_ + oy, Z1), (x1_ + ox, y1_ + oy, Z2))
+    for f in (0.35, 0.7): stub(x0_ + (x1_ - x0_) * f + ox, y0_ + (y1_ - y0_) * f + oy, Z1 + (Z2 - Z1) * f - 0.2)
+platforma(33.0, -22.5, Z2, 3.2, 2.2, otvori=(2,))
+
+# posjetioci, za osjećaj veličine
+ODJECA = [(0.55, 0.05, 0.04), (0.03, 0.10, 0.35), (0.20, 0.45, 0.06), (0.03, 0.03, 0.04), (0.70, 0.22, 0.02), (0.75, 0.75, 0.72)]
+ljudi = [(*na_tlu(s_, q, 0)[:2], z) for s_, q, z in ((41, -11, Z1), (39.5, -12.5, Z1), (42, -13.5, Z1), (33, -22, Z2), (31.5, -23, Z2))]
+for i in (0, 1, 2, 3):
+    a_, b_ = vis[i], vis[i + 1]; f = R.uniform(0.2, 0.8)
+    ljudi.append((a_[0] + (b_[0] - a_[0]) * f, a_[1] + (b_[1] - a_[1]) * f + R.uniform(-0.6, 0.6), a_[2] + (b_[2] - a_[2]) * f))
+for x, y, z in ljudi:
+    sm.kutija(x, y, z, 0.55, 0.40, 1.35, R.uniform(0, 3.1), ODJECA[R.randrange(len(ODJECA))])
+    sm.kutija(x, y, z + 1.4, 0.34, 0.34, 0.34, 0.0, (0.55, 0.32, 0.20))
 sm.objekat(kolekcija('Staza'), kit.mat_atribut('Blihe · drvo', 0.8))
 cm = kit.Mreza('Putevi'); putevi = []
 for c in pod['ceste']:
     p = [(x, z) for x, z in c['t'] if xs[0] < x < xs[-1] and zs[0] < z < zs[-1]]
+    p = [(x, z) for x, z in p if not (u_tok(x, z)[0] < 150 and abs(u_tok(x, z)[1]) < 45 and u_tok(x, z)[0] > 0)]   # tu je šetnica
     if len(p) < 2: continue
+    if c['v'] == 'path' and u_tok(*p[-1])[0] < 175: p.append(iz_toka(*trasa[0]))
     gusto = []
     for (ax, az), (bx, bz) in zip(p[:-1], p[1:]):
         m_ = max(1, int(math.hypot(bx - ax, bz - az) / 3))
