@@ -43,6 +43,18 @@ def ugao_slike(p):
     return np.array(p['centar']) + np.array(p['desno']) * p['u0'] + np.array(p['gore']) * p['v1']
 
 
+def ostri_sloj(p):
+    """oštri sloj cijele općine (ostro.py): isti položaj kao ostali, uz popis postojećih pločica"""
+    put = os.path.join(MAPA, 'ostro.json')
+    if not os.path.exists(put): return None
+    q = next(a for a in citaj(put)['pogledi'] if a['azimut'] == p['azimut'])
+    d = ugao_slike(q) - np.array(p['centar'])
+    razmjera = q['m_po_pikselu'] / p['m_po_pikselu']
+    return {'id': 'ostro', 'popis': 'ostro-%d.json' % q['azimut'], 'dzi': 'ostro-%d.dzi' % q['azimut'],
+            'x': (float(d @ np.array(p['desno'])) - p['u0']) / p['m_po_pikselu'], 'y': (p['v1'] - float(d @ np.array(p['gore']))) / p['m_po_pikselu'],
+            'sirina': q['sirina'] * razmjera, 'visina': q['visina'] * razmjera}
+
+
 def main():
     pregled = citaj(os.path.join(MAPA, 'opcina.json'))
     tp = teren('opcina')
@@ -63,6 +75,8 @@ def main():
             sirina = q['sirina'] * q['m_po_pikselu'] / p['m_po_pikselu']
             s = {'id': ime, 'dzi': '%s-rub-%d.dzi' % (ime, q['azimut']), 'x': x_px, 'y': y_px, 'sirina': sirina, 'visina': sirina * q['visina'] / q['sirina']}
             slojevi.append(s)
+        ostro = ostri_sloj(p)
+        if ostro: slojevi.insert(0, ostro)       # ispod grada i ostrva
         oznake = {m['id']: [round(v, 1) for v in na_sliku(p, m['x'], m['z'], m['h'])] for m in mjesta}
         pogledi.append({'azimut': p['azimut'], 'dzi': p['dzi'], 'sirina': p['sirina'], 'visina': p['visina'],
                         'm_po_pikselu': p['m_po_pikselu'], 'slojevi': slojevi, 'oznake': oznake})
