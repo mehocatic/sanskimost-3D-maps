@@ -405,6 +405,23 @@ for i in range(22):
         nx_, nz_ = V[0] * 0.07, V[1] * 0.07
         tekst(sadrzaj, x + nx_, z + nz_, 0.9, 0.45, ang_, slova, 2.3)
 
+# --- četiri stuba reflektora uz igralište (položaji s korisnikovog snimka) -----------------------------------
+POCINC = (0.36, 0.37, 0.38)
+for fx, fz in ((-5671.8, -2055.1), (-5603.6, -2022.0), (-5704.6, -1991.5), (-5637.4, -1956.4)):
+    u_ = (fx - C[0]) * U[0] + (fz - C[1]) * U[1]
+    cilj = uv(u_ * 0.45, 0.0)
+    dx, dz = cilj[0] - fx, cilj[1] - fz; d = math.hypot(dx, dz)
+    n_ = (dx / d, dz / d); e_ = (-n_[1], n_[0]); a_ = ugao(*e_)
+    kvad(fx, fz, -0.2, 1.2, 1.2, 0.55, a_, BETON)
+    for h0, h1, deb in ((0.3, 7.0, 0.55), (7.0, 13.0, 0.44), (13.0, 19.0, 0.34)):
+        kvad(fx, fz, h0, deb, deb, h1 - h0, a_, POCINC)
+    for red, h in enumerate((18.2, 19.3)):
+        kvad(fx + n_[0] * 0.25, fz + n_[1] * 0.25, h, 3.4, 0.16, 0.16, a_, POCINC)
+        for k_ in (-1.35, -0.45, 0.45, 1.35):
+            lx, lz = fx + e_[0] * k_ + n_[0] * 0.45, fz + e_[1] * k_ + n_[1] * 0.45
+            kvad(lx, lz, h + 0.1, 0.72, 0.36, 0.62, a_, (0.07, 0.075, 0.08))
+            kvad(lx + n_[0] * 0.2, lz + n_[1] * 0.2, h + 0.17, 0.60, 0.05, 0.48, a_, (0.82, 0.84, 0.80))
+
 # --- igralište: trake košene trave, izlizana mjesta, linije, golovi i zastavice ----------------------------------
 trava = kit.Mreza('Igralište')
 n = 18
