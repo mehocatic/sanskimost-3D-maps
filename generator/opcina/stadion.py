@@ -2,8 +2,8 @@
 
 blender -b --python-exit-code 1 --python generator/opcina/stadion.py
 Položaji i mjere sa Google satelita; izgled prema Street View (R405, 11/2025) i fotografijama s utakmica;
-ceste i voda iz OSM-a; kuće iz Microsoftovih tlocrta. Reflektora nema ni na jednom snimku.
-Roštilj od opeke je na procijenjenom mjestu.
+ceste i voda iz OSM-a; kuće iz Microsoftovih tlocrta. Reflektori, semafor i reklame prema korisnikovom satelitskom snimku i
+fotografijama RTV Sana. Roštilj od opeke je na procijenjenom mjestu.
 """
 import math, os, sys
 import bpy
