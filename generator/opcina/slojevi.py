@@ -1,0 +1,74 @@
+"""Položaj slojeva i oznaka na preglednoj karti, za svaki ugao pogleda.
+
+python generator/opcina/slojevi.py
+Svi slojevi imaju istu ortografsku kameru, pa je položaj detaljne slike na preglednoj čist pomak i razmjera.
+Rubove detaljnih slojeva pretapa rubovi.py, pa se ne vidi ni ivica makete ni oštar prelaz.
+Izlaz: public/mapa/slojevi.json
+"""
+import os, sys
+import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'faze'))
+from zajedno import konfig, okvir, izlaz, citaj, pisi, putanja, u_lokalno, log
+
+k = konfig(); ZR = k['z_ref']
+MAPA = putanja(k['karta']['izlaz'])
+# okvir: (uvlačenje ruba, širina pretapanja) u metrima; pločice s pretopljenim rubom pravi rubovi.py
+PRETAPANJE = {'grad': (30.0, 260.0), 'blihe': (10.0, 170.0)}
+SLOJEVI = list(PRETAPANJE)
+MJESTA = [('grad', 'Sanski Most', 44.76559, 16.66702, 225), ('blihe', 'Vodopad Blihe', 44.78899, 16.52476, 135),
+          ('kamengrad', 'Kamengrad i musala', 44.77971, 16.56308, None), ('stari-majdan', 'Stari Majdan', 44.82787, 16.60498, None),
+          ('dabarska', 'Dabarska pećina', 44.71006, 16.63842, None), ('hrustovacka', 'Hrustovačka pećina', 44.67267, 16.70065, None),
+          ('bobijasko-oko', 'Bobijaško oko', 44.7016, 16.4632, None), ('korcanica', 'Korčanica', 44.68727, 16.4376, None)]
+
+
+def teren(ime):
+    t = np.load(izlaz(ime, 'teren.npz'))
+    return t['H'].astype(float), float(t['x0']), float(t['z0']), float(t['korak'])
+
+
+def visina(t, x, z):
+    H, x0, z0, s = t
+    i = int(np.clip(round((z - z0) / s), 0, H.shape[0] - 1)); j = int(np.clip(round((x - x0) / s), 0, H.shape[1] - 1))
+    return float(H[i, j])
+
+
+def na_sliku(p, x, z, h):
+    r = np.array((x, -z, h - ZR)) - np.array(p['centar'])
+    return ((float(r @ np.array(p['desno'])) - p['u0']) / p['m_po_pikselu'], (p['v1'] - float(r @ np.array(p['gore']))) / p['m_po_pikselu'])
+
+
+def ugao_slike(p):
+    """tačka scene koja pada u gornji lijevi piksel slike"""
+    return np.array(p['centar']) + np.array(p['desno']) * p['u0'] + np.array(p['gore']) * p['v1']
+
+
+def main():
+    pregled = citaj(os.path.join(MAPA, 'opcina.json'))
+    tp = teren('opcina')
+    mjesta = []
+    for ime, naziv, lat, lon, az in MJESTA:
+        x, z = u_lokalno(k, lat, lon)
+        h = 395.0 if ime == 'blihe' else visina(tp, x, z)
+        mjesta.append({'id': ime, 'naziv': naziv, 'ugao': az, 'detaljno': ime in SLOJEVI, 'x': x, 'z': z, 'h': h})
+    pogledi = []
+    for p in pregled['pogledi']:
+        slojevi = []
+        for ime in SLOJEVI:
+            karta = citaj(os.path.join(MAPA, ime + '.json'))
+            q = next(a for a in karta['pogledi'] if a['azimut'] == p['azimut'])
+            d = ugao_slike(q) - np.array(p['centar'])
+            x_px = (float(d @ np.array(p['desno'])) - p['u0']) / p['m_po_pikselu']
+            y_px = (p['v1'] - float(d @ np.array(p['gore']))) / p['m_po_pikselu']
+            sirina = q['sirina'] * q['m_po_pikselu'] / p['m_po_pikselu']
+            s = {'id': ime, 'dzi': '%s-rub-%d.dzi' % (ime, q['azimut']), 'x': x_px, 'y': y_px, 'sirina': sirina, 'visina': sirina * q['visina'] / q['sirina']}
+            slojevi.append(s)
+        oznake = {m['id']: [round(v, 1) for v in na_sliku(p, m['x'], m['z'], m['h'])] for m in mjesta}
+        pogledi.append({'azimut': p['azimut'], 'dzi': p['dzi'], 'sirina': p['sirina'], 'visina': p['visina'],
+                        'm_po_pikselu': p['m_po_pikselu'], 'slojevi': slojevi, 'oznake': oznake})
+    pisi(os.path.join(MAPA, 'slojevi.json'), {'mjesta': [{n: m[n] for n in ('id', 'naziv', 'ugao', 'detaljno')} for m in mjesta],
+                                              'pogledi': pogledi, 'atribucija': pregled['atribucija'] + '; ESA WorldCover 2021'})
+    log('slojevi', [s['id'] for s in pogledi[0]['slojevi']], '| mjesta', len(mjesta))
+
+
+if __name__ == '__main__':
+    main()
