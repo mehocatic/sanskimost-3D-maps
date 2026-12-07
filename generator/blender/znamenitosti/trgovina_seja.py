@@ -151,3 +151,24 @@ for j in range(1, 8):
 for sa in (L * 0.06, L * 0.30):                                                                # prozori istočnog dijela
     ploha(sa, sa + 2.6, 1.1, 2.9, BIJELO, 0.14); ploha(sa + 0.1, sa + 2.5, 1.2, 2.8, STAKLO, 0.17)
 blok(L * 0.955, 3.5, 0.22, 0.5, 4.2, TAMNO, 0.12)                                              # tamna vertikala uz zapadni ugao
+
+def natpis(red, mjesto, n_, vis, sir, rgb, kosina=0.0, sjaj=1.6):
+    c = D.curves.new('SEJA ' + red, 'FONT'); c.body = red; c.size = vis; c.shear = kosina
+    c.align_x = 'CENTER'; c.align_y = 'CENTER'; c.extrude = 0.06; c.offset = vis * 0.025
+    ob = D.objects.new('Natpis ' + red, c); col.objects.link(ob); ob.location = mjesto
+    ob.rotation_euler = (math.pi / 2, 0, math.atan2(n_.x, -n_.y))
+    bpy.context.view_layer.update()
+    if ob.dimensions.x > sir: k_ = sir / ob.dimensions.x; ob.scale = (k_, k_, 1)
+    c.materials.append(kit.mat_boja('Natpis SEJA %s %.2f %.2f %.2f' % ((red,) + tuple(rgb)), rgb, 0.5, emit=sjaj))
+
+natpis('S E J A', tacka(L * 0.5, 5.8, 0.28), n, 2.5, 9.0, tuple(boja('#2456c4')), kosina=0.28, sjaj=2.4)
+for j in (0.60, 0.77):
+    natpis('caffe bar SEJA', tacka(L * j, 2.2, 0.26), n, 0.5, 2.6, (0.8, 0.8, 0.82), sjaj=0.8)
+# nadstrešnica na zapadnom kraju ulaza, saksije i bijeli grm
+blok(L * 0.99 + 1.2, 3.0, 3.0, 2.4, 0.18, BIJELO, 0.1)
+for ds in (0.0, 2.4): greda(m, tacka(L + ds, 0.0, 2.3), tacka(L + ds, 3.0, 2.3), 0.1, LIM)
+for sa in (0.50, 0.66, 0.83, 0.97):
+    blok(L * sa, 0.15, 0.6, 0.6, 0.55, LONAC, 0.9); blok(L * sa, 0.7, 0.8, 0.8, 0.7, LIST, 0.8)
+for k_, (dx, r, h) in enumerate(((0.0, 2.2, 1.0), (0.0, 1.8, 1.9), (0.1, 1.1, 2.6))):
+    blok(L * 0.36 + dx, h - 1.0 + 0.2, r, r, 0.9, GRM, 1.3 - r / 2)
+
