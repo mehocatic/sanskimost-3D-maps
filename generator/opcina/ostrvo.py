@@ -147,7 +147,7 @@ class Ostrvo:
         m.kutija(x, -z, h - s.ZR, 0.55, 0.40, 1.35, s.R.uniform(0, 3.1), boja)
         m.kutija(x, -z, h - s.ZR + 1.4, 0.34, 0.34, 0.34, 0.0, (0.55, 0.32, 0.20))
 
-    def ploha(s, m, poli, boja, iznad=0.3, korak=1.2):
+    def ploha(s, m, poli, boja, iznad=0.3, korak=0.6):
         """popločana površina koja prati teren (parking, plato)"""
         for x in np.arange(min(p[0] for p in poli), max(p[0] for p in poli), korak):
             for z in np.arange(min(p[1] for p in poli), max(p[1] for p in poli), korak):
