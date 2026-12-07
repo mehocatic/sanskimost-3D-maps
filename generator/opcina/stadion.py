@@ -139,13 +139,11 @@ def tekst(sadrzaj, x, z, h, vel, ang, boja, sirina=None):
 
 
 class Okvir:
-    """pravougaonik zgrade iz četiri ugla na snimku: a duž sjeverne strane (istok +), b prema jugu"""
-    def __init__(s, A, B, C_, D):
-        A, B, C_, D = (s1(*p) for p in (A, B, C_, D))
-        s.c = tuple((A[i] + B[i] + C_[i] + D[i]) / 4 for i in range(2))
-        e = tuple((B[i] - A[i] + C_[i] - D[i]) / 2 for i in range(2))
-        s.L = math.hypot(*e); s.e = (e[0] / s.L, e[1] / s.L); s.n = (-s.e[1], s.e[0])
-        s.D = (math.hypot(D[0] - A[0], D[1] - A[1]) + math.hypot(C_[0] - B[0], C_[1] - B[1])) / 2
+    """pravougaonik zgrade paralelan s igralištem: u duž terena, v prema parkingu"""
+    def __init__(s, u0, u1, v0, v1):
+        s.c = uv((u0 + u1) / 2, (v0 + v1) / 2)
+        L = math.hypot(*U); s.e = (U[0] / L, U[1] / L); s.n = (-s.e[1], s.e[0])
+        s.L, s.D = u1 - u0, v1 - v0
         s.ang = ugao(*s.e)
 
     def xz(s, a, b):
@@ -195,9 +193,9 @@ def tribina(t, h_naprijed, h_nazad, redova, boja_krova):
     t.kutija(0, -D / 2 - 0.2, 0.55, L - 0.6, 0.06, 0.4, TZELENA)
 
 
-glavna = Okvir((465, 248), (548, 294), (532, 321), (448, 270))
+glavna = Okvir(7.8, 28.3, 36.2, 42.5)
 tribina(glavna, 5.6, 4.6, 6, (0.28, 0.24, 0.19))
-mala = Okvir((372, 196), (410, 212), (395, 246), (360, 230))
+mala = Okvir(-13.4, -5.0, 36.2, 42.5)              # čelo u istoj liniji s velikom
 tribina(mala, 5.4, 4.5, 6, (0.10, 0.10, 0.11))
 # tabla na vrhu male tribine
 mala.kutija(0, -mala.D / 2 - 0.55, 5.55, mala.L + 0.5, 0.16, 1.25, BIJELA)
@@ -225,7 +223,7 @@ def ravni_krov(t, h_sj, h_ju, boja, prepust=0.35, a0=None, a1=None, b0=None, b1=
 
 
 # --- zgrada iza glavne tribine: bijeli zidovi, smeđi vijenac, dvoja zeleno-crna vrata i ulaz kluba -----------
-t = Okvir((442, 268), (532, 322), (502, 364), (412, 315))
+t = Okvir(6.3, 28.3, 42.6, 53.8)
 bs = t.D / 2
 t.kutija(0, 0.1, -0.4, t.L, t.D - 0.2, 3.7, BIJELA)
 t.kutija(0, bs, 2.75, t.L + 0.05, 0.10, 0.55, (0.28, 0.14, 0.07))
@@ -244,7 +242,7 @@ t.natpis('NK RUDAR', t.L / 2 - 1.8, bs + 0.40, 1.55, 0.62, ZELENA, False, 2.5)
 ravni_krov(t, 3.85, 3.45, (0.62, 0.63, 0.62), b1=bs + 1.0)
 
 # --- svlačionice: bijela prizemnica sa zelenkastim krovom, prema parkingu niži dio s transparentima -------------
-t = Okvir((360, 230), (442, 268), (425, 295), (352, 260))
+t = Okvir(-12.6, 5.6, 42.9, 49.6)
 t.kutija(0, 0, -0.4, t.L, t.D, 3.5, CRNA)
 PRUGA = (0.012, 0.25, 0.060)
 n = 16
@@ -271,7 +269,7 @@ for i, a in enumerate(np.arange(-t.L / 2 + 1.4, t.L / 2 - 1.0, 1.9)):           
     t.kutija(a, t.D / 2 + 4.12, 1.15 + 0.1 * (i % 2), 0.9, 0.04, 0.4, ((0.55, 0.03, 0.03), ZELENA, (0.03, 0.06, 0.35), CRNA)[i % 4])
 
 # --- klupski objekat: crno-sivi sa zelenim okvirom i velikim staklima; prema parkingu zelena stijena s grbom ----
-t = Okvir((563, 336), (610, 356), (588, 402), (542, 382))
+t = Okvir(35.3, 46.0, 43.4, 54.2)
 t.kutija(0, 0, -0.4, t.L, t.D, 3.8, (0.040, 0.045, 0.050))
 for a in (-t.L / 2, -t.L / 6, t.L / 6, t.L / 2):
     t.kutija(a, -t.D / 2, 0.0, 0.22, 0.25, 3.4, ZELENA)
