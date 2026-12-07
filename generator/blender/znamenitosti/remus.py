@@ -194,3 +194,32 @@ nadstresnica(11.5, 20.5, 15.5, -1.3)
 nadstresnica(47.8, 59.0, 56.0, -1.6)
 tekst(col, 'Natpis REMUS', 'REMUS', (*TB_(9.0, -0.25), z0 + 7.9), smjer(0, -1), 1.7, 10.0, tuple(PLAVA), 1.6)
 
+# ------------------------------------------------ velika hala: bokovi i krov --------------------------------
+def bok(P, h, prozori=True, vrata_=0):
+    """lim s visokim prozorima na svim stranicama dužim od 3 m; vrata na najdužim"""
+    z = z_tla(P)
+    for i in range(len(P)):
+        L, u, n, blok, ploha, tacka = traka_lima(P, i, z, h)
+        if prozori and L > 8:
+            for j in range(int(L // 6)):
+                s = L * (j + 0.5) / int(L // 6); prozor(ploha, s - 1.1, s + 1.1, h - 2.4, h - 1.2)
+        for j in range(vrata_):
+            if L < 20: break
+            s = L * (j + 0.5) / vrata_; ploha(s - 2.0, s + 2.0, 0.05, 4.2, VRATA, 0.09)
+            for k_ in range(8): ploha(s - 2.0, s + 2.0, 0.45 + k_ * 0.46, 0.5 + k_ * 0.46, TAMNO, 0.11)
+    return z
+
+def stranica_zida(a, b, h, prozori=True):
+    """zid od a do b (w, s); redoslijed tako da je vanjska strana desno od smjera u Blender koordinatama"""
+    P = [TB_(*a), TB_(*b)]
+    c = (P[0] + P[1]) / 2
+    d = P[1] - P[0]; n = Vector((d.y, -d.x)).normalized()
+    if unutra(HALA, c + n * 0.5): P.reverse()
+    L, u, n, blok, ploha, tacka = traka_lima(P + [c], 0, z0, h)
+    if prozori and L > 8:
+        for j in range(int(L // 6)):
+            s = L * (j + 0.5) / int(L // 6); prozor(ploha, s - 1.1, s + 1.1, h - 2.4, h - 1.2)
+
+for a, b in (((71.4, 0), (73.0, 8.0)), ((73.0, 8.0), (64.0, 10.0)), ((64.0, 10.0), (64.0, 66.0)), ((0, 66.0), (0, 0))):
+    stranica_zida(a, b, H)
+
