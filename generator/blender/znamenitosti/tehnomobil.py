@@ -135,3 +135,38 @@ for strana in ((0, -1), (0, 1)):                # bočne strane: dva reda prozor
     for za, zb in ((1.1, 2.4), (4.2, 5.6), (6.8, 8.2)): red_prozora(lc, 1.0, lc[0] - 1.0, za, zb, 2.9, 1.2)
     lc[4](0, lc[0], SPRAT - 0.1, SPRAT + 0.15, SIVA_T, 0.04)
 
+# stakleni zid, istaknut ispred prizemlja
+ISTAK = 1.1
+
+
+def stup_stakla(v):
+    """visina stakla na poprečnoj koordinati v (prati zabat)"""
+    return ZH + ZV * (1 - abs(v - SIR / 2) / (SIR / 2)) - 0.12
+
+
+def staklo_ploha(u, va, vb, za, zb_a, zb_b, rgb, du=0.0):
+    p, q = T.p(u - du, va), T.p(u - du, vb)
+    obje_strane(m, [(p.x, p.y, z0 + za), (q.x, q.y, z0 + za), (q.x, q.y, z0 + zb_b), (p.x, p.y, z0 + zb_a)], rgb)
+
+
+BR = 12
+for j in range(BR):                             # mreža plavih stakala
+    va, vb = SIR * j / BR, SIR * (j + 1) / BR
+    za = SPRAT
+    while za < max(stup_stakla(va), stup_stakla(vb)) - 0.1:
+        ta, tb = min(za + 1.15, stup_stakla(va)), min(za + 1.15, stup_stakla(vb))
+        if ta > za and tb > za:
+            rgb = STAKLO_P if rnd.random() < 0.68 else (STAKLO_S if rnd.random() < 0.6 else STAKLO)
+            staklo_ploha(-ISTAK, va + 0.05, vb - 0.05, za + 0.05, ta - 0.05, tb - 0.05, rgb, 0.04)
+        za += 1.15
+    staklo_ploha(-ISTAK, va, vb, SPRAT, stup_stakla(va), stup_stakla(vb), OKVIR_ST)      # podloga = okviri
+for rub in (0.0, SIR):                          # bokovi istaka
+    a, b = T.p(-ISTAK, rub), T.p(0, rub)
+    obje_strane(m, [(a.x, a.y, z0 + SPRAT), (b.x, b.y, z0 + SPRAT), (b.x, b.y, z0 + ZH), (a.x, a.y, z0 + ZH)], OKVIR_ST)
+T.kutija(-ISTAK / 2, SIR / 2, z0 + SPRAT - 0.3, ISTAK, SIR + 0.1, 0.3, BIJELO)
+for j in (2, 9, 10):                            # otvorena krila prozora
+    va = SIR * j / BR
+    p, q = T.p(-ISTAK - 0.45, va + 0.08), T.p(-ISTAK - 0.45, va + 1.04)
+    a, b = T.p(-ISTAK - 0.05, va + 0.08), T.p(-ISTAK - 0.05, va + 1.04)
+    obje_strane(m, [(p.x, p.y, z0 + 6.7), (q.x, q.y, z0 + 6.7), (b.x, b.y, z0 + 7.8), (a.x, a.y, z0 + 7.8)], STAKLO_S)
+
