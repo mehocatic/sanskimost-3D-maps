@@ -117,5 +117,39 @@ for x, z in ((246.0, 137.0), (249.8, 136.4), (232.0, 100.0), (262.5, 66.5)):
     if visok:
         m.kutija(q.x, q.y, zz + 8.0, 1.3, 0.35, 0.35, 0.3, TAMNO)
 
+# ---------------------------------------------- ograde ---------------------------------------------
+# zapad: sivi betonski zid s grafitima i crvenom metalnom ogradom na njemu
+ZAP = [(236.6, 139.0), (233.6, 121.0), (230.9, 102.5)]
+zid(m, ZAP, 1.7, 0.35, SIVI_ZID, boja('#8b8f9c'))
+for a, b in zip(ZAP, ZAP[1:]):
+    a, b = B(a), B(b); br = max(1, round((b - a).length / 2.6))
+    for i in range(br):
+        p, q = a.lerp(b, i / br), a.lerp(b, (i + 1) / br)
+        zp, zq = zt(p.x, p.y) + 1.8, zt(q.x, q.y) + 1.8
+        greda(m, (p.x, p.y, zp), (p.x, p.y, zp + 2.0), 0.14, CRVENA)
+        for h in (0.1, 1.0, 1.95): greda(m, (p.x, p.y, zp + h), (q.x, q.y, zq + h), 0.08, CRVENA)
+        greda(m, (p.x, p.y, zp), (q.x, q.y, zq + 1.95), 0.07, CRVENA)
+        for j in range(1, 5):
+            r = p.lerp(q, j / 5); zr = zt(r.x, r.y) + 1.8
+            greda(m, (r.x, r.y, zr + 0.1), (r.x, r.y, zr + 1.95), 0.04, NARANDZASTA)
+# grafiti na sivom zidu (strana prema terenu)
+a, b = B(ZAP[0]), B(ZAP[1]); u = (b - a).normalized(); n = Vector((-u.y, u.x))
+if n.x < 0: n = -n
+for s, red, rgb in ((4.0, 'THE MANIACS', boja('#202226')), (11.0, 'SANA', BIJELO), (15.0, '1948', boja('#d0a030'))):
+    q = a + u * s + n * 0.2
+    tekst(col, 'Grafit ' + red, red, (q.x, q.y, zt(q.x, q.y) + 0.95), n, 0.55, 3.6, tuple(rgb))
+# istok od ulaza: crveni zid s grafitima uz Staničnu, sa stubovima na krajevima
+CZ = [(250.4, 137.4), (257.0, 136.0), (263.6, 134.4)]
+zid(m, CZ, 1.9, 0.3, CRVENI_ZID, boja('#b5584c'))
+a, b = B(CZ[0]), B(CZ[2]); u = (b - a).normalized(); n = Vector((-u.y, u.x))
+if n.y > 0: n = -n                                        # prema ulici (jug)
+for k_ in range(22):
+    q = a + u * rnd.uniform(0.6, (b - a).length - 0.6) + n * 0.17
+    m.kutija(q.x, q.y, zt(q.x, q.y) + rnd.uniform(0.3, 1.2), rnd.uniform(0.5, 1.3), 0.02, rnd.uniform(0.2, 0.55),
+             math.atan2(u.y, u.x), rnd.choice((boja('#4d4f55'), boja('#6e7079'), boja('#c9c6be'), boja('#3b3d42'))))
+for p in (a, b):
+    m.kutija(p.x, p.y, zt(p.x, p.y), 0.45, 0.45, 2.15, math.atan2(u.y, u.x), CRVENI_ZID)
+ograda(m, [(264.0, 133.5), (266.5, 96.0), (264.5, 66.0)], 1.5, boja('#8e9295'), 3.0, (0.6, 1.0), 0.06)
+
 m.objekat(col, kit.mat_atribut('Partizan · boje', 0.8))
 log('Partizan: igralište')
