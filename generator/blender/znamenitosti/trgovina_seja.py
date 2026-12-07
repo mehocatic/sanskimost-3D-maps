@@ -79,3 +79,30 @@ def dvovodni(w0, w1, s0, s1, z, vis, rgb, rgb2, uzduz_s=True, pre=0.25, zid=FASA
             for sa in (s0 - pre, s1 + pre):
                 greda(m, (*TB_(w0 + t, sa), z + 0.04), (*TB_(w0 + t, (s0 + s1) / 2), z + vis + 0.04), 0.07, rgb2)
 
+# ------------------------------------------------ tlo i parking ---------------------------------------------
+PARKING = [(-1971.0, -342.0), (-1914.0, -365.5), (-1912.5, -352.0), T(-0.5, -1.0), T(20.5, -0.5), T(20.5, 22), T(32, 22),
+           T(32, 35), T(38, 35), T(56, 38.5), (-1964.0, -285.0), (-1965.5, -297.0), (-1972.0, -308.0), (-1972.5, -323.0), (-1973.5, -337.0)]
+pod(PARKING, PLOCE, 0.13)
+pod([T(-0.3, -0.5), T(-4.5, -0.5), T(-4.5, 44), T(-0.3, 44)], TRAVA, 0.12)           # travnati pojas prema Remusu
+pod([T(-4.5, -9), T(-8.5, -9), T(-8.5, 70), T(-4.5, 70)], PLOCE_T, 0.11)             # prolaz između SEJE i Remusa
+pod([T(0, 35), T(56, 38), T(56, 54), T(31, 68), T(0, 68)], PLOCE_T, 0.1)             # dvorište magacina
+pod([T(-0.2, -0.2), T(20.7, -0.2), T(20.7, -2.6), T(-0.2, -2.6)], PLOCE_T, 0.17, ocisti=False)   # pločnik pred ulazom
+
+def crta(a, b, rgb=ZUTA, dz=0.19, sir=0.16):
+    a, b = B(a), B(b); d = b - a; n = Vector((-d.y, d.x)).normalized() * sir / 2
+    m.poly([(v.x, v.y, zt(v.x, v.y) + dz) for v in (a - n, b - n, b + n, a + n)], rgb)
+
+def red_parkinga(od, do, popuna, dubina=5.0, mjesto=2.7):
+    """žute crte i auta okomito na liniju od-do (lokalne tačke)"""
+    a, b = Vector(od), Vector(do); d = b - a; u = d.normalized(); n = Vector((-u.y, u.x)); br = int(d.length // mjesto)
+    for j in range(br + 1):
+        p = a + u * (j * mjesto)
+        crta(tuple(p - n * dubina / 2), tuple(p + n * dubina / 2))
+        if j < br and rnd.random() < popuna:
+            c = B(tuple(p + u * mjesto / 2))
+            auto(m, c, math.atan2(-n.y, n.x) + (math.pi if rnd.random() < 0.4 else 0), zt(c.x, c.y) + 0.13, rnd.choice(AUTA))
+
+red_parkinga((-1961.0, -343.2), (-1919.0, -360.8), 0.55)                              # red uz cestu
+red_parkinga(T(23.5, 0.5), T(23.5, 20.5), 0.75)                                       # uz zapadnu stranu trgovine
+red_parkinga(T(35.0, 1.0), T(35.0, 31.0), 0.5)                                        # srednji red
+red_parkinga(T(44.0, 8.0), T(44.0, 34.0), 0.35)                                       # zapadni red
