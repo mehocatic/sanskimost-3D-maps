@@ -22,6 +22,16 @@ def u_poligonu_mreza(X, Z, poli):
     return unutra
 
 
+def _krivudaj(linija, n, korak=0.8):
+    """ublaži uglove i dodaj sitno krivudanje, da sedrena pregrada ne bude izlomljena ravnalom"""
+    px = [p[0] for p in linija]; pz = [p[1] for p in linija]
+    xs = np.arange(px[0], px[-1] + korak, korak)
+    zs = np.interp(xs, px, pz)
+    zs = np.convolve(np.pad(zs, 3, mode='edge'), np.ones(7) / 7, mode='valid')
+    zs += [0.9 * noise.noise(Vector((x * 0.28, n * 7.3, 0.0))) + 0.4 * noise.noise(Vector((x * 0.9, n * 3.1, 2.0))) for x in xs]
+    return list(zip(xs.tolist(), zs.tolist()))
+
+
 class Rijeka:
     def __init__(s, o, zapad, istok, dno_nivo, pad, pregrade):
         """
@@ -30,7 +40,8 @@ class Rijeka:
         """
         s.o = o
         s.poli = list(zapad) + list(istok)[::-1]
-        s.dno_nivo, s.pad, s.pregrade = dno_nivo, pad, pregrade
+        s.dno_nivo, s.pad = dno_nivo, pad
+        s.pregrade = [(_krivudaj(linija, n), skok) for n, (linija, skok) in enumerate(pregrade)]
         X, Z = o.X, o.Z
         d = udaljenost(X, Z, s.poli + [s.poli[0]])
         s.d = np.where(u_poligonu_mreza(X, Z, s.poli), d, -d)          # > 0 u vodi
