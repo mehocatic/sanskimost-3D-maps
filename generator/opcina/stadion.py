@@ -1,0 +1,580 @@
+"""Detaljno ostrvo: stadion "General Mehmed Alagić" (NK Rudar Kamengrad) uz R405 u Donjem Kamengradu.
+
+blender -b --python-exit-code 1 --python generator/opcina/stadion.py
+Položaji i mjere sa Google satelita; izgled prema Street View (R405, 11/2025) i fotografijama s utakmica;
+ceste i voda iz OSM-a; kuće iz Microsoftovih tlocrta. Reflektora nema ni na jednom snimku.
+Roštilj od opeke je na procijenjenom mjestu.
+"""
+import math, os, sys
+import bpy
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ostrvo import Ostrvo, kit, glatko, u_poligonu, udaljenost, zgusni, citaj, log, OVDJE
+
+o = Ostrvo('stadion-rudara', 31)
+R = o.R; X, Z = o.X, o.Z
+
+# --- teren za igru: sredina, osa prema istoku-jugoistoku (u) i okomito prema tribinama (v) ---------------
+C = (-5654.5, -2006.5)
+U = (0.913, 0.408)
+V = (-0.408, 0.913)
+PD, PS = 51.0, 31.5                                          # pola dužine i širine igrališta
+
+
+def uv(u, v):
+    return C[0] + U[0] * u + V[0] * v, C[1] + U[1] * u + V[1] * v
+
+
+def s1(a, b):                                                # piksel satelitskog snimka (zgrade, parking)
+    return -5759.5 + 0.2118 * a, -2023.0 + 0.2118 * b
+
+
+def s3(a, b):                                                # piksel snimka preko puta R405 (fabrika)
+    return -5925.4 + 0.663 * a, -2024.2 + 0.663 * b
+
+
+def ugao(dx, dz):
+    return math.atan2(-dz, dx)
+
+
+def maska(poli):
+    m = np.zeros((o.ny, o.nx), bool)
+    xs, zs = zip(*poli)
+    for i, j in zip(*np.nonzero((X >= min(xs)) & (X <= max(xs)) & (Z >= min(zs)) & (Z <= max(zs)))):
+        m[i, j] = u_poligonu(X[i, j], Z[i, j], poli)
+    return m
+
+
+OGRADA_S = [(-5693.9, -2060.9), (-5652.0, -2048.0), (-5593.0, -2028.0)]          # sjever
+ZID_I = [(-5593.0, -2028.0), (-5592.5, -2012.0), (-5617.0, -1958.0), uv(52, 34)]  # istok: zid uz ulicu
+OGRADA_J = [uv(52, 34), uv(-56, 34)]
+OGRADA_Z = [uv(-56, 34), (-5693.9, -2060.9)]
+STADION = OGRADA_S + ZID_I[1:] + [uv(-56, 34)]
+PARKING = [s1(300, 300), s1(352, 285), s1(412, 318), s1(502, 368), s1(545, 388), s1(600, 415),
+           (-5634.0, -1920.0), (-5641.0, -1899.0), (-5646.0, -1886.0), (-5668.0, -1885.0), (-5688.0, -1906.0), (-5701.0, -1936.0)]
+DVORISTE = [uv(-37, 34), uv(52, 34), s1(615, 365), s1(590, 420), s1(500, 375), s1(345, 295), s1(300, 295)]
+FABRIKA = [s3(345, 245), s3(600, 262), s3(668, 405), s3(500, 375), s3(345, 355)]
+GUSTIS = [(-5822, -2043), (-5772, -1997), (-5733, -1952), (-5700, -1922), (-5698, -1895), (-5822, -1903)]
+LIVADA = [(-5766, -2073), (-5697, -2064), (-5724, -1998), (-5772, -2010)]
+
+# --- reljef: stadion i parking su na jednoj ravni ----------------------------------------------------------
+ravan = maska(STADION) | maska(PARKING) | maska(DVORISTE)
+TLO = float(np.median(o.H[ravan]))
+rub = [STADION + STADION[:1], PARKING + PARKING[:1], DVORISTE + DVORISTE[:1]]
+d_rav = np.where(ravan, 0.0, np.minimum.reduce([udaljenost(X, Z, l) for l in rub]))
+f = glatko((26.0 - d_rav) / 22.0)
+o.H = o.H * (1 - f) + TLO * f
+
+vode = [[tuple(p) for p in v['t'] if o.u_okviru(p[0], p[1], 0)] for v in o.pod['vode']]
+vode = [(zgusni(v, 3.0)) for v in vode if len(v) > 1]
+d_voda = np.full(X.shape, 1e9)
+for v in vode: d_voda = np.minimum(d_voda, udaljenost(X, Z, v))
+o.H = o.H - 1.5 * glatko((9.0 - d_voda) / 4.5)
+
+# --- boje terena: njive u trakama, šljunak parkinga, gustiš -------------------------------------------------
+col = o.osnovne_boje()
+traka_ = np.floor((X * 0.95 - Z * 0.31) / 21.0 + np.floor((X * 0.31 + Z * 0.95) / 150.0) * 7).astype(int)
+paleta = np.array([(0.36, 0.50, 0.17), (0.43, 0.52, 0.20), (0.50, 0.45, 0.21), (0.30, 0.46, 0.15), (0.45, 0.34, 0.19), (0.37, 0.55, 0.21)])
+njive = (o.C == 40) | ((o.C == 30) & (Z < -2075))
+col[njive, :3] = paleta[np.abs(traka_ * 2654435761 % 97) % len(paleta)][njive]
+col[ravan, :3] = (0.33, 0.49, 0.18)
+col[maska(LIVADA), :3] = (0.37, 0.51, 0.19)
+fabricko = maska(FABRIKA)
+col[fabricko, :3] = (0.38, 0.37, 0.34)
+col[d_voda < 5.0, :3] = (0.20, 0.22, 0.12)
+o.teren(col)
+log('ravan stadiona', round(TLO, 1))
+
+kol = o.kolekcija('Stadion')
+m = kit.Mreza('Stadion')
+BIJELA, KREM = (0.80, 0.80, 0.77), (0.74, 0.68, 0.52)
+BETON, BETON2 = (0.42, 0.41, 0.38), (0.30, 0.30, 0.28)
+TEGET, ZELENA, TZELENA = (0.030, 0.040, 0.060), (0.015, 0.22, 0.065), (0.012, 0.090, 0.045)
+CRNA, STUB, STAKLO = (0.018, 0.020, 0.022), (0.085, 0.13, 0.10), (0.05, 0.09, 0.12)
+NATPISI = {}
+
+
+def kvad(x, z, h0, sx, sy, visina, ang, boja):
+    """kutija s dnom na visini h0 iznad ravni stadiona"""
+    m.kutija(x, -z, TLO + h0 - o.ZR, sx, sy, visina, ang, boja)
+
+
+def P(x, z, h):
+    return o.P(x, z, TLO + h)
+
+
+def plocha(tacke, boja, mreza=None):
+    """vidljiva s obje strane"""
+    mm = mreza or m
+    mm.poly(tacke, boja); mm.poly(tacke[::-1], boja)
+
+
+def stub(x, z, h0, visina, d, boja):
+    kvad(x, z, h0, d, d, visina, 0.0, boja)
+
+
+def greda(a, b, deb, boja):
+    """tanka greda između dvije tačke (x, z, h)"""
+    pa, pb = P(*a), P(*b)
+    dx, dy, dz = (pb[i] - pa[i] for i in range(3))
+    L = math.hypot(dx, dy) or 1.0
+    nx, ny = -dy / L * deb / 2, dx / L * deb / 2
+    plocha([(pa[0], pa[1], pa[2]), (pb[0], pb[1], pb[2]), (pb[0], pb[1], pb[2] + deb), (pa[0], pa[1], pa[2] + deb)], boja)
+    plocha([(pa[0] - nx, pa[1] - ny, pa[2] + deb), (pa[0] + nx, pa[1] + ny, pa[2] + deb),
+            (pb[0] + nx, pb[1] + ny, pb[2] + deb), (pb[0] - nx, pb[1] - ny, pb[2] + deb)], boja)
+
+
+def tekst(sadrzaj, x, z, h, vel, ang, boja, sirina=None):
+    """uspravan natpis; ang je smjer čitanja slijeva nadesno (u Blenderu), lice je desno od njega prema dolje"""
+    c = bpy.data.curves.new(sadrzaj, 'FONT')
+    c.body = sadrzaj; c.align_x = 'CENTER'; c.align_y = 'CENTER'; c.size = vel; c.offset = vel * 0.022
+    ime = 'Natpis %.2f %.2f %.2f' % boja
+    if ime not in NATPISI: NATPISI[ime] = kit.mat_boja(ime, boja, 0.7)
+    c.materials.append(NATPISI[ime])
+    ob = bpy.data.objects.new(sadrzaj, c); kol.objects.link(ob)
+    ob.location = P(x, z, h); ob.rotation_euler = (math.pi / 2, 0.0, ang)
+    bpy.context.view_layer.update()
+    if sirina and ob.dimensions.x > sirina: ob.scale.x = sirina / ob.dimensions.x
+    return ob
+
+
+class Okvir:
+    """pravougaonik zgrade iz četiri ugla na snimku: a duž sjeverne strane (istok +), b prema jugu"""
+    def __init__(s, A, B, C_, D):
+        A, B, C_, D = (s1(*p) for p in (A, B, C_, D))
+        s.c = tuple((A[i] + B[i] + C_[i] + D[i]) / 4 for i in range(2))
+        e = tuple((B[i] - A[i] + C_[i] - D[i]) / 2 for i in range(2))
+        s.L = math.hypot(*e); s.e = (e[0] / s.L, e[1] / s.L); s.n = (-s.e[1], s.e[0])
+        s.D = (math.hypot(D[0] - A[0], D[1] - A[1]) + math.hypot(C_[0] - B[0], C_[1] - B[1])) / 2
+        s.ang = ugao(*s.e)
+
+    def xz(s, a, b):
+        return s.c[0] + s.e[0] * a + s.n[0] * b, s.c[1] + s.e[1] * a + s.n[1] * b
+
+    def kutija(s, a, b, h0, du, dv, visina, boja):
+        kvad(*s.xz(a, b), h0, du, dv, visina, s.ang, boja)
+
+    def tacka(s, a, b, h):
+        return P(*s.xz(a, b), h)
+
+    def natpis(s, sadrzaj, a, b, h, vel, boja, sjever=False, sirina=None):
+        x, z = s.xz(a, b)
+        return tekst(sadrzaj, x, z, h, vel, s.ang + (math.pi if sjever else 0.0), boja, sirina)
+
+
+# --- tribine: stepenasta sjedišta pod limenim krovom na čeličnim stubovima ------------------------------------
+def tribina(t, h_naprijed, h_nazad, redova, boja_krova):
+    L, D = t.L, t.D
+    t.kutija(0, 0, -0.4, L, D, 0.55, BETON2)
+    sirina_reda = (D - 1.4) / redova
+    for i in range(redova):
+        b = -D / 2 + 0.9 + sirina_reda * (i + 0.5)
+        v = 0.45 + 0.40 * i
+        t.kutija(0, b, 0.1, L - 0.5, sirina_reda + 0.02, v, BETON)
+        t.kutija(0, b - sirina_reda * 0.18, 0.1 + v, L - 0.8, sirina_reda * 0.38, 0.10, TZELENA if i % 2 else (0.02, 0.15, 0.06))
+    # zadnji i bočni zidovi od tamnog rebrastog lima
+    t.kutija(0, D / 2, 0.0, L, 0.18, h_nazad, TEGET)
+    for a in np.arange(-L / 2 + 0.4, L / 2 - 0.2, 0.8):
+        t.kutija(a, D / 2, 0.0, 0.10, 0.28, h_nazad - 0.05, (0.050, 0.065, 0.095))
+    for a in (-L / 2, L / 2):
+        hs = h_naprijed + (h_nazad - h_naprijed) * 0.5
+        plocha([t.tacka(a, -D * 0.05, 0.0), t.tacka(a, D / 2, 0.0), t.tacka(a, D / 2, h_nazad), t.tacka(a, -D * 0.05, hs)], TEGET)
+    n = max(2, int(round(L / 5.0)))
+    for i in range(n + 1):
+        a = -L / 2 + 0.15 + (L - 0.3) * i / n
+        stub(*t.xz(a, -D / 2 + 0.15), 0.0, h_naprijed, 0.16, STUB)
+        greda((*t.xz(a, -D / 2 - 0.3), h_naprijed - 0.12), (*t.xz(a, D / 2), h_nazad - 0.12), 0.12, STUB)
+    # krov: gore sivosmeđi lim, odozdo zelen; blago pada prema nazad
+    a0, a1, b0, b1 = -L / 2 - 0.35, L / 2 + 0.35, -D / 2 - 0.55, D / 2 + 0.35
+    m.poly([t.tacka(a0, b0, h_naprijed + 0.1), t.tacka(a0, b1, h_nazad + 0.1), t.tacka(a1, b1, h_nazad + 0.1), t.tacka(a1, b0, h_naprijed + 0.1)], boja_krova)
+    m.poly([t.tacka(a0, b0, h_naprijed), t.tacka(a1, b0, h_naprijed), t.tacka(a1, b1, h_nazad), t.tacka(a0, b1, h_nazad)], TZELENA)
+    for a in np.arange(a0 + 0.5, a1, 1.1):
+        greda((*t.xz(a, b0), h_naprijed + 0.1), (*t.xz(a, b1), h_nazad + 0.1), 0.07, tuple(c * 0.75 for c in boja_krova))
+    t.kutija(0, b0, h_naprijed - 0.22, a1 - a0, 0.10, 0.34, CRNA)
+    t.kutija(0, -D / 2 - 0.15, 0.1, L, 0.08, 1.0, BIJELA)
+    t.kutija(0, -D / 2 - 0.2, 0.55, L - 0.6, 0.06, 0.4, TZELENA)
+
+
+glavna = Okvir((465, 248), (548, 294), (532, 321), (448, 270))
+tribina(glavna, 5.6, 4.6, 6, (0.28, 0.24, 0.19))
+mala = Okvir((372, 196), (410, 212), (395, 246), (360, 230))
+tribina(mala, 5.4, 4.5, 6, (0.10, 0.10, 0.11))
+# tabla na vrhu male tribine
+mala.kutija(0, -mala.D / 2 - 0.55, 5.55, mala.L + 0.5, 0.16, 1.25, BIJELA)
+mala.natpis('NK "RUDAR" KAMENGRAD', 0, -mala.D / 2 - 0.68, 6.17, 0.85, ZELENA, True, mala.L - 0.2)
+
+
+def prozori(t, b, niz, h0, w, h, okvir_=None):
+    """prozori na sjevernoj (b < 0) ili južnoj strani"""
+    s = -1 if b < 0 else 1
+    for a in niz:
+        if okvir_: t.kutija(a, b + s * 0.02, h0 - 0.08, w + 0.18, 0.10, h + 0.16, okvir_)
+        t.kutija(a, b + s * 0.07, h0, w, 0.10, h, STAKLO)
+
+
+def ravni_krov(t, h_sj, h_ju, boja, prepust=0.35, a0=None, a1=None, b0=None, b1=None):
+    a0 = -t.L / 2 - prepust if a0 is None else a0; a1 = t.L / 2 + prepust if a1 is None else a1
+    b0 = -t.D / 2 - prepust if b0 is None else b0; b1 = t.D / 2 + prepust if b1 is None else b1
+    gore = [t.tacka(a0, b0, h_sj), t.tacka(a0, b1, h_ju), t.tacka(a1, b1, h_ju), t.tacka(a1, b0, h_sj)]
+    dole = [(x, y, z - 0.18) for x, y, z in gore]
+    m.poly(gore, boja); m.poly(dole[::-1], BIJELA)
+    for i in range(4):
+        plocha([dole[i], dole[(i + 1) % 4], gore[(i + 1) % 4], gore[i]], tuple(c * 0.6 for c in boja))
+    for a in np.arange(a0 + 0.6, a1, 1.2):
+        greda((*t.xz(a, b0), h_sj), (*t.xz(a, b1), h_ju), 0.06, tuple(c * 0.8 for c in boja))
+
+
+# --- zgrada iza glavne tribine: bijeli zidovi, smeđi vijenac, dvoja zeleno-crna vrata i ulaz kluba -----------
+t = Okvir((442, 268), (532, 322), (502, 364), (412, 315))
+bs = t.D / 2
+t.kutija(0, 0.1, -0.4, t.L, t.D - 0.2, 3.7, BIJELA)
+t.kutija(0, bs, 2.75, t.L + 0.05, 0.10, 0.55, (0.28, 0.14, 0.07))
+for a in (-3.8, 2.6):
+    t.kutija(a, bs + 0.06, 0.0, 3.2, 0.10, 2.65, ZELENA)
+    plocha([t.tacka(a - 1.6, bs + 0.13, 0.0), t.tacka(a + 1.6, bs + 0.13, 0.0), t.tacka(a + 1.6, bs + 0.13, 2.65)], CRNA)
+prozori(t, bs, (-8.6,), 1.3, 1.5, 1.2, (0.25, 0.25, 0.25))
+t.kutija(t.L / 2 - 2.9, bs + 0.15, -0.1, 5.6, 0.30, 3.35, TZELENA)
+t.kutija(t.L / 2 - 4.5, bs + 0.34, 0.0, 2.3, 0.06, 3.1, (0.045, 0.050, 0.055))
+for a, boja in ((-4.9, (0.75, 0.55, 0.02)), (-4.1, (0.03, 0.20, 0.55))):          # naslikani igrači
+    t.kutija(t.L / 2 + a, bs + 0.40, 0.7, 0.38, 0.04, 1.2, boja)
+    t.kutija(t.L / 2 + a, bs + 0.40, 1.95, 0.30, 0.04, 0.30, (0.55, 0.32, 0.20))
+t.kutija(t.L / 2 - 1.8, bs + 0.34, 1.0, 2.7, 0.06, 1.7, BIJELA)
+t.natpis('SPORTSKI CENTAR', t.L / 2 - 1.8, bs + 0.40, 2.35, 0.30, CRNA, False, 2.4)
+t.natpis('NK RUDAR', t.L / 2 - 1.8, bs + 0.40, 1.55, 0.62, ZELENA, False, 2.5)
+ravni_krov(t, 3.85, 3.45, (0.62, 0.63, 0.62), b1=bs + 1.0)
+
+# --- svlačionice: bijela prizemnica sa zelenkastim krovom, prema parkingu niži dio s transparentima -------------
+t = Okvir((360, 230), (442, 268), (425, 295), (352, 260))
+t.kutija(0, 0, -0.4, t.L, t.D, 3.5, BIJELA)
+prozori(t, -t.D / 2, (-7.0, -3.6, 4.0, 7.2), 1.5, 1.0, 0.9, (0.30, 0.30, 0.30))
+for a in (-0.6, 1.4):
+    t.kutija(a, -t.D / 2 - 0.05, 0.0, 1.1, 0.10, 2.2, (0.35, 0.36, 0.37))
+t.kutija(0, t.D / 2 + 2.0, -0.4, t.L - 0.6, 4.0, 3.0, BIJELA)
+ravni_krov(t, 3.55, 3.15, (0.06, 0.24, 0.17))
+ravni_krov(t, 2.95, 2.65, (0.68, 0.64, 0.48), 0.2, b0=t.D / 2 + 0.1, b1=t.D / 2 + 4.3)
+for i, a in enumerate(np.arange(-t.L / 2 + 1.4, t.L / 2 - 1.0, 1.9)):             # transparenti navijača
+    t.kutija(a, t.D / 2 + 4.06, 0.7 + 0.1 * (i % 2), 1.7, 0.08, 1.25, BIJELA)
+    t.kutija(a, t.D / 2 + 4.12, 1.15 + 0.1 * (i % 2), 0.9, 0.04, 0.4, ((0.55, 0.03, 0.03), ZELENA, (0.03, 0.06, 0.35), CRNA)[i % 4])
+
+# --- klupski objekat: crno-sivi sa zelenim okvirom i velikim staklima; prema parkingu zelena stijena s grbom ----
+t = Okvir((563, 336), (610, 356), (588, 402), (542, 382))
+t.kutija(0, 0, -0.4, t.L, t.D, 3.8, (0.040, 0.045, 0.050))
+for a in (-t.L / 2, -t.L / 6, t.L / 6, t.L / 2):
+    t.kutija(a, -t.D / 2, 0.0, 0.22, 0.25, 3.4, ZELENA)
+t.kutija(0, -t.D / 2, 3.15, t.L + 0.1, 0.3, 0.28, ZELENA)
+for a in (-t.L / 3, 0.0, t.L / 3):
+    t.kutija(a, -t.D / 2 - 0.06, 0.55, t.L / 3 - 0.7, 0.08, 2.3, BIJELA)
+    for da in (-0.62, 0.62):
+        t.kutija(a + da, -t.D / 2 - 0.12, 0.8, 1.0, 0.04, 1.85, (0.09, 0.15, 0.19))
+t.kutija(0, t.D / 2 + 0.05, 0.0, t.L, 0.14, 3.3, TZELENA)
+for a in np.arange(-t.L / 2, t.L / 2 + 0.1, t.L / 4):
+    t.kutija(a, t.D / 2 + 0.1, 0.0, 0.16, 0.16, 3.45, ZELENA)
+grb = [t.tacka(-t.L / 2 + 1.8 + 1.0 * math.cos(math.tau * i / 20), t.D / 2 + 0.2, 1.75 + 1.0 * math.sin(math.tau * i / 20)) for i in range(20)]
+plocha(grb, BIJELA)
+grb = [t.tacka(-t.L / 2 + 1.8 + 0.62 * math.cos(math.tau * i / 16), t.D / 2 + 0.23, 1.75 + 0.62 * math.sin(math.tau * i / 16)) for i in range(16)]
+plocha(grb, ZELENA)
+t.natpis('NK RUDAR KAMENGRAD', 1.3, t.D / 2 + 0.2, 2.2, 0.75, BIJELA, False, t.L - 4.2)
+t.natpis('GENERAL MEHMED ALAGIĆ', 1.3, t.D / 2 + 0.2, 1.2, 0.55, BIJELA, False, t.L - 4.2)
+for a in (-t.L / 2 - 0.03, t.L / 2 + 0.03):
+    for b in (-2.2, 1.8):
+        t.kutija(a, b, 1.1, 0.10, 1.6, 1.4, STAKLO)
+ravni_krov(t, 3.75, 3.55, (0.55, 0.57, 0.58), 0.25)
+t.kutija(0.2, -t.D / 4, 3.7, t.L - 2.0, t.D / 2.6, 0.25, (0.07, 0.07, 0.08))
+
+# roštilj od opeke s dimnjakom
+x, z = s1(318, 262)
+OPEKA = (0.42, 0.12, 0.05)
+kvad(x, z, -0.1, 2.6, 1.5, 1.1, glavna.ang, OPEKA)
+kvad(x, z, 1.0, 2.8, 1.7, 0.12, glavna.ang, BETON)
+for da in (-1.05, 1.05):
+    kvad(x + da * glavna.e[0], z + da * glavna.e[1], 1.1, 0.4, 1.4, 1.0, glavna.ang, OPEKA)
+kvad(x, z, 2.1, 2.5, 1.4, 0.45, glavna.ang, OPEKA)
+kvad(x, z, 2.55, 0.8, 0.8, 1.5, glavna.ang, OPEKA)
+
+# --- šljunčani parking i beton oko objekata: ravne plohe sa zrnastim materijalom --------------------------------
+def mat_sljunak(ime, boje, krupno=0.11, sitno=0.9):
+    """boje se miješaju po šumu: krupne mrlje i sitno zrno"""
+    mat = kit.mat_boja(ime, boje[1], 0.95)
+    nt = mat.node_tree; b = nt.nodes.get('Principled BSDF')
+    geo = nt.nodes.new('ShaderNodeNewGeometry')
+    zbir = nt.nodes.new('ShaderNodeMath'); zbir.operation = 'ADD'
+    for mjera, tezina, ulaz in ((krupno, 0.75, 0), (sitno, 0.25, 1)):
+        sum_ = nt.nodes.new('ShaderNodeTexNoise'); sum_.inputs['Scale'].default_value = mjera; sum_.inputs['Detail'].default_value = 3.0
+        puta = nt.nodes.new('ShaderNodeMath'); puta.operation = 'MULTIPLY'; puta.inputs[1].default_value = tezina
+        nt.links.new(geo.outputs['Position'], sum_.inputs['Vector']); nt.links.new(sum_.outputs['Fac'], puta.inputs[0])
+        nt.links.new(puta.outputs[0], zbir.inputs[ulaz])
+    ramp = nt.nodes.new('ShaderNodeValToRGB'); cr = ramp.color_ramp
+    cr.elements[0].position = 0.40; cr.elements[0].color = (*boje[0], 1)
+    cr.elements[1].position = 0.60; cr.elements[1].color = (*boje[2], 1)
+    cr.elements.new(0.50).color = (*boje[1], 1)
+    nt.links.new(zbir.outputs[0], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], b.inputs['Base Color'])
+    return mat
+
+
+for ime, poli, h, boje in (('Šljunak', PARKING, 0.03, ((0.25, 0.30, 0.13), (0.42, 0.37, 0.27), (0.56, 0.51, 0.40))),
+                           ('Beton', DVORISTE, 0.05, ((0.31, 0.29, 0.24), (0.39, 0.37, 0.30), (0.44, 0.42, 0.35)))):
+    pl = kit.Mreza(ime)
+    plocha([P(x, z, h) for x, z in poli], boje[1], pl)
+    pl.objekat(kol, mat_sljunak(ime, boje))
+
+
+# --- ograde ----------------------------------------------------------------------------------------------
+def ograda(linija, visina=1.15, razmak=2.5, boja=(0.55, 0.55, 0.52), mreza=False):
+    g = zgusni(linija, razmak)
+    for (ax, az), (bx, bz) in zip(g[:-1], g[1:]):
+        stub(ax, az, -0.2, visina + 0.2, 0.11, boja)
+        for h in ((visina - 0.08,) if not mreza else (visina - 0.08, visina * 0.55, 0.2)):
+            greda((ax, az, h), (bx, bz, h), 0.08, boja)
+    stub(*g[-1], -0.2, visina + 0.2, 0.11, boja)
+
+
+ograda(OGRADA_S, 1.5, mreza=True)
+ograda(OGRADA_Z, 1.5, mreza=True)
+ograda([uv(52, 34), uv(24, 34)], 1.2, boja=BIJELA)
+ograda([uv(24, 34), uv(-56, 34)], 1.2, boja=BIJELA)
+# istočni zid od blokova uz ulicu, sa stubovima i lučnim portalom
+g = zgusni(ZID_I, 3.0)
+for (ax, az), (bx, bz) in zip(g[:-1], g[1:]):
+    L = math.hypot(bx - ax, bz - az); a = ugao(bx - ax, bz - az)
+    kvad((ax + bx) / 2, (az + bz) / 2, -0.3, L + 0.05, 0.28, 1.55, a, (0.46, 0.43, 0.36))
+    kvad((ax + bx) / 2, (az + bz) / 2, 1.25, L + 0.05, 0.36, 0.1, a, BETON)
+    kvad(ax, az, -0.3, 0.42, 0.42, 1.85, a, BETON)
+(ax, az), (bx, bz) = ZID_I[1], ZID_I[2]
+a = ugao(bx - ax, bz - az); e = ((bx - ax) / math.hypot(bx - ax, bz - az), (bz - az) / math.hypot(bx - ax, bz - az))
+px, pz = ax + (bx - ax) * 0.33, az + (bz - az) * 0.33
+for s_ in (-1.3, 1.3):
+    kvad(px + e[0] * s_, pz + e[1] * s_, -0.3, 0.6, 0.6, 2.8, a, (0.55, 0.50, 0.40))
+for i in range(8):
+    p0, p1 = (math.pi * (i + k) / 8 for k in (0, 1))
+    greda((px - e[0] * 1.3 * math.cos(p0), pz - e[1] * 1.3 * math.cos(p0), 2.4 + 0.9 * math.sin(p0)),
+          (px - e[0] * 1.3 * math.cos(p1), pz - e[1] * 1.3 * math.cos(p1), 2.4 + 0.9 * math.sin(p1)), 0.3, (0.55, 0.50, 0.40))
+
+
+def lovna_mreza(a, b, visina=7.0):
+    """visoka mreža za lopte iza gola"""
+    g = zgusni([a, b], 5.0)
+    for x, z in g: stub(x, z, -0.2, visina + 0.2, 0.17, STUB)
+    for (ax, az), (bx, bz) in zip(g[:-1], g[1:]):
+        for h in np.arange(2.0, visina + 0.1, 1.0):
+            greda((ax, az, h), (bx, bz, h), 0.035, (0.16, 0.20, 0.18))
+        for k in range(1, 5):
+            stub(ax + (bx - ax) * k / 5, az + (bz - az) * k / 5, 1.5, visina - 1.5, 0.03, (0.16, 0.20, 0.18))
+
+
+lovna_mreza(uv(53.3, -24), uv(53.3, 24))
+
+# --- ulazna kapija i bijela ograda između objekata ----------------------------------------------------------
+ograda([s1(534, 340), s1(556, 350)], 1.5, 0.5, BIJELA, True)
+ograda([s1(344, 290), s1(300, 270)], 1.4, 2.5, (0.40, 0.40, 0.38), True)
+
+# --- klupe za rezervne igrače na sjevernoj strani -----------------------------------------------------------
+for u_ in (-9.0, 22.0):
+    ang_u = ugao(*U)
+    kvad(*uv(u_, -36.4), -0.1, 5.4, 0.16, 2.0, ang_u, TEGET)
+    for s_ in (-2.7, 2.7):
+        kvad(*uv(u_ + s_, -35.7), -0.1, 0.16, 1.5, 2.0, ang_u, TEGET)
+    plocha([P(*uv(u_ - 2.9, -36.6), 1.9), P(*uv(u_ + 2.9, -36.6), 1.9), P(*uv(u_ + 2.9, -34.5), 2.2), P(*uv(u_ - 2.9, -34.5), 2.2)], CRNA)
+    kvad(*uv(u_, -35.9), 0.0, 5.0, 0.45, 0.45, ang_u, ZELENA)
+
+# --- igralište: trake košene trave, izlizana mjesta, linije, golovi i zastavice ----------------------------------
+trava = kit.Mreza('Igralište')
+n = 18
+for i in range(n):
+    a0, a1 = -PD - 2.0 + (2 * PD + 4.0) * i / n, -PD - 2.0 + (2 * PD + 4.0) * (i + 1) / n
+    for j in range(10):
+        b0, b1 = -PS - 1.8 + (2 * PS + 3.6) * j / 10, -PS - 1.8 + (2 * PS + 3.6) * (j + 1) / 10
+        t_ = R.uniform(-0.012, 0.012)
+        boja = (0.27 + t_, 0.49 + t_, 0.13) if i % 2 else (0.31 + t_, 0.53 + t_, 0.15)
+        trava.poly([P(*uv(a, b), 0.07) for a, b in ((a0, b0), (a0, b1), (a1, b1), (a1, b0))], boja)
+trava.objekat(kol, bpy.data.materials['Teren · pokrivač'])
+
+
+def mrlja(u_, v_, ru, rv, boja, h):
+    pts = []
+    for i in range(18):
+        k = 1.0 + R.uniform(-0.25, 0.2)
+        pts.append(P(*uv(u_ + ru * k * math.cos(math.tau * i / 18), v_ + rv * k * math.sin(math.tau * i / 18)), h))
+    plocha(pts, boja)
+
+
+for u_ in (-PD + 3.2, PD - 3.2):
+    mrlja(u_, 0, 2.8, 4.6, (0.30, 0.31, 0.12), 0.085)
+    mrlja(u_ + (1.4 if u_ < 0 else -1.4), 0, 1.0, 2.4, (0.33, 0.26, 0.13), 0.095)
+
+LINIJA = (0.74, 0.76, 0.68)
+
+
+def crta(tacke, w=0.22):
+    for (au, av), (bu, bv) in zip(tacke[:-1], tacke[1:]):
+        du, dv = bu - au, bv - av; L = math.hypot(du, dv) or 1.0; nu, nv = -dv / L * w / 2, du / L * w / 2
+        plocha([P(*uv(au + nu, av + nv), 0.115), P(*uv(bu + nu, bv + nv), 0.115), P(*uv(bu - nu, bv - nv), 0.115), P(*uv(au - nu, av - nv), 0.115)], LINIJA)
+
+
+def luk(u_, v_, r, a0, a1, n=24):
+    crta([(u_ + r * math.cos(a0 + (a1 - a0) * i / n), v_ + r * math.sin(a0 + (a1 - a0) * i / n)) for i in range(n + 1)])
+
+
+crta([(-PD, -PS), (PD, -PS), (PD, PS), (-PD, PS), (-PD, -PS)])
+crta([(0, -PS), (0, PS)])
+luk(0, 0, 9.15, 0, math.tau, 48)
+mrlja(0, 0, 0.3, 0.3, LINIJA, 0.12)
+for s_ in (-1, 1):
+    g0 = s_ * PD
+    for dub, pola in ((16.5, 20.16), (5.5, 9.16)):
+        crta([(g0, -pola), (g0 - s_ * dub, -pola), (g0 - s_ * dub, pola), (g0, pola)])
+    mrlja(g0 - s_ * 11.0, 0, 0.3, 0.3, LINIJA, 0.12)
+    fi = math.acos(5.5 / 9.15)
+    sred = math.pi if s_ > 0 else 0.0
+    luk(g0 - s_ * 11.0, 0, 9.15, sred - fi, sred + fi, 14)
+    for k in (-1, 1):
+        luk(g0, k * PS, 1.0, math.atan2(-k, -s_) - math.pi / 4, math.atan2(-k, -s_) + math.pi / 4, 6)
+        stub(*uv(g0, k * PS), 0.0, 1.6, 0.07, BIJELA)
+        plocha([P(*uv(g0, k * PS), 1.6), P(*uv(g0, k * PS), 1.15), P(*uv(g0 - s_ * 0.55, k * PS), 1.38)], (0.75, 0.55, 0.02))
+    # gol s mrežom
+    for k in (-3.66, 3.66):
+        stub(*uv(g0, k), 0.0, 2.44, 0.2, BIJELA)
+        greda((*uv(g0, k), 2.38), (*uv(g0 + s_ * 1.2, k), 2.2), 0.08, BIJELA)
+        greda((*uv(g0 + s_ * 1.2, k), 2.2), (*uv(g0 + s_ * 2.1, k), 0.05), 0.08, BIJELA)
+        greda((*uv(g0, k), 0.05), (*uv(g0 + s_ * 2.1, k), 0.05), 0.08, BIJELA)
+    greda((*uv(g0, -3.66), 2.4), (*uv(g0, 3.66), 2.4), 0.2, BIJELA)
+    for k in np.arange(-3.66, 3.7, 0.52):
+        greda((*uv(g0 + s_ * 1.2, k), 2.2), (*uv(g0 + s_ * 2.1, k), 0.05), 0.035, (0.62, 0.63, 0.62))
+        greda((*uv(g0, k), 2.4), (*uv(g0 + s_ * 1.2, k), 2.2), 0.035, (0.62, 0.63, 0.62))
+
+# --- tabla "STADION" uz R405 i jarbol sa zastavama --------------------------------------------------------------
+SX, SZ = -5665.0, -1889.0
+ang_t = math.radians(35.0)                                    # lice prema cesti (jugoistok)
+e_t = (math.cos(ang_t), -math.sin(ang_t))
+n_t = (-e_t[1], e_t[0])                                        # prema cesti
+for s_ in (-1.9, 1.9):
+    stub(SX + e_t[0] * s_, SZ + e_t[1] * s_, -0.3, 2.0, 0.18, ZELENA)
+kvad(SX, SZ, 1.6, 4.6, 0.14, 2.5, ang_t, (0.12, 0.20, 0.16))
+for s_, ang_ in ((1, ang_t), (-1, ang_t + math.pi)):
+    kvad(SX + n_t[0] * 0.09 * s_, SZ + n_t[1] * 0.09 * s_, 1.7, 4.4, 0.05, 2.3, ang_t, BIJELA)
+    for sadrzaj, h, vel, boja, sir in (('STADION', 3.45, 1.0, CRNA, 3.2), ('"GENERAL MEHMED ALAGIĆ"', 2.65, 0.4, CRNA, 4.1),
+                                       ('NK RUDAR - KAMENGRAD', 2.1, 0.46, ZELENA, 4.1)):
+        tekst(sadrzaj, SX + n_t[0] * 0.15 * s_, SZ + n_t[1] * 0.15 * s_, h, vel, ang_, boja, sir)
+    for k in (-1.85, 1.85):                                   # grbovi u uglovima table
+        c_ = (SX + e_t[0] * k + n_t[0] * 0.15 * s_, SZ + e_t[1] * k + n_t[1] * 0.15 * s_)
+        plocha([P(c_[0] + e_t[0] * 0.28 * math.cos(math.tau * i / 12), c_[1] + e_t[1] * 0.28 * math.cos(math.tau * i / 12), 3.45 + 0.28 * math.sin(math.tau * i / 12)) for i in range(12)], ZELENA)
+JX, JZ = SX + 3.6, SZ - 2.4
+stub(JX, JZ, -0.3, 1.8, 0.24, ZELENA)
+stub(JX, JZ, 1.5, 6.5, 0.18, (0.60, 0.60, 0.58))
+for s_, boje in ((1, ((0.80, 0.80, 0.76), ZELENA)), (-1, ((0.02, 0.05, 0.38), (0.80, 0.60, 0.02)))):
+    zast = [(JX, JZ, 7.6), (JX + e_t[0] * s_ * 1.7, JZ + e_t[1] * s_ * 1.7, 6.9), (JX + e_t[0] * s_ * 1.5, JZ + e_t[1] * s_ * 1.5, 5.9), (JX, JZ, 6.5)]
+    plocha([P(*p) for p in zast], boje[0])
+    plocha([P(JX + e_t[0] * s_ * 0.4 + n_t[0] * k * 0.03, JZ + e_t[1] * s_ * 0.4 + n_t[1] * k * 0.03, h) for k, h in ((1, 7.2), (1, 6.5))] +
+           [P(JX + e_t[0] * s_ * 1.2 + n_t[0] * 0.03, JZ + e_t[1] * s_ * 1.2 + n_t[1] * 0.03, 6.6)], boje[1])
+
+# --- parking ------------------------------------------------------------------------------------------------
+for (a, b), boja in zip(((318, 305), (352, 322), (580, 425), (385, 345)),
+                        ((0.65, 0.66, 0.68), (0.04, 0.07, 0.20), (0.42, 0.03, 0.02), (0.75, 0.75, 0.73))):
+    x, z = s1(a, b)
+    o.auto(m, x, z, glavna.ang + math.pi / 2 + R.uniform(-0.1, 0.1), boja)
+
+# --- fabrika namještaja preko puta R405 ----------------------------------------------------------------------
+PLAVA, LIM = (0.025, 0.11, 0.42), (0.58, 0.62, 0.66)
+
+
+def hala(x0, y0, x1, y1, visina, zid, krov, ang=math.radians(-5.3), trake=0):
+    cx, cz = s3((x0 + x1) / 2, (y0 + y1) / 2)
+    sx, sy = (x1 - x0) * 0.663, (y1 - y0) * 0.663
+    h = o.h_at(cx, cz) + o.ZR - TLO
+    kvad(cx, cz, h - 1.0, sx, sy, visina + 1.0, ang, zid)
+    kvad(cx, cz, h + visina, sx + 0.6, sy + 0.6, 0.35, ang, krov)
+    ca, sa = math.cos(ang), math.sin(ang)
+
+    def tk(u_, v_): return cx + u_ * ca - v_ * sa, cz - u_ * sa - v_ * ca
+    for u_ in np.arange(-sx / 2 + 2.5, sx / 2 - 1.5, 4.5):
+        for v_ in (-sy / 2, sy / 2):
+            kvad(*tk(u_, v_), h + visina * 0.45, 2.0, 0.16, 1.3, ang, STAKLO)
+    for i in range(trake):                                    # tamni krov s redovima nadsvjetala
+        v_ = -sy / 2 + sy * (i + 0.5) / trake
+        kvad(*tk(0, v_), h + visina + 0.3, sx - 3.0, sy / trake * 0.45, 0.8, ang, (0.045, 0.045, 0.050))
+        for u_ in np.arange(-sx / 2 + 4.0, sx / 2 - 3.0, 6.0):
+            kvad(*tk(u_, v_), h + visina + 1.1, 2.2, sy / trake * 0.25, 0.25, ang, (0.30, 0.30, 0.30))
+
+
+hala(357, 257, 506, 349, 6.0, (0.30, 0.27, 0.22), (0.10, 0.095, 0.09), trake=5)
+hala(508, 271, 560, 331, 9.0, PLAVA, LIM)
+hala(534, 302, 593, 363, 11.0, PLAVA, LIM)
+hala(560, 276, 596, 300, 6.0, LIM, LIM)
+hala(609, 358, 662, 400, 5.0, (0.45, 0.44, 0.42), (0.20, 0.20, 0.21), math.radians(-8.0))
+
+# --- stubovi dalekovoda uz R405 -------------------------------------------------------------------------------
+for x in np.arange(-5960, -5320, 38.0):
+    c = [p for ce in o.pod['ceste'] if ce['v'] == 'secondary' for p in ce['t']]
+    c.sort()
+    z = float(np.interp(x, [p[0] for p in c], [p[1] for p in c])) - 6.5
+    h = o.h_at(x, z) + o.ZR - TLO
+    stub(x, z, h - 0.3, 8.5, 0.28, (0.40, 0.37, 0.31))
+    kvad(x, z, h + 7.9, 1.4, 0.1, 0.1, math.pi / 2, (0.20, 0.18, 0.15))
+
+m.objekat(kol, kit.mat_atribut('Stadion · zidovi', 0.85))
+
+# --- kuće: OSM i Microsoftovi tlocrti -------------------------------------------------------------------------
+k = kit.Mreza('Kuće')
+ZIDOVI = [(0.82, 0.78, 0.68), (0.78, 0.62, 0.42), (0.85, 0.84, 0.80), (0.66, 0.30, 0.18), (0.80, 0.66, 0.44)]
+KROVOVI = [(0.50, 0.11, 0.06), (0.36, 0.08, 0.05), (0.58, 0.18, 0.07), (0.20, 0.11, 0.08), (0.17, 0.17, 0.18)]
+ms = citaj(os.path.join(OVDJE, '..', '..', 'data', 'opcina', 'ms-stadion-rudara.json'))
+kuce = [(b['points'], b['height']) for b in ms]
+kuce += [([tuple(p) for p in p_], 5.5) for p_ in o.pod['zgrade'] if all(o.u_okviru(x, z) for x, z in p_)]
+# kuće koje se prepoznaju na snimcima: (mjesto, zid, krov, visina do strehe)
+POZNATE = [((-5581.0, -1983.0), (0.82, 0.60, 0.12), (0.55, 0.10, 0.05), 7.5),   # žuta s crvenim krovom iza istočnog gola
+           ((-5630.0, -1893.0), (0.82, 0.82, 0.80), (0.10, 0.11, 0.12), 4.5)]   # bijela sa sivim krovom na uglu uz R405
+svoje = {}
+for p, zid, krov, vis in POZNATE:
+    d, i = min((math.hypot(sum(q[0] for q in pts) / len(pts) - p[0], sum(q[1] for q in pts) / len(pts) - p[1]), i) for i, (pts, _) in enumerate(kuce))
+    if d < 22: svoje[i] = (zid, krov, vis)
+for br, (pts, vis) in enumerate(kuce):
+    if pts[0] == pts[-1]: pts = pts[:-1]
+    cx = sum(p[0] for p in pts) / len(pts); cz = sum(p[1] for p in pts) / len(pts)
+    if any(u_poligonu(cx, cz, pl) for pl in (STADION, PARKING, DVORISTE, FABRIKA)): continue
+    ivice = sorted(((math.hypot(b[0] - a[0], b[1] - a[1]), b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:] + pts[:1])), reverse=True)
+    _, dx, dz = ivice[0]; L = math.hypot(dx, dz); u = (dx / L, dz / L); v = (-u[1], u[0])
+    a_ = [(p[0] - cx) * u[0] + (p[1] - cz) * u[1] for p in pts]; b_ = [(p[0] - cx) * v[0] + (p[1] - cz) * v[1] for p in pts]
+    sx, sy = max(a_) - min(a_), max(b_) - min(b_)
+    zid, krov, v_ = svoje.get(br, (R.choice(ZIDOVI), R.choice(KROVOVI), max(2.8, vis - 0.8)))
+    o.kuca(k, cx, cz, max(sx, 4.0), max(sy, 3.5), ugao(*u), v_, zid, krov, min(2.8, max(1.1, sy * 0.28)))
+    o.zauzmi([(cx + u[0] * a + v[0] * b, cz + u[1] * a + v[1] * b) for a in np.arange(-sx / 2, sx / 2 + 1, 3) for b in np.arange(-sy / 2, sy / 2 + 1, 3)], 3.0)
+k.objekat(o.kolekcija('Kuće'), kit.mat_atribut('Stadion · kuće', 0.9))
+
+# --- voda, putevi i raslinje ----------------------------------------------------------------------------------
+w = kit.Mreza('Voda')
+for v_ in vode:
+    kit.traka(w, [(x, -z, o.h_at(x, z)) for x, z in v_], 9.0, 0.45, (0.05, 0.20, 0.22), pratiteren=True)
+    o.zauzmi(v_, 6.0)
+w.objekat(o.kolekcija('Voda'), kit.mat_atribut('Stadion · voda', 0.15))
+for c in o.pod['ceste']:                                       # sjeverna uličica na snimku završava kod klupa
+    if c['v'] == 'service':
+        c['t'] = [p for p in c['t'] if not (-5700 < p[0] < -5640 and -2080 < p[1] < -2030)]
+o.putevi(preskoci=('secondary',))
+cesta = kit.Mreza('Glavna cesta')                              # R405: širi asfalt sa srednjom linijom
+for c in o.pod['ceste']:
+    p = [(x, z) for x, z in c['t'] if o.u_okviru(x, z, 0)]
+    if c['v'] != 'secondary' or len(p) < 2: continue
+    g = zgusni(p, 2.0); o.zauzmi(g, 7.0)
+    kit.traka(cesta, [(x, -z, o.h_at(x, z)) for x, z in g], 7.0, 0.3, (0.15, 0.15, 0.16), pratiteren=True)
+    for n_ in range(0, len(g) - 2, 5):
+        kit.traka(cesta, [(x, -z, o.h_at(x, z)) for x, z in g[n_:n_ + 3]], 0.25, 0.36, (0.75, 0.74, 0.68), pratiteren=True)
+cesta.objekat(o.kolekcija('Putevi'), kit.mat_atribut('Stadion · asfalt', 0.85))
+
+o.zauzeto |= ravan | fabricko | maska(LIVADA)
+o.zauzmi([uv(a, b) for a in range(-60, 57, 4) for b in range(-38, 38, 4)], 3.0)
+o.zauzmi([(SX, SZ), (SX + 8, SZ + 4), (SX - 6, SZ - 3)], 7.0)
+gustis = maska(GUSTIS) & ~o.zauzeto
+
+
+def uslov(x, z, i, j):
+    if njive[i, j] and R.random() < 0.85: return 0
+    if math.hypot(x - C[0], z - C[1]) < 105 and o.C[i, j] != 10 and R.random() < 0.8: return 0
+    return 0 if gustis[i, j] else 1.0
+
+
+o.suma(4.9, uslov, cetinari=0.08)
+for i, j in zip(*np.nonzero(gustis)):                          # zapušteni gustiš zapadno od parkinga
+    r_ = R.random()
+    x, z = float(X[i, j]) + R.uniform(-0.7, 0.7), float(Z[i, j]) + R.uniform(-0.7, 0.7)
+    if r_ < 0.17: o.sadi('grm', x, z, R.uniform(0.8, 2.0))
+    elif r_ < 0.20: o.sadi('listopadno', x, z, R.uniform(0.5, 0.9))
+o.zavrsi()
