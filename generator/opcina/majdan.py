@@ -150,6 +150,120 @@ for v in vode:                                              # oblutci uz vodu
             o.grudva(o.P(px, pz, tlo(px, pz) + 0.25), R.uniform(0.2, 0.65 if blizu else 0.45),
                      kit.mat_boja('Majdan · oblutak', (0.33, 0.31, 0.25), 0.95, 0, 0), 0.5, 0.4)
 
+# --- ceste: R404 i R406 s isprekidanom linijom, seoske ulice bez linija, makadam; preko potoka ploča i ograda -----
+def h_put(x, z):
+    fx = (x - o.x0) / o.S; fz = (z - o.z0) / o.S
+    j = min(max(int(fx), 0), o.nx - 2); i = min(max(int(fz), 0), o.ny - 2)
+    a, b = min(max(fx - j, 0), 1), min(max(fz - i, 0), 1)
+    return float(H_PUT[i, j] * (1 - a) * (1 - b) + H_PUT[i, j + 1] * a * (1 - b) + H_PUT[i + 1, j] * (1 - a) * b + H_PUT[i + 1, j + 1] * a * b)
+
+
+def na_mostu(x, z):
+    return abs(x - MOST[0]) < 4.0 and abs(z - MOST[1]) < 6.6
+
+
+def kod_vode(x, z):
+    i, j = o.indeks(x, z)
+    return d_voda[i, j] < 5.5
+
+
+put = kit.Mreza('Putevi')
+STILOVI = {'secondary': (6.4, (0.17, 0.17, 0.18), 0.32), 'secondary_link': (4.2, (0.17, 0.17, 0.18), 0.31),
+           'residential': (4.2, (0.24, 0.24, 0.23), 0.27), 'service': (3.0, (0.46, 0.41, 0.30), 0.22),
+           'track': (2.8, (0.55, 0.47, 0.32), 0.22), 'path': (1.6, (0.55, 0.47, 0.32), 0.2)}
+for c in o.pod['ceste']:
+    if c['v'] not in STILOVI: continue
+    sirina, boja, eps = STILOVI[c['v']]
+    dio = []
+    g = zgusni([tuple(t) for t in c['t']], 2.0)
+    for x, z in g + [(None, None)]:
+        if x is not None and o.u_okviru(x, z, 0) and not na_mostu(x, z):
+            dio.append((x, z)); continue
+        if len(dio) > 1:
+            o.zauzmi(dio, sirina / 2 + 1.2)
+            kit.traka(put, [(a, -b, h_put(a, b) - o.ZR) for a, b in dio], sirina, eps, boja)
+            if c['v'] == 'secondary':
+                for n in range(0, len(dio) - 2, 5):
+                    if math.hypot(dio[n][0] - KRUZNI[0], dio[n][1] - KRUZNI[1]) < 22: continue
+                    kit.traka(put, [(a, -b, h_put(a, b) - o.ZR) for a, b in dio[n:n + 3]], 0.18, eps + 0.04, (0.72, 0.71, 0.66))
+            for (ax, az), (bx, bz) in zip(dio[:-1], dio[1:]):
+                if not kod_vode((ax + bx) / 2, (az + bz) / 2): continue
+                L = math.hypot(bx - ax, bz - az); a = ugao(bx - ax, bz - az); h = h_put((ax + bx) / 2, (az + bz) / 2)
+                kvad((ax + bx) / 2, (az + bz) / 2, h - 0.3, L + 0.2, sirina + 0.5, 0.5, a, (0.44, 0.43, 0.39))
+                nx, nz = -(bz - az) / L, (bx - ax) / L
+                for s_ in (-1, 1):
+                    ox, oz = (ax + bx) / 2 + nx * s_ * (sirina / 2 + 0.15), (az + bz) / 2 + nz * s_ * (sirina / 2 + 0.15)
+                    kvad(ox, oz, h + 1.15, L + 0.1, 0.1, 0.1, a, (0.30, 0.32, 0.34))
+                    kvad(ax + nx * s_ * (sirina / 2 + 0.15), az + nz * s_ * (sirina / 2 + 0.15), h, 0.12, 0.12, 1.2, a, (0.30, 0.32, 0.34))
+        dio = []
+
+# --- Rimski (Ćemerlija) most: dva polukružna luka od lomljenog kamena (malo uvećan da se vidi na karti) -----------
+KOR = tlo(*MOST)                                            # dno korita
+L_M, SIR, RLUK, ODMAK = 13.4, 2.3, 1.6, 2.2
+OSLONAC = KOR + 0.9
+KAMENJE = [(0.33, 0.29, 0.21), (0.41, 0.36, 0.26), (0.26, 0.24, 0.18), (0.47, 0.42, 0.31), (0.36, 0.33, 0.25)]
+
+
+def mp(t, w, h):
+    """t duž mosta (jug +), w poprijeko (istok +)"""
+    return o.P(MOST[0] + w, MOST[1] + t, h)
+
+
+def vrh_mosta(t):
+    return H_MOST + 0.3 + 0.55 * max(0.0, 1 - (2 * t / L_M) ** 2)
+
+
+def luk(t):
+    """visina svoda iznad tačke t ili None ako je tu zid"""
+    for c in (-ODMAK, ODMAK):
+        if abs(t - c) < RLUK: return OSLONAC + math.sqrt(RLUK ** 2 - (t - c) ** 2)
+    return None
+
+
+def kamen_boja(a, b):
+    n = int(abs(math.sin(a * 12.9898 + b * 78.233) * 43758.5)) % len(KAMENJE)
+    return KAMENJE[n] if b > 0 else mijesaj(KAMENJE[n], (0.12, 0.20, 0.07), 0.45)
+
+
+t = -L_M / 2
+while t < L_M / 2 - 1e-6:
+    t1 = min(t + 0.2, L_M / 2); tm = (t + t1) / 2
+    dno = luk(tm) or KOR - 0.8
+    sloj = 0
+    while KOR - 0.8 + sloj * 0.36 < vrh_mosta(tm):
+        a, b = KOR - 0.8 + sloj * 0.36, KOR - 0.8 + (sloj + 1) * 0.36
+        if b > dno:
+            boja = kamen_boja(math.floor(tm / 0.55 + sloj * 0.5), sloj - 2)
+            for w in (-SIR, SIR):
+                m.poly([mp(t, w, max(a, dno)), mp(t1, w, max(a, dno)), mp(t1, w, min(b, vrh_mosta(t1))), mp(t, w, min(b, vrh_mosta(t)))], boja)
+        sloj += 1
+    m.poly([mp(t, -SIR, vrh_mosta(t)), mp(t1, -SIR, vrh_mosta(t1)), mp(t1, SIR, vrh_mosta(t1)), mp(t, SIR, vrh_mosta(t))], (0.27, 0.25, 0.20))
+    for w in (-SIR + 0.22, SIR - 0.22):                      # nizak kameni rub
+        boja = kamen_boja(math.floor(tm / 0.7), w)
+        d_, g_ = [mp(t, w - 0.22, vrh_mosta(t)), mp(t1, w - 0.22, vrh_mosta(t1)), mp(t1, w + 0.22, vrh_mosta(t1)), mp(t, w + 0.22, vrh_mosta(t))], \
+                 [mp(t, w - 0.22, vrh_mosta(t) + 0.34), mp(t1, w - 0.22, vrh_mosta(t1) + 0.34), mp(t1, w + 0.22, vrh_mosta(t1) + 0.34), mp(t, w + 0.22, vrh_mosta(t) + 0.34)]
+        m.poly(g_, boja)
+        m.poly([d_[0], d_[1], g_[1], g_[0]], boja); m.poly([d_[3], d_[2], g_[2], g_[3]], boja)
+    t = t1
+for c in (-ODMAK, ODMAK):                                    # svod, dovratnici i lučni kameni
+    tacke = [(c - RLUK, KOR - 0.8)] + [(c - RLUK * math.cos(math.pi * i / 12), OSLONAC + RLUK * math.sin(math.pi * i / 12)) for i in range(13)] + [(c + RLUK, KOR - 0.8)]
+    for (a, ha), (b, hb) in zip(tacke[:-1], tacke[1:]):
+        m.poly([mp(a, -SIR, ha), mp(b, -SIR, hb), mp(b, SIR, hb), mp(a, SIR, ha)], (0.16, 0.14, 0.10))
+    for i in range(11):
+        a0, a1 = math.pi * i / 11 + 0.02, math.pi * (i + 1) / 11 - 0.02
+        boja = (0.52, 0.47, 0.35) if i % 2 else (0.43, 0.38, 0.28)
+        for w, s_ in ((-SIR - 0.09, 1), (SIR + 0.09, -1)):
+            p = [mp(c - r * math.cos(u), w, OSLONAC + r * math.sin(u)) for r, u in ((RLUK, a0), (RLUK, a1), (RLUK + 0.45, a1), (RLUK + 0.45, a0))]
+            q = [mp(c - r * math.cos(u), w + s_ * 0.12, OSLONAC + r * math.sin(u)) for r, u in ((RLUK, a0), (RLUK, a1), (RLUK + 0.45, a1), (RLUK + 0.45, a0))]
+            m.poly(p, boja); m.poly([p[3], p[2], q[2], q[3]], boja); m.poly([p[0], p[1], q[1], q[0]], boja)
+for s_ in (-1, 1):                                           # kratki kameni zidovi uz obale
+    for k in range(7):
+        w = SIR + 0.4 + k * 0.7
+        for strana in (-1, 1):
+            kvad(MOST[0] + strana * w, MOST[1] + s_ * (4.9 + 0.2 * k), KOR - 0.6, 0.75, 0.7, max(0.8, 2.9 - 0.32 * k) + R.uniform(-0.2, 0.2), R.uniform(-0.15, 0.15), kamen_boja(k, s_ + 3))
+o.zauzmi([(MOST[0] + a, MOST[1] + b) for a in range(-8, 9, 2) for b in range(-8, 9, 2)], 1.5)
+put.objekat(o.kolekcija('Putevi'), kit.mat_atribut('Majdan · asfalt', 0.85))
+
 # --- kraj ----------------------------------------------------------------------------------------------
 m.objekat(o.kolekcija('Majdan'), kit.mat_atribut('Majdan · zidovi', 0.85))
 o.zavrsi()
