@@ -151,14 +151,11 @@ for s, t in ((-6.5, 9.0), (-6.5, LV - 9.0)):              # dvije male nadstreš
 
 # ------------------------------- istočni zid s reklamama i južni zid -------------------------------
 zid(m, [lok(-3.0, LV + 3.0), lok(LU + 3.0, LV + 3.0)], 2.0, 0.25, boja('#cfc9b6'), boja('#b8b2a0'))
-REKLAME = (('SANSKI MOST', '#1f4a8c'), ('MEGA CENTAR', '#b9332b'), ('SANA', '#1e6b46'), ('BINGO', '#c0392b'),
-           ('ELIOS', '#24365e'), ('REMUS', '#3a3d42'), ('KORT', '#4e9a34'), ('HIFA', '#d9731f'))
-s = 8.0
-for red, hx in REKLAME:
-    q = T(s, LV + 2.8); z = zt(q.x, q.y); nn = -vv
-    m.kutija(q.x, q.y, z + 0.7, 8.0, 0.1, 1.1, math.atan2(uu.y, uu.x), boja(hx))
-    tekst(col, 'Reklama ' + red, red, (q.x + nn.x * 0.12, q.y + nn.y * 0.12, z + 1.25), nn, 0.7, 7.2, tuple(BIJELO))
-    s += 12.5
+# reklamne table bez natpisa (koje su stvarno firme, na fotografijama se ne čita)
+for k_, hx in enumerate(('#1f4a8c', '#b9332b', '#e9e7df', '#1e6b46', '#24365e', '#d9a51f', '#e9e7df', '#b9332b')):
+    q = T(8.0 + k_ * 12.5, LV + 2.8); z = zt(q.x, q.y); a_ = math.atan2(uu.y, uu.x)
+    m.kutija(q.x, q.y, z + 0.7, 8.0, 0.1, 1.1, a_, boja(hx))
+    r = q - vv * 0.08; m.kutija(r.x, r.y, z + 1.1, 5.0, 0.06, 0.3, a_, BIJELO if hx != '#e9e7df' else boja('#3a3d42'))
 zid(m, [lok(LU + 4.0, -2.0), lok(LU + 4.0, LV + 3.0)], 2.2, 0.3, boja('#4a4d50'), boja('#5a5d60'))
 # jedan visoki stub rasvjete uz istočnu stranu
 q = T(LU * 0.42, LV + 1.4); z = zt(q.x, q.y)
