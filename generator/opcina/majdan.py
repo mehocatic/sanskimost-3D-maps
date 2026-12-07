@@ -748,6 +748,26 @@ ceste_t = [zgusni([tuple(t) for t in c['t']], 3.0) for c in o.pod['ceste']
            if c['v'] in STILOVI and any(o.u_okviru(x, z, 0) for x, z in c['t'])]
 ceste_n = np.array([p for g in ceste_t for p in g])
 sjedista = []
+
+
+def odmakni(cx, cz, u, v, sx, sy):
+    """najbliže mjesto na kojem kuća nije u koritu, ne zaklanja most i ne stoji na cesti"""
+    def dobro(x, z, pomak):
+        for a in (-0.5, 0.0, 0.5):
+            for b in (-0.5, 0.0, 0.5):
+                px, pz = x + u[0] * a * sx + v[0] * b * sy, z + u[1] * a * sx + v[1] * b * sy
+                i, j = o.indeks(px, pz)
+                if d_voda[i, j] < 4.2 or math.hypot(px - MOST[0], pz - MOST[1]) < 17: return False
+                if pomak and np.hypot(ceste_n[:, 0] - px, ceste_n[:, 1] - pz).min() < 3.5: return False
+        return not pomak or all(math.hypot(x - s_[0], z - s_[1]) > (min(sx, sy) + min(s_[3], s_[4])) / 2 + 1.0 for s_ in sjedista)
+
+    for r in range(0, 15):
+        for k in range(16 if r else 1):
+            x, z = cx + r * math.cos(k * math.pi / 8), cz + r * math.sin(k * math.pi / 8)
+            if dobro(x, z, r > 0): return (x, z)
+    return None
+
+
 for pts, vis in kuce:
     if tuple(pts[0]) == tuple(pts[-1]): pts = pts[:-1]
     cx = sum(p[0] for p in pts) / len(pts); cz = sum(p[1] for p in pts) / len(pts)
@@ -756,7 +776,12 @@ for pts, vis in kuce:
     a_ = [(p[0] - cx) * u[0] + (p[1] - cz) * u[1] for p in pts]; b_ = [(p[0] - cx) * v[0] + (p[1] - cz) * v[1] for p in pts]
     sx, sy = max(a_) - min(a_), max(b_) - min(b_)
     i, j = o.indeks(cx, cz)
-    if any(math.hypot(cx - a, cz - b) < 13 for a, b in POSEBNE) or d_voda[i, j] < 6.0: continue
+    if any(math.hypot(cx - a, cz - b) < 13 for a, b in POSEBNE): continue
+    if d_voda[i, j] < 14.0 or math.hypot(cx - MOST[0], cz - MOST[1]) < 26:      # potok je kod mosta izravnat: kuću odmaknuti od vode
+        novo = odmakni(cx, cz, u, v, max(sx, 4.0), max(sy, 3.5))
+        if novo is None: continue
+        if novo != (cx, cz): log('kuća odmaknuta od potoka', round(cx), round(cz), '->', round(novo[0]), round(novo[1]))
+        cx, cz = novo; i, j = o.indeks(cx, cz)
     if any(u_poligonu(cx, cz, p) for p in (PORTA, PARK, DZ_DVOR, SKOLA_DVOR, TERENF, BETON)): continue
     if any(math.hypot(cx - a, cz - b) < 13 for a, b in MEZARJA) or math.hypot(cx - GU[0], cz - GU[1]) < 12: continue
     spratova = 1 if vis < 5.0 or sx * sy < 55 else 2
@@ -811,9 +836,9 @@ for c in o.pod['ceste']:
         h = h_put(x, z)
         valjak((x, z), 0.17, 0.12, h - 0.2, h + 8.0, (0.42, 0.40, 0.35), 7)
         kvad(x, z, h + 7.6, 0.1, 1.2, 0.1, ugao(bx - ax, bz - az), (0.20, 0.18, 0.15))
-for x, z, a, boja in ((-4801.0, -6865.5, 2.1, (0.55, 0.56, 0.58)), (-4799.0, -6870.5, 2.1, (0.03, 0.05, 0.10)),
-                      (-4818.0, -6826.4, 0.13, (0.50, 0.04, 0.03)), (-4869.5, -6874.0, 1.2, (0.62, 0.63, 0.64))):
-    if (x, z) != (-4869.5, -6874.0): o.auto(m, x, z, a, boja)
+for x, z, a, boja in ((-4800.5, -6865.0, 2.1, (0.55, 0.56, 0.58)), (-4797.2, -6869.8, 2.1, (0.03, 0.05, 0.10)),
+                      (-4818.0, -6826.4, 0.13, (0.50, 0.04, 0.03))):
+    o.auto(m, x, z, a, boja)
 
 # --- raslinje: šuma po padinama, voćke po dvorištima, vrbe uz potok ---------------------------------------------
 POGLEDI = [(MOST, 30.0), (HRAM, 34.0), (DZAMIJA, 34.0), (TRG, 22.0), ((-4822.0, -6814.0), 28.0), (KRUZNI, 24.0)]
