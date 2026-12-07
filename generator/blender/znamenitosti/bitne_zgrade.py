@@ -473,36 +473,6 @@ P = tlocrt('ms_669_707'); z0 = min(zt(p.x, p.y) for p in P)
 i = najbolja(P, (0, 1))
 natpis(P, z0, i, 'DŽEMAT KRUHARI-JEZERNICE', 3.0, 8.0, 0.5, boja('#1f5a3a'))
 
-# ====================================== sportsko igralište Partizan =================================
-def linije(pts, rgb=CRTA, dz=0.13, deb=0.14):
-    for a, b in zip(pts, pts[1:] + pts[:1]):
-        a_, b_ = B(a), B(b); d_ = (b_ - a_).normalized(); n_ = Vector((-d_.y, d_.x)) * deb / 2
-        m.poly([(q.x, q.y, zt(q.x, q.y) + dz) for q in (a_ - n_, b_ - n_, b_ + n_, a_ + n_)], rgb)
-def gol(x, z, sirina=3.0, visina=2.0):
-    for dz_ in (-sirina / 2, sirina / 2):
-        q = B((x, z + dz_)); greda(m, (q.x, q.y, zt(q.x, q.y)), (q.x, q.y, zt(q.x, q.y) + visina), 0.12, BIJELO)
-    a_, b_ = B((x, z - sirina / 2)), B((x, z + sirina / 2))
-    greda(m, (a_.x, a_.y, zt(a_.x, a_.y) + visina), (b_.x, b_.y, zt(b_.x, b_.y) + visina), 0.12, BIJELO)
-pod([(214, 62), (270, 56), (272, 118), (216, 120)], boja('#b8b0a0'), 0.04)
-pod([(237, 68), (258, 68), (259.5, 91), (239, 93)], boja('#9a9c9e'), 0.08, ocisti=False)
-linije([(238.2, 69.4), (256.8, 69.4), (258.2, 89.8), (240.0, 91.4)])
-linije([(247.5, 69.4), (249.0, 90.6)])
-for x0_, sm in ((238.9, 1), (257.6, -1)):
-    luk = [(x0_ + sm * 6 * math.cos(t * math.pi / 10 - math.pi / 2), 80.5 + 6 * math.sin(t * math.pi / 10 - math.pi / 2)) for t in range(11)]
-    for a, b in zip(luk[:-1], luk[1:]): linije([a, b])
-    gol(x0_, 80.5)
-pod([(216, 65), (228, 65), (230, 91), (218, 93)], boja('#7d6f9e'), 0.08, ocisti=False)
-linije([(216.8, 66), (227.3, 66), (229.1, 90.2), (218.7, 91.8)])
-linije([(219.8, 66), (224.4, 66), (224.7, 72), (220.1, 72)], boja('#e08a4a'))
-for x, z in ((222.2, 66.6), (223.8, 90.6)):
-    q = B((x, z)); zz = zt(q.x, q.y)
-    m.kutija(q.x, q.y, zz, 0.18, 0.18, 3.4, 0, TAMNO); m.kutija(q.x, q.y, zz + 2.9, 1.8, 0.1, 1.05, 0, BIJELO)
-    m.kutija(q.x, q.y - 0.1, zz + 3.05, 0.6, 0.06, 0.45, 0, CRVENA)
-pod([(242, 95), (253, 93), (257, 115), (245, 116)], boja('#6fa04c'), 0.09, ocisti=False)
-for r in range(4):                                         # zelene stepenaste klupe sjeverno
-    a_, b_ = B((236, 65 - r * 1.5)), B((266, 60.5 - r * 1.5)); c = (a_ + b_) / 2; d_ = b_ - a_
-    m.kutija(c.x, c.y, zt(c.x, c.y), d_.length, 0.6, 0.45 + r * 0.45, math.atan2(d_.y, d_.x), boja('#4f7a4a'))
-
 # ============================ ograđeni plac s halom uz Bulevar 5. korpusa ===========================
 plac = [(-955, 684), (-908, 699), (-854, 690), (-873, 741), (-917, 763), (-945, 733)]
 pod(plac, boja('#a89c84'), 0.05)
