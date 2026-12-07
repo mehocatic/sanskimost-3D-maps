@@ -1,0 +1,34 @@
+# Faza znamenitosti (generator): trgovački centar Tehnomobil (Džemala Bijedića) i zgrade oko njegovog
+# zapadnog ulaza: dvije visoke stambene zgrade, niz garaža, nedovršena zgrada od blok opeke i šarena kuća.
+# Izvori: korisnikovi satelitski snimci i fotografije, Google Street View (august 2024):
+# - Tehnomobil zapad: zabat sav u plavom staklu od prvog sprata do krova, antenski nosač na sljemenu,
+#   bijelo prizemlje s ulazom; sredina: duga bijela krila; istok: zaobljeno pročelje s narandžastim trakama
+# - zapadna visoka zgrada (44.76742, 16.66074): sivo-losos, balkoni, natpis na vrhu, smeđi krov
+# - istočna visoka zgrada (44.76743, 16.66117): siva, tamni krov s zabatima (većinom po satelitu)
+# - garaže (44.76756, 16.65996): dugi niz pod svijetlim limom
+# Mjere svake zgrade su u njenom okviru: u = metri duž duže osi, v = metri poprijeko.
+import bpy, os, sys, math, random
+from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dijelovi import *
+from zajedno import log
+
+_stara = D.collections.get('Tehnomobil')                    # ponovno pokretanje na istoj sceni (pregled)
+if _stara:
+    for _o in list(_stara.objects): D.objects.remove(_o, do_unlink=True)
+    D.collections.remove(_stara)
+col = kolekcija('Tehnomobil')
+rnd = random.Random(52)
+m = kit.Mreza('Tehnomobil')
+tanjiri = kit.Mreza('Tehnomobil · tanjiri svjetiljki')
+
+BIJELO = boja('#eeede8'); BIJELI_ZID = boja('#e6e5df'); SOKL = boja('#8f8c86'); TAMNO = boja('#2c2d30')
+STAKLO = boja('#3b4e62'); STAKLO_P = boja('#34516f'); STAKLO_S = boja('#47647f'); OKVIR_ST = boja('#c3c8cc')
+NARANDZA = boja('#d98a5c'); LOSOS = boja('#e29a80'); SIVA = boja('#b9b9b5'); SIVA_T = boja('#a3a4a2')
+KROV_SMEDJI = boja('#6e5249'); KROV_SIVI = boja('#8a807a'); KROV_TAMNI = boja('#55464a'); KROV_CRIJEP = boja('#b4553c')
+KROV_RAVNI = boja('#a9abab'); STREHA = boja('#4a3a36'); OGRADA = boja('#7d8388'); PLOCA = boja('#c9c6bf')
+OPEKA = boja('#bd6038'); OPEKA_T = boja('#a9522f'); SERKLAZ = boja('#a6a29a'); LIM = boja('#cfd2d1'); LIM_R = boja('#b2b6b6')
+VRATA_G = boja('#9a9e9c'); BRESKVA = boja('#eab9a0'); ROZA = boja('#b8567c'); ZELENA_K = boja('#5fb447'); DRVO = boja('#8a5a33')
+BETON = boja('#a8a59c'); ASFALT = boja('#8b8c8e'); ZIVICA = boja('#3e6a2e'); ZIVICA_2 = boja('#4d7a33'); CRTA = boja('#e6e4dc')
+
+
