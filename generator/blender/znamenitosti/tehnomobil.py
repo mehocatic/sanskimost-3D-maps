@@ -59,3 +59,24 @@ class Okvir:
 def z_tla(P): return min(zt(p.x, p.y) for p in P)
 
 
+def zgrada(P, rgb, h, sokl=0.4, rgb_sokla=SOKL):
+    """zidovi po tlocrtu; vraća kotu tla"""
+    z0 = z_tla(P); ocisti_zelenilo(lambda t: unutra(P, t))
+    for i in range(len(P)):
+        L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+        ploha(0, L, -0.8, sokl, rgb_sokla); ploha(0, L, sokl, h, rgb)
+    return z0
+
+
+def prozor(ploha, s0, s1, za, zb, okvir_=BIJELO, staklo_=STAKLO, krilo=True):
+    ploha(s0 - 0.09, s1 + 0.09, za - 0.09, zb + 0.09, okvir_, 0.04); ploha(s0, s1, za, zb, staklo_, 0.07)
+    if krilo: ploha((s0 + s1) / 2 - 0.04, (s0 + s1) / 2 + 0.04, za, zb, okvir_, 0.09)
+
+
+def red_prozora(lc, s0, s1, za, zb, razmak=2.6, sir=1.2, **kw):
+    L, u, n, blok, ploha, tacka = lc
+    br = max(1, int((s1 - s0) // razmak)); korak = (s1 - s0) / br
+    for j in range(br):
+        c = s0 + korak * (j + 0.5); prozor(ploha, c - sir / 2, c + sir / 2, za, zb, **kw)
+
+
