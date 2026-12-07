@@ -502,3 +502,14 @@ def zivica(a, b, h=1.7, sir=0.9):
 zivica((-492.0, -148.6), (-474.5, -150.6))
 zivica((-474.5, -150.6), (-456.0, -156.8), 1.6)
 
+# bijeli kamion sandučar pred ulazom i parkirana auta uz vrbu
+c = T.p(-4.2, 7.0); zc = zt(c.x, c.y) + 0.12
+m.kutija(c.x, c.y, zc + 0.75, 4.0, 2.2, 2.3, T.ang, boja('#f1f0ec'))
+k2 = T.p(-6.9, 7.0); m.kutija(k2.x, k2.y, zc + 0.5, 1.5, 2.1, 1.7, T.ang, boja('#e4e3df'))
+for du in (-6.9, -3.2):
+    q = T.p(du, 7.0); m.kutija(q.x, q.y, zc, 0.8, 2.3, 0.75, T.ang, boja('#262628'))
+for j, rgb in enumerate((AUTA[0], AUTA[3], AUTA[5])):
+    c = B((-483.6 + j * 3.0, -125.6 - j * 0.6)); auto(m, c, math.radians(78), zt(c.x, c.y) + 0.13, rgb)
+for x, z, ang, rgb in ((-495.6, -123.5, 0.35, AUTA[1]), (-398.5, -160.0, 1.9, AUTA[3])):
+    c = B((x, z)); auto(m, c, ang, zt(c.x, c.y) + 0.13, rgb)
+
