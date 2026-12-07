@@ -81,3 +81,19 @@ red_auta(-27.0, 68.0, -17.8, 0.82)                                              
 red_auta(-12.0, 16.0, -8.2, 0.85)                                                    # red uz zgradu
 red_auta(22.0, 68.0, -8.4, 0.7)
 
+listopadna = [c for c in D.collections if c.name.startswith('Proto · listopadno')]
+br_stabala = [0]
+def stablo(w, s, vel):
+    if not listopadna: return
+    x, z = T(w, s); i = br_stabala[0]; br_stabala[0] += 1
+    e = D.objects.new('REMUS · stablo %d' % i, None); e.instance_type = 'COLLECTION'
+    e.instance_collection = listopadna[i % len(listopadna)]
+    e.location = (x, -z, zt(x, -z) - 0.1); e.scale = (vel, vel, vel); e.rotation_euler = (0, 0, i * 2.4)
+    col.objects.link(e)
+
+stablo(8.0, -12.8, 0.95); stablo(16.5, -12.4, 0.75); stablo(-24.0, -9.0, 0.9)        # stabla na parkingu
+for k_ in range(14): stablo(90.5 + rnd.uniform(-1, 1), 88 + k_ * 6.0, rnd.uniform(0.7, 1.0))    # živica zapadno
+for r in range(3):
+    for k_ in range(6): stablo(97 + k_ * 5.2 + rnd.uniform(-1, 1), 90 + r * 7 + rnd.uniform(-1, 1), rnd.uniform(0.55, 0.8))
+for k_ in range(34): stablo(-17 - rnd.uniform(0, 26), 99 + rnd.uniform(0, 66), rnd.uniform(0.55, 0.95))
+
