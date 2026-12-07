@@ -75,10 +75,11 @@ for ik, (x, z) in enumerate(linija):
     vrh = dno + max(vrh - dno, 2.0) * (0.15 + 0.85 * e)
     for iv in range(NV + 1):
         v = iv / NV; h = dno + (vrh - dno) * v
-        sloj = h / 2.3 + 0.5 * noise.noise(Vector((x * 0.04, z * 0.04, 0)))
+        sloj = h / 2.5 + 1.1 * noise.noise(Vector((x * 0.055, z * 0.055, 0))) + 0.55 * noise.noise(Vector((x * 0.02, z * 0.02, h * 0.21)))
         polica = 1.0 if sloj % 1.0 < 0.38 else 0.0                       # tvrđi sloj strši
         van = 5.4 * v ** 2.4 - 1.1 * polica + 1.5 * noise.noise(Vector((x * 0.12, z * 0.12, h * 0.1)))
         van += 0.8 * noise.noise(Vector((x * 0.4, z * 0.4, h * 0.3))) + 2.6 * max(0.0, 1 - v / 0.28) * e
+        van += (2.6 * noise.noise(Vector((x * 0.075 + 5, z * 0.075, h * 0.03))) + 1.4 * max(0.0, noise.noise(Vector((x * 0.19, z * 0.19, h * 0.12 + 3))) - 0.15) * 3) * (1 - v * v)
         p = o.P(x + nx_ * van, z + nz_ * van, h)
         verts.append(p)
         c = mijesaj((0.16, 0.12, 0.07), (0.46, 0.36, 0.20), 0.5 + 1.2 * noise.noise(Vector((math.floor(sloj) * 1.7, x * 0.05, z * 0.05))))
@@ -93,22 +94,28 @@ faces = [(i * (NV + 1) + iv, i * (NV + 1) + iv + 1, (i + 1) * (NV + 1) + iv + 1,
          for i in range(len(linija) - 1) for iv in range(NV)]
 o.objekat_boje('Litica', verts, faces, boje, mat_stijena, 'Litica')
 
-# --- voda: tirkizno oko s tamnom sredinom -------------------------------------------------------
-def krug(cx_, cz_, r, h, n=64, val=0.07):
-    out = []
-    for i in range(n):
-        u = math.tau * i / n; rr = r * (1 + val * math.sin(3 * u + 1.0) + val * 0.6 * math.sin(7 * u))
-        out.append(o.P(cx_ + rr * math.cos(u), cz_ + rr * math.sin(u), h))
-    return out
-
-
-def disk(ime, tacke, boja, rough, sjaj):
-    o.objekat(ime, tacke[::-1], [tuple(range(len(tacke)))], kit.mat_boja('Oko · ' + ime, boja, rough, 0, sjaj), 'Voda')
-
-
-disk('voda', krug(CENTAR[0], CENTAR[1], R_VODE, VODA), (0.03, 0.38, 0.35), 0.08, 0.10)
-disk('dubina', krug(CENTAR[0] + 2, CENTAR[1] + 2.5, R_VODE * 0.56, VODA + 0.04), (0.012, 0.22, 0.24), 0.08, 0.07)
-disk('jama', krug(CENTAR[0] + 3, CENTAR[1] + 4, R_VODE * 0.26, VODA + 0.08), (0.004, 0.09, 0.11), 0.08, 0.04)
+# --- voda: tirkizno oko, postepeno tamnije prema dubini uz južni zid --------------------------------
+NR, NS = 14, 72
+verts, boje = [o.P(CENTAR[0], CENTAR[1], VODA)], [(0.01, 0.18, 0.20)]
+for ir in range(1, NR + 1):
+    for i in range(NS):
+        u = math.tau * i / NS
+        rr = R_VODE * ir / NR * (1 + 0.09 * math.sin(3 * u + 1.0) + 0.06 * math.sin(7 * u) + 0.05 * math.sin(11 * u + 2))
+        x, z = CENTAR[0] + rr * math.cos(u), CENTAR[1] + rr * math.sin(u)
+        verts.append(o.P(x, z, VODA))
+        dubina = 1 - math.hypot(x - CENTAR[0] - 3, z - CENTAR[1] - 5) / (R_VODE * 1.15) + 0.22 * noise.noise(Vector((x * 0.14, z * 0.14, 2)))
+        c = mijesaj((0.07, 0.46, 0.37), (0.025, 0.33, 0.33), dubina * 2.4)
+        c = mijesaj(c, (0.006, 0.11, 0.15), (dubina - 0.42) * 2.1)
+        boje.append(mijesaj(c, (0.18, 0.40, 0.26), (ir / NR - 0.86) * 5))      # plićak uz obalu
+faces = [(0, 1 + (i + 1) % NS, 1 + i)[::-1] for i in range(NS)]
+for ir in range(NR - 1):
+    a0, a1 = 1 + ir * NS, 1 + (ir + 1) * NS
+    faces += [(a0 + i, a1 + i, a1 + (i + 1) % NS, a0 + (i + 1) % NS) for i in range(NS)]
+mat_voda = kit.mat_atribut('Oko · voda', 0.08)
+nt = mat_voda.node_tree; bsdf = nt.nodes.get('Principled BSDF')
+nt.links.new(next(n for n in nt.nodes if n.type == 'ATTRIBUTE').outputs['Color'], bsdf.inputs['Emission Color'])
+bsdf.inputs['Emission Strength'].default_value = 0.10
+o.objekat_boje('Voda', verts, faces, boje, mat_voda, 'Voda')
 
 # potok Jezernica: pri niskom vodostaju samo tanak mlaz među kamenjem
 tok = kit.Mreza('Potok')
@@ -150,6 +157,9 @@ m.objekat(o.kolekcija('Detalji'), kit.mat_atribut('Oko · detalji', 0.85))
 
 # --- putevi i raslinje ----------------------------------------------------------------------------
 o.putevi()
+silaz = kit.Mreza('Silaz')
+kit.traka(silaz, [(x, -z, o.h_at(x, z)) for x, z in zgusni([(-16114, 7226), (-16108, 7229), (-16101, 7231), (-16097, 7233)], 1.5)], 1.6, 0.3, (0.50, 0.42, 0.28), pratiteren=True)
+silaz.objekat(o.kolekcija('Putevi'), kit.mat_atribut('Oko · silaz', 0.9))
 o.zauzmi([(tx, tz)], 6.0)
 o.zauzmi(zgusni(potok[:6], 3.0), 7.0)                      # čistina duž kamenog korita pred otvorom
 o.zauzmi(zgusni(potok, 3.0), 3.0)
