@@ -26,7 +26,7 @@ if NOC:                                          # noćni pogledi: ista kamera, 
     import noc
     noc.pripremi(sc, k)
 
-for azimut in K['azimuti']:
+for azimut in [int(a) for a in os.environ.get('AZIMUTI', '').split(',') if a] or K['azimuti']:
     az = math.radians(azimut)
     # sunce se okreće s kamerom, da svaki pogled ima isti odnos svijetle i sjenovite strane
     sunce.rotation_euler = sunce_rot; sunce.rotation_euler.z -= math.radians(azimut - K['azimuti'][0])
@@ -42,7 +42,7 @@ for azimut in K['azimuti']:
     res = o.get('m_po_pikselu', K['m_po_pikselu']); T = K['plocica']
     nx = math.ceil(W / (res * T)); ny = math.ceil(Hh / (res * T))
     u0 = (max(u) + min(u)) / 2 - nx * res * T / 2; v1 = (max(v) + min(v)) / 2 + ny * res * T / 2   # gornji lijevi ugao
-    cam = bpy.data.cameras.new('Karta'); cam.type = 'ORTHO'; cam.ortho_scale = res * T; cam.clip_end = 20000
+    cam = bpy.data.cameras.new('Karta'); cam.type = 'ORTHO'; cam.ortho_scale = res * T; cam.clip_end = max(20000, 3 * o.get('kamera_udaljenost', 7000))
     co = bpy.data.objects.new('Kamera karta', cam); sc.collection.objects.link(co); sc.camera = co
     co.rotation_euler = pogled.to_track_quat('-Z', 'Y').to_euler()
     sc.render.resolution_x = T; sc.render.resolution_y = T; sc.render.resolution_percentage = 100
@@ -52,7 +52,7 @@ for azimut in K['azimuti']:
     for P in PODRUCJA:
         px = [Vector((x, -z, h)) for x in (P[0] - OBRUB, P[2] + OBRUB) for z in (P[1] - OBRUB, P[3] + OBRUB) for h in (hmin, hmax)]
         pu = [(p - C).dot(desno) for p in px]; pv = [(p - C).dot(gore) for p in px]; zahvati.append((min(pu), max(pu), min(pv), max(pv)))
-    dist = 7000.0   # kamera mora biti ispred cijelog okvira (5 x 4,4 km), inače se bliži dio odsiječe
+    dist = float(o.get('kamera_udaljenost', 7000.0))   # kamera mora biti ispred cijelog okvira (5 x 4,4 km), inače se bliži dio odsiječe
     for r in range(ny):
         for c in range(nx):
             su = u0 + (c + 0.5) * res * T; sv = v1 - (r + 0.5) * res * T
