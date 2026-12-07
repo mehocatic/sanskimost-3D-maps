@@ -22,6 +22,7 @@ ok = citaj(izlaz(o['ime'], 'okolina.json'))
 t = np.load(izlaz(o['ime'], 'teren.npz')); H = t['H'].astype(float) - ZR; C = t['C']
 S = float(t['korak']); x0 = float(t['x0']); z0 = float(t['z0']); KL = json.loads(str(t['klase']))
 WZ = float(t['nivo_vode']) - ZR
+HV = t['Hv'].astype(float) - ZR if 'Hv' in t.files else H      # tlo kakvo se vidi (iza zidova uz Sanu)
 WG = (t['W'] - ZR) if 'W' in t.files else np.full(H.shape, WZ)   # nivo vode po ćeliji (pad rijeke)
 
 # --- prazna scena ---------------------------------------------------------------------------
@@ -36,7 +37,7 @@ def h_at(x, z):
     fx = (x - x0) / S; fz = (z - z0) / S
     j = min(max(int(fx), 0), H.shape[1] - 2); i = min(max(int(fz), 0), H.shape[0] - 2)
     u = min(max(fx - j, 0), 1); v = min(max(fz - i, 0), 1)
-    return (H[i, j] * (1 - u) * (1 - v) + H[i, j + 1] * u * (1 - v) + H[i + 1, j] * (1 - u) * v + H[i + 1, j + 1] * u * v)
+    return (HV[i, j] * (1 - u) * (1 - v) + HV[i, j + 1] * u * (1 - v) + HV[i + 1, j] * (1 - u) * v + HV[i + 1, j + 1] * u * v)
 kit.h_at = h_at
 
 # --- teren --------------------------------------------------------------------------------------
