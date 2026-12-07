@@ -268,3 +268,52 @@ for i in range(len(P)):
 dvovodni(T, SU, IU, 0, SIR, z0i + IH, IV, KROV_TAMNI, BIJELI_ZID, pre=0.9, prez=1.3)
 for u in (52.0, 60.0): dimnjak(T, u, SIR / 2 + 2.2, z0i + IH + 1.0)
 
+# ============================================ ZAPADNA VISOKA ZGRADA ==========================================
+# okvir: u = od sjevernog kraja prema jugu, v = od istoka (ulica) prema zapadu
+A = Okvir(-492.9, -111.0, 0.362, 0.932)
+AD, AW = 30.0, 13.0                             # dužina i širina (v = 0 istočni rub, v = AW zapadni)
+SPR, BRS, PODNOZJE = 2.9, 6, 2.1
+AH = PODNOZJE + SPR * BRS
+
+
+def balkon(f, lc, s, z, sir, ostakljen=False):
+    L, u, n, blok, ploha, tacka = lc
+    blok(s, z - 0.12, sir, 1.25, 0.2, PLOCA)
+    for du in (-sir / 2 + 0.05, sir / 2 - 0.05):
+        greda(m, tacka(s + du, z + 0.1, 0.05), tacka(s + du, z + 1.1, 0.05), 0.07, OGRADA)
+        greda(m, tacka(s + du, z + 1.1, 0.05), tacka(s + du, z + 1.1, 1.22), 0.07, OGRADA)
+    greda(m, tacka(s - sir / 2, z + 1.1, 1.22), tacka(s + sir / 2, z + 1.1, 1.22), 0.09, OGRADA)
+    for j in range(int(sir / 0.28) + 1):
+        x = s - sir / 2 + j * 0.28; greda(m, tacka(x, z + 0.08, 1.22), tacka(x, z + 1.1, 1.22), 0.035, OGRADA)
+    ploha(s - sir / 2 + 0.35, s - sir / 2 + 1.25, z + 0.1, z + 2.2, BIJELO, 0.03)
+    ploha(s - sir / 2 + 0.45, s - sir / 2 + 1.15, z + 0.9, z + 2.1, STAKLO, 0.06)
+    prozor(ploha, s + 0.0, s + sir / 2 - 0.35, z + 0.9, z + 2.1)
+    if ostakljen:
+        for j in range(5):
+            x = s - sir / 2 + j * sir / 5
+            obje_strane(m, [tacka(x + 0.06, z + 1.15, 1.2), tacka(x + sir / 5 - 0.06, z + 1.15, 1.2),
+                            tacka(x + sir / 5 - 0.06, z + 2.5, 1.2), tacka(x + 0.06, z + 2.5, 1.2)], STAKLO_S)
+            greda(m, tacka(x, z + 1.1, 1.22), tacka(x, z + 2.6, 1.22), 0.09, BIJELO)
+        blok(s, z + 2.55, sir, 1.25, 0.14, BIJELO)
+
+
+def prozori_spratova(lc, mjesta, z0_, sir=1.15):
+    L, u, n, blok, ploha, tacka = lc
+    for s in mjesta:
+        for k_ in range(BRS):
+            z = PODNOZJE + k_ * SPR
+            ploha(s - sir / 2 - 0.1, s + sir / 2 + 0.1, z + 0.75, z + 2.3, BIJELO, 0.04)
+            ploha(s - sir / 2, s + sir / 2, z + 0.85, z + 2.2, STAKLO if rnd.random() < 0.6 else SIVA, 0.07)
+        ploha(s - 0.45, s + 0.45, 0.7, 1.4, STAKLO, 0.05)
+
+
+def pruga(lc, s0, s1, za, zb, rgb):
+    lc[4](s0, s1, za, zb, rgb, 0.025)
+
+
+def sa(lc, f, u_, v_):
+    """koordinata s na stranici za tačku okvira (u, v)"""
+    L, u, n, blok, ploha, tacka = lc
+    a = Vector(tacka(0, 0)[:2]); return (f.p(u_, v_) - a).dot(u)
+
+
