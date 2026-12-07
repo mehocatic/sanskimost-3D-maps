@@ -32,3 +32,30 @@ VRATA_G = boja('#9a9e9c'); BRESKVA = boja('#eab9a0'); ROZA = boja('#b8567c'); ZE
 BETON = boja('#a8a59c'); ASFALT = boja('#8b8c8e'); ZIVICA = boja('#3e6a2e'); ZIVICA_2 = boja('#4d7a33'); CRTA = boja('#e6e4dc')
 
 
+class Okvir:
+    """pravokutni okvir zgrade: ishodište (x, z), smjer osi u (x, z); v je desno od u (prema jugu za u na istok)"""
+    def __init__(s, x, z, ux, uz):
+        s.o = Vector((x, z)); s.u = Vector((ux, uz)).normalized(); s.v = Vector((-s.u.y, s.u.x))
+        a = B((s.u.x, s.u.y)); s.ang = math.atan2(a.y, a.x)
+
+    def p(s, u, v):
+        q = s.o + s.u * u + s.v * v; return B((q.x, q.y))
+
+    def n(s, du, dv):
+        d = s.u * du + s.v * dv; return Vector((d.x, -d.y)).normalized()
+
+    def poli(s, pts): return smjer_ccw([s.p(*q) for q in pts])
+
+    def rect(s, u0, u1, v0, v1): return s.poli(((u0, v0), (u1, v0), (u1, v1), (u0, v1)))
+
+    def kutija(s, u, v, z, du, dv, h, rgb):
+        c = s.p(u, v); m.kutija(c.x, c.y, z, du, dv, h, s.ang, rgb)
+
+    def lice(s, P, smjer, z0):
+        d = s.n(*smjer); i = max(range(len(P)), key=lambda i: normala(P, i).dot(d))
+        return lice(P, m, i, z0)
+
+
+def z_tla(P): return min(zt(p.x, p.y) for p in P)
+
+
