@@ -376,6 +376,16 @@ for u_ in (-9.0, 9.0):
     plocha([P(*uv(u_ - 2.9, -36.6), 1.9), P(*uv(u_ + 2.9, -36.6), 1.9), P(*uv(u_ + 2.9, -34.5), 2.2), P(*uv(u_ - 2.9, -34.5), 2.2)], CRNA)
     kvad(*uv(u_, -35.9), 0.0, 5.0, 0.45, 0.45, ang_u, ZELENA)
 
+# --- semafor na sredini sjeverne strane, između klupa ----------------------------------------------------------
+ang_u = ugao(*U)
+SEM = uv(0.0, -37.4)
+kvad(*SEM, -0.2, 0.9, 0.9, 0.35, ang_u, BETON)
+kvad(*SEM, 0.0, 0.5, 0.5, 4.2, ang_u, CRNA)
+kvad(*SEM, 4.0, 6.0, 0.35, 3.3, ang_u, CRNA)
+for s_ in (-1, 1):
+    kvad(*uv(0.0, -37.4 + s_ * 0.19), 4.15, 5.7, 0.04, 3.0, ang_u, (0.12, 0.12, 0.125))
+
+
 # --- igralište: trake košene trave, izlizana mjesta, linije, golovi i zastavice ----------------------------------
 trava = kit.Mreza('Igralište')
 n = 18
