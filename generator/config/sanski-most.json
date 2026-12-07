@@ -265,7 +265,7 @@
       "vkb17_istok",
       "pumpe",
       "gimnazija",
-      "zdena", "lovac", "korzo", "zelena", "prijedorska", "parking_konzum", "front", "vatrogasni", "vkb17_mansarde", "front_blokovi", "dvorana_bingo", "skola_kikic", "mala_venecija", "na_sani", "bitne_zgrade", "cat_deluxe", "skola_mahala", "hipodrom_bazen", "trgovina_seja", "remus", "bazeni_olimpija", "svjetla", "kruzni_tokovi",
+      "zdena", "lovac", "korzo", "zelena", "prijedorska", "parking_konzum", "front", "vatrogasni", "vkb17_mansarde", "front_blokovi", "dvorana_bingo", "skola_kikic", "mala_venecija", "na_sani", "bitne_zgrade", "kort", "cat_deluxe", "skola_mahala", "hipodrom_bazen", "trgovina_seja", "remus", "bazeni_olimpija", "svjetla", "kruzni_tokovi",
       "tehnomobil",
       "asfalt"
     ],
@@ -294,7 +294,9 @@
       "w1081827662": "bitne_zgrade",
       "w173434117": "bitne_zgrade",
       "w509621747": "bitne_zgrade",
-      "w225592691": "bitne_zgrade",
+      "w225592691": "stara zgrada na mjestu parkinga novog KORT-a (modul kort)",
+      "ms_486_135": "nema je više: parcela novog KORT-a (modul kort)",
+      "w1081180662": "nema je više: parcela novog KORT-a (modul kort)",
       "w731722141": "bitne_zgrade",
       "w509629132": "bitne_zgrade",
       "w1080916725": "bitne_zgrade",
@@ -898,6 +900,10 @@
       "w77938267": {"kota": 164.4, "duzina": 130.0, "sirina": 6.5, "trotoar": 2.0},
       "w165012206": {"kota": 165.6, "duzina": 120.0, "sirina": 8.0, "trotoar": 2.2}
     }
+  },
+  "uklonjene_ceste": {
+    "opis": "OSM ceste kojih više nema (po satelitu)",
+    "ceste": {"w302498200": "servisni put preko parcele novog KORT-a"}
   },
   "dodane_zgrade": {
     "opis": "zgrade kojih u OSM-u nema ili su ondje jedan nepravilan tlocrt, a krov mora biti iz više krila (po satelitu i Street Viewu)",
