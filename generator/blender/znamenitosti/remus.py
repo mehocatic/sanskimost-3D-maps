@@ -41,3 +41,25 @@ def smjer(w, s):
     d = EW * w + ES * s; return Vector((d.x, -d.y)).normalized()
 UGAO = math.atan2(smjer(1, 0).y, smjer(1, 0).x)              # kut kutija poravnatih s pročeljem
 
+def pod(pts, rgb, dz, korak=3.0, ocisti=True):
+    P = poli(pts)
+    if ocisti: ocisti_zelenilo(lambda t: unutra(P, t))
+    ploha_po_terenu(m, P, lambda p: zt(p.x, p.y) + dz, rgb, korak)
+    return P
+
+def kutija(w, s, z, dw, ds, h, rgb):
+    p = TB_(w, s); m.kutija(p.x, p.y, z, dw, ds, h, UGAO, rgb)
+
+# ------------------------------------------------ tlo -----------------------------------------------------
+pod([(-43, -12), (-120, -12), (-110, 94), (-43, 94)], NJIVA, 0.06, 5.0)             # njiva istočno
+pod([(-14, 96), (-62, 96), (-62, 170), (-14, 170)], TRAVA, 0.07, 5.0)               # bašče jugoistočno
+pod([(89, 70), (128, 70), (128, 176), (89, 176)], TRAVA, 0.07, 5.0)                 # livada jugozapadno
+pod([(-43, -12), (-30, -22), (-30, 0), (-14, 12), (-14, 94), (-43, 94)], BETON, 0.09)   # plato istočnih hala
+pod([(-14, 0), (80, 0), (80, 90), (89, 100), (89, 178), (-14, 178)], BETON, 0.1)     # dvorište tvornice
+pod([(-30, -21), (73, -21), (73, 0), (-30, 0)], ASFALT, 0.14)                        # parking pred pročeljem
+pod([(-30, -23), (66, -23), (66, -21), (-30, -21)], TRAVA, 0.18, ocisti=False)       # travnati pojas uz cestu
+pod([(1, -3.2), (18, -3.2), (18, -0.1), (1, -0.1)], TRAVA, 0.19, ocisti=False)
+pod([(52, -3.2), (70, -3.2), (70, -0.1), (52, -0.1)], TRAVA, 0.19, ocisti=False)
+for j in range(32):                                                                  # ivičnjak uz cestu
+    c = TB_(-28.5 + j * 3.0, -21.0); m.kutija(c.x, c.y, zt(c.x, c.y), 2.8, 0.3, 0.3, UGAO, IVICNJAK)
+
