@@ -513,3 +513,28 @@ for j, rgb in enumerate((AUTA[0], AUTA[3], AUTA[5])):
 for x, z, ang, rgb in ((-495.6, -123.5, 0.35, AUTA[1]), (-398.5, -160.0, 1.9, AUTA[3])):
     c = B((x, z)); auto(m, c, ang, zt(c.x, c.y) + 0.13, rgb)
 
+listopadna = [c for c in D.collections if c.name.startswith('Proto · listopadno')]
+br_stabala = [0]
+
+
+def stablo(x, z, vel):
+    if not listopadna: return
+    i = br_stabala[0]; br_stabala[0] += 1
+    e = D.objects.new('Tehnomobil · stablo %d' % i, None); e.instance_type = 'COLLECTION'
+    e.instance_collection = listopadna[i % len(listopadna)]
+    e.location = (x, -z, zt(x, -z) - 0.1); e.scale = (vel, vel, vel); e.rotation_euler = (0, 0, i * 2.4)
+    col.objects.link(e)
+
+
+for x, z, v in ((-480.5, -120.0, 1.7), (-476.8, -121.8, 1.0), (-397.5, -146.0, 0.9), (-399.5, -141.5, 0.75)):
+    stablo(x, z, v)
+
+for j, (x, z) in enumerate(((-486.5, -146.0), (-473.0, -127.5), (-495.0, -134.0), (-397.0, -166.0))):
+    p = B((x, z)); zz = zt(p.x, p.y)
+    greda(m, (p.x, p.y, zz), (p.x, p.y, zz + 6.0), 0.14, boja('#8d9092'))
+    tanjiri.kutija(p.x, p.y, zz + 6.0, 0.8, 0.4, 0.2, T.ang, BIJELO)
+    oznaka(col, 'Svjetiljka Tehnomobil %d' % (j + 1), (p.x, p.y, zz + 5.9))
+
+m.objekat(col, kit.mat_atribut('Tehnomobil · boje', 0.7))
+tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir Tehnomobil', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
+log('Tehnomobil: %d poligona' % len(m.f))
