@@ -396,3 +396,29 @@ for u in (10.8, 18.0):
     dvovodni(C, u - 2.2, u + 2.2, -0.3, CW + 0.3, z0 + CH + 0.2, 2.1, KROV_TAMNI, SIVA, uzduz_u=False, pre=0.3, prez=0.35)
 dimnjak(C, 14.4, 4.0, z0 + CH + 1.8); dimnjak(C, 14.4, 10.2, z0 + CH + 1.8)
 
+# ========================================== ZGRADA OD BLOK OPEKE =============================================
+# nedovršena: crvena opeka, sivi serklaži, tamni krov; istočni zabat s dvoja vrata i dva prozora
+O = Okvir(-518.3, -126.2, 0.941, -0.337)
+OD, OW, OH, OV = 19.9, 10.0, 5.9, 2.3
+P = O.rect(0, OD, 0, OW)
+z0 = zgrada(P, OPEKA, OH, 0.25, SERKLAZ)
+for i in range(len(P)):
+    L, u_, n_, blok, ploha, tacka = lice(P, m, i, z0)
+    for j in range(int((OH - 0.3) / 0.42)):
+        if abs(0.3 + j * 0.42 - 2.9) > 0.35: ploha(0, L, 0.3 + j * 0.42, 0.34 + j * 0.42, OPEKA_T, 0.015)
+    ploha(0, L, 2.75, 3.1, SERKLAZ, 0.04)
+    for j in range(int(L / 4.6) + 1):
+        x = min(L - 0.16, 0.16 + j * L / max(1, int(L / 4.6))); ploha(x - 0.16, x + 0.16, 0.25, OH, SERKLAZ, 0.045)
+lc = O.lice(P, (1, 0), z0)
+for c in (2.6, 7.4):
+    prozor(lc[4], c - 0.8, c + 0.8, 3.6, 5.5, staklo_=STAKLO_S)
+    for zz in (4.2, 4.85): lc[4](c - 0.8, c + 0.8, zz - 0.04, zz + 0.04, BIJELO, 0.1)
+    lc[4](c - 1.5, c + 1.5, 0.1, 2.45, BIJELO, 0.06); lc[4](c - 1.4, c + 1.4, 0.1, 2.35, VRATA_G, 0.08)
+    lc[4](c - 0.04, c + 0.04, 0.1, 2.35, BIJELO, 0.1)
+lc[3](lc[0] / 2, 2.85, lc[0] + 0.5, 0.8, 0.16, SERKLAZ)                                         # betonska streha
+for strana in ((0, -1), (0, 1)):
+    lc = O.lice(P, strana, z0)
+    for c in (4.0, 9.0, 15.0): prozor(lc[4], c - 0.45, c + 0.45, 1.3, 2.2, krilo=False)
+dvovodni(O, 0, OD, 0, OW, z0 + OH, OV, boja('#4f3b34'), OPEKA, pre=0.7, prez=0.9)
+dimnjak(O, 14.5, 2.6, z0 + OH + 0.8, 2.4)
+
