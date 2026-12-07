@@ -223,3 +223,26 @@ def stranica_zida(a, b, h, prozori=True):
 for a, b in (((71.4, 0), (73.0, 8.0)), ((73.0, 8.0), (64.0, 10.0)), ((64.0, 10.0), (64.0, 66.0)), ((0, 66.0), (0, 0))):
     stranica_zida(a, b, H)
 
+KROV_H = poli([(0, 0), (71.4, 0), (73.0, 8.0), (64.0, 10.0), (64.0, 66.0), (0, 66.0)])
+ploha_krova(m, KROV_H, z0 + H, KROV)
+def traka_krova(w0, w1, s0, s1, z, rgb):
+    P = pravokutnik(w0, w1, s0, s1); ploha_krova(m, P, z, rgb)
+
+zr = z0 + H
+for j, w in enumerate((3.0, 13.0, 23.0, 33.0, 43.0, 53.0)):                            # naizmjenični pojasevi
+    traka_krova(w, w + 9.4, 13.0, 63.0, zr + 0.04, KROV_2 if j % 2 == 0 else boja('#d9d1c0'))
+for w in (2.6, 12.7, 22.7, 32.7, 42.7, 52.7, 62.6):                                    # uzdužni nizovi ventilacije
+    s = 13.0
+    while s < 63.0:
+        if rnd.random() < 0.86: kutija(w, s, zr, 0.7, 1.25, 0.35, OTVOR)
+        s += 1.9
+for s in (25.0, 40.0, 55.0):                                                           # poprečni redovi i kanali
+    w = 3.0
+    while w < 63.0:
+        if rnd.random() < 0.82: kutija(w, s, zr, 1.25, 0.7, 0.35, OTVOR)
+        w += 1.9
+    for w in (8.0, 28.0, 48.0):
+        kutija(w + rnd.uniform(-2, 2), s - 1.6, zr, 6.0, 1.3, 0.8, LIM_T)
+for w in (9.0, 24.0, 41.0, 58.0): kutija(w, 6.0, zr, 2.6, 1.8, 0.9, LIM)
+for k_ in range(4): kutija(67.0 + (k_ % 2) * 2.6, 3.2 + (k_ // 2) * 2.6, zr, 2.0, 2.0, 1.1, LIM_T)
+
