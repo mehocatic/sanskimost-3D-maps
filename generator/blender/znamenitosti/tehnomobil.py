@@ -422,3 +422,30 @@ for strana in ((0, -1), (0, 1)):
 dvovodni(O, 0, OD, 0, OW, z0 + OH, OV, boja('#4f3b34'), OPEKA, pre=0.7, prez=0.9)
 dimnjak(O, 14.5, 2.6, z0 + OH + 0.8, 2.4)
 
+# ================================================= GARAŽE ====================================================
+# niz garaža pod svijetlim valovitim limom, vrata prema sjeveru (dvorište stambenih blokova)
+G = Okvir(-558.6, -97.6, 0.887, -0.462)
+GD, GW, BOKS = 43.0, 6.6, 3.07
+br = int(round(GD / BOKS))
+for j in range(br):
+    u0_, u1_ = j * GD / br, (j + 1) * GD / br
+    P = G.rect(u0_, u1_, -GW / 2, GW / 2)
+    h = 2.75 + (0.12 if j % 3 == 0 else 0.0)
+    z0 = zgrada(P, boja('#d3d0c8') if j % 4 else boja('#c4bfb4'), h, 0.15)
+    lc = G.lice(P, (0, -1), z0)
+    rgb = rnd.choice([VRATA_G, boja('#6f4a38'), boja('#7d8a94'), boja('#b9bcbc'), boja('#5f6b58')])
+    lc[4](lc[0] / 2 - 1.2, lc[0] / 2 + 1.2, 0.05, 2.25, rgb, 0.05)
+    for zz in (0.6, 1.15, 1.7): lc[4](lc[0] / 2 - 1.2, lc[0] / 2 + 1.2, zz, zz + 0.05, TAMNO, 0.07)
+    # jednovodni krov: viši rub nad vratima
+    a, b = G.p(u0_ + 0.03, -GW / 2 - 0.45), G.p(u1_ - 0.03, -GW / 2 - 0.45)
+    c, d = G.p(u1_ - 0.03, GW / 2 + 0.3), G.p(u0_ + 0.03, GW / 2 + 0.3)
+    obje_strane(m, [(a.x, a.y, z0 + h + 0.55), (b.x, b.y, z0 + h + 0.55), (c.x, c.y, z0 + h + 0.08), (d.x, d.y, z0 + h + 0.08)],
+                LIM if j % 5 else LIM_R)
+    for t in (0.25, 0.5, 0.75):
+        p0, p1 = a.lerp(b, t), d.lerp(c, t)
+        greda(m, (p0.x, p0.y, z0 + h + 0.57), (p1.x, p1.y, z0 + h + 0.1), 0.07, LIM_R)
+    lc2 = G.lice(P, (0, 1), z0); lc2[4](0, lc2[0], h, h + 0.1, LIM_R, 0.03)
+    for strana in ((-1, 0), (1, 0)):
+        l = G.lice(P, strana, z0)
+        obje_strane(m, [l[5](0, h), l[5](l[0], h), l[5](0 if strana == (-1, 0) else l[0], h + 0.5)], boja('#d3d0c8'))
+
