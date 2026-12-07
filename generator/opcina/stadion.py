@@ -603,6 +603,53 @@ for x in np.arange(-5960, -5320, 38.0):
     stub(x, z, h - 0.3, 8.5, 0.28, (0.40, 0.37, 0.31))
     kvad(x, z, h + 7.9, 1.4, 0.1, 0.1, math.pi / 2, (0.20, 0.18, 0.15))
 
+# --- dvorišta preko ulice (sa satelita): ograde, popločani dijelovi, vrt i nadstrešnica --------------------------
+def na_tlu(x, z, iznad=0.0):
+    return o.h_at(x, z) + o.ZR - TLO + iznad
+
+
+def ograda_tlo(linija, visina, boja, razmak=2.0):
+    g = zgusni(linija, razmak)
+    for (ax, az), (bx, bz) in zip(g[:-1], g[1:]):
+        stub(ax, az, na_tlu(ax, az, -0.3), visina + 0.3, 0.12, boja)
+        for h in (visina - 0.08, visina * 0.5):
+            greda((ax, az, na_tlu(ax, az, h)), (bx, bz, na_tlu(bx, bz, h)), 0.07, boja)
+    stub(*g[-1], na_tlu(*g[-1], -0.3), visina + 0.3, 0.12, boja)
+
+
+def tlocrt(tacke, boja, iznad=0.14):
+    plocha([P(x, z, na_tlu(x, z, iznad)) for x, z in tacke], boja)
+
+
+SIVA_OGRADA, PLOCNIK = (0.45, 0.45, 0.43), (0.52, 0.50, 0.46)
+ograda_tlo([s2(a, b) for a, b in ((512, 214), (678, 250), (672, 318), (556, 322), (490, 276), (512, 214))], 1.3, SIVA_OGRADA)
+tlocrt([(s2(562, 272)[0] + 6.4 * math.cos(math.tau * i / 28), s2(562, 272)[1] + 6.4 * math.sin(math.tau * i / 28)) for i in range(28)], PLOCNIK)
+gx, gz = s2(603, 290)                                          # mala bijela sjenica u travnjaku
+tlocrt([(gx + 2.2 * math.cos(math.tau * i / 12), gz + 2.2 * math.sin(math.tau * i / 12)) for i in range(12)], PLOCNIK, 0.18)
+for i in range(6):
+    stub(gx + 1.5 * math.cos(math.tau * i / 6), gz + 1.5 * math.sin(math.tau * i / 6), na_tlu(gx, gz), 2.3, 0.14, BIJELA)
+for i in range(8):
+    a0, a1 = (math.tau * (i + k) / 8 for k in (0, 1))
+    plocha([P(gx + 2.0 * math.cos(a0), gz + 2.0 * math.sin(a0), na_tlu(gx, gz, 2.3)), P(gx + 2.0 * math.cos(a1), gz + 2.0 * math.sin(a1), na_tlu(gx, gz, 2.3)),
+            P(gx, gz, na_tlu(gx, gz, 3.2))], BIJELA)
+ograda_tlo([s2(a, b) for a, b in ((478, 304), (556, 328), (532, 384), (452, 356), (478, 304))], 1.2, SIVA_OGRADA)
+# vrt s lijehama
+for i in range(9):
+    b0 = 194 + i * 5.6
+    tlocrt([s2(668, b0), s2(752, b0 + 4), s2(752, b0 + 7), s2(668, b0 + 3)], (0.30, 0.20, 0.11) if i % 2 else (0.20, 0.36, 0.10))
+# bijela kuća na uglu uz R405: popločan prilaz, kapija sa stubovima i drvena nadstrešnica
+tlocrt([s2(a, b) for a, b in ((418, 494), (494, 492), (496, 546), (420, 548))], (0.62, 0.60, 0.55))
+ograda_tlo([s2(366, 552), s2(436, 553)], 1.2, SIVA_OGRADA)
+ograda_tlo([s2(472, 554), s2(498, 554), s2(497, 492)], 1.2, SIVA_OGRADA)
+for a in (436, 472):
+    x, z = s2(a, 553)
+    kvad(x, z, na_tlu(x, z, -0.3), 0.55, 0.55, 2.0, 0.0, (0.60, 0.58, 0.52))
+x, z = s2(482, 506)
+for dx in (-2.4, 2.4):
+    for dz in (-1.8, 1.8):
+        stub(x + dx, z + dz, na_tlu(x, z), 2.3, 0.18, (0.24, 0.13, 0.06))
+kvad(x, z, na_tlu(x, z, 2.3), 5.6, 4.4, 0.2, 0.0, (0.30, 0.14, 0.08))
+
 m.objekat(kol, kit.mat_atribut('Stadion · zidovi', 0.85))
 
 # --- njive sjeverno od stadiona: ravne parcele sa satelita, s brazdama, i drvored među njima ---------------------
@@ -707,4 +754,8 @@ for i, j in zip(*np.nonzero(gustis)):                          # zapušteni gust
     x, z = float(X[i, j]) + R.uniform(-0.7, 0.7), float(Z[i, j]) + R.uniform(-0.7, 0.7)
     if r_ < 0.17: o.sadi('grm', x, z, R.uniform(0.8, 2.0))
     elif r_ < 0.20: o.sadi('listopadno', x, z, R.uniform(0.5, 0.9))
+for _ in range(26):                                            # grmlje na uglu ulice i uz ogradu dvorišta
+    o.sadi('grm', *s2(R.uniform(372, 392), R.uniform(455, 490)), R.uniform(0.7, 1.3))
+for x, z in zgusni([s2(674, 252), s2(668, 316)], 2.5):
+    o.sadi('grm', x + 1.2, z, R.uniform(0.9, 1.4))
 o.zavrsi()
