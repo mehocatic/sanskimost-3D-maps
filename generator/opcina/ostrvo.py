@@ -147,6 +147,23 @@ class Ostrvo:
         m.kutija(x, -z, h - s.ZR, 0.55, 0.40, 1.35, s.R.uniform(0, 3.1), boja)
         m.kutija(x, -z, h - s.ZR + 1.4, 0.34, 0.34, 0.34, 0.0, (0.55, 0.32, 0.20))
 
+    def ploha(s, m, poli, boja, iznad=0.3, korak=1.2):
+        """popločana površina koja prati teren (parking, plato)"""
+        for x in np.arange(min(p[0] for p in poli), max(p[0] for p in poli), korak):
+            for z in np.arange(min(p[1] for p in poli), max(p[1] for p in poli), korak):
+                if u_poligonu(x + korak / 2, z + korak / 2, poli):
+                    m.poly([(a, -b, s.h_at(a, b) + iznad) for a, b in ((x, z), (x, z + korak), (x + korak, z + korak), (x + korak, z))], boja)
+
+    def auto(s, m, x, z, ang, boja):
+        h = s.h_at(x, z) + 0.4; ca, sa = math.cos(ang), math.sin(ang)
+
+        def k(u, v, z0, du, dv, visina, c): m.kutija(x + u * ca - v * sa, -z + u * sa + v * ca, h + z0, du, dv, visina, ang, c)
+        k(0, 0, 0.35, 4.6, 2.1, 0.8, boja)
+        k(-0.3, 0, 1.15, 2.5, 1.9, 0.75, boja)
+        k(-0.3, 0, 1.30, 2.55, 1.95, 0.4, (0.04, 0.07, 0.10))
+        for u in (-1.5, 1.5):
+            for v in (-1.0, 1.0): k(u, v, 0, 0.8, 0.35, 0.7, (0.02, 0.02, 0.02))
+
     def zauzmi(s, tacke, radijus):
         n = int(math.ceil(radijus / s.S))
         for x, z in tacke:
