@@ -449,3 +449,33 @@ for j in range(br):
         l = G.lice(P, strana, z0)
         obje_strane(m, [l[5](0, h), l[5](l[0], h), l[5](0 if strana == (-1, 0) else l[0], h + 0.5)], boja('#d3d0c8'))
 
+# ============================================== ŠARENA KUĆA ==================================================
+# breskva kuća s roza erkerima, zelenim udubljenjem i crvenim krovovima; šarena strana gleda na zapad
+H_ = Okvir(-475.2, -164.3, 0.954, -0.300)       # u = na istok, v = na jug
+HD, HW, HH = 14.0, 12.4, 7.4
+P = H_.rect(1.4, HD, 0, HW)
+z0 = zgrada(P, BRESKVA, HH, 0.3)
+for strana in ((0, -1), (0, 1), (1, 0)):
+    lc = H_.lice(P, strana, z0)
+    for za, zb in ((1.1, 2.4), (3.7, 5.0), (5.9, 6.9)): red_prozora(lc, 0.8, lc[0] - 0.8, za, zb, 3.2, 1.1, okvir_=DRVO)
+lc = H_.lice(P, (-1, 0), z0)
+nj = lambda v: sa(lc, H_, 1.4, v)
+for v, za, zb in ((1.5, 3.7, 4.9), (3.6, 3.7, 4.9), (1.5, 6.0, 7.0), (3.6, 6.0, 7.0)):
+    prozor(lc[4], nj(v) - 0.5, nj(v) + 0.5, za, zb, okvir_=DRVO, krilo=False)
+lc[4](nj(2.4) - 1.6, nj(2.4) + 1.6, 0.05, 2.4, BIJELO, 0.07)                                     # garaža
+lc[4](nj(7.2) - 1.3, nj(7.2) + 1.3, 0.05, 2.5, DRVO, 0.07); lc[4](nj(7.2) - 1.15, nj(7.2) + 1.15, 0.2, 2.35, STAKLO, 0.1)
+for va, vb, rgb, van in ((4.8, 8.4, ROZA, 1.4), (8.4, 10.6, ZELENA_K, 0.4), (10.6, HW, ROZA, 1.4)):
+    H_.kutija(1.4 - van / 2, (va + vb) / 2, z0 + 2.9, van, vb - va, 2.9, rgb)
+    c = H_.p(1.4 - van - 0.06, (va + vb) / 2)
+    m.kutija(c.x, c.y, z0 + 3.7, 0.05, 1.0, 1.3, H_.ang, DRVO)
+    m.kutija(c.x - H_.n(1, 0).x * 0.03, c.y - H_.n(1, 0).y * 0.03, z0 + 3.78, 0.04, 0.82, 1.14, H_.ang, STAKLO)
+for va, vb in ((4.5, 8.7), (10.3, HW + 0.3)):   # mali crijepni krovovi nad erkerima
+    a, b = H_.p(-0.4, va), H_.p(-0.4, vb); c, d = H_.p(1.5, vb), H_.p(1.5, va)
+    obje_strane(m, [(a.x, a.y, z0 + 5.75), (b.x, b.y, z0 + 5.75), (c.x, c.y, z0 + 6.7), (d.x, d.y, z0 + 6.7)], KROV_CRIJEP)
+a = H_.p(-0.1, 8.3); greda(m, (a.x, a.y, z0), (a.x, a.y, z0 + 5.8), 0.28, BIJELO)                 # stub
+H_.kutija(0.5, 9.5, z0 + 2.75, 1.9, 2.4, 0.18, BIJELO)                                           # balkon
+dvovodni(H_, 1.4, HD, 0, 4.8, z0 + HH + 0.7, 1.7, boja('#8c8b8a'), BRESKVA, uzduz_u=True, pre=0.5, prez=0.9)
+H_.kutija((1.4 + HD) / 2, 2.4, z0 + HH, HD - 1.4, 4.8, 0.7, BRESKVA)
+dvovodni(H_, 1.4, HD, 4.8, HW, z0 + HH, 2.2, KROV_CRIJEP, BRESKVA, uzduz_u=True, pre=0.6, prez=0.5)
+dimnjak(H_, 9.0, 7.0, z0 + HH + 0.9)
+
