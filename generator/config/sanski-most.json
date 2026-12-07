@@ -217,9 +217,23 @@
   ]},
   "vkb17_mansarde": {"opis": "17. VKB (modul vkb17_mansarde): četiri zgrade s mansardom (OSM id), katova ispod mansarde; garaže [x, z, širina po x, dubina po z, zid|drvo]; nadstrešnice [x, z, širina, dubina]; kuća od opeke", "zgrade": ["w1082192140", "w1082192137", "w1082192139", "w1082192138"], "katova": 4, "garaze": [[-1079.5, -351.0, 6.0, 30.0, "zid"], [-1079.5, -318.0, 6.0, 24.0, "zid"], [-1113.0, -367.5, 10.0, 5.0, "drvo"], [-1144.0, -368.0, 12.0, 5.0, "zid"]], "nadstresnice": [[-1134.6, -368.0, 5.0, 4.6]], "kuca": {"osm": "w1082192168"}},
   "noc": {"opis": "noćni render (blender/noc.py): reflektori [x, z, visina nad tlom, snaga]", "reflektori": [[-169, 296, 10, 2600], [-192, 322, 8, 1800], [-146, 318, 8, 1800], [-170, 345, 8, 1500], [-292, 140, 9, 500], [-262, 200, 7, 500], [-240, 196, 6, 400], [-246, 232, 10, 800], [-268, 262, 10, 600], [-196, 203, 8, 300], [-662, -41, 6, 300], [-604, -85, 8, 400]], "razmak_ulica": 42, "vrste_ulica": ["primary", "secondary", "tertiary", "residential", "unclassified", "living_street"]},
+  "zidovi_sane": {
+    "opis": "kameni zidovi za odbranu od poplava uz Sanu (faze/zidovi.py i modul zidovi_sane), trase po korisnikovim satelitskim snimcima; tacke [x, z], visina = zid iznad tla, pad = koliko je pojas prema rijeci nizi",
+    "visina": 1.0,
+    "debljina": 0.6,
+    "pad": 1.8,
+    "odmak": 0.8,
+    "pojas": 30.0,
+    "zidovi": [
+      { "ime": "sjeverno od ušća Zdene", "stil": "stari", "tacke": [[-125.3, -25.0], [-128.8, -13.3], [-133.6, -1.7], [-136.7, 10.0], [-138.9, 21.6], [-140.9, 33.3], [-143.0, 44.9], [-144.7, 56.6], [-147.1, 68.2], [-150.3, 79.9], [-152.5, 91.6], [-156.8, 103.2], [-163.1, 114.9], [-173.4, 126.5], [-192.4, 138.2], [-210.2, 149.8], [-234.6, 161.5]] },
+      { "ime": "centar, od Gradskog mosta uzvodno", "stil": "stari", "tacke": [[-46.9, 187.4], [-46.9, 195.0], [-46.9, 203.0], [-46.9, 211.0], [-46.8, 219.0], [-45.6, 227.0], [-43.1, 234.8], [-43.4, 246.6], [-40.4, 258.5], [-35.8, 270.3], [-30.6, 282.2], [-25.1, 294.0], [-19.8, 305.9], [-14.5, 317.7], [-8.7, 329.5], [-2.0, 341.4], [5.9, 353.2], [12.4, 365.1], [17.7, 376.9], [24.0, 388.8], [25.9, 393.0], [33.1, 405.1], [40.3, 417.2], [48.4, 429.3], [56.1, 441.4], [65.0, 453.6], [71.4, 465.7], [76.9, 477.8], [83.1, 489.9], [89.7, 502.0], [96.2, 514.1], [100.3, 526.3], [102.8, 538.4], [106.6, 550.5], [110.0, 562.6], [111.7, 574.7], [112.7, 586.8], [113.4, 599.0], [114.7, 611.1], [117.5, 623.2]] },
+      { "ime": "Jezernice, od Mašinskog mosta", "stil": "novi", "tacke": [[658.1, 1079.2], [670.3, 1081.8], [682.5, 1086.5], [694.7, 1092.1], [706.9, 1099.7], [719.2, 1109.1], [731.4, 1119.9], [743.6, 1127.8], [755.8, 1136.5], [768.0, 1144.5], [780.3, 1153.9], [792.5, 1163.6], [804.7, 1172.3], [816.9, 1181.3], [829.1, 1190.7], [841.4, 1199.7], [853.6, 1208.1], [865.8, 1217.4], [878.0, 1229.9], [890.2, 1244.2], [902.4, 1262.2], [914.7, 1286.9]] }
+    ]
+  },
   "znamenitosti": {
     "opis": "OSM zgrade koje generator preskače jer ih gradi faza znamenitosti (generator/blender/znamenitosti/)",
     "moduli": [
+      "zidovi_sane",
       "iz_centra",
       "trg_kruzni_tok",
       "hotel_sanus",
