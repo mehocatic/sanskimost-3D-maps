@@ -307,3 +307,18 @@ lean_to(0.0, -6.2, 15.0, 53.0, 5.2)
 lean_to(1.0, -6.6, 122.0, 157.0, 5.0)
 lean_to(77.5, 86.2, 124.0, 162.0, 4.8)
 
+# palete, gajbe i kamion u južnom dvorištu
+for k_ in range(34):
+    w = 8.0 + (k_ % 12) * 4.6 + rnd.uniform(-0.8, 0.8); s = 164.0 + (k_ // 12) * 4.0 + rnd.uniform(-0.5, 0.5)
+    p = TB_(w, s)
+    for r in range(rnd.randint(1, 3)):
+        m.kutija(p.x, p.y, zt(p.x, p.y) + r * 0.5, 1.3, 1.1, 0.45, UGAO, boja(('#b08a5a', '#9a7448', '#6e7479')[(k_ + r) % 3]))
+def kamion(w, s):
+    z = zt(*TB_(w, s))
+    kutija(w, s, z + 0.9, 2.5, 9.0, 2.7, BIJELO)
+    kutija(w, s - 5.9, z + 0.6, 2.5, 2.2, 2.5, PLAVA)
+    for ds in (-6.0, 1.8, 3.6): kutija(w, s + ds, z, 2.7, 1.0, 0.9, TAMNO)
+kamion(-9.0, 150.0); kamion(83.0, 108.0)
+for w, s in ((-8.0, 30.0), (-8.5, 38.0)):                                              # kombiji uz istočni zid
+    z = zt(*TB_(w, s)); kutija(w, s, z + 0.3, 2.1, 5.0, 1.8, BIJELO); kutija(w, s, z, 2.2, 3.8, 0.4, TAMNO)
+
