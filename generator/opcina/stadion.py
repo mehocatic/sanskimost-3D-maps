@@ -359,9 +359,8 @@ for ime, poli, h, boje in (('Šljunak', SLJUNAK, 0.03, ((0.33, 0.31, 0.22), (0.4
 for pomak in (-0.9, 0.9):
     g = zgusni([uv(56.5, 84 + pomak), uv(46, 76 + pomak), uv(36, 68 + pomak), uv(32 + pomak, 61), uv(31.9 + pomak, 54.5)], 2.0)
     for (ax, az), (bx, bz) in zip(g[:-1], g[1:]):
-        greda((ax, az, -0.03), (bx, bz, -0.03), 0.09, (0.56, 0.52, 0.41))
         L = math.dist((ax, az), (bx, bz)) or 1.0; nx_, nz_ = -(bz - az) / L * 0.35, (bx - ax) / L * 0.35
-        plocha([P(ax + nx_, az + nz_, 0.045), P(bx + nx_, bz + nz_, 0.045), P(bx - nx_, bz - nz_, 0.045), P(ax - nx_, az - nz_, 0.045)], (0.54, 0.50, 0.39))
+        plocha([P(ax + nx_, az + nz_, 0.045), P(bx + nx_, bz + nz_, 0.045), P(bx - nx_, bz - nz_, 0.045), P(ax - nx_, az - nz_, 0.045)], (0.37, 0.33, 0.24))
 
 
 # --- ograde ----------------------------------------------------------------------------------------------
