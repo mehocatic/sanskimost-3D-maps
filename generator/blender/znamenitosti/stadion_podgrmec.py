@@ -76,5 +76,54 @@ def gol(sredina_s, sm, sir=7.32, vis=2.44):
         greda(m, p3(iza, t0, h), p3(iza, t1, h), 0.03, LIM)
 gol(3, 1); gol(LU - 3, -1)
 
+# ------------------------------------------ ograda terena ------------------------------------------
+ograda(m, [lok(0.5, 0.2), lok(LU - 0.5, 0.2), lok(LU - 0.5, LV - 0.2), lok(0.5, LV - 0.2), lok(0.5, 0.2)],
+       1.1, OGRADA, 2.6, (0.55, 1.0))
+
+# ------------------------------------- zapadna natkrivena tribina ----------------------------------
+P = tlocrt('w1080917710')
+duge = sorted(range(len(P)), key=lambda i: -(P[(i + 1) % len(P)] - P[i]).length)[:2]
+cs = sum(SR, Vector((0, 0))) / 4
+pr = min(duge, key=lambda i: ((P[i] + P[(i + 1) % len(P)]) / 2 - cs).length)
+a, b = P[pr], P[(pr + 1) % len(P)]; d = b - a; L = d.length; u = d / L; n = normala(P, pr); ang = math.atan2(u.y, u.x)
+dub = max((p - a).dot(-n) for p in P); zz = min(zt(p.x, p.y) for p in P)
+def tr(s, d_): return a + u * s - n * d_                   # s duž tribine, d_ od prednjeg zida unazad
+def kvadar(s, d_, z, sir, dubina, vis, rgb):
+    q = tr(s, d_); m.kutija(q.x, q.y, zz + z, sir, dubina, vis, ang, rgb)
+# prednji zid: krem s kosim zelenim poljima
+kvadar(L / 2, 0.15, -0.3, L, 0.3, 1.8, KREM)
+_L, _u, _n, blok, ploha, tacka = lice(P, m, pr, zz)
+s = 1.0
+while s < L - 7:
+    q = [(s, 0.1), (s + 6.5, 0.1), (s + 6.5, 1.2), (s + 2.5, 0.35)]
+    m.poly([tacka(x, z, 0.03) for x, z in q], ZELENA)
+    s += 9.0
+m.poly([tacka(L / 2 - 1.4, 0.55, 0.06), tacka(L / 2 + 1.4, 0.55, 0.06), tacka(L / 2 + 1.4, 1.25, 0.06), tacka(L / 2 - 1.4, 1.25, 0.06)], BIJELO)
+tekst(col, 'Tabla na tribini', 'NK PODGRMEČ', tacka(L / 2, 0.9, 0.1), n, 0.42, 2.6, tuple(TAMNO))
+# redovi sjedala
+redova = 5; korak = (dub - 0.9) / redova
+for r in range(redova):
+    d_ = 0.5 + korak * (r + 0.5)
+    kvadar(L / 2, d_, 0.0, L, korak, 0.9 + r * 0.45, BETON)
+    s = 0.7
+    while s < L - 0.7:
+        kvadar(s, d_ + 0.1, 0.9 + r * 0.45, 0.5, 0.42, 0.28, ZELENA if rnd.random() < 0.75 else BIJELO); s += 0.72
+# zadnji i bočni zidovi, stubovi i krov od zelenog lima
+kvadar(L / 2, dub - 0.1, -0.3, L, 0.25, 4.9, KREM)
+for s in (0.12, L - 0.12):
+    kvadar(s, dub * 0.65, -0.3, 0.25, dub * 0.7, 4.4, KREM)
+for k_ in range(int(L // 5.6) + 1):
+    s = min(L - 0.3, 0.3 + k_ * (L - 0.6) / int(L // 5.6))
+    kvadar(s, 0.45, 1.5, 0.2, 0.2, 3.9, KREM)
+    greda(m, (*tr(s, 0.0), zz + 5.35), (*tr(s, dub + 0.4), zz + 4.55), 0.22, boja('#8a7a58'))
+prednji, zadnji = -0.7, dub + 0.7
+krov = [(*tr(-0.5, prednji), zz + 5.55), (*tr(L + 0.5, prednji), zz + 5.55),
+        (*tr(L + 0.5, zadnji), zz + 4.65), (*tr(-0.5, zadnji), zz + 4.65)]
+obje_strane(m, krov, ZELENI_KROV)
+for k_ in range(int(L // 1.6)):                           # rebra lima
+    s = 0.8 + k_ * 1.6
+    greda(m, (*tr(s, prednji), zz + 5.6), (*tr(s, zadnji), zz + 4.7), 0.09, boja('#3a7a61'))
+kvadar(L / 2, prednji + 0.05, 5.15, L + 1.1, 0.16, 0.45, ZELENI_KROV)
+
 m.objekat(col, kit.mat_atribut('Stadion Podgrmeč · boje', 0.85))
 log('stadion Podgrmeč')
