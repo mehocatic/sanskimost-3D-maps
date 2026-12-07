@@ -279,3 +279,31 @@ for r in range(6):
         if c == 8: kutija(w, s, zj + HJ, 4.6, 1.5, 0.45, KUPOLA)                       # duži svjetlarnik na zapadu
         else: kupola(w, s, zj + HJ + 0.04)
 
+# ------------------------------------------------ aneksi i nadstrešnice ------------------------------------
+def aneks(w0, w1, s0, s1, h, krov, zid=LIM, pruge=0.0, vrata_=0):
+    P = pravokutnik(w0, w1, s0, s1); ocisti_zelenilo(lambda t, P=P: unutra(P, t))
+    z = bok(P, h, prozori=h > 5, vrata_=vrata_)
+    ploha_krova(m, P, z + h, krov)
+    if pruge:
+        s = s0 + pruge
+        while s < s1 - 1: kutija((w0 + w1) / 2 + 1.0, s, z + h, (w1 - w0) - 4.0, 1.1, 0.14, BOJA_PRUGE); s += pruge
+    return P, z
+
+BOJA_PRUGE = boja('#c5bda9')
+aneks(64.0, 76.0, 15.0, 65.0, 6.0, KROV, pruge=4.4)
+
+def lean_to(w_zid, w_van, s0, s1, h):
+    """otvorena nadstrešnica: zelenkasto-siv i bijel krov na stupovima"""
+    sr = w_zid + (w_van - w_zid) * 0.5
+    zz = z_tla(pravokutnik(min(w_zid, w_van), max(w_zid, w_van), s0, s1))
+    ocisti_zelenilo(lambda t, P=pravokutnik(min(w_zid, w_van), max(w_zid, w_van), s0, s1): unutra(P, t))
+    for a, b, rgb, dz in ((w_zid, sr, NADSTR, 0.0), (sr, w_van, KROV_B, -0.25)):
+        obje_strane(m, [(*TB_(a, s0), zz + h + dz), (*TB_(b, s0), zz + h - 0.25 + dz), (*TB_(b, s1), zz + h - 0.25 + dz), (*TB_(a, s1), zz + h + dz)], rgb)
+    s = s0 + 0.2
+    while s <= s1:
+        kutija(w_van, s, zz, 0.25, 0.25, h - 0.5, LIM_T); s += (s1 - s0 - 0.4) / 6.0
+
+lean_to(0.0, -6.2, 15.0, 53.0, 5.2)
+lean_to(1.0, -6.6, 122.0, 157.0, 5.0)
+lean_to(77.5, 86.2, 124.0, 162.0, 4.8)
+
