@@ -211,3 +211,60 @@ for strana in ((0, -1), (0, 1)):
 dvovodni(T, ZU, SU, 0.6, SIR - 0.6, z0s + SH, SV, boja('#807d7a'), BIJELI_ZID, prez=0.05)
 for u in (29.0, 36.5, 44.0): dimnjak(T, u, SIR / 2 - 2.0, z0s + SH + 0.6)
 
+# ---------------------------------------- istočni dio: zaobljeno pročelje -------------------------------------
+IH, IV, IU = 9.4, 2.9, 66.0
+LUK = 2.4                                       # koliko zaobljeno pročelje izlazi
+N = 18
+
+
+def luk(t): return (IU + LUK * math.sin(math.pi * t) ** 0.8, 0.5 + (SIR - 1.0) * t)
+
+
+ARC = [luk(j / N) for j in range(N + 1)]
+P = T.poli([(SU, 0), (IU, 0)] + ARC + [(IU, SIR), (SU, SIR)])
+z0i = zgrada(P, BIJELI_ZID, 7.9)
+for strana in ((0, -1), (0, 1)):
+    d = T.n(*strana)
+    for i in range(len(P)):                     # samo duge bočne stranice
+        if normala(P, i).dot(d) > 0.99 and (P[(i + 1) % len(P)] - P[i]).length > 8:
+            lc = lice(P, m, i, z0i)
+            for za, zb in ((1.0, 2.5), (4.1, 5.6), (6.8, 8.0)): red_prozora(lc, 1.0, lc[0] - 1.0, za, zb, 3.4, 1.2)
+
+
+def traka_luka(za, zb, rgb, van):
+    for j in range(N):
+        (ua, va), (ub, vb) = ARC[j], ARC[j + 1]
+        a, b = T.p(ua + van, va), T.p(ub + van, vb)
+        obje_strane(m, [(a.x, a.y, z0i + za), (b.x, b.y, z0i + za), (b.x, b.y, z0i + zb), (a.x, a.y, z0i + zb)], rgb)
+
+
+for za, zb in ((0.55, 2.7), (4.35, 6.3)):       # izlozi i prozori u luku
+    traka_luka(za - 0.12, zb + 0.12, BIJELO, 0.04)
+    for j in range(N):
+        if j % 6 == 0: continue                 # bijeli stupci između skupina prozora
+        (ua, va), (ub, vb) = ARC[j], ARC[j + 1]
+        for ra, rb in ((za, zb - 0.62), (zb - 0.52, zb)):
+            a, b = T.p(ua + 0.08, va + 0.05), T.p(ub + 0.08, vb - 0.05)
+            obje_strane(m, [(a.x, a.y, z0i + ra), (b.x, b.y, z0i + ra), (b.x, b.y, z0i + rb), (a.x, a.y, z0i + rb)], STAKLO)
+traka_luka(3.0, 4.05, NARANDZA, 0.14)
+traka_luka(6.65, 7.95, NARANDZA, 0.14)
+for zz in (3.0, 4.05, 6.65, 7.95): traka_luka(zz - 0.05, zz + 0.05, BIJELO, 0.18)
+vrh = T.p(IU + LUK + 0.22, SIR / 2)
+tekst(col, 'Natpis tehnomobil', 'tehnomobil', (vrh.x, vrh.y, z0i + 3.52), T.n(1, 0), 0.9, 5.6, BIJELO, 1.0)
+for j in (N - 4, N - 3):                        # tamna ulazna vrata (južna strana luka)
+    (ua, va), (ub, vb) = ARC[j], ARC[j + 1]
+    a, b = T.p(ua + 0.12, va), T.p(ub + 0.12, vb)
+    obje_strane(m, [(a.x, a.y, z0i), (b.x, b.y, z0i), (b.x, b.y, z0i + 2.5), (a.x, a.y, z0i + 2.5)], TAMNO)
+
+# ravni vrh zaobljenog dijela i zabat iznad njega
+ploha_krova(m, T.poli([(IU - 0.2, 0.5)] + [(a + 0.14, b) for a, b in ARC] + [(IU - 0.2, SIR - 0.5)]), z0i + 7.96, KROV_RAVNI)
+P = T.rect(SU, IU, 0, SIR)
+for i in range(len(P)):
+    L, u_, n_, blok, ploha, tacka = lice(P, m, i, z0i)
+    ploha(0, L, 7.9, IH, BIJELI_ZID)
+    if n_.dot(T.n(1, 0)) > 0.9:
+        prozor(ploha, L / 2 - 1.3, L / 2 + 1.3, 8.5, 9.25)
+        red_prozora((L, u_, n_, blok, ploha, tacka), 0.6, L / 2 - 2.0, 8.3, 9.1, 2.4, 0.9)
+dvovodni(T, SU, IU, 0, SIR, z0i + IH, IV, KROV_TAMNI, BIJELI_ZID, pre=0.9, prez=1.3)
+for u in (52.0, 60.0): dimnjak(T, u, SIR / 2 + 2.2, z0i + IH + 1.0)
+
