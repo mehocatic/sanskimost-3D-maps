@@ -178,3 +178,19 @@ for a, b in zip(LUK[:-1], LUK[1:]):
     pts = [(*TB_(*a), zk), (*TB_(*b), zk), (*TB_(b[0], 0.4), zk), (*TB_(a[0], 0.4), zk)]
     obje_strane(m, pts, KROV_2)
 
+# plave čelične nadstrešnice s kosim jarbolima uz krajeve stakla
+def nadstresnica(w0, w1, wj, nagib):
+    def t(w, s, z): p = TB_(w, s); return (p.x, p.y, z0 + z)
+    for s in (-0.2, -1.4, -2.7): greda(m, t(w0, s, 3.55), t(w1, s, 3.55), 0.2, PLAVA)
+    k_ = int((w1 - w0) // 1.1)
+    for j in range(k_ + 1):
+        w = w0 + (w1 - w0) * j / k_
+        greda(m, t(w, 0.0, 3.55), t(w, -3.0, 3.55), 0.12, PLAVA)
+    greda(m, t(wj, -3.4, 0.0), t(wj + nagib, -2.0, 8.2), 0.34, PLAVA)                  # jarbol
+    for w in (w0, w1): greda(m, t(wj + nagib * 0.92, -2.1, 7.6), t(w, -2.7, 3.6), 0.09, PLAVA)
+    greda(m, t(wj + nagib * 0.7, -2.4, 5.8), t(wj + nagib * 0.7, 0.0, 6.4), 0.12, PLAVA)
+
+nadstresnica(11.5, 20.5, 15.5, -1.3)
+nadstresnica(47.8, 59.0, 56.0, -1.6)
+tekst(col, 'Natpis REMUS', 'REMUS', (*TB_(9.0, -0.25), z0 + 7.9), smjer(0, -1), 1.7, 10.0, tuple(PLAVA), 1.6)
+
