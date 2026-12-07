@@ -203,7 +203,7 @@ niz_suncobrana((-3213.0, -461.5), (-3182.0, -462.5), 8, (BIJELO,), r=1.5, lez=Fa
 niz_suncobrana((-3181.0, -534.0), (-3173.0, -510.0), 9, (CRVENA, NARANDZA), r=1.5, lez=False)   # crveni uz zapadnu stranu
 niz_suncobrana((-3176.5, -535.0), (-3139.0, -522.5), 10, (ZELENA_S,), kvadrat=False, r=1.4, lez=False)
 niz_suncobrana((-3174.0, -529.5), (-3142.0, -519.0), 8, (ZELENA_S,), kvadrat=False, r=1.3, lez=False)
-for c, rgb in (((-3132.0, -516.0), CRVENA), ((-3173.0, -508.0), CRVENA), ((-3195.0, -505.0), CRVENA), ((-3194.0, -492.0), CRVENA),
+for c, rgb in (((-3132.0, -516.0), CRVENA), ((-3173.0, -508.0), CRVENA), ((-3201.0, -489.0), CRVENA), ((-3198.5, -481.5), CRVENA),
                ((-3190.0, -473.0), CRVENA), ((-3182.0, -466.0), CRVENA), ((-3201.0, -471.0), CRVENA), ((-3148.0, -443.0), NARANDZA),
                ((-3135.0, -440.5), NARANDZA)):
     suncobran(c, rgb, r=2.3, vis=2.7)
@@ -286,7 +286,7 @@ def tuje(od, do, razmak=2.2, vis=4.4, r=0.95):
         valjak((q.x, q.y), r * 0.75, z, h * 0.3, TUJA, 7, r2=r)
         valjak((q.x, q.y), r, z + h * 0.3, h * 0.7, TUJA if j % 3 else TUJA_S, 7, r2=0.08)
 tuje((-3178.0, -546.0), (-3123.5, -524.8))                  # red između parkinga i bazena
-tuje((-3197.0, -497.0), (-3191.0, -478.0), 2.4, 3.6, 0.8)    # uz tobogane
+tuje((-3195.5, -491.5), (-3191.0, -478.0), 2.4, 3.6, 0.8)    # uz tobogane
 tuje((-3113.0, -484.0), (-3123.0, -462.0), 3.0, 3.2, 0.8)    # istočni rub
 
 def ograda(tacke, vis, rgb, zid=None, korak=2.8):
@@ -329,8 +329,12 @@ for od, do in (((-3085.5, -499.0), (-3085.5, -479.0)), ((-3064.0, -488.0), (-306
             q = a.lerp(b, j / 7); c = B((q.x, q.y)); auto(m, c, rnd.uniform(-0.15, 0.15), zt(c.x, c.y) + 0.05, rnd.choice(AUTA))
 
 # =========================================== odbojka na pijesku ===========================================
-pod([(-3197.0, -521.0), (-3188.0, -523.5), (-3185.5, -508.0), (-3194.5, -505.5)], PIJESAK, 0.1)
-a, b = B((-3196.0, -513.0)), B((-3186.5, -515.7))
+ODBOJKA = [(-3190.7, -512.1), (-3182.4, -508.8), (-3188.3, -493.9), (-3196.6, -497.2)]   # cijeli teren unutar ograde
+pod(ODBOJKA, PIJESAK, 0.1)
+for a_, b_ in zip(ODBOJKA, ODBOJKA[1:] + ODBOJKA[:1]):         # bijele ivične trake
+    p_, q_ = B(a_), B(b_)
+    greda(m, (p_.x, p_.y, zt(p_.x, p_.y) + 0.14), (q_.x, q_.y, zt(q_.x, q_.y) + 0.14), 0.18, BIJELO)
+a, b = B((-3193.65, -504.65)), B((-3185.35, -501.35))
 for q in (a, b): greda(m, (q.x, q.y, zt(q.x, q.y)), (q.x, q.y, zt(q.x, q.y) + 2.6), 0.14, TAMNO)
 for h in (1.6, 1.9, 2.2, 2.45):
     greda(m, (a.x, a.y, zt(a.x, a.y) + h), (b.x, b.y, zt(b.x, b.y) + h), 0.05, BIJELO)
