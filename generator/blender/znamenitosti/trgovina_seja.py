@@ -214,3 +214,12 @@ hala(11.0, 30.5, 54.0, 67.0, 4.8, BIJELI_KROV, False, vrata=(1, 0))
 hala(11.0, 30.0, 46.7, 53.8, 3.8, SIVI_KROV, False, nagib=0.5)
 hala(30.7, 37.6, 46.7, 60.0, 4.0, SIVI_KROV, True)
 hala(1.0, 10.6, 46.7, 54.0, 3.4, BIJELI_KROV, False, vrata=(1, 0), nagib=0.4)
+# palete i gajbe uz magacin
+for k_ in range(18):
+    p = TB_(2.0 + (k_ % 4) * 2.1 + rnd.uniform(-0.3, 0.3), 56.5 + (k_ // 4) * 2.2)
+    for r in range(rnd.randint(1, 3)):
+        m.kutija(p.x, p.y, zt(p.x, p.y) + r * 0.5, 1.2, 1.0, 0.45, 0.4, boja(('#b08a5a', '#9a7448', '#c4a272')[(k_ + r) % 3]))
+
+m.objekat(col, kit.mat_atribut('Trgovina SEJA · boje', 0.75))
+tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir SEJA', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
+log('trgovina SEJA s magacinom i parkingom')
