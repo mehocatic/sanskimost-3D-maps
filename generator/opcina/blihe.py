@@ -72,7 +72,7 @@ prirodno = np.maximum(prirodno, pod_klisure)
 sirina_zida = 7.0 + np.clip(sA, 0, None) * 0.10
 # kod stijena teren ostaje nizak ispod ljuske litice (gradi se zasebno) i tek pri njenom vrhu se popne;
 # nizvodno se isti uspon postepeno razvlači u padinu (lijevo strma šuma, desno blaža travnata)
-prelaz = glatko((sA - (np.where(tA > 0, KRAJ_L, KRAJ_D) - 30)) / 40.0)
+prelaz = glatko((sA - (np.where(tA > 0, KRAJ_L, KRAJ_D) - 12)) / 40.0)
 sirina_padine = np.clip((prirodno - pod_klisure) / np.where(tA > 0, 1.15, 0.65), 12.0, 75.0)
 pocetak = 0.7 * sirina_zida * (1 - prelaz)
 duzina = 0.35 * sirina_zida * (1 - prelaz) + sirina_padine * prelaz
@@ -100,7 +100,7 @@ H = np.where(potok, H - 1.1, H)
 # stijena: hrapavost samo uz litice
 gz, gx = np.gradient(H, S)
 nagib = np.hypot(gx, gz)
-stijena = ((unutra > -2) & (unutra < sirina_zida + 2) & (sA < np.where(tA > 0, KRAJ_L, KRAJ_D) - 8) & ~((sA < USNA) & (np.abs(tA) < 22))) | ((nagib > 2.2) & (sA < 60))
+stijena = ((unutra > -2) & (unutra < sirina_zida) & (sA < np.where(tA > 0, KRAJ_L, KRAJ_D) - 10) & ~((sA < USNA) & (np.abs(tA) < 22))) | ((nagib > 2.2) & (sA < 60))
 Xr, Zr, Hr = X.copy(), Z.copy(), H.copy()
 for i, j in zip(*np.nonzero(stijena)):
     p = Vector((X[i, j] * 0.11, Z[i, j] * 0.11, H[i, j] * 0.09))
@@ -138,7 +138,9 @@ SLOJEVI = np.array([(0.42, 0.39, 0.32), (0.30, 0.29, 0.25), (0.52, 0.47, 0.37), 
 sum_ = np.zeros((ny, nx), np.float32)
 for i, j in zip(*np.nonzero((np.abs(tA) < 120) & (sA > -60) & (sA < 220))):
     sum_[i, j] = noise.noise(Vector((X[i, j] * 0.07, Z[i, j] * 0.07, 0.0))) + 0.5 * noise.noise(Vector((X[i, j] * 0.23, Z[i, j] * 0.23, 3.0)))
-col[stijena, :3] = (SLOJEVI[0] + (SLOJEVI[2] - SLOJEVI[0]) * np.clip(sum_ + 0.5, 0, 1)[..., None])[stijena]
+kamen_tlo = SLOJEVI[1] + (SLOJEVI[0] - SLOJEVI[1]) * np.clip(sum_ + 0.5, 0, 1)[..., None]
+raslo = np.clip(sum_ * 2.2 + 0.45, 0, 1)[..., None]
+col[stijena, :3] = (kamen_tlo * (1 - raslo) + np.array((0.10, 0.22, 0.05)) * raslo)[stijena]
 # dno klisure i travnata padina desno od staze
 dno_trava = (unutra <= 12) & (sA > 30) & (sA < 180) & (tA < 0) & ~stijena
 col[dno_trava, :3] = (np.array((0.17, 0.40, 0.08)) + np.clip(sum_ + 0.4, 0, 1)[..., None] * np.array((0.14, 0.10, 0.02)))[dno_trava]
@@ -204,7 +206,7 @@ for ik, (s_, q, ns, nt) in enumerate(rub_k):
     vx, vz = iz_toka(s_ + ns * (w + 2.5), q + nt * (w + 2.5))
     dno = DNO - max(0, s_ - 36) * 0.11 - 2.0
     kraj = KRAJ_D if q < 0 else KRAJ_L
-    e = float(glatko((kraj - s_) / 30.0)) if s_ > SC else 1.0
+    e = float(glatko((kraj + 4 - s_) / 18.0)) if s_ > SC else 1.0
     vrh = h_at(vx, vz) + ZR + 0.3 + 2.4 * noise.noise(Vector((s_ * 0.12, q * 0.12, 5.0))) * e
     vrh = dno + max(vrh - dno, 3.0) * (0.10 + 0.90 * e)
     if s_ < 2 and abs(q) < 14: vrh = min(vrh, VRH - 1.6 + max(0.0, abs(q) - 5) * 2.4)      # zasjek kroz koji voda prelazi
@@ -213,7 +215,8 @@ for ik, (s_, q, ns, nt) in enumerate(rub_k):
         a_ = Vector((s_ * 0.09 + q * 0.05, q * 0.09, z * 0.055))
         rebro = noise.noise(Vector((s_ * 0.17, q * 0.17, z * 0.018)))
         polica = noise.noise(Vector((z * 0.23, s_ * 0.02, q * 0.02)))
-        van = w * (v ** 2.6) + 2.2 * noise.noise(a_) + 0.9 * noise.noise(a_ * 3.1) + 1.5 * polica + 3.2 * rebro * (1 - 0.5 * v)
+        pukotina = max(0.0, 1 - abs(noise.noise(Vector((s_ * 0.23, q * 0.23, z * 0.025 + 7)))) / 0.07)
+        van = w * (v ** 2.6) + 2.2 * noise.noise(a_) + 1.5 * noise.noise(a_ * 3.1) + 2.0 * polica + 4.2 * rebro * (1 - 0.5 * v) + 1.8 * pukotina
         nisa = 0.0
         if s_ < 10 and abs(q) < 13:                          # svod mahovinaste niše pri dnu slapa
             svod = DNO + 22 * math.sqrt(max(0.0, 1 - (q / 13.0) ** 2))
@@ -222,7 +225,7 @@ for ik, (s_, q, ns, nt) in enumerate(rub_k):
         if abs(q) < 9 and s_ < 6 and nisa == 0: van = max(van * 0.4, w * v * 0.2 + 0.8) if v < 0.97 else w * v
         p = W(s_ + ns * van, q + nt * van, z + 0.6 * noise.noise(a_ * 4.0))
         verts.append(p)
-        c = boja_stijene(p, v, q > 0 and s_ > 8)
+        c = mijesaj(boja_stijene(p, v, q > 0 and s_ > 8), (0.07, 0.075, 0.07), pukotina * 0.8)
         if nisa > 0:
             mah = mijesaj((0.016, 0.045, 0.018), (0.09, 0.19, 0.035), 0.4 + 1.6 * noise.noise(Vector(p) * 0.23))
             c = mijesaj(c, mah, nisa * 1.3)
@@ -246,7 +249,7 @@ for ds, dq, a_, b_, vis_, sjeme in ((0, 0, 8.0, 5.0, 38.0, 1.0), (9, 3, 7.0, 4.0
         v = il / NL
         for ir in range(NR):
             u = math.tau * ir / NR
-            f = (1 - v ** 2.4) * 0.9 + 0.07
+            f = (1 - v ** 2.0) * 0.82 + 0.20
             f *= 1 + 0.65 * noise.noise(Vector((math.cos(u) * 1.9 + sjeme, math.sin(u) * 1.9, v * 4.5))) + 0.25 * noise.noise(Vector((u * 3, v * 13, sjeme)))
             zub = 1 + 0.28 * noise.noise(Vector((u * 2.2, sjeme, 0.5))) * v
             p = (cx_ + math.cos(u) * a_ * f + 3 * v, -cz_ + math.sin(u) * b_ * f, pz + vis_ * v * zub)
@@ -322,7 +325,7 @@ def mlaz(q0, q1, sir0, sir1, domet, mat, pomak=0.0, od=0.0):
         u = od + (1 - od) * i / N
         s_ = USNA - 6.0 + (domet + 4.0) * u ** 0.32 + pomak
         z = VRH - 0.8 - (PAD - 0.2) * u
-        w = (sir0 + (sir1 - sir0) * u ** 1.5) * (1 + 0.30 * noise.noise(Vector((u * 11, q0, pomak))))
+        w = (sir0 + (sir1 - sir0) * u ** 1.5) * (1 + 0.55 * noise.noise(Vector((u * 13, q0, pomak))))
         tt = q0 + (q1 - q0) * u * u + 0.7 * noise.noise(Vector((u * 5, q0 * 3, 1)))
         v += [W(s_, tt - w / 2, z), W(s_ + 0.5, tt, z + 0.1), W(s_, tt + w / 2, z)]
     f = []
@@ -333,11 +336,11 @@ def mlaz(q0, q1, sir0, sir1, domet, mat, pomak=0.0, od=0.0):
 
 
 mat_veo = kit.mat_boja('Blihe · veo', (0.55, 0.72, 0.80), 0.40, 0, 0.12)
-mlaz(-2.8, -1.4, 3.6, 7.5, 10.0, mat_mlaz)
-mlaz(2.6, 1.0, 2.0, 5.0, 9.0, mat_mlaz)
-mlaz(-0.4, -0.5, 4.0, 9.0, 8.0, mat_veo, -0.9, 0.18)
-mlaz(-5.2, -6.0, 0.7, 2.0, 7.0, mat_veo)
-mlaz(5.4, 4.6, 0.4, 1.4, 11.0, mat_mlaz, 0.0, 0.05)
+mlaz(-3.6, -1.6, 2.4, 6.2, 10.0, mat_mlaz)
+mlaz(3.2, 1.4, 1.5, 4.4, 9.0, mat_mlaz)
+mlaz(0.0, -0.4, 1.2, 8.0, 8.0, mat_veo, -0.9, 0.50)
+mlaz(-6.4, -7.0, 0.5, 1.8, 7.0, mat_veo)
+mlaz(5.8, 4.8, 0.4, 1.3, 11.0, mat_mlaz, 0.0, 0.05)
 
 
 def grudva(centar, r, mat, spljosti=0.7, hrapavo=0.25, kol=C_VOD, ime='Grudva', podjela=2):
@@ -350,9 +353,9 @@ def grudva(centar, r, mat, spljosti=0.7, hrapavo=0.25, kol=C_VOD, ime='Grudva', 
     kol.objects.link(D.objects.new(ime, m))
 
 
-for _ in range(110):                             # pjena u podnožju
+for _ in range(170):                             # pjena u podnožju
     sp = abs(R.gauss(0, 4.0))
-    grudva(W(5 + sp * R.uniform(0.3, 1.4), R.gauss(-0.8, 2.6 + sp * 0.4), DNO - 0.6), R.uniform(0.4, 1.3) * max(0.35, 1 - sp / 14), mat_pjena, 0.45, 0.3)
+    grudva(W(5 + sp * R.uniform(0.3, 1.4), R.gauss(-0.8, 2.6 + sp * 0.4), DNO - 0.6), R.uniform(0.3, 0.9) * max(0.35, 1 - sp / 14), mat_pjena, 0.45, 0.3)
 mat_prasina = kit.mat_boja('Blihe · prašina', (0.80, 0.88, 0.92), 1.0, 0, 0.25)
 mat_prasina.node_tree.nodes.get('Principled BSDF').inputs['Alpha'].default_value = 0.16
 mat_prasina.surface_render_method = 'BLENDED'
@@ -376,7 +379,7 @@ grudva((x, -z, h_at(x, z) + 1.0), 3.0, kamen[2], 0.65, 0.35, C_STI, 'Gromada', 2
 
 # --- drvena šetnica desno od potoka, vidikovac i stepenice na gornju platformu --------------------------
 sm = kit.Mreza('Staza')
-DASKE = [(0.52, 0.38, 0.19), (0.45, 0.32, 0.16), (0.58, 0.43, 0.23)]
+DASKE = [(0.64, 0.49, 0.27), (0.55, 0.41, 0.22), (0.72, 0.56, 0.32)]
 OGRADA, GREDA = (0.62, 0.44, 0.20), (0.24, 0.15, 0.07)
 staza_tacke = []
 
@@ -402,7 +405,7 @@ def ograda(a, b):
             sm.kutija((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, (p0[2] + p1[2]) / 2 + h_, L / m_ + 0.1, deb, 0.16, ang, OGRADA)
 
 
-def dionica(a, b, sirina=3.0):
+def dionica(a, b, sirina=3.4):
     """ravna dionica šetnice: poprečne daske, grede, stubovi i obje ograde"""
     L = math.hypot(b[0] - a[0], b[1] - a[1]); ang = math.atan2(b[1] - a[1], b[0] - a[0]); m_ = max(1, int(L / 0.7))
     ox, oy = -math.sin(ang), math.cos(ang)
@@ -521,7 +524,7 @@ for zz in np.arange(zs[0] + 2, zs[-1] - 2, KORAK):
         if -260 < s_ < USNA and abs(q) < 7: continue
         kraj = KRAJ_L if q > 0 else KRAJ_D
         if -2 < unutra[i, j] < sirina_zida[i, j] * 0.92 and s_ < kraj - 16 and not (s_ < USNA and abs(q) < 22): continue   # tu je ljuska litice
-        if stijena[i, j] and R.random() > 0.2: continue
+        if stijena[i, j] and R.random() > 0.55: continue
         if np.hypot(bx - x, bz - z) < 11: continue                       # šiljata stijena
         livada = 28 < s_ < 175 and q < 0 and unutra[i, j] < 11 + 7 * noise.noise(Vector((x * 0.05, z * 0.05, 0)))
         if livada or (unutra[i, j] <= 0 and s_ < 45):
@@ -535,6 +538,12 @@ for zz in np.arange(zs[0] + 2, zs[-1] - 2, KORAK):
         if -10 < s_ < 150 and 0 < q < 70: vel *= 0.62                   # niska šuma na rubu, da ne zakloni slap
         elif unutra[i, j] < sirina_zida[i, j] + 8 and -30 < s_ < 90: vel *= 0.75
         sadi(vrsta, x, -z, h_at(x, z) - 0.2, vel)
+
+for _ in range(2600):                              # gušća niska šuma na lijevom rubu klisure
+    s_ = R.uniform(-10, 150); q = R.uniform(14, 72)
+    x, z = iz_toka(s_, q); i = int((z - z0) / S + 0.5); j = int((x - x0) / S + 0.5)
+    if zauzeto[i, j] or unutra[i, j] < sirina_zida[i, j] + 1: continue
+    sadi('listopadno', x, -z, h_at(x, z) - 0.2, R.uniform(0.5, 0.78))
 
 for _ in range(1500):                              # visoka trava i zeljaste biljke na padini uz šetnicu
     s_ = R.uniform(30, 165); q = -R.uniform(5.0, 30.0)
