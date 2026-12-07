@@ -187,3 +187,15 @@ for v in (0.05, SIR - 0.05):                    # bijeli rub zabata nad staklom
     a, b = T.p(-ISTAK - 0.1, v), T.p(-ISTAK - 0.1, SIR / 2)
     greda(m, (a.x, a.y, z0 + ZH), (b.x, b.y, z0 + ZH + ZV), 0.3, BIJELO)
 
+# antenski nosač na sljemenu (rešetkasti okvir)
+zn = z0 + ZH + ZV
+for u in (0.6, 2.4):
+    for v in (SIR / 2 - 1.7, SIR / 2 + 1.7):
+        a, b = T.p(u, v), T.p(u, SIR / 2 + (v - SIR / 2) * 0.75)
+        greda(m, (a.x, a.y, zn - 0.6), (b.x, b.y, zn + 1.5), 0.12, OGRADA)
+for zz in (0.7, 1.5):
+    r = [T.p(u, v) for u, v in ((0.6, SIR / 2 - 1.3), (2.4, SIR / 2 - 1.3), (2.4, SIR / 2 + 1.3), (0.6, SIR / 2 + 1.3))]
+    for i in range(4): greda(m, (r[i].x, r[i].y, zn + zz), (r[(i + 1) % 4].x, r[(i + 1) % 4].y, zn + zz), 0.1, OGRADA)
+for v in (SIR / 2 - 1.5, SIR / 2 + 1.5):
+    a = T.p(1.5, v); greda(m, (a.x, a.y, zn + 1.5), (a.x, a.y, zn + 2.5), 0.07, TAMNO)
+
