@@ -82,5 +82,23 @@ kort_natpis(ZAPAD, od_sjevera(SM / 2 - 0.5), 5.4, 10.0, 2.2)
 LS = lice(P, m, SJEVER, z0)[0]
 kort_natpis(SJEVER, LS / 2, 5.0, 8.0, 1.8)
 
+# -------------------------------- nadstrešnica na južnom kraju ------------------------------------
+NA = [(480.4, 180.4), (509.5, 173.5), (512.0, 184.0), (483.2, 191.4)]
+Q = tlocrt(NA)
+ocisti_zelenilo(lambda t: unutra(Q, t))
+ploha_krova(m, Q, z0 + 5.5, KROV); ploha_krova(m, Q, z0 + 5.28, BIJELO)
+for i in range(4):
+    L_, u_, n_, blok_, ploha_, tacka_ = lice(Q, m, i, z0)
+    ploha_(0, L_, 5.28, 5.5, BIJELO)
+a, b = B(NA[3]), B(NA[2])
+for k_ in range(6):
+    q = a.lerp(b, 0.03 + k_ * 0.188); m.kutija(q.x, q.y, zt(q.x, q.y), 0.2, 0.2, z0 + 5.3 - zt(q.x, q.y), 0.24, CELIK)
+podloga(m, NA, PLOCE, 0.1, ocisti=False)
+for x, z in ((486.5, 184.0), (491.5, 182.8), (496.5, 181.6), (488.0, 188.0), (498.5, 185.5)):     # bašta kafe-restorana
+    q = B((x, z)); zz = zt(q.x, q.y)
+    m.kutija(q.x, q.y, zz, 0.1, 0.1, 0.72, 0, OKVIR); m.kutija(q.x, q.y, zz + 0.72, 0.85, 0.85, 0.07, 0.24, BIJELO)
+    for du in (-0.75, 0.75):
+        m.kutija(q.x + du, q.y, zz + 0.05, 0.45, 0.45, 0.45, 0.24, SMEDJA)
+
 m.objekat(col, kit.mat_atribut('KORT · boje', 0.7))
 log('KORT: zgrada i parking')
