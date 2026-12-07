@@ -125,5 +125,29 @@ for k_ in range(int(L // 1.6)):                           # rebra lima
     greda(m, (*tr(s, prednji), zz + 5.6), (*tr(s, zadnji), zz + 4.7), 0.09, boja('#3a7a61'))
 kvadar(L / 2, prednji + 0.05, 5.15, L + 1.1, 0.16, 0.45, ZELENI_KROV)
 
+# -------------------------------- sjever: mreže za lopte i nadstrešnice ----------------------------
+def mreza_za_lopte(od, do, visina=6.0, stub=STUB):
+    a, b = Vector((od[0], -od[1])), Vector((do[0], -do[1])); br = max(1, round((b - a).length / 4.5))
+    for i in range(br + 1):
+        p = a.lerp(b, i / br); z = zt(p.x, p.y)
+        greda(m, (p.x, p.y, z), (p.x, p.y, z + visina), 0.14, stub)
+        if i == br: break
+        q = a.lerp(b, (i + 1) / br); zq = zt(q.x, q.y)
+        for k_ in range(1, int(visina / 0.7) + 1):
+            h = k_ * 0.7
+            greda(m, (p.x, p.y, z + h), (q.x, q.y, zq + h), 0.025, LIM)
+        for j in range(1, 4):
+            r = p.lerp(q, j / 4); zr = zt(r.x, r.y)
+            greda(m, (r.x, r.y, zr + 0.3), (r.x, r.y, zr + visina - 0.1), 0.025, LIM)
+mreza_za_lopte(lok(-2.0, 12.0), lok(-2.0, LV - 12.0), 6.5)
+mreza_za_lopte(lok(LU + 1.5, 16.0), lok(LU + 1.5, LV - 16.0), 5.0, LIM)
+for s, t in ((-6.5, 9.0), (-6.5, LV - 9.0)):              # dvije male nadstrešnice s klupama
+    q = T(s, t); z = zt(q.x, q.y); a_ = math.atan2(vv.y, vv.x)
+    m.kutija(q.x, q.y, z + 2.1, 5.0, 2.0, 0.14, a_, BIJELO)
+    for du in (-2.35, 2.35):
+        for dv in (-0.85, 0.85):
+            r = q + vv * du + uu * dv; m.kutija(r.x, r.y, z, 0.1, 0.1, 2.1, a_, LIM)
+    m.kutija(q.x, q.y, z + 0.45, 4.4, 0.45, 0.1, a_, boja('#8a5a32'))
+
 m.objekat(col, kit.mat_atribut('Stadion Podgrmeč · boje', 0.85))
 log('stadion Podgrmeč')
