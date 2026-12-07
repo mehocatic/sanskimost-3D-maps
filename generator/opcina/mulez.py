@@ -94,14 +94,18 @@ for st in (glavna, mala, kosa):
     q = np.where(strana > 0, naj, -naj)              # > 0 ispred stijene (zapad)
     dno = vrhP - visP
     cilj = dno + 1.0 - np.clip(q - visP * 0.2 - 4, 0, None) * 0.55
-    w = glatko(1 - (q - 150) / 80.0) * glatko(1 - (naj - np.abs(q)) / 6.0) * (visP > 5)
+    w = glatko(1 - (q - 150) / 80.0) * glatko(1 - (naj - np.abs(strana)) / 40.0) * glatko((visP - 4) / 30.0)   # mek prijelaz na krajevima
     ispred = (q > -2.5) & (naj < 230)
     o.H = np.where(ispred, o.H + (np.minimum(o.H, cilj) - o.H) * w, o.H)
     iza = (q <= -2.5) & (q > -45) & (visP > 5)
     rub = vrhP - 1.5 + np.clip(-q - 2.5, 0, None) * 0.15
     w2 = glatko((q + 45) / 30.0)
     o.H = np.where(iza & (naj < 45), o.H + (np.maximum(o.H, rub) - o.H) * w2, o.H)
-    o.H = np.where(iza & (naj < 12), np.minimum(o.H, vrhP - 0.8 - np.clip(8 + q, 0, None) * 0.2), o.H)
+    o.H = np.where(iza & (naj < 45), np.minimum(o.H, vrhP - 0.8 + np.clip(-q - 8, 0, None) * 0.9), o.H)   # iza ruba kosina, ne stepenica
+    glatka = (iza & (q < -9)) | ((q > np.maximum(14, visP * 0.25)) & (naj < 200))
+    for _ in range(14):                              # bez bridova između susjednih tačaka ruba
+        sred = (np.roll(o.H, 1, 0) + np.roll(o.H, -1, 0) + np.roll(o.H, 1, 1) + np.roll(o.H, -1, 1)) / 4
+        o.H = np.where(glatka, sred, o.H)
 
 # --- boje tla ------------------------------------------------------------------------------------
 col = o.osnovne_boje()
@@ -290,8 +294,7 @@ NAJVISA = max(A[2], B[2])
 
 def pokriva(x, z, vel):
     if o.h_at(x, z) + o.ZR > NAJVISA + 3.0 and x > min(A[0], B[0]) + 8: return False      # tu most zaklanja samo brdo, šuma ostaje
-    return pe.zaklanja(o, x, z, o.h_at(x, z) + o.ZR + 9.0 * vel, METE, (225, 315), el=36.0, pola=7.0) \
-        or pe.zaklanja(o, x, z, o.h_at(x, z) + o.ZR + 9.0 * vel, METE[:5], (45, 135), el=36.0, pola=5.0)
+    return pe.zaklanja(o, x, z, o.h_at(x, z) + o.ZR + 9.0 * vel, METE, (225, 315), el=36.0, pola=7.0)
 
 
 # visoka tamna šuma na sjeveru, niža i svjetlija na zapadnoj padini ispod stijena (kao na snimku)
@@ -324,14 +327,12 @@ for i, j in R.sample(strmo, min(2600, len(strmo))):
 for x, z, h, v in police:                              # grmlje i zakržljala stabla po policama
     if any(math.dist((x, z, h), t) < 4.0 for t in trag[::2]) or any(math.dist((x, z, h), (a, -b, c + o.ZR)) < 6.0 for a, b, c in (na_mostu(k / 20) for k in range(21))): continue
     o.sadi('grm', x, z, R.uniform(0.7, 1.9), h - 0.9)
-for x, z, h, vrh, nx, nz in glavna.p[::2] + mala.p[::2] + kosa.p[::2]:        # raslinje na samom rubu
-    for _ in range(4):
-        a, b = x - nx * R.uniform(1.5, 9.0) + R.uniform(-1.5, 1.5), z - nz * R.uniform(1.5, 9.0) + R.uniform(-1.5, 1.5)
-        if pokriva(a, b, 0.2): continue
-        o.sadi('grm', a, b, R.uniform(0.7, 1.5), min(o.h_at(a, b) + o.ZR, vrh) - 0.2)
-for _ in range(900):                                   # padina iza procjepa je obrasla
-    a, r_ = R.uniform(0, math.tau), 36.0 * math.sqrt(R.random())
-    x, z = 11578.0 + r_ * math.cos(a), 13776.0 + r_ * math.sin(a)
-    if min(math.hypot(x - px_, z - pz_) for px_, pz_, *_ in glavna.p) < 7.0: continue
-    o.sadi('listopadno' if R.random() < 0.45 else 'grm', x, z, R.uniform(0.55, 0.95))
+for x, z, h, vrh, nx, nz in glavna.p + mala.p + kosa.p:        # raslinje na samom rubu, na visini kape
+    zad = min(o.h_at(x - nx * 9.0, z - nz * 9.0) + o.ZR - 0.5, vrh)
+    for _ in range(3):
+        d, bok = R.uniform(1.0, 9.5), R.uniform(-1.2, 1.2)
+        a, b = x - nx * d + nz * bok, z - nz * d - nx * bok
+        if min(math.dist((a, b), t[:2]) for t in METE[:5]) < 7.0: continue
+        visina = vrh + (zad - vrh) * max(0.0, d - 4.0) / 5.0
+        o.sadi('listopadno' if R.random() < 0.2 and d > 4 else 'grm', a, b, R.uniform(0.6, 1.2), max(visina, o.h_at(a, b) + o.ZR) - 0.3)
 o.zavrsi()
