@@ -367,3 +367,32 @@ for u in (13.0, 25.0):
     dvovodni(A, u - 2.6, u + 2.6, -0.2, AW + 0.2, z0 + AH + 0.2, 1.9, KROV_SMEDJI, SIVA, uzduz_u=False, pre=0.3, prez=0.3)
 for u, v in ((11.0, 4.0), (19.0, 8.5), (22.0, 4.2)): dimnjak(A, u, v, z0 + AH + 1.6)
 
+# ============================================ ISTOČNA VISOKA ZGRADA ==========================================
+# okvir kao gore: u = od sjevera prema jugu, v = od istoka prema zapadu
+C = Okvir(-451.7, -96.3, 0.360, 0.933)
+CD, CW, CS = 22.0, 14.2, 5
+CH = PODNOZJE + SPR * CS
+P = C.rect(0, CD, 0, CW)
+z0 = zgrada(P, SIVA, CH, 0.5)
+BRS = CS
+for strana, v_ in (((0, -1), 0.0), ((0, 1), CW)):
+    lc = C.lice(P, strana, z0)
+    prozori_spratova(lc, [sa(lc, C, u, v_) for u in (2.0, 4.8, 12.4, 17.0, 20.0)], z0, 1.1)
+    for k_ in range(CS): balkon(C, lc, sa(lc, C, 8.6, v_), PODNOZJE + k_ * SPR, 3.5)
+    a, b = sorted((sa(lc, C, 6.4, v_), sa(lc, C, 10.8, v_))); pruga(lc, a, b, PODNOZJE, CH, SIVA_T)
+for strana, u_ in (((-1, 0), 0.0), ((1, 0), CD)):
+    lc = C.lice(P, strana, z0)
+    prozori_spratova(lc, [sa(lc, C, u_, v) for v in (2.2, 5.4, 8.8, 12.0)], z0, 1.15)
+    a, b = sorted((sa(lc, C, u_, 6.6), sa(lc, C, u_, 7.6))); pruga(lc, a, b, PODNOZJE, CH, BIJELI_ZID)
+lc = C.lice(P, (0, 1), z0)
+c = sa(lc, C, 15.0, CW); lc[4](c - 0.8, c + 0.8, 0.0, 2.1, TAMNO, 0.08)                         # ulaz
+for i in range(len(P)):
+    L, u_, n_, blok, ploha, tacka = lice(P, m, i, z0)
+    blok(L / 2, CH, L + 1.2, 0.6, 0.18, STREHA)
+ploha_krova(m, C.rect(-0.4, 7.4, -0.4, CW + 0.4), z0 + CH + 0.2, boja('#8f9294'))
+for v in (3.0, 7.1, 11.2): C.kutija(3.4, v, z0 + CH + 0.2, 4.6, 0.25, 0.14, KROV_RAVNI)
+cetverovodni(C, 7.0, CD, 0, CW, z0 + CH + 0.18, 3.1, KROV_TAMNI)
+for u in (10.8, 18.0):
+    dvovodni(C, u - 2.2, u + 2.2, -0.3, CW + 0.3, z0 + CH + 0.2, 2.1, KROV_TAMNI, SIVA, uzduz_u=False, pre=0.3, prez=0.35)
+dimnjak(C, 14.4, 4.0, z0 + CH + 1.8); dimnjak(C, 14.4, 10.2, z0 + CH + 1.8)
+
