@@ -100,5 +100,43 @@ for x, z in ((486.5, 184.0), (491.5, 182.8), (496.5, 181.6), (488.0, 188.0), (49
     for du in (-0.75, 0.75):
         m.kutija(q.x + du, q.y, zz + 0.05, 0.45, 0.45, 0.45, 0.24, SMEDJA)
 
+# ------------------------------------------------ parking ------------------------------------------
+# prema bulevaru, gdje je ranije na karti stajala zgrada
+PARK = [(416.0, 111.0), (462.6, 112.5), (481.5, 187.0), (483.0, 193.0), (437.5, 195.0)]
+podloga(m, PARK, ASFALT, 0.07)
+PK = smjer_ccw([B(p) for p in PARK])
+sz, jz = B(SZ), B(JZ)
+uz = (jz - sz).normalized()                               # duž pročelja, prema jugu
+van = Vector((uz.y, -uz.x))
+if van.x > 0: van = -van                                  # od pročelja prema bulevaru (zapad)
+
+def tacka_p(s, d): return sz + uz * s + van * d
+def crta_p(s0, d0, s1, d1, deb=0.13, rgb=CRTA, dz=0.12):
+    a, b = tacka_p(s0, d0), tacka_p(s1, d1); t = (b - a).normalized(); nn = Vector((-t.y, t.x)) * deb / 2
+    m.poly([(q.x, q.y, zt(q.x, q.y) + dz) for q in (a - nn, b - nn, b + nn, a + nn)], rgb)
+    m.poly([(q.x, q.y, zt(q.x, q.y) + dz) for q in (a + nn, b + nn, b - nn, a - nn)], rgb)
+def lokalno(q): return (q.x, -q.y)
+
+# pločnik uz pročelje
+podloga(m, [lokalno(tacka_p(s, d)) for s, d in ((0, 0.1), (68, 0.1), (68, 4.2), (0, 4.2))], PLOCE, 0.1, ocisti=False)
+ang_auta = math.atan2(van.y, van.x)
+mjesta = 0
+for d0, d1 in ((4.6, 9.8), (16.0, 21.2), (21.2, 26.4), (32.6, 37.8)):       # četiri reda mjesta
+    s = 2.0
+    while s <= 74.0:
+        s_ok = all(unutra(PK, tacka_p(s + ds, dd)) for ds in (0, 2.6) for dd in (d0, d1))
+        if s_ok:
+            crta_p(s, d0, s, d1); crta_p(s + 2.6, d0, s + 2.6, d1); mjesta += 1
+            if rnd.random() < 0.28:
+                q = tacka_p(s + 1.3, (d0 + d1) / 2)
+                auto(m, q, ang_auta + (math.pi if rnd.random() < 0.5 else 0), zt(q.x, q.y) + 0.07, rnd.choice(AUTA))
+        s += 2.6
+for s, d in ((10, 13.0), (34, 29.4), (58, 13.0)):          # strelice u prolazima
+    crta_p(s, d, s + 3.0, d, 0.22); crta_p(s + 3.0, d, s + 2.1, d - 0.7, 0.22); crta_p(s + 3.0, d, s + 2.1, d + 0.7, 0.22)
+s = 5.0
+while s < 18.0:                                           # pješački prelaz do ulaza
+    crta_p(s, 10.6, s, 15.2, 0.5); s += 1.1
+log('KORT: %d parking mjesta' % mjesta)
+
 m.objekat(col, kit.mat_atribut('KORT · boje', 0.7))
 log('KORT: zgrada i parking')
