@@ -317,3 +317,22 @@ def sa(lc, f, u_, v_):
     a = Vector(tacka(0, 0)[:2]); return (f.p(u_, v_) - a).dot(u)
 
 
+P = A.rect(0, AD, 0, AW)
+z0 = zgrada(P, SIVA, AH, 0.5)
+# sjeverna strana: balkoni uz istočni ugao, losos trake i natpis na vrhu
+lc = A.lice(P, (-1, 0), z0)
+for k_ in range(BRS): balkon(A, lc, sa(lc, A, 0, 2.7), PODNOZJE + k_ * SPR, 3.9, ostakljen=(k_ == 3))
+prozori_spratova(lc, [sa(lc, A, 0, v) for v in (6.3, 9.2, 11.8)], z0)
+for v0_, v1_ in ((7.4, 8.2), (12.5, 13.0), (0.0, 0.45)):
+    a, b = sorted((sa(lc, A, 0, v0_), sa(lc, A, 0, v1_))); pruga(lc, a, b, 0.5, AH, LOSOS)
+a, b = sorted((sa(lc, A, 0, 5.0), sa(lc, A, 0, 13.0))); pruga(lc, a, b, AH - SPR + 0.05, AH, LOSOS)
+for v in (6.3, 11.8):
+    c = sa(lc, A, 0, v); prozor(lc[4], c - 0.55, c + 0.55, AH - 2.05, AH - 0.7, krilo=False)
+c = sa(lc, A, 0, 8.7); lc[4](c - 1.35, c + 1.35, AH - 1.95, AH - 0.55, TAMNO, 0.08)
+for dx, dz_ in ((-0.8, 0.0), (0.8, 0.0)):       # žuti krov na tabli
+    greda(m, lc[5](c + dx, AH - 1.25 + dz_, 0.1), lc[5](c, AH - 0.8, 0.1), 0.16, boja('#e8b021'))
+p = lc[5](c, AH - 1.6, 0.13)
+tekst(col, 'Natpis na visokoj zgradi', 'www.Elios.info', p, lc[2], 0.34, 2.4, boja('#e8b021'), 0.8)
+c = sa(lc, A, 0, 10.4); lc[4](c - 0.4, c + 0.4, AH - 1.8, AH - 0.7, boja('#7f8a63'), 0.08)
+greda(m, lc[5](sa(lc, A, 0, 4.9), 0.2, 0.12), lc[5](sa(lc, A, 0, 4.9), AH, 0.12), 0.14, TAMNO)   # oluk
+
