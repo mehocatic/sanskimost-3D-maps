@@ -156,3 +156,25 @@ for j in range(6): okrugli(tacka, 5.0 + j * 2.1, 2.1, 0.7)
 for j in range(3): prozor(ploha, 17.6 + j * 1.35, 18.4 + j * 1.35, 1.3, 3.0)
 prozor(ploha, 0.6, 3.8, 0.1, 3.0)
 
+# zakrivljena staklena zavjesa
+HG = H + 0.45
+for j, (a, b) in enumerate(zip(LUK[:-1], LUK[1:])):
+    P = prednja(a, b)
+    L, u, n, blok, ploha, tacka = lice(P, m, 0, z0)
+    ploha(0, L, -0.8, 0.35, TAMNO)
+    red, za = 0, 0.35
+    while za < HG - 0.1:
+        zb = min(HG, za + 1.15)
+        ploha(0, L, za, zb, ZAVJESA if (j * 7 + red * 3) % 4 else STAKLO_2)
+        ploha(0, L, zb - 0.07, zb, OKVIR, 0.03)
+        red += 1; za = zb
+    ploha(0, 0.08, 0.35, HG, OKVIR, 0.05)
+    ploha(0, L, HG, HG + 0.2, LIM_T, 0.06)
+for kraj in (LUK[0], LUK[-1]):                                                        # bočni obrazi stakla
+    a = TB_(kraj[0], 0); b = TB_(kraj[0], kraj[1])
+    obje_strane(m, [(a.x, a.y, z0), (b.x, b.y, z0), (b.x, b.y, z0 + HG + 0.2), (a.x, a.y, z0 + HG + 0.2)], LIM_T)
+zk = z0 + HG + 0.12                                                                    # krov iza stakla
+for a, b in zip(LUK[:-1], LUK[1:]):
+    pts = [(*TB_(*a), zk), (*TB_(*b), zk), (*TB_(b[0], 0.4), zk), (*TB_(a[0], 0.4), zk)]
+    obje_strane(m, pts, KROV_2)
+
