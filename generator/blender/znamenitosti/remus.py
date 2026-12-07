@@ -260,3 +260,22 @@ for w, s in ((67.5, 86.0), (70.5, 86.5)):                                       
     for a in range(4): m.kutija(p.x, p.y, zz, 2.2, 0.95, 7.0, a * math.pi / 4, LIM)
     m.kutija(p.x, p.y, zz + 7.0, 1.2, 1.2, 0.6, UGAO, LIM_T)
 
+# ------------------------------------------------ južna hala sa svjetlarnicima ------------------------------
+JUG = pravokutnik(1.0, 77.5, 90.0, 156.0); ocisti_zelenilo(lambda t: unutra(JUG, t))
+HJ = 8.0
+zj = bok(JUG, HJ, vrata_=4)
+ploha_krova(m, JUG, zj + HJ, KROV_J)
+traka_krova(1.2, 33.0, 90.2, 155.8, zj + HJ + 0.04, KROV_J2)
+kutija(33.0, 123.0, zj + HJ, 0.35, 65.6, 0.18, KROV_2)                                 # sljeme
+def kupola(w, s, z):
+    kutija(w, s, z, 2.1, 1.7, 0.28, LIM)
+    vrh = (*TB_(w, s), z + 0.95)
+    ug = [(*TB_(w + dw, s + ds), z + 0.28) for dw, ds in ((-0.95, -0.75), (0.95, -0.75), (0.95, 0.75), (-0.95, 0.75))]
+    for a, b in zip(ug, ug[1:] + ug[:1]): obje_strane(m, [a, b, vrh], KUPOLA)
+for r in range(6):
+    s = 96.5 + r * 10.8
+    for c in range(9):
+        w = 6.8 + c * 8.0
+        if c == 8: kutija(w, s, zj + HJ, 4.6, 1.5, 0.45, KUPOLA)                       # duži svjetlarnik na zapadu
+        else: kupola(w, s, zj + HJ + 0.04)
+
