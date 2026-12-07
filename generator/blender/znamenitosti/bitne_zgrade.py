@@ -1,6 +1,6 @@
 # Faza znamenitosti (generator): bitne javne zgrade i firme, po Google satelitu, Street Viewu i
 # fotografijama: policija, sud, dom zdravlja i bolnica, Robot, Bingo kod stadiona, Mega
-# Centar, autobuska stanica s peronima, stadion NK Podgrmeč, džamije, GAT, Bosnia Granit i Eše.
+# Centar, autobuska stanica s peronima, džamije, GAT, Bosnia Granit i Eše.
 import bpy, os, sys, math, random
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -326,62 +326,6 @@ def autobus(p, ang_, rgb):
 ang_bus = math.atan2(u.y, u.x)
 for t, rgb in ((0.22, boja('#e6e7e8')), (0.68, boja('#2b5ea8'))):
     q = A_ + u * (L * t) + v * 6.0; autobus((q.x, -q.y), ang_bus, rgb)
-
-# ========================================= stadion NK Podgrmeč ======================================
-SR = [B(p) for p in ((298, 407), (348, 502), (402, 474), (352, 379))]
-O = SR[0]; U = SR[1] - SR[0]; V = SR[3] - SR[0]; LU, LV = U.length, V.length; uu, vv_ = U / LU, V / LV
-def T(s, t): return O + uu * s + vv_ * t
-def na_travi(pts, rgb, dz):
-    P_ = smjer_ccw([T(s, t) for s, t in pts]); ploha_po_terenu(m, P_, lambda p: zt(p.x, p.y) + dz, rgb, 3.0)
-ocisti_zelenilo(lambda t: unutra(smjer_ccw([T(-3, -3), T(LU + 3, -3), T(LU + 3, LV + 3), T(-3, LV + 3)]), t))
-pruga = (LU - 4) / 12
-for i in range(12):
-    na_travi([(2 + i * pruga, 2), (2 + (i + 1) * pruga, 2), (2 + (i + 1) * pruga, LV - 2), (2 + i * pruga, LV - 2)],
-             boja('#5f9a45') if i % 2 else boja('#6fab50'), 0.05)
-def crta(s0, t0, s1, t1, deb=0.22):
-    a, b = Vector((s0, t0)), Vector((s1, t1)); d_ = (b - a).normalized(); n_ = Vector((-d_.y, d_.x)) * deb / 2
-    na_travi([tuple(a - n_), tuple(b - n_), tuple(b + n_), tuple(a + n_)], CRTA, 0.09)
-def okvir_crta(s0, t0, s1, t1):
-    crta(s0, t0, s1, t0); crta(s1, t0, s1, t1); crta(s1, t1, s0, t1); crta(s0, t1, s0, t0)
-okvir_crta(3, 3, LU - 3, LV - 3); crta(LU / 2, 3, LU / 2, LV - 3)
-for k_ in range(32):
-    a0, a1 = k_ * math.tau / 32, (k_ + 1) * math.tau / 32
-    crta(LU / 2 + 9 * math.cos(a0), LV / 2 + 9 * math.sin(a0), LU / 2 + 9 * math.cos(a1), LV / 2 + 9 * math.sin(a1))
-for kraj, sm in ((3, 1), (LU - 3, -1)):
-    okvir_crta(kraj, LV / 2 - 18, kraj + sm * 15, LV / 2 + 18)
-    okvir_crta(kraj, LV / 2 - 8, kraj + sm * 5, LV / 2 + 8)
-    for t in (LV / 2 - 3.66, LV / 2 + 3.66):
-        q = T(kraj, t); greda(m, (q.x, q.y, zt(q.x, q.y)), (q.x, q.y, zt(q.x, q.y) + 2.44), 0.16, BIJELO)
-        r = T(kraj - sm * 1.8, t); greda(m, (q.x, q.y, zt(q.x, q.y) + 2.44), (r.x, r.y, zt(r.x, r.y)), 0.1, BIJELO)
-    a, b = T(kraj, LV / 2 - 3.66), T(kraj, LV / 2 + 3.66)
-    greda(m, (a.x, a.y, zt(a.x, a.y) + 2.44), (b.x, b.y, zt(b.x, b.y) + 2.44), 0.16, BIJELO)
-for s0, t0, s1, t1 in ((0, 0, LU, 0), (LU, 0, LU, LV), (LU, LV, 0, LV), (0, LV, 0, 0)):      # ograda terena
-    a, b = T(s0, t0), T(s1, t1); br = int((b - a).length // 3)
-    for i in range(br):
-        p, q = a.lerp(b, i / br), a.lerp(b, (i + 1) / br)
-        greda(m, (p.x, p.y, zt(p.x, p.y)), (p.x, p.y, zt(p.x, p.y) + 1.1), 0.1, LIM)
-        greda(m, (p.x, p.y, zt(p.x, p.y) + 1.05), (q.x, q.y, zt(q.x, q.y) + 1.05), 0.1, LIM)
-# natkrivena tribina na zapadnoj strani (OSM w1080917710)
-P = tlocrt('w1080917710'); imena.append('w1080917710')
-duge = sorted(range(len(P)), key=lambda i: -(P[(i + 1) % len(P)] - P[i]).length)[:2]
-cs = sum(SR, Vector((0, 0))) / 4
-pr = min(duge, key=lambda i: ((P[i] + P[(i + 1) % len(P)]) / 2 - cs).length)
-a, b = P[pr], P[(pr + 1) % len(P)]; d = b - a; L = d.length; u = d / L; n = normala(P, pr); ang = math.atan2(u.y, u.x)
-dub = max((p - a).dot(-n) for p in P); zz = min(zt(p.x, p.y) for p in P)
-for r in range(4):
-    q = a + u * (L / 2) - n * (0.6 + r * dub / 4.6)
-    m.kutija(q.x, q.y, zz, L, dub / 4.6, 0.55 + r * 0.5, ang, boja('#b4b1a8'))
-    s = 0.6
-    while s < L - 0.6:
-        c = a + u * s - n * (0.6 + r * dub / 4.6)
-        m.kutija(c.x, c.y, zz + 0.55 + r * 0.5, 0.55, 0.45, 0.22, ang, PLAVA if int(s / 8) % 2 == 0 else BIJELO); s += 0.75
-for k_ in range(int(L // 6) + 1):
-    q = a + u * min(L - 0.2, k_ * 6 + 0.2) - n * (dub + 0.2)
-    m.kutija(q.x, q.y, zz, 0.25, 0.25, 5.2, ang, TAMNO)
-q = a + u * (L / 2) - n * (dub * 0.55)
-m.kutija(q.x, q.y, zz + 5.2, L + 1.0, dub + 1.6, 0.18, ang, boja('#3f6ea8'))
-q = a + u * (L / 2) + n * 0.25
-tekst(col, 'Natpis stadion', 'NK PODGRMEČ', (q.x - n.x * (0.55 * dub - 0.2), q.y - n.y * (0.55 * dub - 0.2), zz + 5.65), n, 0.9, 12.0, tuple(BIJELO), 1.0)
 
 # =============================================== džamije ============================================
 def prsten(c, r, z, br=8, faza=0.0):
