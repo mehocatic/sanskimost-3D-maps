@@ -13,7 +13,7 @@ rnd = random.Random(105)
 m = kit.Mreza('KORT')
 
 BIJELO = boja('#eeede8'); KROV = boja('#dcdedd'); TAMNO = boja('#262d3b'); SMEDJA = boja('#a06d58')
-STAKLO = boja('#2d3a48'); OKVIR = boja('#1d2026'); ZELENA = boja('#4e9a34'); ZUTA = boja('#f2c321')
+STAKLO = boja('#2d3a48'); OKVIR = boja('#1d2026'); ZELENA = boja('#2f7d1e'); ZUTA = boja('#f2c321')
 ASFALT = boja('#66696d'); PLOCE = boja('#b3aea4'); CRTA = boja('#ebe9e2'); TRAVA = boja('#6f9c4a')
 RUB = boja('#c9c6bd'); CELIK = boja('#8b9094')
 
@@ -73,12 +73,12 @@ def kort_natpis(i, s, z, sir, visina):
     """bijela tabla sa zelenim KORT i malim žutim kockicama (znak lanca)"""
     L_, u_, n_, blok_, ploha_, tacka_ = lice(P, m, i, z0)
     blok_(s, z - visina / 2, sir, 0.16, visina, BIJELO, 0.05)
-    tekst(col, 'Natpis KORT', 'KORT', tacka_(s - sir * 0.08, z - visina * 0.08, 0.28), n_, visina * 0.72, sir * 0.7, tuple(ZELENA), 2.0)
+    tekst(col, 'Natpis KORT', 'KORT', tacka_(s - sir * 0.08, z - visina * 0.08, 0.28), n_, visina * 0.72, sir * 0.7, tuple(ZELENA), 0.6)
     tekst(col, 'Natpis marketi', 'marketi', tacka_(s - sir * 0.08, z + visina * 0.34, 0.28), n_, visina * 0.2, sir * 0.5, tuple(OKVIR), 0.5)
     for ds, dz, a in ((0.34, 0.12, 0.5), (0.40, -0.08, 0.38), (0.43, 0.22, 0.3)):
         blok_(s + sir * ds, z + visina * dz, visina * a * 0.6, 0.06, visina * a * 0.6, ZUTA, 0.22)
 
-kort_natpis(ZAPAD, od_sjevera(SM / 2 - 0.5), 5.4, 10.0, 2.2)
+kort_natpis(ZAPAD, od_sjevera(SM / 2 - 0.5), 5.5, 13.0, 2.7)
 LS = lice(P, m, SJEVER, z0)[0]
 kort_natpis(SJEVER, LS / 2, 5.0, 8.0, 1.8)
 
