@@ -165,5 +165,33 @@ q = T(LU * 0.42, LV + 1.4); z = zt(q.x, q.y)
 m.kutija(q.x, q.y, z, 0.35, 0.35, 16.0, 0, LIM)
 m.kutija(q.x, q.y, z + 16.0, 2.2, 0.6, 0.8, math.atan2(uu.y, uu.x), TAMNO)
 
+# ------------------------------- pomoćni teren s umjetnom travom -----------------------------------
+A = [Vector((260.0, 342.5)), Vector((281.0, 333.8)), Vector((297.3, 370.0)), Vector((276.0, 378.8))]
+def pm(s, t):
+    """s popreko (0 zapad, 1 istok), t uzduž (0 sjever, 1 jug) -> lokalno"""
+    return tuple(A[0].lerp(A[1], s).lerp(A[3].lerp(A[2], s), t))
+podloga(m, [pm(-0.09, -0.06), pm(1.09, -0.06), pm(1.09, 1.06), pm(-0.09, 1.06)], boja('#8f8f86'), 0.06)
+for i in range(8):
+    podloga(m, [pm(0, i / 8), pm(1, i / 8), pm(1, (i + 1) / 8), pm(0, (i + 1) / 8)], UMJETNA[i % 2], 0.085, ocisti=False)
+def linija(a, b):
+    a, b = B(a), B(b); d = (b - a).normalized(); n = Vector((-d.y, d.x)) * 0.09
+    obje_strane(m, [(q.x, q.y, zt(q.x, q.y) + 0.11) for q in (a - n, b - n, b + n, a + n)], CRTA)
+def okvir_pm(s0, t0, s1, t1):
+    r = [pm(s0, t0), pm(s1, t0), pm(s1, t1), pm(s0, t1)]
+    for a, b in zip(r, r[1:] + r[:1]): linija(a, b)
+okvir_pm(0.05, 0.03, 0.95, 0.97); linija(pm(0.05, 0.5), pm(0.95, 0.5))
+okvir_pm(0.25, 0.03, 0.75, 0.17); okvir_pm(0.25, 0.83, 0.75, 0.97)
+k_ = [pm(0.5 + 0.16 * math.cos(i * math.tau / 20), 0.5 + 0.09 * math.sin(i * math.tau / 20)) for i in range(20)]
+for a, b in zip(k_, k_[1:] + k_[:1]): linija(a, b)
+for t, sm in ((0.03, 1), (0.97, -1)):
+    a, b = B(pm(0.38, t)), B(pm(0.62, t))
+    for q in (a, b): greda(m, (q.x, q.y, zt(q.x, q.y)), (q.x, q.y, zt(q.x, q.y) + 2.0), 0.14, BIJELO)
+    greda(m, (a.x, a.y, zt(a.x, a.y) + 2.0), (b.x, b.y, zt(b.x, b.y) + 2.0), 0.14, BIJELO)
+rub = [pm(-0.07, -0.045), pm(1.07, -0.045), pm(1.07, 1.045), pm(-0.07, 1.045), pm(-0.07, -0.045)]
+for a, b in zip(rub, rub[1:]): mreza_za_lopte(a, b, 4.2, OGRADA)
+for p in rub[:4]:                                         # četiri stuba rasvjete
+    q = B(p); z = zt(q.x, q.y)
+    m.kutija(q.x, q.y, z, 0.2, 0.2, 8.0, 0, LIM); m.kutija(q.x, q.y, z + 8.0, 0.9, 0.35, 0.35, 0.4, TAMNO)
+
 m.objekat(col, kit.mat_atribut('Stadion Podgrmeč · boje', 0.85))
 log('stadion Podgrmeč')
