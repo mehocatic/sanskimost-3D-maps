@@ -245,10 +245,24 @@ ravni_krov(t, 3.85, 3.45, (0.62, 0.63, 0.62), b1=bs + 1.0)
 
 # --- svlačionice: bijela prizemnica sa zelenkastim krovom, prema parkingu niži dio s transparentima -------------
 t = Okvir((360, 230), (442, 268), (425, 295), (352, 260))
-t.kutija(0, 0, -0.4, t.L, t.D, 3.5, BIJELA)
-prozori(t, -t.D / 2, (-7.0, -3.6, 4.0, 7.2), 1.5, 1.0, 0.9, (0.30, 0.30, 0.30))
-for a in (-0.6, 1.4):
-    t.kutija(a, -t.D / 2 - 0.05, 0.0, 1.1, 0.10, 2.2, (0.35, 0.36, 0.37))
+t.kutija(0, 0, -0.4, t.L, t.D, 3.5, CRNA)
+PRUGA = (0.012, 0.25, 0.060)
+n = 16
+for i in range(0, n, 2):                                       # pruge na strani prema terenu
+    w = t.L / n
+    for b in (-t.D / 2 - 0.03, ):
+        t.kutija(-t.L / 2 + w * (i + 0.5), b, -0.4, w, 0.08, 3.45, PRUGA)
+for a in (-t.L / 2 - 0.03, t.L / 2 + 0.03):                    # i na bočnim stranama
+    for i in range(0, 6, 2):
+        w = t.D / 6
+        t.kutija(a, -t.D / 2 + w * (i + 0.5), -0.4, 0.08, w, 3.45, PRUGA)
+for a, w, h0, h, ram in ((-6.8, 0.8, 1.55, 1.2, CRNA), (-3.4, 1.2, 2.0, 0.8, BIJELA), (1.0, 1.7, 2.0, 0.75, CRNA),
+                         (4.6, 1.2, 2.0, 0.8, BIJELA), (7.6, 0.9, 1.5, 1.3, CRNA)):
+    t.kutija(a, -t.D / 2 - 0.08, h0 - 0.08, w + 0.18, 0.08, h + 0.16, ram)
+    t.kutija(a, -t.D / 2 - 0.13, h0, w, 0.06, h, (0.45, 0.50, 0.52))
+t.kutija(-1.2, -t.D / 2 - 0.1, 0.0, 1.15, 0.08, 2.35, BIJELA)    # vrata toaleta
+t.kutija(-1.2, -t.D / 2 - 0.15, 1.55, 0.3, 0.03, 0.3, (0.02, 0.08, 0.40))
+t.kutija(0, -t.D / 2 - 0.38, 3.2, t.L + 0.5, 0.14, 0.16, (0.09, 0.05, 0.035))   # oluk
 t.kutija(0, t.D / 2 + 2.0, -0.4, t.L - 0.6, 4.0, 3.0, BIJELA)
 ravni_krov(t, 3.55, 3.15, (0.06, 0.24, 0.17))
 ravni_krov(t, 2.95, 2.65, (0.68, 0.64, 0.48), 0.2, b0=t.D / 2 + 0.1, b1=t.D / 2 + 4.3)
