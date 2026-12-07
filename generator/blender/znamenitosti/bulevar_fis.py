@@ -61,5 +61,17 @@ blok(od_sjevera(29.5), 3.25, 8.0, 0.18, 0.95, CRVENA, 0.1)
 tekst(col, 'Natpis sniženje', '% sezonsko sniženje %', tacka(od_sjevera(29.5), 3.72, 0.34), n, 0.55, 7.5, tuple(BIJELO), 0.5)
 blok(od_sjevera(L - 1.9), H + 0.05, 3.2, 0.2, 1.1, ZUTA, 0.18)
 tekst(col, 'Natpis FIS', 'FIS', tacka(od_sjevera(L - 1.9), H + 0.6, 0.44), n, 0.95, 2.8, tuple(PLAVA), 2.0)
+# parking pred FIS-om, prema bulevaru
+sj, ju = B((414.2, 53.3)), B((424.9, 94.3)); uz = (ju - sj).normalized(); van = n
+def tp(s, d): return sj + uz * s + van * d
+def lok(q): return (q.x, -q.y)
+podloga(m, [lok(tp(0, 0.2)), lok(tp(42, 0.2)), lok(tp(42, 9.5)), lok(tp(0, 9.5))], ASFALT, 0.08)
+for k_ in range(15):
+    s = 1.0 + k_ * 2.7
+    a, b = tp(s, 4.0), tp(s, 8.8); t = Vector((uz.x, uz.y)) * 0.06
+    obje_strane(m, [(q.x, q.y, zt(q.x, q.y) + 0.12) for q in (a - t, b - t, b + t, a + t)], CRTA)
+    if k_ < 14 and rnd.random() < 0.8:
+        q = tp(s + 1.35, 6.4); auto(m, q, math.atan2(van.y, van.x) + (math.pi if rnd.random() < 0.5 else 0), zt(q.x, q.y) + 0.08, rnd.choice(AUTA))
+
 m.objekat(col, kit.mat_atribut('Bulevar FIS · boje', 0.75))
 log('Bulevar kod FIS-a')
