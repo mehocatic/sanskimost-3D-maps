@@ -124,3 +124,30 @@ for j, c in enumerate(((-1955.0, -347.0), (-1928.0, -358.5), T(29.0, 11.0), T(40
 p = B((-1966.0, -343.0)); z0 = zt(p.x, p.y)
 greda(m, (p.x, p.y, z0), (p.x, p.y, z0 + 3.0), 0.12, TAMNO); m.kutija(p.x, p.y, z0 + 2.4, 1.8, 0.1, 1.0, 0.4, PLAVA)
 
+# ------------------------------------------------ trgovina: glavna hala --------------------------------------
+W, S1 = 20.5, 35.0
+A = pravokutnik(0, W, 0, S1); z0 = z_tla(A); H = 6.2
+zidovi(A, z0, H, FASADA)
+dvovodni(0, W, 0.35, S1, z0 + H, 1.4, KROV, KROV_S)
+for smjer in ((1, 0), (-1, 0)):                                       # bočne strane: visoki prozori i oluci
+    i = stranica(A, smjer); L, u, n, blok, ploha, tacka = lice(A, m, i, z0)
+    for j in range(1, 8):
+        s = L * j / 8; ploha(s - 0.9, s + 0.9, 3.9, 5.0, STAKLO, 0.05); blok(s + 2.0, 0.3, 0.16, 0.12, H - 0.3, LIM)
+    ploha(0, L, H - 0.3, H, PLAVA, 0.07)
+
+# pročelje: stepenasti zabat (profil kao na Street Viewu), pojas, izlozi kafića, natpis
+i = stranica(A, (0, -1)); L, u, n, blok, ploha, tacka = lice(A, m, i, z0)
+profil = [(0.0, 7.2), (0.31, 7.2), (0.37, 8.4), (0.65, 8.4), (0.74, 7.2), (1.0, 7.2)]
+for (sa, ha), (sb, hb) in zip(profil[:-1], profil[1:]):
+    for van in (0.12, -0.18):
+        obje_strane(m, [tacka(sa * L, 0.35, van), tacka(sb * L, 0.35, van), tacka(sb * L, hb, van), tacka(sa * L, ha, van)], FASADA)
+    greda(m, tacka(sa * L, ha, -0.03), tacka(sb * L, hb, -0.03), 0.34, PLAVA)                 # plava opšivka po vrhu
+ploha(0, L, 3.55, 3.95, POJAS, 0.16)
+for s in (0.1, L * 0.27, L * 0.5, L - 0.2): blok(s, 0.0, 0.35, 0.16, 3.55, POJAS, 0.12)       # pilastri
+s0, s1 = L * 0.52, L * 0.96                                                                    # izlog i ulaz
+ploha(s0, s1, 0.1, 3.4, BIJELO, 0.15); ploha(s0 + 0.12, s1 - 0.12, 0.2, 3.3, STAKLO, 0.18)
+for j in range(1, 8):
+    s = s0 + (s1 - s0) * j / 8; ploha(s - 0.06, s + 0.06, 0.2, 3.3, BIJELO, 0.2)
+for sa in (L * 0.06, L * 0.30):                                                                # prozori istočnog dijela
+    ploha(sa, sa + 2.6, 1.1, 2.9, BIJELO, 0.14); ploha(sa + 0.1, sa + 2.5, 1.2, 2.8, STAKLO, 0.17)
+blok(L * 0.955, 3.5, 0.22, 0.5, 4.2, TAMNO, 0.12)                                              # tamna vertikala uz zapadni ugao
