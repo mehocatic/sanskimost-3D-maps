@@ -100,3 +100,23 @@ for v_ in (1.4, SIR - 1.4):                                # ljestve
     for u_ in (16.0, DUZ - 3.0):
         p = B(G(u_, v_ - (1.2 if v_ < 5 else -1.2))); greda(m, (p.x, p.y, zv + 0.2), (p.x, p.y, zv + 1.2), 0.1, LIM)
 
+# dječiji bazeni (oblik s Esri snimka) i mali kvadratni
+LIST_ = [S100(*p) for p in ((272, 478), (300, 456), (345, 455), (372, 476), (374, 504), (396, 516), (392, 548), (356, 551), (334, 572), (302, 570), (290, 546), (262, 538), (262, 516), (288, 500))]
+bazen(glatko(LIST_, 3), rub=0.7, voda=boja('#35b8e4'))
+OVAL = []
+for i in range(24):
+    a = 2 * math.pi * i / 24; x_, y_ = 70 * math.cos(a), 43 * math.sin(a); c_, s_ = math.cos(0.28), math.sin(0.28)
+    OVAL.append(S100(465 + x_ * c_ - y_ * s_, 538 + x_ * s_ + y_ * c_))
+bazen(OVAL, rub=0.7)
+bazen([S100(*p) for p in ((190, 464), (243, 481), (229, 521), (171, 500))], rub=0.6)
+# mali tobogani u dječijim bazenima i gljiva
+def cijev(tacke, deb, rgb, nosaci=True):
+    P = [Vector((*B((x, z)), zt(*B((x, z))) + h)) for x, z, h in tacke]
+    for a, b in zip(P[:-1], P[1:]): greda(m, a, b, deb, rgb)
+    if nosaci:
+        for a in P[1:-1:2]:
+            if a.z - zt(a.x, a.y) > 1.2: greda(m, (a.x, a.y, zt(a.x, a.y)), a, 0.18, PLAVA_C)
+cijev([(*S100(378, 566), 2.0), (*S100(398, 570), 1.4), (*S100(414, 560), 0.8), (*S100(418, 548), 0.5)], 0.8, NARANDZA, False)
+c = S100(318, 505); zc = zt(*B(c))
+valjak(c, 0.22, zc + 0.3, 1.9, BIJELO, 8); valjak(c, 1.7, zc + 1.9, 0.6, CRVENA, 12, r2=0.3)
+
