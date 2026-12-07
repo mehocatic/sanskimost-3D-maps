@@ -1,0 +1,50 @@
+# Faza znamenitosti (generator): novi Hiper KORT na Bulevaru 7. korpusa 105, preko puta autobuske
+# stanice (otvaranje najavljeno za 14. 12. 2026.). Položaj tlocrta po Google satelitu, izgled po
+# dronskom snimku investitora s kraja novembra 2026. (smeđi ulazni dio, tamni zid, bijeli ravni krov,
+# nadstrešnica na južnom kraju, veliki parking prema bulevaru). Istočna i sjeverna strana su procjena.
+import bpy, os, sys, math, random
+from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dijelovi import *
+from zajedno import log
+
+col = kolekcija('KORT')
+rnd = random.Random(105)
+m = kit.Mreza('KORT')
+
+BIJELO = boja('#eeede8'); KROV = boja('#dcdedd'); TAMNO = boja('#262d3b'); SMEDJA = boja('#a06d58')
+STAKLO = boja('#2d3a48'); OKVIR = boja('#1d2026'); ZELENA = boja('#4e9a34'); ZUTA = boja('#f2c321')
+ASFALT = boja('#66696d'); PLOCE = boja('#b3aea4'); CRTA = boja('#ebe9e2'); TRAVA = boja('#6f9c4a')
+RUB = boja('#c9c6bd'); CELIK = boja('#8b9094')
+
+# tlocrt: sjeverozapad, sjeveroistok, jugoistok, jugozapad (lokalno x, z)
+SZ, SI, JI, JZ = (463.6, 114.5), (500.0, 104.5), (523.8, 170.1), (480.4, 180.4)
+P = tlocrt([SZ, SI, JI, JZ])
+z0 = min(zt(p.x, p.y) for p in P)
+H = 7.2
+ocisti_zelenilo(lambda t: unutra(P, t))
+
+def strana(a, b):
+    """indeks stranice tlocrta koja spaja lokalne tačke a i b"""
+    a, b = B(a), B(b)
+    return min(range(len(P)), key=lambda i: ((P[i] + P[(i + 1) % 4]) / 2 - (a + b) / 2).length)
+
+ZAPAD, SJEVER, ISTOK, JUG = strana(SZ, JZ), strana(SZ, SI), strana(SI, JI), strana(JZ, JI)
+
+# ------------------------------------------------ tijelo ------------------------------------------
+for i, rgb in ((ZAPAD, TAMNO), (SJEVER, SMEDJA), (ISTOK, TAMNO), (JUG, TAMNO)):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    ploha(0, L, -0.8, H, rgb)
+    blok(L / 2, H, L + 0.4, 0.35, 0.45, BIJELO, -0.2)
+ploha_krova(m, P, z0 + H + 0.12, KROV)
+# blagi pregibi krovnih panela i nekoliko jedinica klime
+C = [B(p) for p in (SZ, SI, JI, JZ)]
+for t in (0.2, 0.4, 0.6, 0.8):
+    a, b = C[0].lerp(C[1], t), C[3].lerp(C[2], t)
+    greda(m, (a.x, a.y, z0 + H + 0.18), (b.x, b.y, z0 + H + 0.18), 0.12, BIJELO)
+for t, s in ((0.7, 0.15), (0.7, 0.22), (0.85, 0.6), (0.3, 0.88)):
+    q = C[0].lerp(C[1], t).lerp(C[3].lerp(C[2], t), s)
+    m.kutija(q.x, q.y, z0 + H + 0.12, 2.4, 1.6, 0.8, 0.27, CELIK)
+
+m.objekat(col, kit.mat_atribut('KORT · boje', 0.7))
+log('KORT: zgrada i parking')
