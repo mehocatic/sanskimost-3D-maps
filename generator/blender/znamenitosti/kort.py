@@ -68,5 +68,19 @@ d = SM + 6.0
 while d < L - 1:
     traka(d - 0.03, d + 0.03, 0.05, H - 0.05, boja('#353d4d'), 0.03); d += 6.0
 
+# ------------------------------------------------ natpisi ------------------------------------------
+def kort_natpis(i, s, z, sir, visina):
+    """bijela tabla sa zelenim KORT i malim žutim kockicama (znak lanca)"""
+    L_, u_, n_, blok_, ploha_, tacka_ = lice(P, m, i, z0)
+    blok_(s, z - visina / 2, sir, 0.16, visina, BIJELO, 0.05)
+    tekst(col, 'Natpis KORT', 'KORT', tacka_(s - sir * 0.08, z - visina * 0.08, 0.28), n_, visina * 0.72, sir * 0.7, tuple(ZELENA), 2.0)
+    tekst(col, 'Natpis marketi', 'marketi', tacka_(s - sir * 0.08, z + visina * 0.34, 0.28), n_, visina * 0.2, sir * 0.5, tuple(OKVIR), 0.5)
+    for ds, dz, a in ((0.34, 0.12, 0.5), (0.40, -0.08, 0.38), (0.43, 0.22, 0.3)):
+        blok_(s + sir * ds, z + visina * dz, visina * a * 0.6, 0.06, visina * a * 0.6, ZUTA, 0.22)
+
+kort_natpis(ZAPAD, od_sjevera(SM / 2 - 0.5), 5.4, 10.0, 2.2)
+LS = lice(P, m, SJEVER, z0)[0]
+kort_natpis(SJEVER, LS / 2, 5.0, 8.0, 1.8)
+
 m.objekat(col, kit.mat_atribut('KORT · boje', 0.7))
 log('KORT: zgrada i parking')
