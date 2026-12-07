@@ -73,5 +73,17 @@ for k_ in range(15):
     if k_ < 14 and rnd.random() < 0.8:
         q = tp(s + 1.35, 6.4); auto(m, q, math.atan2(van.y, van.x) + (math.pi if rnd.random() < 0.5 else 0), zt(q.x, q.y) + 0.08, rnd.choice(AUTA))
 
+# --------------------------------------- bijela radionica ------------------------------------------
+P = tlocrt('w1081180660'); z0 = min(zt(p.x, p.y) for p in P)
+for i in range(len(P)):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    ploha(0, L, -0.8, 5.2, BIJELO)
+    ploha(0, L, 4.7, 5.2, SIVA, 0.04)
+    br = int((L - 1.0) // 4.2)
+    for j in range(br):
+        s = (L - br * 4.2) / 2 + 4.2 * (j + 0.5)
+        ploha(s - 1.0, s + 1.0, 3.0, 4.1, STAKLO, 0.06)
+ploha_krova(m, P, z0 + 5.25, KROV)
+
 m.objekat(col, kit.mat_atribut('Bulevar FIS · boje', 0.75))
 log('Bulevar kod FIS-a')
