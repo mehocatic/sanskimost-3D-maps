@@ -93,5 +93,29 @@ for h in (2.4, 3.0):
 for x0, x1 in ((230.9, 235.3), (232.2, 236.6)):
     zid(m, [(x0, 74.0), (x1, 97.0)], 0.4, 0.45, DRVO)
 
+# ------------------------------------- zid od guma i plava ograda ----------------------------------
+a, b = Vector((239.4, 97.4)), Vector((263.6, 94.4))
+br = int((b - a).length // 0.85)
+for i in range(br):
+    q = B(tuple(a.lerp(b, (i + 0.5) / br))); z = zt(q.x, q.y)
+    for k_ in range(3 if i % 5 else 2):
+        rgb = rnd.choice((TAMNO, TAMNO, BIJELO, CRVENA))
+        m.kutija(q.x, q.y, z + k_ * 0.28, 0.76, 0.76, 0.22, rnd.uniform(0, 1.5), rgb)
+ograda(m, [(239.5, 98.4), (263.7, 95.4)], 1.1, PLAVA, 2.0, (0.55, 1.0))
+
+# ------------------------------------- prilaz, trava i stubovi -------------------------------------
+podloga(m, [(231.5, 102.0), (242.5, 99.0), (249.0, 136.5), (237.5, 138.8)], BETON, 0.08, ocisti=False)
+for k_ in range(40):                                      # zakrpe po starom betonu
+    q = B((rnd.uniform(234, 246), rnd.uniform(104, 134)))
+    m.kutija(q.x, q.y, zt(q.x, q.y) + 0.082, rnd.uniform(0.6, 2.0), rnd.uniform(0.4, 1.2), 0.012,
+             rnd.uniform(0, 3.1), rnd.choice((BETON_S, boja('#cbc8bf'))))
+podloga(m, [(243.0, 99.5), (263.0, 97.0), (264.5, 130.0), (250.5, 133.5)], TRAVA, 0.09)
+for x, z in ((246.0, 137.0), (249.8, 136.4), (232.0, 100.0), (262.5, 66.5)):
+    q = B((x, z)); zz = zt(q.x, q.y)
+    visok = z < 120
+    m.kutija(q.x, q.y, zz, 0.16, 0.16, 8.0 if visok else 2.4, 0, boja('#9a9ea2'))
+    if visok:
+        m.kutija(q.x, q.y, zz + 8.0, 1.3, 0.35, 0.35, 0.3, TAMNO)
+
 m.objekat(col, kit.mat_atribut('Partizan · boje', 0.8))
 log('Partizan: igralište')
