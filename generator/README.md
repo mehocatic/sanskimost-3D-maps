@@ -154,3 +154,11 @@ krovnu kućicu ili solarne panele.
   treba čitati regionalni OSM izvoz (Geofabrik).
 
 `hipodrom_bazen` je Hipodrom Šejkovac (ovalna pješčana staza od oko 1 km oko zarasle livade, parking, pojasevi šume; nema ga u OSM-u, staza je ucrtana po Esri satelitu) i aquapark "Bazeni Sanski Most" uz M-15 (tribina, šadrvan "restoran", svadbeni salon s crnim krovom, okrugli toranj bara, bijeli tobogan, velika laguna, bazeni sa gljivama, terakota ploče, ograda, ulazna rotonda). Položaji se zadaju u pikselima dva satelitska snimka (`HIP`, `BAZ`), poravnata po OSM objektima. Šest OSM objekata aquaparka zamjenjuje modul (`znamenitosti.zamjenjuju_osm`).
+
+## Kameni zidovi uz Sanu
+
+`zidovi_sane` su zidovi za odbranu od poplava: sjeverno od ušća Zdene, u centru od Gradskog mosta uzvodno i u
+Jezernicama od Mašinskog mosta (ukupno oko 1 km; trase po satelitskim snimcima, izgled po Street Viewu). Faza teren
+(`faze/zidovi.py`) spušta pojas prema rijeci za `pad` metara i po potrebi odmakne zid od ceste, a modul `zidovi_sane`
+(mora biti prvi) gradi blokove i kapu i iza zida vraća ravno tlo u mrežu terena. Novi zid = novi zapis s tačkama
+[x, z] u `zidovi_sane.zidovi`; `stil` je `stari` ili `novi`.
