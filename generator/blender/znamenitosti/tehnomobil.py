@@ -350,3 +350,20 @@ a, b = lc[0] / 2 - 0.9, lc[0] / 2 + 0.9; pruga(lc, a, b, PODNOZJE, AH, LOSOS)
 lc = A.lice(P, (0, -1), z0)
 c = sa(lc, A, 8.8, 0.0); lc[4](c - 1.4, c + 1.4, 0.0, 1.95, VRATA_G, 0.08)                      # garažna vrata
 
+# povučeni dio uz zapadni ugao sjeverne strane (terasa na vrhu)
+A.kutija(2.2, AW + 0.6, z0 - 0.5, 3.6, 1.2, AH - SPR + 0.5, SIVA)
+lc_t = A.lice(P, (-1, 0), z0)
+balkon(A, lc_t, sa(lc_t, A, 0, AW + 0.7), AH - SPR, 1.4)
+
+# krov: ravni sivi dio na sjeveru, smeđi četverovodni sa zabatima prema jugu
+for i in range(len(P)):
+    L, u_, n_, blok, ploha, tacka = lice(P, m, i, z0)
+    blok(L / 2, AH, L + 1.3, 0.65, 0.18, STREHA)
+ploha_krova(m, A.rect(-0.4, 8.0, -0.4, AW + 0.4), z0 + AH + 0.2, KROV_RAVNI)
+for u in (1.6, 3.6, 5.6):
+    for v in (2.5, 5.2, 7.9, 10.6): A.kutija(u, v, z0 + AH + 0.2, 1.4, 1.9, 0.16, boja('#c4c7c8'))
+cetverovodni(A, 7.6, AD, 0, AW, z0 + AH + 0.18, 3.3, KROV_SMEDJI)
+for u in (13.0, 25.0):
+    dvovodni(A, u - 2.6, u + 2.6, -0.2, AW + 0.2, z0 + AH + 0.2, 1.9, KROV_SMEDJI, SIVA, uzduz_u=False, pre=0.3, prez=0.3)
+for u, v in ((11.0, 4.0), (19.0, 8.5), (22.0, 4.2)): dimnjak(A, u, v, z0 + AH + 1.6)
+
