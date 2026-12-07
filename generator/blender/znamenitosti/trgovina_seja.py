@@ -172,3 +172,15 @@ for sa in (0.50, 0.66, 0.83, 0.97):
 for k_, (dx, r, h) in enumerate(((0.0, 2.2, 1.0), (0.0, 1.8, 1.9), (0.1, 1.1, 2.6))):
     blok(L * 0.36 + dx, h - 1.0 + 0.2, r, r, 0.9, GRM, 1.3 - r / 2)
 
+# ------------------------------------------------ stražnje poprečno krilo ------------------------------------
+KR = pravokutnik(0, 38.0, 35.0, 46.5); zk = z_tla(KR); HK = 5.2
+zidovi(KR, zk, HK, FASADA)
+dvovodni(0, 38.0, 35.0, 46.5, zk + HK, 1.3, KROV, KROV_S, uzduz_s=False)
+for i in range(4):
+    L, u, n, blok, ploha, tacka = lice(KR, m, i, zk)
+    ploha(0, L, HK - 0.28, HK, PLAVA, 0.07)
+    for j in range(int(L // 5.5)):
+        s = 3.0 + j * 5.5; ploha(s - 0.8, s + 0.8, 3.0, 4.2, STAKLO, 0.05)
+i = stranica(KR, (0, -1)); L, u, n, blok, ploha, tacka = lice(KR, m, i, zk)
+for s in (L - 4.0, L - 10.5): ploha(s - 1.5, s + 1.5, 0.05, 3.0, boja('#7d8286'), 0.09)       # rolo vrata prema parkingu
+
