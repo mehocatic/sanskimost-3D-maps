@@ -328,3 +328,23 @@ for od, do in (((-3085.5, -499.0), (-3085.5, -479.0)), ((-3064.0, -488.0), (-306
         if rnd.random() < 0.65:
             q = a.lerp(b, j / 7); c = B((q.x, q.y)); auto(m, c, rnd.uniform(-0.15, 0.15), zt(c.x, c.y) + 0.05, rnd.choice(AUTA))
 
+# =========================================== odbojka na pijesku ===========================================
+pod([(-3197.0, -521.0), (-3188.0, -523.5), (-3185.5, -508.0), (-3194.5, -505.5)], PIJESAK, 0.1)
+a, b = B((-3196.0, -513.0)), B((-3186.5, -515.7))
+for q in (a, b): greda(m, (q.x, q.y, zt(q.x, q.y)), (q.x, q.y, zt(q.x, q.y) + 2.6), 0.14, TAMNO)
+for h in (1.6, 1.9, 2.2, 2.45):
+    greda(m, (a.x, a.y, zt(a.x, a.y) + h), (b.x, b.y, zt(b.x, b.y) + h), 0.05, BIJELO)
+
+# ================================================ rasvjeta ================================================
+def svjetiljka(c, ime, vis=6.0):
+    p = B(c); z0 = zt(p.x, p.y)
+    greda(m, (p.x, p.y, z0), (p.x, p.y, z0 + vis), 0.13, TAMNO)
+    tanjiri.kutija(p.x, p.y, z0 + vis, 0.8, 0.8, 0.2, 0.4, BIJELO)
+    oznaka(col, 'Svjetiljka ' + ime, (p.x, p.y, z0 + vis - 0.1))
+for j, c in enumerate((G(-5, -4), G(14, -5.5), G(32, -5.5), G(50, -5), G(8, SIR + 6), G(26, SIR + 6), G(52, 14),
+                       (-3150.0, -447.0), (-3185.0, -483.0), (-3160.0, -541.0), (-3130.0, -544.0), (-3100.0, -521.0))):
+    svjetiljka(c, 'Olimpija %d' % (j + 1))
+
+m.objekat(col, kit.mat_atribut('Bazeni Olimpija · boje', 0.75))
+tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir Olimpija', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
+log('Bazeni Olimpija: bazeni, restoran i parking')
