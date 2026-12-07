@@ -115,6 +115,12 @@ if PR:
         if math.hypot(s[0] - cx_, s[1] - cz_) <= PR['od']: nova.append(s)
         elif r2.random() < PR['udio']: nova.append([s[0], s[1], s[2], round(s[3] * PR['uvecaj'], 2), s[4]])
     stabla = nova
+# ni jedno drvo ne raste iz kamenog zida uz Sanu
+import os
+ZIDOVI = citaj(izlaz(o['ime'], 'zidovi.json')) if os.path.exists(izlaz(o['ime'], 'zidovi.json')) else []
+tacke_zida = np.array([t['p'] for z_ in ZIDOVI for t in z_['tacke']] or [[1e9, 1e9]])
+def u_zidu(x, z, r): return float(np.hypot(tacke_zida[:, 0] - x, tacke_zida[:, 1] - z).min()) < r
+stabla = [s for s in stabla if not u_zidu(s[0], s[1], 1.8)]
 # stabla provjerena na fotografijama, kojih nema u OSM-u ni na satelitu
 stabla += [s for s in k.get('dodana_stabla', {}).get('mjesta', []) if xa < s[0] < xb and za < s[1] < zb]
 
@@ -151,5 +157,6 @@ for c in ceste:
         if klasa(*q) in (KL['zgrada'], KL['voda']): continue
         rasvjeta.append([round(float(q[0]), 2), round(float(q[1]), 2)])
 
+rasvjeta = [q for q in rasvjeta if not u_zidu(q[0], q[1], 0.9)]
 pisi(izlaz(o['ime'], 'okolina.json'), {'stabla': stabla, 'rasvjeta': rasvjeta})
 log('stabala', len(stabla), '| svjetiljki', len(rasvjeta))
