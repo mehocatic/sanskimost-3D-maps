@@ -184,3 +184,41 @@ def hitna_pomoc(col, m, p, ang, z):
     for du in (-1.8, 1.7):
         r = p + u * du; m.kutija(r.x, r.y, z, 0.78, 2.18, 0.62, ang, boja('#262628'))
     rotacija(col, p + u * 1.15, ang, z + 2.4, 0.55, ('plava', 'plava'))
+
+def podloga(m, pts, rgb, dz=0.07, ocisti=True):
+    """ploha po terenu iz lokalnih tačaka (x, z); po potrebi ukloni generičko zelenilo ispod"""
+    P = smjer_ccw([B(p) for p in pts])
+    if ocisti: ocisti_zelenilo(lambda t: unutra(P, t))
+    ploha_po_terenu(m, P, lambda p: zt(p.x, p.y) + dz, rgb, 2.0)
+    return P
+
+def drvo(col, p, velicina=0.8, rnd=None):
+    """listopadno stablo (isti prototip kao ostatak karte) na lokalnoj tački (x, z)"""
+    vrste = [c for c in D.collections if c.name.startswith('Proto · listopadno')]
+    if not vrste: return None
+    q = B(p); e = D.objects.new('Ručno stablo', None); e.instance_type = 'COLLECTION'
+    e.instance_collection = vrste[rnd.randrange(len(vrste)) if rnd else 0]
+    e.location = (q.x, q.y, zt(q.x, q.y) - 0.2); e.scale = (velicina,) * 3
+    e.rotation_euler = (0, 0, rnd.uniform(0, math.tau) if rnd else 0.0); col.objects.link(e)
+    return e
+
+def ograda(m, tacke, visina, rgb, stub=2.5, precke=(1.0,), deb=0.08):
+    """ograda od stubova i prečki po terenu kroz lokalne tačke (x, z); precke su dijelovi visine"""
+    for a, b in zip(tacke, tacke[1:]):
+        a, b = B(a), B(b); br = max(1, round((b - a).length / stub))
+        for i in range(br + 1):
+            p = a.lerp(b, i / br); z = zt(p.x, p.y)
+            greda(m, (p.x, p.y, z), (p.x, p.y, z + visina), deb * 1.4, rgb)
+            if i == br: break
+            q = a.lerp(b, (i + 1) / br); zq = zt(q.x, q.y)
+            for h in precke: greda(m, (p.x, p.y, z + visina * h), (q.x, q.y, zq + visina * h), deb, rgb)
+
+def zid(m, tacke, visina, debljina, rgb, kapa=None):
+    """puni zid po terenu kroz lokalne tačke (x, z), u komadima od oko 2 m"""
+    for a, b in zip(tacke, tacke[1:]):
+        a, b = B(a), B(b); br = max(1, round((b - a).length / 2.0)); u = (b - a).normalized()
+        for i in range(br):
+            p, q = a.lerp(b, i / br), a.lerp(b, (i + 1) / br); c = (p + q) / 2
+            z = min(zt(p.x, p.y), zt(q.x, q.y)); ang = math.atan2(u.y, u.x)
+            m.kutija(c.x, c.y, z - 0.2, (q - p).length + 0.02, debljina, visina + 0.2, ang, rgb)
+            if kapa: m.kutija(c.x, c.y, z + visina, (q - p).length + 0.02, debljina + 0.1, 0.1, ang, kapa)
