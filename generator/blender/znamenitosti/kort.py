@@ -46,5 +46,27 @@ for t, s in ((0.7, 0.15), (0.7, 0.22), (0.85, 0.6), (0.3, 0.88)):
     q = C[0].lerp(C[1], t).lerp(C[3].lerp(C[2], t), s)
     m.kutija(q.x, q.y, z0 + H + 0.12, 2.4, 1.6, 0.8, 0.27, CELIK)
 
+# -------------------------------- zapadno pročelje: smeđi dio i ulaz -------------------------------
+L, u, n, blok, ploha, tacka = lice(P, m, ZAPAD, z0)
+sjever_prvi = P[ZAPAD].y > P[(ZAPAD + 1) % 4].y
+def od_sjevera(d): return d if sjever_prvi else L - d
+def traka(d0, d1, za, zb, rgb, van):
+    s0, s1 = sorted((od_sjevera(d0), od_sjevera(d1))); ploha(s0, s1, za, zb, rgb, van)
+SM = 23.0                                                  # dužina smeđeg ulaznog dijela
+traka(0, SM, -0.8, H, SMEDJA, 0.04)
+traka(2.0, SM - 3.0, 0.05, 3.3, STAKLO, 0.08)              # stakleni ulaz i izlozi
+d = 2.0
+while d <= SM - 3.0:
+    traka(d - 0.05, d + 0.05, 0.05, 3.3, OKVIR, 0.11); d += 1.9
+traka(2.0, SM - 3.0, 2.45, 2.55, OKVIR, 0.11)
+# bijela ravna nadstrešnica nad ulazom, na tankim stubovima
+blok(od_sjevera((SM - 1.0) / 2), 3.5, SM + 1.0, 3.2, 0.35, BIJELO, 0.0)
+for d in (0.4, 7.0, 13.5, SM - 1.2):
+    q = tacka(od_sjevera(d), 0, 3.0); m.kutija(q[0], q[1], z0, 0.16, 0.16, 3.5, 0, CELIK)
+# na tamnom zidu: tanka linija spojeva panela
+d = SM + 6.0
+while d < L - 1:
+    traka(d - 0.03, d + 0.03, 0.05, H - 0.05, boja('#353d4d'), 0.03); d += 6.0
+
 m.objekat(col, kit.mat_atribut('KORT · boje', 0.7))
 log('KORT: zgrada i parking')
