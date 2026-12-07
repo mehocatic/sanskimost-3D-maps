@@ -1,0 +1,9 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #c9d3bd; font-family: 'DM Sans Variable', system-ui, sans-serif; }
+#kt-karta { position: fixed; inset: 0; }
+#kt-oznake { position: fixed; inset: 0; pointer-events: none; }
+.kt-oznaka { position: absolute; left: 0; top: 0; pointer-events: auto; border: 0; border-radius: 999px; padding: 4px 10px; font: 600 12px/1.3 inherit; font-family: inherit; background: rgba(255, 255, 255, 0.92); color: #26331f; cursor: pointer; white-space: nowrap; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); }
+.kt-detaljno { background: #2f4a28; color: #fff; }
+.kt-dugmad { position: fixed; right: 12px; bottom: 28px; display: flex; flex-direction: column; gap: 6px; }
+.kt-dugmad button { min-width: 40px; height: 40px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.92); font-size: 18px; cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); }
+#kt-stanje { position: fixed; left: 12px; top: 12px; padding: 4px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.85); font-size: 12px; }
+#kt-atribucija { position: fixed; left: 8px; bottom: 4px; font-size: 10px; color: #333; }
