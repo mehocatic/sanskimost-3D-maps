@@ -55,22 +55,29 @@ sA, tA = u_tok(X, Z)
 def glatko(v): v = np.clip(v, 0, 1); return v * v * (3 - 2 * v)
 
 
-SC = 28.0                                      # središte i poluprečnik potkovice
+SC = 32.0                                      # središte i poluprečnik potkovice
 RAD = SC - USNA
 KRAJ_L, KRAJ_D = 92.0, 66.0                    # dokle sežu gole stijene lijevo i desno
 pola = np.clip(RAD / 1.08 - np.clip(sA - SC, 0, None) * 0.32, 13.0, None)        # pola širine dna
 unutra = np.where(sA < SC, np.hypot(sA - SC, tA * 1.08) - RAD, np.abs(tA) - pola)   # < 0 unutar klisure
 pod_klisure = DNO - np.clip(sA - 36, 0, None) * 0.11
 rim = VRH + 15 - np.clip(sA - 20, 0, None) * 0.22 - np.clip(np.abs(tA) - 55, 0, None) * 0.7 - np.clip(-sA - 10, 0, None) * 0.5
-prirodno = np.maximum(np.maximum(H0, rim), pod_klisure)
+prirodno = np.maximum(H0, rim)
+# pogled odozgo: rubovi uz slap se malo spuštaju (najviše lijevi), inače brdo i šuma zaklone vodu
+granica = np.where(tA > 0, VRH - 1 + np.clip(tA - 42, 0, None) * 0.95 + np.clip(12 - sA, 0, None) * 0.9 - np.clip(sA - 34, 0, None) * 0.20,
+                   VRH + 13 + np.clip(-tA - 55, 0, None) * 0.8 + np.clip(12 - sA, 0, None) * 0.5 - np.clip(sA - 20, 0, None) * 0.24)
+prozor = glatko((sA + 55) / 40.0) * glatko((230 - sA) / 100.0)
+prirodno = prirodno - np.clip(prirodno - granica, 0, None) * prozor
+prirodno = np.maximum(prirodno, pod_klisure)
 sirina_zida = 7.0 + np.clip(sA, 0, None) * 0.10
-# kod stijena teren ostaje nizak ispod ljuske litice (gradi se zasebno) i tek pri njenom vrhu se popne
-pr = np.clip((unutra - 0.7 * sirina_zida) / (0.35 * sirina_zida), 0, 1)
-stjenovito = pod_klisure + (prirodno - pod_klisure) * pr
-nagib_strane = np.where(tA > 0, 1.15, 0.62)          # lijevo strma šuma, desno blaža travnata padina
-padina = np.minimum(prirodno, pod_klisure + np.clip(unutra, 0, None) * nagib_strane)
-prelaz = glatko((sA - (np.where(tA > 0, KRAJ_L, KRAJ_D) - 24)) / 24.0)
-H = np.where(unutra <= 0, pod_klisure, stjenovito * (1 - prelaz) + padina * prelaz)
+# kod stijena teren ostaje nizak ispod ljuske litice (gradi se zasebno) i tek pri njenom vrhu se popne;
+# nizvodno se isti uspon postepeno razvlači u padinu (lijevo strma šuma, desno blaža travnata)
+prelaz = glatko((sA - (np.where(tA > 0, KRAJ_L, KRAJ_D) - 30)) / 40.0)
+sirina_padine = np.clip((prirodno - pod_klisure) / np.where(tA > 0, 1.15, 0.65), 12.0, 75.0)
+pocetak = 0.7 * sirina_zida * (1 - prelaz)
+duzina = 0.35 * sirina_zida * (1 - prelaz) + sirina_padine * prelaz
+pr = np.clip((unutra - pocetak) / duzina, 0, 1)
+H = pod_klisure + (prirodno - pod_klisure) * pr
 tezina = glatko((340 - sA) / 150.0)                 # nizvodno se klisura postepeno vraća na stvarni reljef
 H = H * tezina + H0 * (1 - tezina)
 # uzvodno: šumovita dolina u obliku slova V (bez okomitih zidova)
@@ -212,7 +219,7 @@ for ik, (s_, q, ns, nt) in enumerate(rub_k):
             svod = DNO + 22 * math.sqrt(max(0.0, 1 - (q / 13.0) ** 2))
             nisa = min(1.0, max(0.0, (svod - z) / 5.0))
             van = van * (1 - 0.6 * nisa) + 5.0 * nisa
-        if abs(q) < 8 and s_ < 6 and nisa == 0: van = max(van * 0.5, w * v * 0.2) if v < 0.97 else w * v
+        if abs(q) < 9 and s_ < 6 and nisa == 0: van = max(van * 0.4, w * v * 0.2 + 0.8) if v < 0.97 else w * v
         p = W(s_ + ns * van, q + nt * van, z + 0.6 * noise.noise(a_ * 4.0))
         verts.append(p)
         c = boja_stijene(p, v, q > 0 and s_ > 8)
@@ -229,21 +236,25 @@ for i in range(len(rub_k) - 1):
         faces.append((a_, a_ + 1, b_ + 1, b_))
 objekat_boje('Litica', verts, faces, boje, mat_litica, C_LIT)
 
-# šiljata stijena na desnoj strani, nizvodno od slapa
-PS, PQ, PVIS = 74.0, -36.0, 40.0
-bx, bz = iz_toka(PS, PQ); pz = h_at(bx, bz) - 4
-verts, boje, NR, NL = [], [], 22, 24
-for il in range(NL + 1):
-    v = il / NL
-    for ir in range(NR):
-        u = math.tau * ir / NR
-        r = 11.0 * (1 - v) ** 0.75 + 0.5
-        r *= 1 + 0.55 * noise.noise(Vector((math.cos(u) * 1.8, math.sin(u) * 1.8, v * 4.0))) + 0.22 * noise.noise(Vector((u * 3, v * 14, 2)))
-        p = (bx + math.cos(u) * r * 1.25 + 4 * v, -bz + math.sin(u) * r * 0.8, pz + PVIS * v)
-        verts.append(p); boje.append(boja_stijene(p, v, False))
-        if il % 3 == 1 and ir % 3 == 0 and noise.noise(Vector(p) * 0.13) > 0.05: police.append((p, PS, PQ, v))
-faces = [(il * NR + ir, il * NR + (ir + 1) % NR, (il + 1) * NR + (ir + 1) % NR, (il + 1) * NR + ir) for il in range(NL) for ir in range(NR)]
-objekat_boje('Siljak', verts, faces, boje, mat_litica, C_LIT)
+# nazubljeni stjenoviti greben na desnoj strani, nizvodno od slapa
+PS, PQ = 74.0, -37.0
+bx, bz = iz_toka(PS, PQ)
+for ds, dq, a_, b_, vis_, sjeme in ((0, 0, 8.0, 5.0, 38.0, 1.0), (9, 3, 7.0, 4.0, 27.0, 4.0), (-9, -2, 6.0, 4.5, 24.0, 9.0), (17, 5, 5.0, 3.0, 16.0, 13.0)):
+    cx_, cz_ = iz_toka(PS + ds, PQ + dq); pz = h_at(cx_, cz_) - 5
+    verts, boje, NR, NL = [], [], 22, 22
+    for il in range(NL + 1):
+        v = il / NL
+        for ir in range(NR):
+            u = math.tau * ir / NR
+            f = (1 - v ** 2.4) * 0.9 + 0.07
+            f *= 1 + 0.65 * noise.noise(Vector((math.cos(u) * 1.9 + sjeme, math.sin(u) * 1.9, v * 4.5))) + 0.25 * noise.noise(Vector((u * 3, v * 13, sjeme)))
+            zub = 1 + 0.28 * noise.noise(Vector((u * 2.2, sjeme, 0.5))) * v
+            p = (cx_ + math.cos(u) * a_ * f + 3 * v, -cz_ + math.sin(u) * b_ * f, pz + vis_ * v * zub)
+            verts.append(p); boje.append(boja_stijene(p, v, v < 0.5))
+            if il % 3 == 1 and ir % 2 == 0 and noise.noise(Vector(p) * 0.13) > -0.05: police.append((p, PS, PQ, v))
+    faces = [(il * NR + ir, il * NR + (ir + 1) % NR, (il + 1) * NR + (ir + 1) % NR, (il + 1) * NR + ir) for il in range(NL) for ir in range(NR)]
+    faces.append(tuple(NL * NR + ir for ir in range(NR)))
+    objekat_boje('Greben', verts, faces, boje, mat_litica, C_LIT)
 R.shuffle(police)
 
 
@@ -309,7 +320,7 @@ def mlaz(q0, q1, sir0, sir1, domet, mat, pomak=0.0, od=0.0):
     v, N = [], 34
     for i in range(N + 1):
         u = od + (1 - od) * i / N
-        s_ = USNA - 6.0 + (domet + 4.0) * math.sqrt(u) + pomak
+        s_ = USNA - 6.0 + (domet + 4.0) * u ** 0.32 + pomak
         z = VRH - 0.8 - (PAD - 0.2) * u
         w = (sir0 + (sir1 - sir0) * u ** 1.5) * (1 + 0.30 * noise.noise(Vector((u * 11, q0, pomak))))
         tt = q0 + (q1 - q0) * u * u + 0.7 * noise.noise(Vector((u * 5, q0 * 3, 1)))
@@ -520,7 +531,10 @@ for zz in np.arange(zs[0] + 2, zs[-1] - 2, KORAK):
         if C[i, j] in (50, 80) and R.random() < 0.8: continue
         vrsta = 'cetinar' if R.random() < 0.05 else 'listopadno'
         guste = noise.noise(Vector((x * 0.028, z * 0.028, 1.0)))
-        sadi(vrsta, x, -z, h_at(x, z) - 0.2, max(0.6, 1.02 + 0.55 * guste + R.uniform(-0.2, 0.2)))
+        vel = max(0.6, 1.02 + 0.55 * guste + R.uniform(-0.2, 0.2))
+        if -10 < s_ < 150 and 0 < q < 70: vel *= 0.62                   # niska šuma na rubu, da ne zakloni slap
+        elif unutra[i, j] < sirina_zida[i, j] + 8 and -30 < s_ < 90: vel *= 0.75
+        sadi(vrsta, x, -z, h_at(x, z) - 0.2, vel)
 
 for _ in range(1500):                              # visoka trava i zeljaste biljke na padini uz šetnicu
     s_ = R.uniform(30, 165); q = -R.uniform(5.0, 30.0)
