@@ -98,10 +98,10 @@ sumsko = glatko((suma_f - 0.35) / 0.3)[..., None]
 col[..., :3] = col[..., :3] * (1 - sumsko) + np.array((0.17, 0.34, 0.11)) * sumsko
 mrlje = o.sum_polje(np.ones(X.shape, bool), 0.045)
 col[..., :3] *= (1 + 0.16 * mrlje)[..., None]
-korito = d_voda < 4.6 + SIRE
-col[korito, :3] = (np.array((0.30, 0.27, 0.17)) + o.sum_polje(korito, 0.6)[..., None] * 0.22)[korito]
-obala = (d_voda >= 4.6 + SIRE) & (d_voda < 7.5 + SIRE)
-col[obala, :3] = (0.25, 0.43, 0.14)
+korito = d_voda < 3.3 + SIRE * 0.7
+col[korito, :3] = (np.array((0.24, 0.21, 0.13)) + o.sum_polje(korito, 0.6)[..., None] * 0.16)[korito]
+obala = (d_voda >= 3.3 + SIRE * 0.7) & (d_voda < 7.5 + SIRE)
+col[obala, :3] = (np.array((0.22, 0.38, 0.11)) + o.sum_polje(obala, 0.3)[..., None] * 0.14)[obala]
 for poli, boja in ((PORTA, (0.36, 0.50, 0.19)), (PARK, (0.33, 0.55, 0.18))):
     col[maska(poli), :3] = boja
 
@@ -148,7 +148,7 @@ for v in vode:                                              # oblutci uz vodu
             px, pz = x + R.uniform(-3.4, 3.4), z + R.uniform(-3.4, 3.4)
             if math.hypot(px - MOST[0], pz - MOST[1]) < 5.5: continue
             o.grudva(o.P(px, pz, tlo(px, pz) + 0.25), R.uniform(0.2, 0.65 if blizu else 0.45),
-                     kit.mat_boja('Majdan · oblutak', (0.33, 0.31, 0.25), 0.95, 0, 0), 0.5, 0.4)
+                     kit.mat_boja('Majdan · oblutak', (0.20, 0.19, 0.15), 0.95, 0, 0), 0.5, 0.4)
 
 # --- ceste: R404 i R406 s isprekidanom linijom, seoske ulice bez linija, makadam; preko potoka ploča i ograda -----
 def h_put(x, z):
@@ -261,6 +261,8 @@ for s_ in (-1, 1):                                           # kratki kameni zid
         w = SIR + 0.4 + k * 0.7
         for strana in (-1, 1):
             kvad(MOST[0] + strana * w, MOST[1] + s_ * (4.9 + 0.2 * k), KOR - 0.6, 0.75, 0.7, max(0.8, 2.9 - 0.32 * k) + R.uniform(-0.2, 0.2), R.uniform(-0.15, 0.15), kamen_boja(k, s_ + 3))
+for a, b in (((MOST[0], MOST[1] - 6.5), (-4896.6, -6809.0)), ((MOST[0], MOST[1] + 6.5), (-4895.9, -6791.0))):
+    kit.traka(put, [(x, -z, h_put(x, z) - o.ZR) for x, z in zgusni([a, b], 0.8)], 4.4, 0.3, (0.24, 0.24, 0.23))
 o.zauzmi([(MOST[0] + a, MOST[1] + b) for a in range(-8, 9, 2) for b in range(-8, 9, 2)], 1.5)
 put.objekat(o.kolekcija('Putevi'), kit.mat_atribut('Majdan · asfalt', 0.85))
 
