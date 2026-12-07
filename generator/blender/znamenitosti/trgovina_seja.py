@@ -50,3 +50,32 @@ def zidovi(P, z0, h, rgb, sokl=0.35):
         L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
         ploha(0, L, -0.8, sokl, SOKL); ploha(0, L, sokl, h, rgb)
 
+def dvovodni(w0, w1, s0, s1, z, vis, rgb, rgb2, uzduz_s=True, pre=0.25, zid=FASADA):
+    """krov na dvije vode; sljeme duž s (uzduz_s) ili duž w, sa zabatnim trouglovima"""
+    if uzduz_s:
+        sr = (w0 + w1) / 2
+        plohe = (((w0 - pre, s0), (sr, s0), (sr, s1), (w0 - pre, s1)), ((sr, s0), (w1 + pre, s0), (w1 + pre, s1), (sr, s1)))
+        visine = ((0, vis, vis, 0), (vis, 0, 0, vis))
+        zabati = (((w0, s0), (w1, s0), (sr, s0)), ((w1, s1), (w0, s1), (sr, s1)))
+    else:
+        sr = (s0 + s1) / 2
+        plohe = (((w0, s0 - pre), (w1, s0 - pre), (w1, sr), (w0, sr)), ((w0, sr), (w1, sr), (w1, s1 + pre), (w0, s1 + pre)))
+        visine = ((0, 0, vis, vis), (vis, vis, 0, 0))
+        zabati = (((w0, s0), (w0, s1), (w0, sr)), ((w1, s1), (w1, s0), (w1, sr)))
+    for k_, (pl, vs) in enumerate(zip(plohe, visine)):
+        pts = [(*TB_(*p), z + v) for p, v in zip(pl, vs)]
+        a, b, c = (Vector(pts[i]) for i in (0, 1, 2))
+        if (b - a).cross(c - a).z < 0: pts.reverse()
+        m.poly(pts, rgb if k_ == 0 else rgb2)
+    for a, b, v in zabati:
+        obje_strane(m, [(*TB_(*a), z), (*TB_(*b), z), (*TB_(*v), z + vis)], zid)
+    broj = int(((s1 - s0) if uzduz_s else (w1 - w0)) // 2.4)            # rebra lima
+    for j in range(1, broj + 1):
+        t = j * 2.4
+        if uzduz_s:
+            for wa in (w0 - pre, w1 + pre):
+                greda(m, (*TB_(wa, s0 + t), z + 0.04), (*TB_((w0 + w1) / 2, s0 + t), z + vis + 0.04), 0.07, rgb2)
+        else:
+            for sa in (s0 - pre, s1 + pre):
+                greda(m, (*TB_(w0 + t, sa), z + 0.04), (*TB_(w0 + t, (s0 + s1) / 2), z + vis + 0.04), 0.07, rgb2)
+
