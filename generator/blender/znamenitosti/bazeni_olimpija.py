@@ -67,3 +67,36 @@ PLATO = [S100(*p) for p in ((228, 66), (400, 135), (560, 200), (590, 190), (662,
                             (490, 612), (420, 592), (330, 612), (250, 585), (165, 522), (160, 455), (140, 385), (112, 300), (150, 232))]
 pod(PLATO, PLOCE, 0.14, korak=2.5)
 
+# ============================================== bazeni ====================================================
+def bazen(C, rub=0.8, voda=VODA, sredina=VODA_S):
+    """voda ravne površine s bijelim obodom (obod i voda iznad terena)"""
+    P = smjer_ccw([B(p) for p in C]); z = max(zt(p.x, p.y) for p in P)
+    V = uvuci(P, -rub)
+    for i in range(len(P)):
+        j = (i + 1) % len(P)
+        m.poly([(V[i].x, V[i].y, z + 0.38), (V[j].x, V[j].y, z + 0.38), (P[j].x, P[j].y, z + 0.38), (P[i].x, P[i].y, z + 0.38)], OBOD)
+        m.poly([(V[i].x, V[i].y, z), (V[j].x, V[j].y, z), (V[j].x, V[j].y, z + 0.38), (V[i].x, V[i].y, z + 0.38)], OBOD)
+        obje_strane(m, [(P[i].x, P[i].y, z + 0.22), (P[j].x, P[j].y, z + 0.22), (P[j].x, P[j].y, z + 0.38), (P[i].x, P[i].y, z + 0.38)], BIJELO)
+    ploha_krova(m, P, z + 0.24, voda)
+    if sredina:
+        c = sum(P, Vector((0, 0))) / len(P)
+        ploha_krova(m, [c.lerp(p, 0.55) for p in P], z + 0.245, tuple(a * 0.6 + b * 0.4 for a, b in zip(voda, sredina)))
+    return z
+
+# veliki bazen: sjeverozapadni ugao, jedinični vektor duž (u) i poprijeko prema jugu (v)
+O = Vector((-3160.0, -512.75)); EU = Vector((0.919, 0.395)); EV = Vector((-0.395, 0.919)); DUZ, SIR = 49.0, 19.0
+def G(u, v):
+    p = O + EU * u + EV * v; return (p.x, p.y)
+zv = bazen([G(0, 0), G(DUZ, 0), G(DUZ, SIR), G(0, SIR)], rub=1.0, sredina=None)
+def letva(a, b, rgb, z, sir):
+    a, b = B(a), B(b); c = (a + b) / 2; d = b - a
+    m.kutija(c.x, c.y, z, d.length, sir, 0.05, math.atan2(d.y, d.x), rgb)
+for j in range(1, 6):                                      # linije po dnu
+    letva(G(1.5, SIR * j / 6), G(DUZ - 1.5, SIR * j / 6), boja('#157fb0'), zv + 0.245, 0.28)
+for v_ in (4.8, 14.2):                                     # bijeli konopci kod skakaonice
+    letva(G(0.5, v_), G(13.0, v_), CRTA, zv + 0.27, 0.35)
+letva(G(13.0, 0.4), G(13.0, SIR - 0.4), boja('#e07b3a'), zv + 0.27, 0.18)
+for v_ in (1.4, SIR - 1.4):                                # ljestve
+    for u_ in (16.0, DUZ - 3.0):
+        p = B(G(u_, v_ - (1.2 if v_ < 5 else -1.2))); greda(m, (p.x, p.y, zv + 0.2), (p.x, p.y, zv + 1.2), 0.1, LIM)
+
