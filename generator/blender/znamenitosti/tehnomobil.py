@@ -120,3 +120,18 @@ def pod(pts, rgb, dz, korak=2.5, ocisti=True):
     return P
 
 
+# ================================================ TEHNOMOBIL =================================================
+# okvir: u = od zapadnog (staklenog) kraja prema istoku (Džemala Bijedića), v = od sjevera prema jugu
+T = Okvir(-468.6, -145.0, 0.944, -0.331)
+SIR = 13.4
+
+# ---------------------------------------- zapadni dio: stakleni zabat -----------------------------------------
+ZH, ZV, ZU = 9.0, 1.9, 25.0                     # streha, visina zabata, dužina dijela
+SPRAT = 3.2                                     # od ove visine sve je staklo
+P = T.rect(0, ZU, 0, SIR)
+z0 = zgrada(P, BIJELI_ZID, ZH)
+for strana in ((0, -1), (0, 1)):                # bočne strane: dva reda prozora i prizemlje
+    lc = T.lice(P, strana, z0)
+    for za, zb in ((1.1, 2.4), (4.2, 5.6), (6.8, 8.2)): red_prozora(lc, 1.0, lc[0] - 1.0, za, zb, 2.9, 1.2)
+    lc[4](0, lc[0], SPRAT - 0.1, SPRAT + 0.15, SIVA_T, 0.04)
+
