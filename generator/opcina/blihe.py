@@ -463,7 +463,11 @@ for i in (0, 1, 2, 3):
 for x, y, z in ljudi:
     sm.kutija(x, y, z, 0.55, 0.40, 1.35, R.uniform(0, 3.1), ODJECA[R.randrange(len(ODJECA))])
     sm.kutija(x, y, z + 1.4, 0.34, 0.34, 0.34, 0.0, (0.55, 0.32, 0.20))
-sm.objekat(kolekcija('Staza'), kit.mat_atribut('Blihe · drvo', 0.8))
+mat_drvo = kit.mat_atribut('Blihe · drvo', 0.8)      # blagi sjaj: šetnica ostaje čitljiva i u sjeni klisure
+nt_ = mat_drvo.node_tree; bsdf = nt_.nodes.get('Principled BSDF')
+nt_.links.new(next(n_ for n_ in nt_.nodes if n_.type == 'ATTRIBUTE').outputs['Color'], bsdf.inputs['Emission Color'])
+bsdf.inputs['Emission Strength'].default_value = 0.16
+sm.objekat(kolekcija('Staza'), mat_drvo)
 cm = kit.Mreza('Putevi'); putevi = []
 for c in pod['ceste']:
     p = [(x, z) for x, z in c['t'] if xs[0] < x < xs[-1] and zs[0] < z < zs[-1]]
