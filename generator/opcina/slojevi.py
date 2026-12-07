@@ -14,12 +14,16 @@ k = konfig(); ZR = k['z_ref']
 MAPA = putanja(k['karta']['izlaz'])
 # okvir: (uvlačenje ruba, širina pretapanja) u metrima; pločice s pretopljenim rubom pravi rubovi.py
 PRETAPANJE = {'grad': (20.0, 110.0), 'blihe': (10.0, 70.0), 'bobijasko-oko': (10.0, 50.0), 'korcanica': (10.0, 60.0), 'kamengrad': (10.0, 60.0), 'stadion-rudara': (10.0, 50.0), 'dabarska': (10.0, 50.0), 'hrustovacka': (10.0, 45.0), 'stari-majdan': (10.0, 60.0)}
+PRETAPANJE.update({'mostisce': (10.0, 60.0), 'slapovi-sanice': (10.0, 50.0), 'mulez': (10.0, 60.0)})
 SLOJEVI = list(PRETAPANJE)
 MJESTA = [('grad', 'Sanski Most', 44.76559, 16.66702, 225), ('blihe', 'Vodopad Blihe', 44.78899, 16.52476, 135),
           ('kamengrad', 'Kamengrad i musala', 44.78558, 16.57185, 225), ('stari-majdan', 'Stari Majdan', 44.82787, 16.60498, 135),
           ('dabarska', 'Dabarska pećina', 44.71006, 16.63842, 135), ('hrustovacka', 'Hrustovačka pećina', 44.67267, 16.70065, 315),
           ('bobijasko-oko', 'Bobijaško oko', 44.70157, 16.46336, 315), ('korcanica', 'Korčanica', 44.68727, 16.43762, 45),
           ('stadion-rudara', 'Stadion Rudara', 44.78486, 16.59530, 45)]
+MJESTA += [('mostisce', 'Vodopad Mostišće', 44.66091, 16.72746, 45), ('slapovi-sanice', 'Slapovi Sanice', 44.67985, 16.73451, 315),
+           ('mulez', 'Mulež', 44.64310, 16.81300, 225), ('kljevacko-vrelo', 'Kljevačko vrelo', 44.67484, 16.69988, 315)]
+NA_DRUGOM = {'kljevacko-vrelo'}                    # detaljno prikazano na tuđem sloju (ostrvo Hrustovačke pećine)
 
 
 def teren(ime):
@@ -62,7 +66,7 @@ def main():
     for ime, naziv, lat, lon, az in MJESTA:
         x, z = u_lokalno(k, lat, lon)
         h = 395.0 if ime == 'blihe' else visina(tp, x, z)
-        mjesta.append({'id': ime, 'naziv': naziv, 'ugao': az, 'detaljno': ime in SLOJEVI, 'x': x, 'z': z, 'h': h})
+        mjesta.append({'id': ime, 'naziv': naziv, 'ugao': az, 'detaljno': ime in SLOJEVI or ime in NA_DRUGOM,'x': x, 'z': z, 'h': h})
     pogledi = []
     for p in pregled['pogledi']:
         slojevi = []
