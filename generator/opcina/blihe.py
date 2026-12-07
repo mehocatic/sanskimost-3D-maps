@@ -455,7 +455,7 @@ for strana in (-1.2, 1.2):
 platforma(33.0, -22.5, Z2, 3.2, 2.2, otvori=(2,))
 
 # šetnica se nastavlja uzbrdo sve do parkinga (po OSM stazi); na nagibu daske postaju stepenice
-RUTA = [(-10684, -2652), (-10684, -2645), (-10675, -2636), (-10682, -2631), (-10697, -2624), (-10718, -2615),
+RUTA = [(-10684, -2648), (-10684, -2645), (-10675, -2636), (-10682, -2631), (-10697, -2624), (-10718, -2615),
         (-10767, -2598), (-10814, -2573), (-10845, -2550), (-10862, -2536), (-10880, -2522), (-10907, -2511),
         (-10951, -2502), (-10988, -2496), (-11019, -2490), (-11061, -2477)]
 put = RUTA + [iz_toka(*trasa[0])]
@@ -468,26 +468,67 @@ visine = [(x, -z, h_at(x, z) + 0.7) for x, z in gusto_put[:-1]] + [vis[0]]
 for a_, b_ in zip(visine[:-1], visine[1:]):
     dionica(a_, b_, 3.0)
 
-# parking na vrhu staze: šljunak, drvena ogradica i nekoliko automobila
-PARKING = (-10710.0, -10674.0, -2674.0, -2655.0)          # x0, x1, z0, z1
-px0, px1, pz0, pz1 = PARKING
-for i in range(12):
-    for j in range(8):
-        ugl = [(px0 + (px1 - px0) * (i + a_) / 12, pz0 + (pz1 - pz0) * (j + b_) / 8) for a_, b_ in ((0, 0), (0, 1), (1, 1), (1, 0))]
-        sm.poly([(x, -z, h_at(x, z) + 0.3) for x, z in ugl], (0.42, 0.37, 0.28))
-for a_, b_ in (((px0, pz0), (px1, pz0)), ((px0, pz0), (px0, pz1)), ((px1, pz0), (px1, pz1))):
-    for i in range(6):
-        c0 = (a_[0] + (b_[0] - a_[0]) * i / 6, a_[1] + (b_[1] - a_[1]) * i / 6)
-        c1 = (a_[0] + (b_[0] - a_[0]) * (i + 1) / 6, a_[1] + (b_[1] - a_[1]) * (i + 1) / 6)
-        ograda((c0[0], -c0[1], h_at(*c0) + 0.2), (c1[0], -c1[1], h_at(*c1) + 0.2))
+# parking: asfaltno proširenje na krivini pristupnog puta (položaj i oblik prema satelitskom snimku)
+PARKING = [(-10760.5, -2648.1), (-10752.4, -2655.6), (-10746.9, -2663.0), (-10738.0, -2665.0), (-10729.0, -2661.0),
+           (-10718.7, -2657.9), (-10727.4, -2651.5), (-10742.0, -2650.0), (-10751.7, -2646.5)]
+
+
+def u_poligonu(x, z, poli):
+    unutra_ = False
+    for (ax, az), (bx_, bz_) in zip(poli, poli[1:] + poli[:1]):
+        if (az > z) != (bz_ > z) and x < ax + (bx_ - ax) * (z - az) / (bz_ - az): unutra_ = not unutra_
+    return unutra_
+
+
+def ploha(poli, boja, iznad, korak=1.0):
+    for x in np.arange(min(p_[0] for p_ in poli), max(p_[0] for p_ in poli), korak):
+        for z in np.arange(min(p_[1] for p_ in poli), max(p_[1] for p_ in poli), korak):
+            if u_poligonu(x + korak / 2, z + korak / 2, poli):
+                sm.poly([(a_, -b_, h_at(a_, b_) + iznad) for a_, b_ in ((x, z), (x, z + korak), (x + korak, z + korak), (x + korak, z))], boja)
+
+
+ploha(PARKING, (0.23, 0.23, 0.22), 0.35)
 AUTA = [(0.55, 0.04, 0.03), (0.03, 0.09, 0.28), (0.72, 0.72, 0.70), (0.05, 0.05, 0.06), (0.35, 0.37, 0.40), (0.80, 0.80, 0.78)]
-for i, (dx, red) in enumerate(((4, 0), (7.4, 0), (14.2, 0), (21, 0), (24.4, 0), (31.2, 0), (10.8, 1), (27.8, 1))):
-    x = px0 + dx; z = pz0 + (4.0 if red == 0 else 14.0); y = -z; h = h_at(x, z) + 0.35
-    sm.kutija(x, y, h + 0.35, 2.1, 4.6, 0.8, 0.0, AUTA[i % len(AUTA)])
-    sm.kutija(x, y - 0.3, h + 1.15, 1.9, 2.5, 0.75, 0.0, AUTA[i % len(AUTA)])
-    sm.kutija(x, y - 0.3, h + 1.3, 1.95, 2.55, 0.4, 0.0, (0.04, 0.07, 0.10))
-    for ox in (-1.0, 1.0):
-        for oy in (-1.5, 1.5): sm.kutija(x + ox, y + oy, h, 0.35, 0.8, 0.7, 0.0, (0.02, 0.02, 0.02))
+
+
+def auto(x, z, ang, boja):
+    h = h_at(x, z) + 0.4
+    ca_, sa_ = math.cos(ang), math.sin(ang)
+
+    def k_(u, v, z0, du, dv, visina, c): sm.kutija(x + u * ca_ - v * sa_, -z + u * sa_ + v * ca_, h + z0, du, dv, visina, ang, c)
+    k_(0, 0, 0.35, 4.6, 2.1, 0.8, boja)
+    k_(-0.3, 0, 1.15, 2.5, 1.9, 0.75, boja)
+    k_(-0.3, 0, 1.30, 2.55, 1.95, 0.4, (0.04, 0.07, 0.10))
+    for u in (-1.5, 1.5):
+        for v in (-1.0, 1.0): k_(u, v, 0, 0.8, 0.35, 0.7, (0.02, 0.02, 0.02))
+
+
+for i, (x, z, ang) in enumerate(((-10752, -2650.5, 1.35), (-10748.5, -2651.5, 1.40), (-10745, -2652.5, 1.45), (-10737, -2661.5, 1.65), (-10733.5, -2660.5, 1.75))):
+    auto(x, z, ang, AUTA[(i + 2) % len(AUTA)])
+for i, x in enumerate((-10676.0, -10670.0, -10664.0)):          # auta uz put kod bistroa
+    auto(x, -2655.0, 0.0, AUTA[i])
+
+
+def kuca(x, z, sx, sy, ang, visina, zid, krov, sljeme=2.2):
+    z0_ = h_at(x, z) - 0.4; ca_, sa_ = math.cos(ang), math.sin(ang)
+
+    def p_(u, v, h): return (x + u * ca_ - v * sa_, -z + u * sa_ + v * ca_, z0_ + h)
+    sm.kutija(x, -z, z0_, sx, sy, visina, ang, zid)
+    u, v = sx / 2 + 0.7, sy / 2 + 0.7
+    sm.poly([p_(-u, -v, visina), p_(u, -v, visina), p_(u, 0, visina + sljeme), p_(-u, 0, visina + sljeme)], krov)
+    sm.poly([p_(u, v, visina), p_(-u, v, visina), p_(-u, 0, visina + sljeme), p_(u, 0, visina + sljeme)], krov)
+    for e_ in (-sx / 2, sx / 2):
+        sm.poly([p_(e_, -sy / 2, visina), p_(e_, sy / 2, visina), p_(e_, 0, visina + sljeme)], zid)
+    for e_ in np.arange(-sx / 2 + 1.5, sx / 2 - 0.8, 2.4):         # prozori
+        for v_ in (-sy / 2, sy / 2):
+            sm.kutija(*p_(e_, v_, 0)[:2], z0_ + visina - 2.0, 1.1, 0.16, 1.2, ang, (0.05, 0.09, 0.12))
+
+
+# bistro "Vodopad Blihe" s dvorištem i vodenica na Blihi
+ploha([(-10668, -2674), (-10650, -2672), (-10644, -2657), (-10666, -2656)], (0.42, 0.37, 0.28), 0.25)
+kuca(-10659.0, -2667.0, 9.0, 7.5, -0.25, 4.2, (0.74, 0.66, 0.48), (0.45, 0.07, 0.04))
+kuca(-10649.5, -2659.5, 6.0, 5.0, -0.25, 3.2, (0.40, 0.24, 0.11), (0.38, 0.06, 0.04), 1.6)
+kuca(-10698.0, -2563.0, 8.0, 6.0, 0.15, 4.6, (0.30, 0.17, 0.07), (0.32, 0.33, 0.34), 2.0)
 x, z = RUTA[0][0] - 3.5, RUTA[0][1] - 1.0                  # info tabla na početku staze
 for ox in (-1.2, 1.2): sm.kutija(x + ox, -z, h_at(x, z), 0.25, 0.25, 2.6, 0.0, GREDA)
 sm.kutija(x, -z, h_at(x, z) + 1.3, 3.0, 0.2, 1.5, 0.0, (0.20, 0.30, 0.12))
@@ -550,7 +591,8 @@ for x, z in putevi + vodeni_put + kuce + staza_tacke:
 for x, z in gusto_put:
     i = int((z - z0) / S); j = int((x - x0) / S)
     zauzeto[max(0, i - 3):i + 5, max(0, j - 3):j + 5] = True
-zauzeto[int((PARKING[2] - 7 - z0) / S):int((PARKING[3] + 7 - z0) / S), int((PARKING[0] - 7 - x0) / S):int((PARKING[1] + 7 - x0) / S)] = True
+for xa, xb, za, zb in ((-10765, -10715, -2669, -2643), (-10680, -10642, -2678, -2652), (-10707, -10690, -2572, -2552)):   # parking, bistro, vodenica
+    zauzeto[int((za - z0) / S):int((zb - z0) / S), int((xa - x0) / S):int((xb - x0) / S)] = True
 grupe = {}
 
 
