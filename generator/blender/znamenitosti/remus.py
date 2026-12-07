@@ -322,3 +322,30 @@ kamion(-9.0, 150.0); kamion(83.0, 108.0)
 for w, s in ((-8.0, 30.0), (-8.5, 38.0)):                                              # kombiji uz istočni zid
     z = zt(*TB_(w, s)); kutija(w, s, z + 0.3, 2.1, 5.0, 1.8, BIJELO); kutija(w, s, z, 2.2, 3.8, 0.4, TAMNO)
 
+# ------------------------------------------------ istočne hale (ENCOM) --------------------------------------
+def sljeme_s(w0, w1, s0, s1, h, vis, krov, zid):
+    """hala s dvovodnim krovom, sljeme duž dubine"""
+    P = pravokutnik(w0, w1, s0, s1); ocisti_zelenilo(lambda t, P=P: unutra(P, t)); z = z_tla(P)
+    for i in range(4):
+        L, u, n, blok, ploha, tacka = lice(P, m, i, z)
+        ploha(0, L, -0.8, 0.4, SOKL); ploha(0, L, 0.4, h, zid)
+        for j in range(int(L // 5)):
+            s = L * (j + 0.5) / int(L // 5); ploha(s - 0.9, s + 0.9, h - 2.2, h - 1.1, STAKLO, 0.05)
+    sr = (w0 + w1) / 2
+    for wa, rgb in ((w0 - 0.3, krov), (w1 + 0.3, tuple(c * 0.9 for c in krov))):
+        obje_strane(m, [(*TB_(wa, s0), z + h), (*TB_(sr, s0), z + h + vis), (*TB_(sr, s1), z + h + vis), (*TB_(wa, s1), z + h)], rgb)
+        s = s0 + 2.4
+        while s < s1: greda(m, (*TB_(wa, s), z + h + 0.05), (*TB_(sr, s), z + h + vis + 0.05), 0.07, tuple(c * 0.82 for c in rgb)); s += 2.4
+    for s in (s0, s1):
+        obje_strane(m, [(*TB_(w0, s), z + h), (*TB_(w1, s), z + h), (*TB_(sr, s), z + h + vis)], zid)
+    return P, z
+
+Pc, zc = sljeme_s(-27.0, -16.5, 14.0, 40.0, 5.2, 1.3, CRVENI_KROV, SIVI_ZID)
+kutija(-21.75, 13.9, zc + 3.7, 10.5, 0.18, 1.6, CRVENI_ZID)
+kutija(-21.75, 13.9, zc + 0.4, 3.4, 0.14, 2.9, CRVENI_ZID)
+tekst(col, 'Natpis ENCOM', 'ENCOM', (*TB_(-21.75, 13.7), zc + 4.5), smjer(0, -1), 1.3, 8.0, tuple(boja('#17181a')), 0.4)
+sljeme_s(-37.0, -15.0, 40.2, 70.0, 5.8, 1.6, boja('#d3d6d6'), SIVI_ZID)
+sljeme_s(-33.0, -15.0, 70.2, 89.0, 5.2, 1.3, boja('#bfc3c3'), SIVI_ZID)
+P = pravokutnik(-38.0, -29.5, 1.0, 9.5); ocisti_zelenilo(lambda t: unutra(P, t))
+z = bok(P, 3.8, prozori=False); ploha_krova(m, P, z + 3.8, boja('#9a9c98'))
+
