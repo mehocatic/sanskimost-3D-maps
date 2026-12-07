@@ -417,6 +417,88 @@ for z_ in (-6852.0, -6845.0):
     kvad(-4899.0, z_, h_put(-4899.0, z_) + 2.1, 0.9, 0.9, 0.18, 0.0, SH)
 o.zauzmi([(x, z) for x in range(-4938, -4898, 3) for z in range(-6868, -6822, 3) if u_poligonu(x, z, PORTA)], 2.5)
 
+# --- džamija: bijela silikatna cigla, zelene prozorske trake, kupola, trijem s tri male kupole, munara s dvije šerefe --
+U, V = (0.51, 0.86), (-0.86, 0.51)                           # prema kibli (JJI) i okomito (ZJZ)
+CIGLA, FUGA, ZELENA, KUPOLA, RUB = (0.76, 0.74, 0.67), (0.55, 0.54, 0.49), (0.30, 0.48, 0.27), (0.27, 0.30, 0.32), (0.05, 0.07, 0.07)
+D0 = h_put(*DZAMIJA) + 0.15
+ANG_D = ugao(*U)
+
+
+def ml(a, b):
+    return DZAMIJA[0] + U[0] * a + V[0] * b, DZAMIJA[1] + U[1] * a + V[1] * b
+
+
+def blok(a0, a1, b0, b1, h0, h1, boja):
+    kvad(*ml((a0 + a1) / 2, (b0 + b1) / 2), D0 + h0, a1 - a0, b1 - b0, h1 - h0, ANG_D, boja)
+
+
+blok(-7, 7, -7, 7, -0.4, 8.6, CIGLA)
+for h_ in np.arange(0.9, 8.4, 0.55): blok(-7.015, 7.015, -7.015, 7.015, h_, h_ + 0.05, FUGA)
+blok(-7.08, 7.08, -7.08, 7.08, -0.4, 0.7, (0.34, 0.42, 0.30))
+blok(-7.35, 7.35, -7.35, 7.35, 8.55, 9.0, BIJELA)
+blok(-7.0, 7.0, -7.0, 7.0, 9.0, 9.15, (0.33, 0.34, 0.34))
+for a in (-7, 7):
+    for b in (-7, 7): blok(a - 0.35, a + 0.35, b - 0.35, b + 0.35, -0.4, 8.7, BIJELA)
+for b in (-3.8, 0.0, 3.8):                                    # kibla uz cestu: tri visoke zelene trake
+    prozor(ml(7.02, b), V, U, D0 + 1.3, 1.5, 6.4, ZELENA, False)
+    prozor(ml(7.07, b), V, U, D0 + 1.7, 0.75, 5.6, STAKLO, True)
+for s_ in (-1, 1):                                            # bočne strane: srednja traka s dva prozora
+    n = (V[0] * s_, V[1] * s_)
+    prozor(ml(0, 7.02 * s_), U, n, D0 + 0.9, 2.3, 7.2, ZELENA, False)
+    prozor(ml(0, 7.07 * s_), U, n, D0 + 1.4, 1.2, 2.6, STAKLO, False, BIJELA)
+    prozor(ml(0, 7.07 * s_), U, n, D0 + 4.8, 1.2, 2.9, STAKLO, True, BIJELA)
+    for a in (-4.6, 4.6): prozor(ml(a, 7.03 * s_), U, n, D0 + 5.4, 0.8, 1.7, STAKLO, True, BIJELA)
+valjak(DZAMIJA, 5.9, 5.9, D0 + 9.0, D0 + 10.9, BIJELA, 12, True, ANG_D)
+for k in range(12):
+    u = math.tau * (k + 0.5) / 12 - ANG_D; n = (math.cos(u), math.sin(u)); r = 5.9 * math.cos(math.pi / 12)
+    prozor((DZAMIJA[0] + n[0] * r, DZAMIJA[1] + n[1] * r), (-n[1], n[0]), n, D0 + 9.35, 0.8, 1.25)
+valjak(DZAMIJA, 6.15, 6.05, D0 + 10.9, D0 + 11.25, RUB, 24)
+kupola(DZAMIJA, 5.75, D0 + 11.25, 3.9, (KUPOLA, (0.30, 0.33, 0.35)), 24, 7)
+kvad(*DZAMIJA, D0 + 15.0, 0.18, 0.18, 1.6, 0.0, (0.45, 0.35, 0.07))
+valjak(DZAMIJA, 0.3, 0.3, D0 + 15.5, D0 + 15.9, (0.45, 0.35, 0.07), 8)
+# ulazni trijem sa sjeverozapada
+blok(-11.8, -7.0, -6.6, 6.6, -0.4, 4.9, CIGLA)
+blok(-12.1, -6.9, -6.9, 6.9, 4.9, 5.25, BIJELA)
+for b in (-4.4, 0.0, 4.4):
+    kupola(ml(-9.4, b), 1.85, D0 + 5.25, 1.5, (KUPOLA, (0.30, 0.33, 0.35)), 14, 4)
+    prozor(ml(-11.82, b), V, (-U[0], -U[1]), D0 + 0.1, 2.2 if b == 0 else 1.9, 3.9, (0.10, 0.07, 0.04) if b == 0 else STAKLO, True, ZELENA)
+for s_ in (-1, 1): prozor(ml(-9.4, 6.62 * s_), U, (V[0] * s_, V[1] * s_), D0 + 0.9, 1.6, 3.0, STAKLO, True, ZELENA)
+zgrada(ml(-15.8, 0.8), V, 13.0, 7.4, D0, 5.2, krov=(0.075, 0.08, 0.09), sljeme=2.4)      # dozidani dio iza trijema
+# munara
+MUN = ml(5.0, 8.8)
+valjak(MUN, 1.6, 1.55, D0 - 0.4, D0 + 6.4, BIJELA, 8, True, ANG_D)
+for k in range(8):
+    u = math.tau * (k + 0.5) / 8 - ANG_D; n = (math.cos(u), math.sin(u)); r = 1.57 * math.cos(math.pi / 8)
+    prozor((MUN[0] + n[0] * r, MUN[1] + n[1] * r), (-n[1], n[0]), n, D0 + 1.0, 0.72, 4.4, ZELENA if k % 2 else (0.12, 0.16, 0.14))
+valjak(MUN, 1.85, 1.85, D0 + 6.4, D0 + 6.8, BIJELA, 8, True, ANG_D)
+valjak(MUN, 1.3, 1.3, D0 + 6.8, D0 + 9.2, BIJELA, 8, True, ANG_D)
+valjak(MUN, 1.08, 0.9, D0 + 9.2, D0 + 33.6, (0.86, 0.85, 0.80), 14)
+for h_ in (22.0, 28.0):                                       # dvije šerefe
+    valjak(MUN, 0.98, 1.85, D0 + h_ - 1.3, D0 + h_, BIJELA, 16, False)
+    valjak(MUN, 1.85, 1.85, D0 + h_, D0 + h_ + 0.25, (0.70, 0.69, 0.63), 16)
+    for k in range(16):
+        u = math.tau * k / 16
+        kvad(MUN[0] + 1.72 * math.cos(u), MUN[1] + 1.72 * math.sin(u), D0 + h_ + 0.25, 0.14, 0.14, 0.85, -u, BIJELA)
+    valjak(MUN, 1.82, 1.82, D0 + h_ + 1.1, D0 + h_ + 1.25, BIJELA, 16, False)
+    prozor((MUN[0] + U[0] * 0.97, MUN[1] + U[1] * 0.97), V, U, D0 + h_ + 0.3, 0.55, 1.6, (0.05, 0.06, 0.05))
+valjak(MUN, 1.15, 1.15, D0 + 33.4, D0 + 33.8, (0.45, 0.55, 0.40), 14)
+valjak(MUN, 1.05, 0.05, D0 + 33.8, D0 + 40.0, (0.02, 0.025, 0.03), 14, False)
+kvad(*MUN, D0 + 39.6, 0.1, 0.1, 1.2, 0.0, (0.45, 0.35, 0.07))
+# dvorište, pločnik, bijela ukrasna ograda uz cestu i šadrvan
+ravna([(-4829, -6866.5), (-4806, -6860.0), (-4796.5, -6857.0), (-4798, -6874), (-4806, -6884), (-4820, -6883), (-4826, -6877)], (0.46, 0.45, 0.41), 0.12)
+ravna([(-4833, -6866.6), (-4805.8, -6858.8), (-4786, -6853), (-4786.5, -6851.6), (-4806, -6857.2), (-4833.5, -6865.2)], (0.55, 0.54, 0.50), 0.36)
+BOG = [(-4831, -6867.3), (-4806, -6860.0), (-4797, -6857.3)]
+ograda(BOG, 1.6, 1.25, (0.86, 0.85, 0.80), (0.72, 0.71, 0.66), 0.27)
+for ax, az in zgusni(BOG, 1.6):
+    prozor((ax + 0.8 * 0.96, az + 0.8 * 0.28), (0.96, 0.28), (-0.28, 0.96), h_put(ax, az) + 0.62, 0.55, 0.55, (0.88, 0.87, 0.83))
+SAD = (-4821.5, -6869.5)
+valjak(SAD, 1.4, 1.4, D0 - 0.2, D0 + 0.55, BIJELA, 12)
+valjak(SAD, 1.2, 1.2, D0 + 0.55, D0 + 0.6, (0.10, 0.28, 0.32), 12)
+valjak(SAD, 0.22, 0.18, D0 + 0.5, D0 + 2.0, BIJELA, 8)
+valjak(SAD, 0.18, 0.75, D0 + 1.45, D0 + 1.7, BIJELA, 12)
+valjak(SAD, 0.12, 0.4, D0 + 2.0, D0 + 2.18, BIJELA, 10)
+o.zauzmi([ml(a, b) for a in range(-20, 11, 3) for b in range(-10, 12, 3)], 2.5)
+
 # --- kraj ----------------------------------------------------------------------------------------------
 m.objekat(o.kolekcija('Majdan'), kit.mat_atribut('Majdan · zidovi', 0.85))
 o.zavrsi()
