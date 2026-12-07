@@ -50,40 +50,55 @@ xs = x0 + np.arange(nx) * S; zs = z0 + np.arange(ny) * S
 X, Z = np.meshgrid(xs, zs)
 sA, tA = u_tok(X, Z)
 
-# --- oblikovanje: potkovica, pod klisure, vir i korito ----------------------------------------
-SC = 35.0                                      # središte i poluprečnik potkovice
-RAD = SC - USNA
-pola = RAD / 1.08 + np.clip(sA - SC, 0, None) * 0.12
-unutra = np.where(sA < SC, np.hypot(sA - SC, tA * 1.08) - RAD, np.abs(tA) - pola)   # < 0 unutar klisure
-pod_klisure = DNO - np.clip(sA - 55, 0, None) * 0.13
-rim = VRH + 3 - np.clip(sA - 10, 0, None) * 0.30 - np.clip(np.abs(tA) - 48, 0, None) * 0.8 - np.clip(-sA - 25, 0, None) * 0.8
-prirodno = np.maximum(H0, rim)                  # litica seže do ivice i kad je reljef na 30 m zaobljen
-sirina_zida = 7.0 + np.clip(sA, 0, None) * 0.16            # strmo iza slapa, blaže nizvodno
-# teren ostaje nizak ispod ljuske litice (gradi se zasebno) i tek pri njenom vrhu se popne
-pr = np.clip((unutra - 0.7 * sirina_zida) / (0.35 * sirina_zida), 0, 1)
-H = np.where(unutra <= 0, pod_klisure, pod_klisure + (np.maximum(prirodno, pod_klisure) - pod_klisure) * pr)
-tezina = np.clip((330 - sA) / 130.0, 0, 1)          # nizvodno se klisura postepeno vraća na stvarni reljef
-H = H * tezina + H0 * (1 - tezina)
-# korito iznad slapa
-gore = (sA < USNA) & (sA > -190) & (np.abs(tA) < 14)
-korito = VRH - 2.0 + np.clip(np.abs(tA) - 5, 0, None) * 0.9 + np.clip(USNA - sA, 0, None) * 0.02
-H = np.where(gore, np.minimum(H, korito), H)
-# vir i izlazni potok
-vir = ((sA - 26) / 36.0) ** 2 + (tA / 23.0) ** 2
-H = np.where(vir < 1, np.minimum(H, DNO - 4 * (1 - vir)), H)
-potok = (sA >= 55) & (sA < 300) & (np.abs(tA - 4 * np.sin(sA / 23.0)) < 5)
-H = np.where(potok, np.minimum(H, pod_klisure - 1.6), H)
+# --- oblikovanje: potkovica sa stijenama, nizvodno šumovita strana lijevo i travnata padina desno --------
+def glatko(v): v = np.clip(v, 0, 1); return v * v * (3 - 2 * v)
 
-# stijena: hrapavost tamo gdje je strmo
+
+SC = 28.0                                      # središte i poluprečnik potkovice
+RAD = SC - USNA
+KRAJ_L, KRAJ_D = 92.0, 66.0                    # dokle sežu gole stijene lijevo i desno
+pola = np.clip(RAD / 1.08 - np.clip(sA - SC, 0, None) * 0.32, 13.0, None)        # pola širine dna
+unutra = np.where(sA < SC, np.hypot(sA - SC, tA * 1.08) - RAD, np.abs(tA) - pola)   # < 0 unutar klisure
+pod_klisure = DNO - np.clip(sA - 36, 0, None) * 0.11
+rim = VRH + 15 - np.clip(sA - 20, 0, None) * 0.22 - np.clip(np.abs(tA) - 55, 0, None) * 0.7 - np.clip(-sA - 10, 0, None) * 0.5
+prirodno = np.maximum(np.maximum(H0, rim), pod_klisure)
+sirina_zida = 7.0 + np.clip(sA, 0, None) * 0.10
+# kod stijena teren ostaje nizak ispod ljuske litice (gradi se zasebno) i tek pri njenom vrhu se popne
+pr = np.clip((unutra - 0.7 * sirina_zida) / (0.35 * sirina_zida), 0, 1)
+stjenovito = pod_klisure + (prirodno - pod_klisure) * pr
+nagib_strane = np.where(tA > 0, 1.15, 0.62)          # lijevo strma šuma, desno blaža travnata padina
+padina = np.minimum(prirodno, pod_klisure + np.clip(unutra, 0, None) * nagib_strane)
+prelaz = glatko((sA - (np.where(tA > 0, KRAJ_L, KRAJ_D) - 24)) / 24.0)
+H = np.where(unutra <= 0, pod_klisure, stjenovito * (1 - prelaz) + padina * prelaz)
+tezina = glatko((340 - sA) / 150.0)                 # nizvodno se klisura postepeno vraća na stvarni reljef
+H = H * tezina + H0 * (1 - tezina)
+# uzvodno: šumovita dolina u obliku slova V (bez okomitih zidova)
+dolina = VRH - 2.0 + np.clip(np.abs(tA) - 5, 0, None) * 0.78 + np.clip(USNA - sA, 0, None) * 0.02
+uzv = glatko((-sA - 260) / 80.0)
+H = np.where(sA < USNA - 1, np.minimum(H, dolina) * (1 - uzv) + H0 * uzv, H)
+# vir, korito s kamenitim sprudom i potok
+kut = np.arctan2(tA / 15.0, (sA - 15) / 22.0)
+vir = (((sA - 15) / 22.0) ** 2 + (tA / 15.0) ** 2) / (1 + 0.16 * np.sin(3 * kut + 0.7) + 0.09 * np.sin(5 * kut))
+H = np.where(vir < 1, np.minimum(H, DNO - 3.5 * (1 - vir)), H)
+
+
+def meandar(s): return 1.8 + 3.2 * np.sin(s / 17.0) + 1.4 * np.sin(s / 6.5)
+
+
+sprud = (sA >= 30) & (sA < 190) & (tA > meandar(sA) - 6) & (tA < meandar(sA) + 5) & (vir > 1)
+potok = (sA >= 32) & (sA < 380) & (np.abs(tA - meandar(sA)) < 3.0) & (vir > 0.8)
+H = np.where(potok, H - 1.1, H)
+
+# stijena: hrapavost samo uz litice
 gz, gx = np.gradient(H, S)
 nagib = np.hypot(gx, gz)
-stijena = ((unutra > -3) & (unutra < sirina_zida + 3) & (sA < 120)) | (nagib > 1.8)
+stijena = ((unutra > -2) & (unutra < sirina_zida + 2) & (sA < np.where(tA > 0, KRAJ_L, KRAJ_D) - 8) & ~((sA < USNA) & (np.abs(tA) < 22))) | ((nagib > 2.2) & (sA < 60))
 Xr, Zr, Hr = X.copy(), Z.copy(), H.copy()
 for i, j in zip(*np.nonzero(stijena)):
     p = Vector((X[i, j] * 0.11, Z[i, j] * 0.11, H[i, j] * 0.09))
-    a = noise.noise(p); b = noise.noise(p * 2.7 + Vector((9.1, 3.3, 1.7)))
-    Xr[i, j] += (a * 2.6 + b * 1.1); Zr[i, j] += (noise.noise(p + Vector((4.2, 0, 8.8))) * 2.6 + b * 0.9)
-    Hr[i, j] += b * 2.0
+    b = noise.noise(p * 2.7 + Vector((9.1, 3.3, 1.7)))
+    Xr[i, j] += (noise.noise(p) * 2.0 + b * 0.8); Zr[i, j] += (noise.noise(p + Vector((4.2, 0, 8.8))) * 2.0 + b * 0.8)
+    Hr[i, j] += b * 1.6
 Hv = Hr - ZR
 
 
@@ -111,14 +126,19 @@ me.polygons.add(nq); me.polygons.foreach_set('loop_start', np.arange(0, nq * 4, 
 me.update(calc_edges=True)
 col = np.ones((ny, nx, 4), np.float32); col[..., :3] = (0.34, 0.54, 0.20)
 col[C == 10, :3] = (0.19, 0.37, 0.13); col[C == 40, :3] = (0.45, 0.50, 0.20)
-SLOJEVI = np.array([(0.66, 0.62, 0.53), (0.52, 0.49, 0.43), (0.74, 0.70, 0.60), (0.55, 0.42, 0.28), (0.40, 0.38, 0.34)], np.float32)
-sloj = np.zeros((ny, nx), int)
-for i, j in zip(*np.nonzero(stijena)):
-    sloj[i, j] = int((H[i, j] * 0.17 + noise.noise(Vector((X[i, j] * 0.05, Z[i, j] * 0.05, H[i, j] * 0.04))) * 3.0)) % len(SLOJEVI)
-col[stijena, :3] = SLOJEVI[sloj[stijena]] * (1 + rnd.normal(0, 0.07, int(stijena.sum())))[:, None]
-sipar = (unutra <= 1) & (sA < 110) & (vir > 0.9) & ~potok
-col[sipar, :3] = (0.62, 0.60, 0.54)
-col[(vir < 1.05) | potok, :3] = (0.20, 0.30, 0.26)
+SLOJEVI = np.array([(0.42, 0.39, 0.32), (0.30, 0.29, 0.25), (0.52, 0.47, 0.37), (0.44, 0.31, 0.17), (0.22, 0.22, 0.19)], np.float32)
+sum_ = np.zeros((ny, nx), np.float32)
+for i, j in zip(*np.nonzero((np.abs(tA) < 120) & (sA > -60) & (sA < 220))):
+    sum_[i, j] = noise.noise(Vector((X[i, j] * 0.07, Z[i, j] * 0.07, 0.0))) + 0.5 * noise.noise(Vector((X[i, j] * 0.23, Z[i, j] * 0.23, 3.0)))
+col[stijena, :3] = (SLOJEVI[0] + (SLOJEVI[2] - SLOJEVI[0]) * np.clip(sum_ + 0.5, 0, 1)[..., None])[stijena]
+# dno klisure i travnata padina desno od staze
+dno_trava = (unutra <= 12) & (sA > 30) & (sA < 180) & (tA < 0) & ~stijena
+col[dno_trava, :3] = (np.array((0.17, 0.40, 0.08)) + np.clip(sum_ + 0.4, 0, 1)[..., None] * np.array((0.14, 0.10, 0.02)))[dno_trava]
+podnozje = (unutra <= 2) & (sA < 40) & (vir > 1)
+col[podnozje, :3] = (np.array((0.12, 0.20, 0.09)) + np.clip(sum_, 0, 1)[..., None] * np.array((0.18, 0.12, 0.10)))[podnozje]
+col[sprud, :3] = (np.array((0.36, 0.34, 0.28)) + sum_[..., None] * 0.10)[sprud]
+col[(vir < 1.12) & (vir >= 1) & (sA > 14), :3] = (0.36, 0.34, 0.28)
+col[(vir < 1) | potok, :3] = (0.07, 0.14, 0.12)
 ca = me.color_attributes.new('Boja', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_set('color', col.ravel())
 me.materials.append(kit.mat_atribut('Teren · pokrivač', 0.95))
 C_TER = kolekcija('Teren'); C_TER.objects.link(D.objects.new('Teren', me))
