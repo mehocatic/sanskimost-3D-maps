@@ -63,3 +63,21 @@ pod([(52, -3.2), (70, -3.2), (70, -0.1), (52, -0.1)], TRAVA, 0.19, ocisti=False)
 for j in range(32):                                                                  # ivičnjak uz cestu
     c = TB_(-28.5 + j * 3.0, -21.0); m.kutija(c.x, c.y, zt(c.x, c.y), 2.8, 0.3, 0.3, UGAO, IVICNJAK)
 
+def crta(a, b, rgb=CRTA, dz=0.2, sir=0.14):
+    a, b = TB_(*a), TB_(*b); d = b - a; n = Vector((-d.y, d.x)).normalized() * sir / 2
+    m.poly([(v.x, v.y, zt(v.x, v.y) + dz) for v in (a - n, b - n, b + n, a + n)], rgb)
+
+OKOMITO = math.atan2(smjer(0, 1).y, smjer(0, 1).x)
+def red_auta(w0, w1, s, popuna):
+    br = int((w1 - w0) // 2.6)
+    for j in range(br + 1):
+        w = w0 + j * 2.6
+        crta((w, s - 2.3), (w, s + 2.3))
+        if j < br and rnd.random() < popuna:
+            c = TB_(w + 1.3, s + rnd.uniform(-0.25, 0.25))
+            auto(m, c, OKOMITO + (math.pi if rnd.random() < 0.4 else 0), zt(c.x, c.y) + 0.14, rnd.choice(AUTA))
+
+red_auta(-27.0, 68.0, -17.8, 0.82)                                                   # red uz cestu
+red_auta(-12.0, 16.0, -8.2, 0.85)                                                    # red uz zgradu
+red_auta(22.0, 68.0, -8.4, 0.7)
+
