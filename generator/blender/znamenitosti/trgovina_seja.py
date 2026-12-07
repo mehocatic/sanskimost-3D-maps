@@ -196,3 +196,21 @@ for i in range(4):
 for w_, s_ in ((23.5, 25.0), (28.0, 31.0)):
     p = TB_(w_, s_); m.kutija(p.x, p.y, zn + HN, 1.8, 1.2, 0.7, 0.4, LIM)
 
+# ------------------------------------------------ magacin: manje hale s bijelim krovovima --------------------
+def hala(w0, w1, s0, s1, h, krov, uzduz_s, zid=ZID_M, vrata=None, nagib=0.9):
+    P = pravokutnik(w0, w1, s0, s1); z = z_tla(P)
+    ocisti_zelenilo(lambda t, P=P: unutra(P, t))
+    zidovi(P, z, h, zid)
+    dvovodni(w0, w1, s0, s1, z + h, nagib, krov, tuple(c * 0.92 for c in krov), uzduz_s=uzduz_s, zid=zid)
+    if vrata:
+        i = stranica(P, vrata); L, u, n, blok, ploha, tacka = lice(P, m, i, z)
+        for j in range(max(1, int(L // 7))):
+            s = L * (j + 0.5) / max(1, int(L // 7)); ploha(s - 1.5, s + 1.5, 0.05, 3.0, boja('#8b9095'), 0.08)
+            for k_ in range(6): ploha(s - 1.5, s + 1.5, 0.45 + k_ * 0.45, 0.5 + k_ * 0.45, TAMNO, 0.1)
+
+hala(44.0, 56.0, 39.0, 52.0, 4.2, BIJELI_KROV, True, vrata=(0, -1))
+hala(37.8, 44.0, 46.8, 55.0, 3.6, SIVI_KROV, True, nagib=0.5)
+hala(11.0, 30.5, 54.0, 67.0, 4.8, BIJELI_KROV, False, vrata=(1, 0))
+hala(11.0, 30.0, 46.7, 53.8, 3.8, SIVI_KROV, False, nagib=0.5)
+hala(30.7, 37.6, 46.7, 60.0, 4.0, SIVI_KROV, True)
+hala(1.0, 10.6, 46.7, 54.0, 3.4, BIJELI_KROV, False, vrata=(1, 0), nagib=0.4)
