@@ -368,7 +368,7 @@ ograda([s1(534, 340), s1(556, 350)], 1.5, 0.5, BIJELA, True)
 ograda([s1(344, 290), s1(300, 270)], 1.4, 2.5, (0.40, 0.40, 0.38), True)
 
 # --- klupe za rezervne igrače na sjevernoj strani -----------------------------------------------------------
-for u_ in (-9.0, 22.0):
+for u_ in (-9.0, 9.0):
     ang_u = ugao(*U)
     kvad(*uv(u_, -36.4), -0.1, 5.4, 0.16, 2.0, ang_u, TEGET)
     for s_ in (-2.7, 2.7):
