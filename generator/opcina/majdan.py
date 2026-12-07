@@ -8,6 +8,7 @@ ceste i potoci iz OSM-a; ostale kuće iz Microsoftovih tlocrta. Visine objekata 
 import math, os, sys
 import numpy as np
 from mathutils import Vector, noise
+from mathutils.geometry import tessellate_polygon
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ostrvo import Ostrvo, kit, glatko, mijesaj, u_poligonu, udaljenost, zgusni, citaj, log, OVDJE
 
@@ -20,7 +21,7 @@ TRG = (-4815.0, -6839.0)                                   # paviljon Cvijeta sj
 MOST = (-4896.4, -6800.0)
 KRUZNI = (-4876.5, -6894.0)
 PARK = [(-4871, -6857), (-4806, -6851), (-4803, -6840), (-4803, -6836), (-4842, -6828.5), (-4871, -6824.5)]
-PORTA = [(-4948, -6866), (-4899.5, -6860), (-4900, -6823), (-4944, -6827)]      # dvorište hrama
+PORTA = [(-4940, -6869.5), (-4899, -6864.5), (-4899, -6822), (-4934, -6824)]      # porta hrama
 DZ_DVOR = [(-4828, -6893), (-4797, -6893), (-4794, -6857), (-4826, -6864)]
 SKOLA_DVOR = [(-4846, -6824), (-4801, -6829), (-4799, -6795), (-4844, -6790)]
 BETON = [(-4791, -6759), (-4803, -6742), (-4772, -6720), (-4760, -6736)]
@@ -133,6 +134,81 @@ def kupola(c, r, h0, visina, boje, n=16, slojeva=6):
         j = (k + 1) % n
         for a, b in zip(prsteni[:-1], prsteni[1:]): m.poly([a[k], a[j], b[j], b[k]], boje[k % len(boje)])
         m.poly([prsteni[-1][k], prsteni[-1][j], vrh], boje[k % len(boje)])
+
+
+STAKLO, BIJELA = (0.045, 0.075, 0.10), (0.84, 0.82, 0.76)
+
+
+def prozor(c, t, n, h0, sirina, visina, boja=STAKLO, lucni=True, okvir_=None):
+    """prozor ili vrata na zidu: c tačka na zidu, t smjer zida, n prema van"""
+    def p(u, h, d): return o.P(c[0] + t[0] * u + n[0] * d, c[1] + t[1] * u + n[1] * d, h)
+
+    def oblik(w, v, dno, d):
+        r = w / 2
+        if not lucni: return [p(-r, dno, d), p(r, dno, d), p(r, dno + v, d), p(-r, dno + v, d)]
+        return [p(-r, dno, d), p(r, dno, d)] + [p(r * math.cos(math.pi * i / 8), dno + v - r + r * math.sin(math.pi * i / 8), d) for i in range(9)]
+    if okvir_: m.poly(oblik(sirina + 0.34, visina + 0.34, h0 - 0.17, 0.05), okvir_)
+    m.poly(oblik(sirina, visina, h0, 0.09), boja)
+
+
+def zgrada(c, u, duzina, sirina, h0, visina, zid=BIJELA, krov=(0.40, 0.10, 0.05), sljeme=2.6, cetverovodni=False,
+           spratova=2, sokl=(0.20, 0.20, 0.21), prozor_boja=STAKLO, strehe=0.55):
+    """kuća s prozorima na sve četiri strane; u je jedinični vektor dužine"""
+    v = (-u[1], u[0]); a, b = duzina / 2, sirina / 2
+    def xz(s, w): return c[0] + u[0] * s + v[0] * w, c[1] + u[1] * s + v[1] * w
+    def p(s, w, h): return o.P(*xz(s, w), h)
+    ugl = [(-a, -b), (a, -b), (a, b), (-a, b)]
+    for i in range(4):
+        (s0, w0), (s1, w1) = ugl[i], ugl[(i + 1) % 4]
+        m.poly([p(s0, w0, h0 - 0.5), p(s1, w1, h0 - 0.5), p(s1, w1, h0 + visina), p(s0, w0, h0 + visina)], zid)
+        m.poly([p(s0 * 1.006, w0 * 1.006, h0 - 0.5), p(s1 * 1.006, w1 * 1.006, h0 - 0.5), p(s1 * 1.006, w1 * 1.006, h0 + 0.6), p(s0 * 1.006, w0 * 1.006, h0 + 0.6)], sokl)
+        L = math.hypot(s1 - s0, w1 - w0); k = max(1, int(L // 3.0))
+        n_lok = ((w1 - w0) / L, -(s1 - s0) / L)
+        n = (u[0] * n_lok[0] + v[0] * n_lok[1], u[1] * n_lok[0] + v[1] * n_lok[1])
+        t = (u[0] * (s1 - s0) / L + v[0] * (w1 - w0) / L, u[1] * (s1 - s0) / L + v[1] * (w1 - w0) / L)
+        for j in range(k):
+            f = (j + 0.5) / k
+            tacka = xz(s0 + (s1 - s0) * f, w0 + (w1 - w0) * f)
+            for e in range(spratova):
+                prozor(tacka, t, n, h0 + 1.05 + e * (visina / spratova), 1.15, 1.35, prozor_boja, False, mijesaj(zid, (0.25, 0.2, 0.15), 0.35))
+    e, f = a + strehe, b + strehe
+    vrh = h0 + visina
+    s_ = max(0.0, a - b) if cetverovodni else e
+    m.poly([p(-e, -f, vrh), p(e, -f, vrh), p(s_, 0, vrh + sljeme), p(-s_, 0, vrh + sljeme)], krov)
+    m.poly([p(e, f, vrh), p(-e, f, vrh), p(-s_, 0, vrh + sljeme), p(s_, 0, vrh + sljeme)], mijesaj(krov, (0, 0, 0), 0.08))
+    for z_, znak in ((e, 1), (-e, -1)):
+        if cetverovodni: m.poly([p(z_, -f * znak, vrh), p(z_, f * znak, vrh), p(s_ * znak, 0, vrh + sljeme)], mijesaj(krov, (0, 0, 0), 0.14))
+        else: m.poly([p(a * znak, -b, vrh), p(a * znak, b, vrh), p(a * znak, 0, vrh + sljeme * b / f)], zid)
+    kvad(*xz(a * 0.35, b * 0.3), vrh + sljeme * 0.45, 0.6, 0.6, sljeme * 0.85, ugao(*u), (0.30, 0.09, 0.05))
+
+
+def ograda(linija, razmak=2.4, visina=1.35, stub=(0.07, 0.07, 0.08), zidic=(0.42, 0.41, 0.37), gustina=0.34, h_fn=None):
+    """niski betonski zidić s metalnom ogradom"""
+    h_fn = h_fn or h_put
+    g = zgusni(linija, razmak)
+    for (ax, az), (bx, bz) in zip(g[:-1], g[1:]):
+        L = math.hypot(bx - ax, bz - az); a = ugao(bx - ax, bz - az); cx, cz = (ax + bx) / 2, (az + bz) / 2; h = h_fn(cx, cz)
+        if zidic: kvad(cx, cz, h - 0.3, L, 0.28, 0.75, a, zidic)
+        kvad(ax, az, h, 0.11, 0.11, visina + 0.12, a, stub)
+        for visina_ in (0.62, visina - 0.08): kvad(cx, cz, h + visina_, L, 0.06, 0.07, a, stub)
+        for k in range(1, int(L / gustina)):
+            f = k * gustina / L; kvad(ax + (bx - ax) * f, az + (bz - az) * f, h + 0.45, 0.045, 0.045, visina - 0.5, a, stub)
+
+
+def ravna(poli, boja, eps=0.14, mreza=None, h_fn=None):
+    """popločana površina ravnih ivica koja prati teren"""
+    mm = mreza or m; h_fn = h_fn or (lambda x, z: o.h_at(x, z) + o.ZR)
+
+    def trokut(a, b, c, dubina=0):
+        stranice = [math.dist(a, b), math.dist(b, c), math.dist(c, a)]
+        if max(stranice) > 2.0 and dubina < 14:
+            i = stranice.index(max(stranice))
+            p, q, r = (a, b, c) if i == 0 else ((b, c, a) if i == 1 else (c, a, b))
+            s = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+            trokut(p, s, r, dubina + 1); trokut(s, q, r, dubina + 1); return
+        mm.poly([o.P(x, z, h_fn(x, z) + eps) for x, z in (a, b, c)], boja)
+    for tri in tessellate_polygon([[Vector((x, z, 0)) for x, z in poli]]):
+        trokut(*[poli[i] for i in tri])
 
 
 o.teren(col)
@@ -265,6 +341,81 @@ for a, b in (((MOST[0], MOST[1] - 6.5), (-4896.6, -6809.0)), ((MOST[0], MOST[1] 
     kit.traka(put, [(x, -z, h_put(x, z) - o.ZR) for x, z in zgusni([a, b], 0.8)], 4.4, 0.3, (0.24, 0.24, 0.23))
 o.zauzmi([(MOST[0] + a, MOST[1] + b) for a in range(-8, 9, 2) for b in range(-8, 9, 2)], 1.5)
 put.objekat(o.kolekcija('Putevi'), kit.mat_atribut('Majdan · asfalt', 0.85))
+
+# --- hram Uspenja Presvete Bogorodice: brod, apsida na istoku, zvonik na zapadu --------------------------------
+ZH, KH, SH = (0.85, 0.83, 0.77), (0.085, 0.09, 0.105), (0.17, 0.17, 0.18)
+HZ = h_put(*HRAM) + 0.1
+ZAP, IST, SJ, JUG = -4924.4, -4908.4, -6842.0, -6831.8
+CZ = (SJ + JUG) / 2
+
+
+def hp(x, z, h):
+    return o.P(x, z, HZ + h)
+
+
+def zid_(a, b, h0, h1, boja):
+    m.poly([hp(*a, h0), hp(*b, h0), hp(*b, h1), hp(*a, h1)], boja)
+
+
+for a, b in (((ZAP, SJ), (IST, SJ)), ((IST, SJ), (IST, JUG)), ((IST, JUG), (ZAP, JUG)), ((ZAP, JUG), (ZAP, SJ))):
+    zid_(a, b, -0.4, 6.2, ZH)
+kvad((ZAP + IST) / 2, CZ, HZ - 0.4, IST - ZAP + 0.14, JUG - SJ + 0.14, 1.35, 0.0, SH)
+kvad((ZAP + IST) / 2, CZ, HZ + 6.1, IST - ZAP + 0.5, JUG - SJ + 0.5, 0.22, 0.0, ZH)
+for x_ in (ZAP, IST):                                        # zabati
+    m.poly([hp(x_, SJ, 6.2), hp(x_, JUG, 6.2), hp(x_, CZ, 9.3)], ZH)
+for z_, s_ in ((SJ - 0.45, 1), (JUG + 0.45, -1)):             # dvovodni krov od sivog crijepa
+    m.poly([hp(ZAP - 0.35, z_, 6.2), hp(IST + 0.35, z_, 6.2), hp(IST + 0.35, CZ, 9.45), hp(ZAP - 0.35, CZ, 9.45)], KH if s_ > 0 else mijesaj(KH, (0.2, 0.2, 0.22), 0.3))
+for k in range(12):                                          # polukružna apsida s polustožastim krovom
+    u0, u1 = -math.pi / 2 + math.pi * k / 12, -math.pi / 2 + math.pi * (k + 1) / 12
+    a, b = [(IST + 3.5 * math.cos(u), CZ + 3.5 * math.sin(u)) for u in (u0, u1)]
+    zid_(a, b, -0.4, 5.3, ZH)
+    a2, b2 = [(IST + 3.56 * math.cos(u), CZ + 3.56 * math.sin(u)) for u in (u0, u1)]
+    zid_(a2, b2, -0.4, 0.95, SH)
+    a3, b3 = [(IST + 3.95 * math.cos(u), CZ + 3.95 * math.sin(u)) for u in (u0, u1)]
+    m.poly([hp(*a3, 5.25), hp(*b3, 5.25), hp(IST, CZ, 7.3)], KH)
+    if k in (1, 5, 6, 10):
+        uu = (u0 + u1) / 2
+        if k != 6: prozor((IST + 3.5 * math.cos(uu if k != 5 else 0), CZ + 3.5 * math.sin(uu if k != 5 else 0)),
+                          (-math.sin(uu if k != 5 else 0), math.cos(uu if k != 5 else 0)), (math.cos(uu if k != 5 else 0), math.sin(uu if k != 5 else 0)),
+                          HZ + 2.0, 0.7, 2.0, okvir_=(0.62, 0.60, 0.54))
+for z_, n in ((SJ, (0, -1)), (JUG, (0, 1))):                  # lučni prozori i vrata na sredini bočnih strana
+    for x_ in (-4911.0, -4913.7, -4919.2, -4922.0):
+        prozor((x_, z_), (1, 0), n, HZ + 1.9, 0.8, 2.3, okvir_=(0.62, 0.60, 0.54))
+    prozor((-4916.4, z_), (1, 0), n, HZ + 0.05, 1.7, 3.9, (0.07, 0.035, 0.02), okvir_=(0.55, 0.53, 0.47))
+    kvad(-4916.4, z_ + n[1] * 0.5, HZ - 0.3, 2.6, 0.9, 0.45, 0.0, (0.45, 0.43, 0.38))
+prozor((ZAP, CZ), (0, 1), (-1, 0), HZ + 0.05, 1.9, 3.8, (0.07, 0.035, 0.02), okvir_=(0.55, 0.53, 0.47))
+prozor((ZAP, CZ), (0, 1), (-1, 0), HZ + 4.6, 0.9, 1.4, okvir_=(0.62, 0.60, 0.54))
+ZV = (ZAP + 3.4, CZ)                                          # zvonik: četvrtasta baza, osmougao, kapa i krst
+kvad(*ZV, HZ + 6.0, 4.6, 4.6, 4.7, 0.0, ZH)
+kvad(*ZV, HZ + 10.7, 5.1, 5.1, 0.35, 0.0, (0.62, 0.60, 0.54))
+valjak(ZV, 2.2, 2.2, HZ + 11.0, HZ + 16.2, ZH, 8, True, math.pi / 8)
+valjak(ZV, 2.5, 2.5, HZ + 16.2, HZ + 16.6, (0.62, 0.60, 0.54), 8, True, math.pi / 8)
+for k in range(8):
+    u = math.tau * k / 8; n = (math.cos(u), math.sin(u)); t_ = (-n[1], n[0]); r = 2.2 * math.cos(math.pi / 8)
+    c = (ZV[0] + n[0] * r, ZV[1] + n[1] * r)
+    if k % 2 == 0: prozor(c, t_, n, HZ + 12.2, 0.75, 3.0, (0.03, 0.04, 0.05), okvir_=(0.62, 0.60, 0.54))
+    else:
+        for h_ in (12.3, 13.5, 14.7): prozor(c, t_, n, HZ + h_, 0.55, 0.55, (0.04, 0.05, 0.06), okvir_=(0.62, 0.60, 0.54))
+kupola(ZV, 2.25, HZ + 16.6, 1.9, (KH, (0.12, 0.125, 0.14)), 16, 5)
+valjak(ZV, 0.35, 0.3, HZ + 18.4, HZ + 19.1, KH, 8)
+kvad(*ZV, HZ + 19.1, 0.14, 0.14, 1.5, 0.0, (0.40, 0.30, 0.07))
+kvad(*ZV, HZ + 20.0, 0.12, 0.8, 0.14, 0.0, (0.40, 0.30, 0.07))
+
+# parohijska kuća: bijela, crveni crijep, sivi sokl
+zgrada((-4923.9, -6857.6), (0.923, 0.385), 12.2, 7.6, h_put(-4923.9, -6857.6), 3.9, krov=(0.36, 0.09, 0.04), sljeme=2.9, spratova=1)
+for s_ in (-1, 1):                                           # potkrovni prozori na zabatima
+    c = (-4923.9 + 0.923 * 6.1 * s_, -6857.6 + 0.385 * 6.1 * s_)
+    prozor(c, (-0.385, 0.923), (0.923 * s_, 0.385 * s_), h_put(-4923.9, -6857.6) + 4.2, 0.9, 1.1, STAKLO, False, (0.62, 0.60, 0.54))
+
+# porta: šljunak od kapije do vrata, žičana ograda na zidiću i dva stuba kapije
+ravna([(-4899.2, -6851.5), (-4907, -6850.5), (-4912, -6847), (-4923, -6846), (-4923, -6842.1), (-4906, -6842.1), (-4899.2, -6845.5)], (0.42, 0.39, 0.32))
+ograda([(-4938, -6870.0), (-4907, -6866.0), (-4899.2, -6864.6), (-4899.0, -6852.0)])
+ograda([(-4899.0, -6845.0), (-4899.0, -6822.5), (-4916, -6821.0), (-4933, -6826.0)])
+ograda([(-4933, -6826.0), (-4936, -6848), (-4938, -6870.0)])
+for z_ in (-6852.0, -6845.0):
+    kvad(-4899.0, z_, h_put(-4899.0, z_) - 0.3, 0.7, 0.7, 2.4, 0.0, BIJELA)
+    kvad(-4899.0, z_, h_put(-4899.0, z_) + 2.1, 0.9, 0.9, 0.18, 0.0, SH)
+o.zauzmi([(x, z) for x in range(-4938, -4898, 3) for z in range(-6868, -6822, 3) if u_poligonu(x, z, PORTA)], 2.5)
 
 # --- kraj ----------------------------------------------------------------------------------------------
 m.objekat(o.kolekcija('Majdan'), kit.mat_atribut('Majdan · zidovi', 0.85))
