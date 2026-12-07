@@ -241,7 +241,7 @@ t.natpis('SPORTSKI CENTAR', t.L / 2 - 1.8, bs + 0.40, 2.35, 0.30, CRNA, False, 2
 t.natpis('NK RUDAR', t.L / 2 - 1.8, bs + 0.40, 1.55, 0.62, ZELENA, False, 2.5)
 ravni_krov(t, 3.85, 3.45, (0.62, 0.63, 0.62), b1=bs + 1.0)
 
-# --- svlačionice: bijela prizemnica sa zelenkastim krovom, prema parkingu niži dio s transparentima -------------
+# --- svlačionice: zeleno-crne uspravne pruge sa svih strana, zelenkasti krov, prema parkingu niži dio ----------
 t = Okvir(-12.6, 5.6, 42.9, 49.6)
 t.kutija(0, 0, -0.4, t.L, t.D, 3.5, CRNA)
 PRUGA = (0.012, 0.25, 0.060)
@@ -261,12 +261,18 @@ for a, w, h0, h, ram in ((-6.8, 0.8, 1.55, 1.2, CRNA), (-3.4, 1.2, 2.0, 0.8, BIJ
 t.kutija(-1.2, -t.D / 2 - 0.1, 0.0, 1.15, 0.08, 2.35, BIJELA)    # vrata toaleta
 t.kutija(-1.2, -t.D / 2 - 0.15, 1.55, 0.3, 0.03, 0.3, (0.02, 0.08, 0.40))
 t.kutija(0, -t.D / 2 - 0.38, 3.2, t.L + 0.5, 0.14, 0.16, (0.09, 0.05, 0.035))   # oluk
-t.kutija(0, t.D / 2 + 2.0, -0.4, t.L - 0.6, 4.0, 3.0, BIJELA)
+t.kutija(0, t.D / 2 + 2.0, -0.4, t.L - 0.6, 4.0, 3.0, CRNA)      # niži dio prema parkingu, isto u prugama
+w = (t.L - 0.6) / n
+for i in range(0, n, 2):
+    t.kutija(-(t.L - 0.6) / 2 + w * (i + 0.5), t.D / 2 + 4.03, -0.4, w, 0.08, 2.98, PRUGA)
+for a in (-(t.L - 0.6) / 2 - 0.03, (t.L - 0.6) / 2 + 0.03):
+    for i in range(0, 4, 2):
+        t.kutija(a, t.D / 2 + i + 0.5, -0.4, 0.08, 1.0, 2.98, PRUGA)
+for a in (-5.6, 0.0, 5.6):
+    t.kutija(a, t.D / 2 + 4.1, 1.35, 1.5, 0.08, 0.96, BIJELA)
+    t.kutija(a, t.D / 2 + 4.15, 1.43, 1.32, 0.06, 0.8, (0.45, 0.50, 0.52))
 ravni_krov(t, 3.55, 3.15, (0.06, 0.24, 0.17))
 ravni_krov(t, 2.95, 2.65, (0.68, 0.64, 0.48), 0.2, b0=t.D / 2 + 0.1, b1=t.D / 2 + 4.3)
-for i, a in enumerate(np.arange(-t.L / 2 + 1.4, t.L / 2 - 1.0, 1.9)):             # transparenti navijača
-    t.kutija(a, t.D / 2 + 4.06, 0.7 + 0.1 * (i % 2), 1.7, 0.08, 1.25, BIJELA)
-    t.kutija(a, t.D / 2 + 4.12, 1.15 + 0.1 * (i % 2), 0.9, 0.04, 0.4, ((0.55, 0.03, 0.03), ZELENA, (0.03, 0.06, 0.35), CRNA)[i % 4])
 
 # --- klupski objekat: crno-sivi sa zelenim okvirom i velikim staklima; prema parkingu zelena stijena s grbom ----
 t = Okvir(35.3, 46.0, 43.4, 54.2)
