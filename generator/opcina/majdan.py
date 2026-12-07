@@ -90,12 +90,16 @@ o.H = o.H - DUBINA * glatko((6.0 + SIRE - d_voda) / 3.0)
 suma_f = zagladi((o.C == 10).astype(float), 7)
 kuce_f = zagladi((o.C == 50).astype(float), 12)
 col = np.ones((o.ny, o.nx, 4), np.float32); col[..., :3] = (0.34, 0.53, 0.19)
-u_, v_ = X * 0.94 + Z * 0.34, X * -0.34 + Z * 0.94
-red = np.floor(v_ / 95.0)
-traka_ = np.floor((u_ + red * 41.0) / 23.0).astype(int)
-paleta = np.array([(0.37, 0.52, 0.18), (0.43, 0.56, 0.21), (0.49, 0.48, 0.21), (0.31, 0.47, 0.16), (0.36, 0.55, 0.20), (0.45, 0.40, 0.20)])
-parcele = (suma_f < 0.3) & (kuce_f < 0.08)
-col[parcele, :3] = paleta[np.abs((traka_ * 7 + red.astype(int) * 13) % len(paleta))][parcele]
+paleta = np.array([(0.37, 0.52, 0.18), (0.40, 0.55, 0.20), (0.43, 0.50, 0.20), (0.32, 0.49, 0.17), (0.36, 0.55, 0.20), (0.42, 0.47, 0.20)])
+njive = np.zeros((o.ny, o.nx, 3))
+for dx in (-0.5, 0.0, 0.5):                                  # više uzoraka po tački: ravne međe bez stepenica
+    for dz in (-0.5, 0.0, 0.5):
+        u_, v_ = (X + dx * o.S) * 0.94 + (Z + dz * o.S) * 0.34, (X + dx * o.S) * -0.34 + (Z + dz * o.S) * 0.94
+        red = np.floor(v_ / 95.0)
+        traka_ = np.floor((u_ + red * 41.0) / 23.0).astype(int)
+        njive += paleta[np.abs((traka_ * 7 + red.astype(int) * 13) % len(paleta))]
+parcele = (glatko((0.34 - suma_f) / 0.2) * glatko((0.11 - kuce_f) / 0.08))[..., None]
+col[..., :3] = col[..., :3] * (1 - parcele) + njive / 9 * parcele
 sumsko = glatko((suma_f - 0.35) / 0.3)[..., None]
 col[..., :3] = col[..., :3] * (1 - sumsko) + np.array((0.17, 0.34, 0.11)) * sumsko
 mrlje = o.sum_polje(np.ones(X.shape, bool), 0.045)
@@ -666,7 +670,7 @@ def tp(a, b):
 ig = kit.Mreza('Igralista')
 for k in range(12):
     a0, a1 = DUZ * k / 12, DUZ * (k + 1) / 12
-    ravna([tp(a0, 0), tp(a1, 0), tp(a1, SIRI), tp(a0, SIRI)], (0.24, 0.47, 0.12) if k % 2 else (0.30, 0.55, 0.15), 0.12, ig)
+    ravna([tp(a0, 0), tp(a1, 0), tp(a1, SIRI), tp(a0, SIRI)], (0.19, 0.38, 0.10) if k % 2 else (0.23, 0.44, 0.12), 0.12, ig)
 
 
 def linija(tacke, eps=0.17, sirina=0.22, boja=(0.82, 0.82, 0.78)):
@@ -817,7 +821,7 @@ POGLEDI = [(MOST, 30.0), (HRAM, 34.0), (DZAMIJA, 34.0), (TRG, 22.0), ((-4822.0, 
 
 def uslov(x, z, i, j):
     if any(math.hypot(x - c[0], z - c[1]) < r for c, r in POGLEDI): return 0
-    if suma_f[i, j] > 0.45: return 1.0
+    if suma_f[i, j] > 0.45: return 0 if kuce_f[i, j] > 0.1 and R.random() < 0.6 else 1.0
     if kuce_f[i, j] > 0.06: return 0.6 if R.random() < 0.2 else 0
     return 0.75 if R.random() < 0.07 else 0
 
