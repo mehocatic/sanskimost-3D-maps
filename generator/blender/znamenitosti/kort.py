@@ -138,5 +138,51 @@ while s < 18.0:                                           # pješački prelaz do
     crta_p(s, 10.6, s, 15.2, 0.5); s += 1.1
 log('KORT: %d parking mjesta' % mjesta)
 
+# ------------------------------------- zelenilo, totem, kolica -------------------------------------
+# travnati pojas s niskim drvećem prema pločniku bulevara
+POJAS = [(412.0, 111.0), (416.0, 111.0), (437.5, 195.0), (433.5, 195.0)]
+podloga(m, POJAS, TRAVA, 0.1)
+zid(m, [(416.0, 111.0), (426.4, 153.0)], 0.18, 0.22, RUB)
+zid(m, [(429.4, 162.5), (437.5, 195.0)], 0.18, 0.22, RUB)   # otvor za kolski ulaz
+podloga(m, [(412.0, 153.0), (427.0, 153.0), (429.4, 162.5), (413.5, 162.5)], ASFALT, 0.13, ocisti=False)
+for k_ in range(11):
+    t = (k_ + 0.5) / 11
+    p = (414.0 + 21.5 * t, 111.0 + 84.0 * t)
+    if 150.0 < p[1] < 166.0: continue
+    drvo(col, p, 0.42, rnd)
+for s, d in ((1.0, 21.2), (66.0, 21.2), (1.0, 10.0)):      # ostrva s travom na krajevima redova
+    q = tacka_p(s, d)
+    if not unutra(PK, q): continue
+    m.kutija(q.x, q.y, zt(q.x, q.y), 1.6, 4.6, 0.2, ang_auta + math.pi / 2, RUB)
+    m.kutija(q.x, q.y, zt(q.x, q.y) + 0.2, 1.3, 4.2, 0.08, ang_auta + math.pi / 2, TRAVA)
+    drvo(col, lokalno(q), 0.36, rnd)
+
+# visoki totem uz kolski ulaz, čitljiv iz oba smjera
+q = B((417.5, 150.0)); zz = zt(q.x, q.y)
+m.kutija(q.x, q.y, zz, 0.5, 0.5, 5.2, 0.24, CELIK)
+m.kutija(q.x, q.y, zz + 5.2, 3.6, 0.5, 3.0, 0.24, BIJELO)
+m.kutija(q.x, q.y, zz + 8.2, 3.7, 0.6, 0.25, 0.24, ZELENA)
+nt = Vector((-math.sin(0.24), math.cos(0.24)))
+for zn_ in (nt, -nt):
+    tekst(col, 'Totem KORT', 'KORT', (q.x + zn_.x * 0.3, q.y + zn_.y * 0.3, zz + 6.9), zn_, 1.2, 3.1, tuple(ZELENA), 2.0)
+    tekst(col, 'Totem hiper', 'HIPER', (q.x + zn_.x * 0.3, q.y + zn_.y * 0.3, zz + 5.8), zn_, 0.5, 2.4, tuple(OKVIR), 0.5)
+# zastave i spremište za kolica kraj ulaza
+for k_ in range(3):
+    q = tacka_p(25.0 + k_ * 1.8, 3.4); zz = zt(q.x, q.y)
+    m.kutija(q.x, q.y, zz, 0.1, 0.1, 6.0, 0, CELIK)
+    m.kutija(q.x - 0.45, q.y, zz + 4.2, 0.8, 0.05, 1.7, 0, ZELENA)
+q = tacka_p(14.0, 13.0); zz = zt(q.x, q.y); a_ = math.atan2(uz.y, uz.x)
+m.kutija(q.x, q.y, zz + 2.1, 4.6, 2.2, 0.12, a_, BIJELO)
+for du in (-2.2, 2.2):
+    for dv in (-1.0, 1.0):
+        r = q + uz * du + van * dv; m.kutija(r.x, r.y, zz, 0.1, 0.1, 2.1, a_, CELIK)
+for k_ in range(6):
+    r = q + uz * (-1.8 + k_ * 0.7); m.kutija(r.x, r.y, zz + 0.35, 0.55, 1.3, 0.6, a_, CELIK)
+# stubne svjetiljke na parkingu (prazni objekti 'Svjetiljka' pale noćni prikaz)
+for s, d in ((12.0, 21.2), (36.0, 21.2), (58.0, 21.2)):
+    q = tacka_p(s, d); zz = zt(q.x, q.y)
+    m.kutija(q.x, q.y, zz, 0.16, 0.16, 7.0, 0, CELIK); m.kutija(q.x, q.y, zz + 7.0, 1.4, 0.35, 0.18, ang_auta, OKVIR)
+    oznaka(col, 'Svjetiljka KORT', (q.x, q.y, zz + 6.8))
+
 m.objekat(col, kit.mat_atribut('KORT · boje', 0.7))
 log('KORT: zgrada i parking')
