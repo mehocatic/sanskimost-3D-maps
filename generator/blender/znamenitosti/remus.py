@@ -138,3 +138,21 @@ def prednja(a, b):
     P = [TB_(*a), TB_(*b), TB_((a[0] + b[0]) / 2, 30.0)]
     return P
 
+# istočno krilo (lijevo na fotografiji): w 0..19
+P = prednja((0, 0), (G0, 0))
+L, u, n, blok, ploha, tacka = traka_lima(P, 0, z0, H)
+for j in range(5): prozor(ploha, 1.2 + j * 1.9, 2.3 + j * 1.9, 5.0, 6.8)
+prozor(ploha, 11.0, 14.4, 5.4, 6.8)
+for j in range(2): prozor(ploha, 15.4 + j * 1.8, 16.7 + j * 1.8, 4.7, 6.9)
+for j in range(5): okrugli(tacka, 2.2 + j * 2.3, 2.1, 0.72)
+prozor(ploha, 15.0, 18.4, 0.1, 3.0)                                                  # ulaz
+# zapadno krilo (desno): w 49..71.4
+P = prednja((G1, 0), (71.4, 0))
+L, u, n, blok, ploha, tacka = traka_lima(P, 0, z0, H)
+prozor(ploha, 4.2, 8.6, 5.7, 6.8)
+for s in (0.8, 2.4): prozor(ploha, s, s + 1.0, 4.8, 6.8)
+for j in range(7): prozor(ploha, 9.8 + j * 1.65, 10.75 + j * 1.65, 4.8, 6.8)
+for j in range(6): okrugli(tacka, 5.0 + j * 2.1, 2.1, 0.7)
+for j in range(3): prozor(ploha, 17.6 + j * 1.35, 18.4 + j * 1.35, 1.3, 3.0)
+prozor(ploha, 0.6, 3.8, 0.1, 3.0)
+
