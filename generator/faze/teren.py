@@ -15,6 +15,7 @@ from scipy import ndimage
 from matplotlib.path import Path
 from zajedno import *
 import mostovi as MO
+import zidovi as ZI
 
 k = konfig(); o = okvir(k); T = k['teren']
 pod = citaj(izlaz(o['ime'], 'podaci.json'))
@@ -408,11 +409,18 @@ for ob_ in obale:
 pisi(izlaz(o['ime'], 'obale.json'), obale)
 log('automatskih mostova', len(MOSTOVI), '| komada ceste uz potok', len(obale))
 
+# kameni zidovi uz Sanu: iza zida tlo ostaje, pojas prema rijeci se spušta (faze/zidovi.py)
+Hv = H
+if k.get('zidovi_sane'):
+    H, Hv, zidovi_ = ZI.primijeni(k['zidovi_sane'], pod, ceste, H, W, voda, X, Z, S)
+    pisi(izlaz(o['ime'], 'zidovi.json'), zidovi_)
+    log('zidova uz Sanu', len(zidovi_))
+
 # zgrade u pokrivaču (za drveće i provjere)
 for b in pod['buildings']:
     C[maska(b['points']) & ~voda] = KLASE['zgrada']      # korito ostaje voda i kad tlocrt zalazi u rijeku
 
-np.savez_compressed(izlaz(o['ime'], 'teren.npz'), H=H.astype(np.float32), C=C, x0=x0, z0=z0, korak=S,
+np.savez_compressed(izlaz(o['ime'], 'teren.npz'), H=H.astype(np.float32), Hv=Hv.astype(np.float32), C=C, x0=x0, z0=z0, korak=S,
                     nivo_vode=W0, W=W.astype(np.float32), klase=json.dumps(KLASE))
 pisi(izlaz(o['ime'], 'ceste.json'), ceste)
 err = [round(float(gl(([x], [z]))[0] - h), 2) for x, z, h, _ in tlo]
