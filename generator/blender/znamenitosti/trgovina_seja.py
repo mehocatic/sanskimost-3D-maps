@@ -27,3 +27,26 @@ PLOCE = boja('#a9a7a1'); PLOCE_T = boja('#9b9994'); ZUTA = boja('#e5bd2c'); IVIC
 TRAVA = boja('#6d8f45'); GRM = boja('#c9d3b0'); LONAC = boja('#8a5a42'); LIST = boja('#3f6a2c')
 
 IZVOR = Vector((-1920.75, -338.0))                          # sjeveroistočni ugao pročelja (x, z)
+EW = Vector((-0.92, 0.392)); ES = Vector((0.392, 0.92))
+def T(w, s):
+    p = IZVOR + EW * w + ES * s; return (p.x, p.y)
+def TB_(w, s): return B(T(w, s))
+def pravokutnik(w0, w1, s0, s1): return smjer_ccw([TB_(*p) for p in ((w0, s0), (w1, s0), (w1, s1), (w0, s1))])
+def z_tla(P): return min(zt(p.x, p.y) for p in P)
+
+def pod(pts, rgb, dz, korak=2.5, ocisti=True):
+    P = smjer_ccw([B(p) for p in pts])
+    if ocisti: ocisti_zelenilo(lambda t: unutra(P, t))
+    ploha_po_terenu(m, P, lambda p: zt(p.x, p.y) + dz, rgb, korak)
+    return P
+
+def stranica(P, smjer):
+    """indeks stranice čija normala najviše gleda u smjeru (w, s)"""
+    d = EW * smjer[0] + ES * smjer[1]; d = Vector((d.x, -d.y))
+    return max(range(len(P)), key=lambda i: normala(P, i).dot(d))
+
+def zidovi(P, z0, h, rgb, sokl=0.35):
+    for i in range(len(P)):
+        L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+        ploha(0, L, -0.8, sokl, SOKL); ploha(0, L, sokl, h, rgb)
+
