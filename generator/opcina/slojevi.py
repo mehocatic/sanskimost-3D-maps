@@ -80,7 +80,7 @@ def main():
         oznake = {m['id']: [round(v, 1) for v in na_sliku(p, m['x'], m['z'], m['h'])] for m in mjesta}
         pogledi.append({'azimut': p['azimut'], 'dzi': p['dzi'], 'sirina': p['sirina'], 'visina': p['visina'],
                         'm_po_pikselu': p['m_po_pikselu'], 'slojevi': slojevi, 'oznake': oznake})
-    pisi(os.path.join(MAPA, 'slojevi.json'), {'mjesta': [{n: m[n] for n in ('id', 'naziv', 'ugao', 'detaljno')} for m in mjesta],
+    pisi(os.path.join(MAPA, 'slojevi.json'), {'mjesta': [dict({n: m[n] for n in ('id', 'naziv', 'ugao', 'detaljno')}, tlo=round(m['h'] - ZR, 1)) for m in mjesta],
                                               'pogledi': pogledi, 'atribucija': pregled['atribucija'] + '; ESA WorldCover 2021'})
     log('slojevi', [s['id'] for s in pogledi[0]['slojevi']], '| mjesta', len(mjesta))
 
