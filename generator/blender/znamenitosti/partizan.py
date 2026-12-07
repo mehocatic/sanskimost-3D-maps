@@ -33,5 +33,28 @@ def pravougaonik(Q, s0, t0, s1, t1, rgb=CRTA, dz=0.14):
 
 # tlo: izlizani beton i zemlja između terena
 podloga(m, [(204, 66), (234, 61), (264, 57), (267, 95), (265, 131), (250, 137), (236, 139), (232, 104), (207, 103)], BETON_S, 0.04)
+# ----------------------------------------- košarkaški teren ----------------------------------------
+K = [(216.0, 75.6), (228.6, 71.8), (234.0, 99.0), (221.5, 102.0)]
+podloga(m, K, LJUBICASTA, 0.09, ocisti=False)
+pravougaonik(K, 0.06, 0.04, 0.94, 0.96)
+linija(U(K, 0.06, 0.5), U(K, 0.94, 0.5))
+for t0, t1 in ((0.04, 0.24), (0.96, 0.76)):
+    pravougaonik(K, 0.32, t0, 0.68, t1)
+    for i in range(10):                                   # polukrug za tri poena
+        a0, a1 = math.pi * i / 10, math.pi * (i + 1) / 10
+        sm = 1 if t1 > t0 else -1
+        linija(U(K, 0.5 - 0.40 * math.cos(a0), t0 + sm * 0.30 * math.sin(a0)),
+               U(K, 0.5 - 0.40 * math.cos(a1), t0 + sm * 0.30 * math.sin(a1)))
+for k_ in range(26):                                      # mural na sredini terena
+    p = U(K, 0.5 + rnd.uniform(-0.22, 0.22), 0.62 + rnd.uniform(-0.1, 0.1))
+    q = B(p)
+    m.kutija(q.x, q.y, zt(q.x, q.y) + 0.1, rnd.uniform(0.8, 2.2), rnd.uniform(0.6, 1.4), 0.015,
+             rnd.uniform(0, 3.1), rnd.choice((CRVENA, boja('#4a2f4e'), boja('#6d3550'))))
+for t, sm in ((0.02, 1), (0.98, -1)):                     # koševi na plavim stubovima
+    q = B(U(K, 0.5, t)); zz = zt(q.x, q.y)
+    m.kutija(q.x, q.y, zz, 0.28, 0.28, 3.4, 0.2, PLAVA)
+    m.kutija(q.x, q.y - 0.45 * sm, zz + 2.9, 1.8, 0.1, 1.05, 0.2, BIJELO)
+    m.kutija(q.x, q.y - 0.75 * sm, zz + 3.05, 0.45, 0.5, 0.06, 0.2, NARANDZASTA)
+
 m.objekat(col, kit.mat_atribut('Partizan · boje', 0.8))
 log('Partizan: igralište')
