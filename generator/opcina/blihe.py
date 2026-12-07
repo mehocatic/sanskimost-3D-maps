@@ -454,6 +454,44 @@ for strana in (-1.2, 1.2):
     for f in (0.35, 0.7): stub(x0_ + (x1_ - x0_) * f + ox, y0_ + (y1_ - y0_) * f + oy, Z1 + (Z2 - Z1) * f - 0.2)
 platforma(33.0, -22.5, Z2, 3.2, 2.2, otvori=(2,))
 
+# šetnica se nastavlja uzbrdo sve do parkinga (po OSM stazi); na nagibu daske postaju stepenice
+RUTA = [(-10684, -2652), (-10684, -2645), (-10675, -2636), (-10682, -2631), (-10697, -2624), (-10718, -2615),
+        (-10767, -2598), (-10814, -2573), (-10845, -2550), (-10862, -2536), (-10880, -2522), (-10907, -2511),
+        (-10951, -2502), (-10988, -2496), (-11019, -2490), (-11061, -2477)]
+put = RUTA + [iz_toka(*trasa[0])]
+gusto_put = []
+for (ax, az), (bx_, bz_) in zip(put[:-1], put[1:]):
+    m_ = max(1, int(math.ceil(math.hypot(bx_ - ax, bz_ - az) / 4.5)))
+    gusto_put += [(ax + (bx_ - ax) * i / m_, az + (bz_ - az) * i / m_) for i in range(m_)]
+gusto_put.append(put[-1])
+visine = [(x, -z, h_at(x, z) + 0.7) for x, z in gusto_put[:-1]] + [vis[0]]
+for a_, b_ in zip(visine[:-1], visine[1:]):
+    dionica(a_, b_, 3.0)
+
+# parking na vrhu staze: šljunak, drvena ogradica i nekoliko automobila
+PARKING = (-10710.0, -10674.0, -2674.0, -2655.0)          # x0, x1, z0, z1
+px0, px1, pz0, pz1 = PARKING
+for i in range(12):
+    for j in range(8):
+        ugl = [(px0 + (px1 - px0) * (i + a_) / 12, pz0 + (pz1 - pz0) * (j + b_) / 8) for a_, b_ in ((0, 0), (0, 1), (1, 1), (1, 0))]
+        sm.poly([(x, -z, h_at(x, z) + 0.3) for x, z in ugl], (0.42, 0.37, 0.28))
+for a_, b_ in (((px0, pz0), (px1, pz0)), ((px0, pz0), (px0, pz1)), ((px1, pz0), (px1, pz1))):
+    for i in range(6):
+        c0 = (a_[0] + (b_[0] - a_[0]) * i / 6, a_[1] + (b_[1] - a_[1]) * i / 6)
+        c1 = (a_[0] + (b_[0] - a_[0]) * (i + 1) / 6, a_[1] + (b_[1] - a_[1]) * (i + 1) / 6)
+        ograda((c0[0], -c0[1], h_at(*c0) + 0.2), (c1[0], -c1[1], h_at(*c1) + 0.2))
+AUTA = [(0.55, 0.04, 0.03), (0.03, 0.09, 0.28), (0.72, 0.72, 0.70), (0.05, 0.05, 0.06), (0.35, 0.37, 0.40), (0.80, 0.80, 0.78)]
+for i, (dx, red) in enumerate(((4, 0), (7.4, 0), (14.2, 0), (21, 0), (24.4, 0), (31.2, 0), (10.8, 1), (27.8, 1))):
+    x = px0 + dx; z = pz0 + (4.0 if red == 0 else 14.0); y = -z; h = h_at(x, z) + 0.35
+    sm.kutija(x, y, h + 0.35, 2.1, 4.6, 0.8, 0.0, AUTA[i % len(AUTA)])
+    sm.kutija(x, y - 0.3, h + 1.15, 1.9, 2.5, 0.75, 0.0, AUTA[i % len(AUTA)])
+    sm.kutija(x, y - 0.3, h + 1.3, 1.95, 2.55, 0.4, 0.0, (0.04, 0.07, 0.10))
+    for ox in (-1.0, 1.0):
+        for oy in (-1.5, 1.5): sm.kutija(x + ox, y + oy, h, 0.35, 0.8, 0.7, 0.0, (0.02, 0.02, 0.02))
+x, z = RUTA[0][0] - 3.5, RUTA[0][1] - 1.0                  # info tabla na početku staze
+for ox in (-1.2, 1.2): sm.kutija(x + ox, -z, h_at(x, z), 0.25, 0.25, 2.6, 0.0, GREDA)
+sm.kutija(x, -z, h_at(x, z) + 1.3, 3.0, 0.2, 1.5, 0.0, (0.20, 0.30, 0.12))
+
 # posjetioci, za osjećaj veličine
 ODJECA = [(0.55, 0.05, 0.04), (0.03, 0.10, 0.35), (0.20, 0.45, 0.06), (0.03, 0.03, 0.04), (0.70, 0.22, 0.02), (0.75, 0.75, 0.72)]
 ljudi = [(*na_tlu(s_, q, 0)[:2], z) for s_, q, z in ((41, -11, Z1), (39.5, -12.5, Z1), (42, -13.5, Z1), (33, -22, Z2), (31.5, -23, Z2))]
@@ -470,10 +508,10 @@ bsdf.inputs['Emission Strength'].default_value = 0.16
 sm.objekat(kolekcija('Staza'), mat_drvo)
 cm = kit.Mreza('Putevi'); putevi = []
 for c in pod['ceste']:
+    if c['v'] == 'path' and np.median([min(math.hypot(x - a_, z - b_) for a_, b_ in gusto_put) for x, z in c['t']]) < 6: continue
     p = [(x, z) for x, z in c['t'] if xs[0] < x < xs[-1] and zs[0] < z < zs[-1]]
-    p = [(x, z) for x, z in p if not (u_tok(x, z)[0] < 150 and abs(u_tok(x, z)[1]) < 45 and u_tok(x, z)[0] > 0)]   # tu je šetnica
+    p = [(x, z) for x, z in p if not (u_tok(x, z)[0] < 160 and abs(u_tok(x, z)[1]) < 45 and u_tok(x, z)[0] > 0)]   # tu je šetnica
     if len(p) < 2: continue
-    if c['v'] == 'path' and u_tok(*p[-1])[0] < 175: p.append(iz_toka(*trasa[0]))
     gusto = []
     for (ax, az), (bx, bz) in zip(p[:-1], p[1:]):
         m_ = max(1, int(math.hypot(bx - ax, bz - az) / 3))
@@ -509,6 +547,10 @@ zauzeto = np.zeros((ny, nx), bool)
 for x, z in putevi + vodeni_put + kuce + staza_tacke:
     i = int((z - z0) / S); j = int((x - x0) / S)
     zauzeto[max(0, i - 1):i + 3, max(0, j - 1):j + 3] = True
+for x, z in gusto_put:
+    i = int((z - z0) / S); j = int((x - x0) / S)
+    zauzeto[max(0, i - 3):i + 5, max(0, j - 3):j + 5] = True
+zauzeto[int((PARKING[2] - 7 - z0) / S):int((PARKING[3] + 7 - z0) / S), int((PARKING[0] - 7 - x0) / S):int((PARKING[1] + 7 - x0) / S)] = True
 grupe = {}
 
 
