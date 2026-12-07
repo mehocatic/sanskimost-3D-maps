@@ -30,12 +30,19 @@ DNO = VRH - PAD
 USNA = -5.0                                     # ivica preko koje voda pada (m duž toka od OSM tačke)
 
 
+# osa klisure prati OSM tok Blihe: nizvodno krivuda udesno (gledano prema vodopadu)
+OSA_S = (-420.0, -168.0, -27.0, 0.0, 30.0, 86.0, 188.0, 263.0, 305.0, 420.0)
+OSA_T = (-30.0, -16.0, -1.0, 0.0, -1.0, -5.0, -41.0, -82.0, -99.0, -150.0)
+
+
 def u_tok(x, z):
-    """lokalne koordinate -> (s duž toka, t poprijeko)"""
-    return (x - SLAP[0]) * d[0] + (z - SLAP[1]) * d[1], (x - SLAP[0]) * n[0] + (z - SLAP[1]) * n[1]
+    """lokalne koordinate -> (s duž toka, q poprijeko od ose); q > 0 lijevo, q < 0 desno kad se gleda vodopad"""
+    s = (x - SLAP[0]) * d[0] + (z - SLAP[1]) * d[1]
+    return s, (x - SLAP[0]) * n[0] + (z - SLAP[1]) * n[1] - np.interp(s, OSA_S, OSA_T)
 
 
-def iz_toka(s, t_):
+def iz_toka(s, q):
+    t_ = q + float(np.interp(s, OSA_S, OSA_T))
     return SLAP[0] + d[0] * s + n[0] * t_, SLAP[1] + d[1] * s + n[1] * t_
 
 
