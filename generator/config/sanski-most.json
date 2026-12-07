@@ -266,7 +266,8 @@
       "pumpe",
       "gimnazija",
       "zdena", "lovac", "korzo", "zelena", "prijedorska", "parking_konzum", "front", "vatrogasni", "vkb17_mansarde", "front_blokovi", "dvorana_bingo", "skola_kikic", "mala_venecija", "na_sani", "bitne_zgrade", "kort",
-      "partizan", "cat_deluxe", "skola_mahala", "hipodrom_bazen", "trgovina_seja", "remus", "bazeni_olimpija", "svjetla", "kruzni_tokovi",
+      "partizan",
+      "stadion_podgrmec", "cat_deluxe", "skola_mahala", "hipodrom_bazen", "trgovina_seja", "remus", "bazeni_olimpija", "svjetla", "kruzni_tokovi",
       "tehnomobil",
       "asfalt"
     ],
@@ -301,7 +302,7 @@
       "w731722141": "bitne_zgrade",
       "w509629132": "bitne_zgrade",
       "w1080916725": "bitne_zgrade",
-      "w1080917710": "bitne_zgrade",
+      "w1080917710": "stadion_podgrmec",
       "w346175347": "bitne_zgrade",
       "w387996518": "bitne_zgrade",
       "w294800384": "bitne_zgrade",
