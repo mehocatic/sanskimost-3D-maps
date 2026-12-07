@@ -94,7 +94,7 @@ def zamuti(a, r=5, puta=3):
 col[..., :3] = np.where((o.C == 40)[..., None], (0.34, 0.54, 0.20), col[..., :3])
 tezina = zamuti(njive.astype(float))
 tezina[(X > -5815) & (X < -5390) & (Z < -2034)] *= 0.12
-tezina = tezina[..., None]
+tezina = (tezina * glatko((d_rav - 6.0) / 30.0))[..., None]
 col[..., :3] = col[..., :3] * (1 - tezina) + paleta[np.abs(traka_ * 2654435761 % 97) % len(paleta)] * tezina
 col[ravan, :3] = (0.33, 0.49, 0.18)
 col[maska(LIVADA), :3] = (0.37, 0.51, 0.19)
@@ -348,15 +348,20 @@ def mat_sljunak(ime, boje, krupno=0.11, sitno=0.9):
     return mat
 
 
-for ime, poli, h, boje in (('Šljunak', SLJUNAK, 0.03, ((0.45, 0.40, 0.30), (0.52, 0.47, 0.36), (0.58, 0.53, 0.42))),
+for ime, poli, h, boje in (('Šljunak', SLJUNAK, 0.03, ((0.33, 0.31, 0.22), (0.42, 0.38, 0.28), (0.49, 0.45, 0.34))),
                            ('Beton', DVORISTE, 0.05, ((0.35, 0.33, 0.28), (0.39, 0.37, 0.30), (0.43, 0.41, 0.34)))):
     pl = kit.Mreza(ime)
     plocha([P(x, z, h) for x, z in poli], boje[1], pl)
-    if ime == 'Šljunak':                                     # ogoljene mrlje na travi uz cestu
-        for u_, v_, ru, rv in ((30, 105, 5.0, 1.6), (47, 103, 4.0, 2.4), (14, 103, 3.0, 1.4)):
-            plocha([P(*uv(u_ + ru * math.cos(math.tau * i / 14) * (1 + 0.2 * math.sin(i * 2.3)), v_ + rv * math.sin(math.tau * i / 14)), 0.035)
-                    for i in range(14)], boje[1], pl)
     pl.objekat(kol, mat_sljunak(ime, boje, 0.07))
+
+
+# izvoženi kolotrazi od ulice do ulaza
+for pomak in (-0.9, 0.9):
+    g = zgusni([uv(56.5, 84 + pomak), uv(46, 76 + pomak), uv(36, 68 + pomak), uv(32 + pomak, 61), uv(31.9 + pomak, 54.5)], 2.0)
+    for (ax, az), (bx, bz) in zip(g[:-1], g[1:]):
+        greda((ax, az, -0.03), (bx, bz, -0.03), 0.09, (0.56, 0.52, 0.41))
+        L = math.dist((ax, az), (bx, bz)) or 1.0; nx_, nz_ = -(bz - az) / L * 0.35, (bx - ax) / L * 0.35
+        plocha([P(ax + nx_, az + nz_, 0.045), P(bx + nx_, bz + nz_, 0.045), P(bx - nx_, bz - nz_, 0.045), P(ax - nx_, az - nz_, 0.045)], (0.54, 0.50, 0.39))
 
 
 # --- ograde ----------------------------------------------------------------------------------------------
@@ -735,6 +740,9 @@ for c in o.pod['ceste']:
 cesta.objekat(o.kolekcija('Putevi'), kit.mat_atribut('Stadion · asfalt', 0.85))
 
 o.zauzeto |= ravan | fabricko | maska(LIVADA) | ZAUZETE_NJIVE
+for dv in (((512, 214), (678, 250), (672, 318), (556, 322), (490, 276)), ((478, 304), (556, 328), (532, 384), (452, 356)),
+           ((662, 188), (758, 192), (758, 246), (662, 242)), ((414, 488), (500, 488), (500, 558), (414, 558))):
+    o.zauzeto |= maska([s2(*q) for q in dv])                   # po dvorištima i vrtu ne rastu šumska stabla
 for x, z in zgusni([s4(646, 232), s4(668, 300), s4(692, 380), s4(712, 440)], 4.5):
     o.sadi('listopadno', x + R.uniform(-1.2, 1.2), z + R.uniform(-1.2, 1.2), R.uniform(0.6, 1.0))
 o.zauzmi([uv(a, b) for a in range(-60, 57, 4) for b in range(-38, 38, 4)], 3.0)
