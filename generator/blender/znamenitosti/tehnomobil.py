@@ -170,3 +170,20 @@ for j in (2, 9, 10):                            # otvorena krila prozora
     a, b = T.p(-ISTAK - 0.05, va + 0.08), T.p(-ISTAK - 0.05, va + 1.04)
     obje_strane(m, [(p.x, p.y, z0 + 6.7), (q.x, q.y, z0 + 6.7), (b.x, b.y, z0 + 7.8), (a.x, a.y, z0 + 7.8)], STAKLO_S)
 
+# prizemlje zapadnog pročelja: lijevo (sjever) bijeli zid sa staklenim ciglama, desno stakleni ulaz
+lc = T.lice(P, (-1, 0), z0)
+for v_a, v_b, vrsta in ((1.0, 5.4, 'cigle'), (7.4, 12.6, 'ulaz')):
+    for j in range(int((v_b - v_a) / 0.86)):
+        va = v_a + j * 0.86
+        if vrsta == 'cigle':
+            staklo_ploha(0, va, va + 0.8, 1.7, 2.25, 2.25, STAKLO_S, 0.05); staklo_ploha(0, va, va + 0.8, 2.3, 2.85, 2.85, STAKLO_S, 0.05)
+        else:
+            staklo_ploha(0, va, va + 0.8, 0.1, 2.3, 2.3, STAKLO, 0.06); staklo_ploha(0, va, va + 0.8, 2.4, 2.85, 2.85, STAKLO, 0.06)
+    staklo_ploha(0, v_a - 0.1, v_b + 0.05, 1.6 if vrsta == 'cigle' else 0.05, 2.95, 2.95, BIJELO if vrsta == 'cigle' else OKVIR_ST, 0.025)
+T.kutija(-0.05, 6.4, z0, 0.1, 0.9, 2.2, VRATA_G)
+
+dvovodni(T, 0, ZU, 0, SIR, z0 + ZH, ZV, KROV_SIVI, BIJELI_ZID, pre=0.45, prez=ISTAK + 0.25, zabati=(False, True))
+for v in (0.05, SIR - 0.05):                    # bijeli rub zabata nad staklom
+    a, b = T.p(-ISTAK - 0.1, v), T.p(-ISTAK - 0.1, SIR / 2)
+    greda(m, (a.x, a.y, z0 + ZH), (b.x, b.y, z0 + ZH + ZV), 0.3, BIJELO)
+
