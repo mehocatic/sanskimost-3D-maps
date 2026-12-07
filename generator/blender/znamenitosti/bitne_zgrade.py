@@ -1,5 +1,5 @@
 # Faza znamenitosti (generator): bitne javne zgrade i firme, po Google satelitu, Street Viewu i
-# fotografijama: policija, sud, dom zdravlja i bolnica, Robot, Bingo kod stadiona, Hiper Kort, Mega
+# fotografijama: policija, sud, dom zdravlja i bolnica, Robot, Bingo kod stadiona, Mega
 # Centar, autobuska stanica s peronima, stadion NK Podgrmeč, džamije, GAT, Bosnia Granit i Eše.
 import bpy, os, sys, math, random
 from mathutils import Vector
@@ -286,9 +286,6 @@ def trgovina(osm, red, zid, traka, prema, etaza=1, vis=4.6, slovo=1.1):
     return P, i
 
 Pb, ib = trgovina('w509621747', 'BINGO', BIJELO, CRVENA, (0.72, -0.7), vis=4.4, slovo=1.3)
-Pk, ik = trgovina('w225592691', 'HIPER KORT', boja('#e4e2db'), boja('#1f5fa8'), (-1, 0.2), vis=5.0)
-pod([blizu_vani(Pk, ik, 0.0, 1.5), blizu_vani(Pk, ik, 1.0, 1.5), blizu_vani(Pk, ik, 1.0, 9.0), blizu_vani(Pk, ik, 0.0, 9.0)], ASFALT)
-auta_u_nizu(blizu_vani(Pk, ik, 0.05, 5.5), blizu_vani(Pk, ik, 0.95, 5.5))
 Pm, im_ = trgovina('w731722141', 'MEGA CENTAR', boja('#e8e6e0'), CRVENA, (0.2, 1), etaza=2, vis=3.9)
 trgovina('w509629132', 'MEGA CENTAR', boja('#e8e6e0'), PLAVA, (0.2, 1), vis=4.4, slovo=0.8)
 q = B(blizu_vani(Pm, im_, 0.7, 2.4)); zz = zt(q.x, q.y)       # dostavni kamion
