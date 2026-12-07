@@ -642,7 +642,7 @@ for i in range(9):
     b0 = 194 + i * 5.6
     tlocrt([s2(668, b0), s2(752, b0 + 4), s2(752, b0 + 7), s2(668, b0 + 3)], (0.30, 0.20, 0.11) if i % 2 else (0.20, 0.36, 0.10))
 # bijela kuća na uglu uz R405: popločan prilaz, kapija sa stubovima i drvena nadstrešnica
-tlocrt([s2(a, b) for a, b in ((418, 494), (494, 492), (496, 546), (420, 548))], (0.62, 0.60, 0.55))
+tlocrt([s2(a, b) for a, b in ((418, 494), (494, 492), (496, 546), (420, 548))], (0.46, 0.45, 0.41))
 ograda_tlo([s2(366, 552), s2(436, 553)], 1.2, SIVA_OGRADA)
 ograda_tlo([s2(472, 554), s2(498, 554), s2(497, 492)], 1.2, SIVA_OGRADA)
 for a in (436, 472):
