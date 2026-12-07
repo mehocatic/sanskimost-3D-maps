@@ -120,3 +120,13 @@ cijev([(*S100(378, 566), 2.0), (*S100(398, 570), 1.4), (*S100(414, 560), 0.8), (
 c = S100(318, 505); zc = zt(*B(c))
 valjak(c, 0.22, zc + 0.3, 1.9, BIJELO, 8); valjak(c, 1.7, zc + 1.9, 0.6, CRVENA, 12, r2=0.3)
 
+# ============================================ šank (osmougao) =============================================
+c = S100(216, 398); zc = zt(*B(c))
+valjak(c, 4.3, zc, 1.1, boja('#8a6446'), 8, pomak=0.4)
+for i in range(8):
+    a = 0.4 + 2 * math.pi * i / 8; p = B(c) + Vector((math.cos(a), math.sin(a))) * 5.6
+    greda(m, (p.x, p.y, zc), (p.x, p.y, zc + 3.0), 0.2, SATOR)
+valjak(c, 6.8, zc + 2.9, 0.25, SATOR, 8, pomak=0.4)
+valjak(c, 6.8, zc + 3.15, 2.1, SATOR_S, 8, r2=0.35, pomak=0.4)
+greda(m, (*B(c), zc + 5.2), (*B(c), zc + 6.4), 0.18, TIRKIZ)
+
