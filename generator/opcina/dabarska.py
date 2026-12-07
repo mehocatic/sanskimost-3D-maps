@@ -147,7 +147,7 @@ pe.oboji(col, pe.meko(X, Z, PARKING, 2.0), (0.46, 0.41, 0.29))
 # goli kamen na strmini visoko iznad vrela
 SIPAR = [(-2322, 6352), (-2308, 6360), (-2306, 6392), (-2318, 6398), (-2326, 6376)]
 sipar = maska(SIPAR)
-col[sipar, :3] = (np.array((0.45, 0.43, 0.36)) + o.sum_polje(sipar, 0.3)[..., None] * 0.14)[sipar]
+pe.oboji(col, pe.meko(X, Z, SIPAR, 4.0) * np.clip(0.55 + o.sum_polje(sipar, 0.22) * 1.6, 0, 1), (0.30, 0.30, 0.22))
 o.teren(col)
 
 # --- stijene i pećine --------------------------------------------------------------------------
@@ -169,8 +169,11 @@ for n, (x, z, pola, vis) in enumerate(((-2315, 6376, 13.0, 19.0), (-2303, 6412, 
     pod_ = o.h_at(x, z) + o.ZR - 2.0
     for x_, z_, h_, v_ in pe.litica(o, ok, pod_, -pola, pola, lambda u, pod_=pod_, pola=pola, vis=vis: pod_ + 3 + vis * float(glatko((pola - abs(u)) / (pola * 0.7))),
               lambda u, h, pod_=pod_: 0.62 * (h - pod_), kapa=18.0, hrapavo=1.9,
-              boja=lambda p, v: mijesaj(pe.boja_vapnenca(p, v * 0.6 + 0.1), (0.62, 0.60, 0.52), 0.45), ime='Litica %d' % n):
-        if v_ > 1.25: krosnje_lit.append((x_, z_, h_))
+              boja=lambda p, v: mijesaj(mijesaj(pe.boja_vapnenca(p, v * 0.6 + 0.1), (0.62, 0.60, 0.52), 0.45), (0.20, 0.20, 0.17),
+                                        (math.sin(p[2] * 1.7 + 3.0 * noise.noise(Vector(p) * 0.09)) - 0.35) * 0.9 + noise.noise(Vector(p) * 0.45)), ime='Litica %d' % n):
+        if v_ > 1.02: krosnje_lit.append((x_, z_, h_))
+        elif noise.noise(Vector((x_ * 0.17, z_ * 0.17, h_ * 0.17 + 5.0))) > 0.08 and R.random() < 0.6:
+            o.sadi('grm', x_, z_, R.uniform(0.7, 1.6), h_ - 0.5)            # grmlje po policama razbija golu plohu
 
 # --- voda --------------------------------------------------------------------------------------
 mat_voda = pe.mat_vode(o, 'voda', 0.07)
@@ -374,6 +377,13 @@ uv, dv = V.ud(X, Z)
 zauzeto_vodom = (d_r < w_r + 1.2) | (d_k < 3.0)
 stijene_m = ((np.abs(uv) < 25) & (dv > -6) & (dv < 15)) | ((np.abs(up) < 22) & (dp > -9) & (dp < 15))
 o.zauzeto |= zauzeto_vodom | stijene_m | njiva | park_m | sipar
+kameni = []
+for i_, j_ in np.argwhere(sipar):
+    t_ = R.random()
+    if t_ < 0.012: kameni.append((float(X[i_, j_]), float(Z[i_, j_]), o.h_at(X[i_, j_], Z[i_, j_]) + o.ZR - 0.3))
+    elif t_ < 0.15: o.sadi('grm', float(X[i_, j_]), float(Z[i_, j_]), R.uniform(0.6, 1.5))
+    elif t_ < 0.165: o.sadi('listopadno', float(X[i_, j_]), float(Z[i_, j_]), R.uniform(0.35, 0.6))
+pe.kamenje(o, kameni, 0.5, 1.9)
 METE_V = [(*V.xz(-3.0, -3.0), GORNJA + 2.0), (*V.xz(-4.0, 0.0), GORNJA + 9.0), (*V.xz(10.0, -8.0), DONJA + 1.0), (*V.xz(-6.0, -8.0), DONJA + 0.5)]
 METE_P = [(*P.xz(0.0, -1.0), POD_P + 2.0), (*P.xz(0.0, 0.0), POD_P + 10.0), (*P.xz(5.0, -1.0), POD_P + 5.0), (*P.xz(-5.0, -1.0), POD_P + 5.0)]
 
