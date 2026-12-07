@@ -2,8 +2,9 @@
 
 blender -b --python-exit-code 1 --python generator/opcina/blihe.py
 Reljef s tačkom na 30 m ne vidi liticu, pa se amfiteatar, virovi i mlazovi grade ručno.
-Izgled prema fotografijama sa sanskimost.pages.dev: svijetla stijena u obliku potkovice, dva-tri tanka mlaza,
-mahovinom obrasla niša pri dnu, tirkizni vir, šumovite strane i drvena staza nizvodno.
+Izgled prema fotografijama (zemlja i zrak): potkovica vapnenačkih stijena s oker mrljama, dva mlaza koja se
+spajaju, mahovinasta niša, taman vir i kameniti potok. Gledano prema vodopadu: lijevi zid je obrastao šumom,
+desno su travnata padina, drvena šetnica s vidikovcem i šiljata stijena.
 Visina slapa je oko 56 m; širine i položaji detalja su procjena.
 """
 import bpy, bmesh, math, os, sys, random
@@ -487,35 +488,55 @@ C_VEG = kolekcija('Vegetacija')
 C_PRO = kolekcija('Prototipovi'); protos = kit.prototipovi(C_PRO)
 sc.view_layers[0].layer_collection.children['Prototipovi'].exclude = True
 zauzeto = np.zeros((ny, nx), bool)
-for x, z in putevi + vodeni_put + kuce + [iz_toka(s, t_) for s, t_ in tacke]:
+for x, z in putevi + vodeni_put + kuce + staza_tacke:
     i = int((z - z0) / S); j = int((x - x0) / S)
     zauzeto[max(0, i - 1):i + 3, max(0, j - 1):j + 3] = True
 grupe = {}
-KORAK = 5.2
+
+
+def sadi(vrsta, x, y, z, vel):
+    v = R.randrange(len(protos[vrsta]))
+    grupe.setdefault((vrsta, v), []).append((x, y, z, vel, R.uniform(0, 6.28)))
+
+
+KORAK = 4.9
 for zz in np.arange(zs[0] + 2, zs[-1] - 2, KORAK):
     for xx in np.arange(xs[0] + 2, xs[-1] - 2, KORAK):
         x = xx + R.uniform(-2, 2); z = zz + R.uniform(-2, 2)
         i = int((z - z0) / S + 0.5); j = int((x - x0) / S + 0.5)
-        s, t_ = u_tok(x, z)
-        if zauzeto[i, j] or vir[i, j] < 1.25 or (55 <= s < 300 and abs(t_) < 9) or (-190 < s < USNA and abs(t_) < 9): continue
-        strmo = stijena[i, j]
-        u_klisuri = unutra[i, j] <= 0 and s < 120
-        if u_klisuri and s < 60: continue
-        if strmo and s < 120:
-            if R.random() > 0.13: continue        # samo poneki grm na policama stijene
-            vrsta, vel = 'grm', R.uniform(0.9, 1.9)
-        else:
-            if C[i, j] in (30, 40) and np.hypot(s, t_) > 130 and R.random() < 0.85: continue
-            if C[i, j] in (50, 80) and R.random() < 0.8: continue
-            vrsta = 'cetinar' if R.random() < 0.08 else 'listopadno'
-            vel = R.uniform(0.8, 1.3)
-        v = R.randrange(len(protos[vrsta]))
-        grupe.setdefault((vrsta, v), []).append((x, -z, h_at(x, z) - 0.2, vel, R.uniform(0, 6.28)))
-for p in police[:520]:                           # grmlje i trava po policama litice
-    s, t_ = W_(p)
-    if abs(t_) < 13 and s < 12: continue
-    v = R.randrange(len(protos['grm']))
-    grupe.setdefault(('grm', v), []).append((p[0], p[1], p[2] - 0.5, R.uniform(0.6, 1.4), R.uniform(0, 6.28)))
+        s_, q = u_tok(x, z)
+        if zauzeto[i, j] or vir[i, j] < 1.25: continue
+        if 30 <= s_ < 380 and abs(q - meandar(s_)) < (6.5 if s_ < 190 else 4.0): continue
+        if -260 < s_ < USNA and abs(q) < 7: continue
+        kraj = KRAJ_L if q > 0 else KRAJ_D
+        if -2 < unutra[i, j] < sirina_zida[i, j] * 0.92 and s_ < kraj - 16 and not (s_ < USNA and abs(q) < 22): continue   # tu je ljuska litice
+        if stijena[i, j] and R.random() > 0.2: continue
+        if np.hypot(bx - x, bz - z) < 11: continue                       # šiljata stijena
+        livada = 28 < s_ < 175 and q < 0 and unutra[i, j] < 11 + 7 * noise.noise(Vector((x * 0.05, z * 0.05, 0)))
+        if livada or (unutra[i, j] <= 0 and s_ < 45):
+            if R.random() < (0.16 if livada else 0.45): sadi('grm', x, -z, h_at(x, z) - 0.3, R.uniform(0.5, 1.1))
+            continue
+        if C[i, j] in (30, 40) and np.hypot(s_, q) > 130 and R.random() < 0.85: continue
+        if C[i, j] in (50, 80) and R.random() < 0.8: continue
+        vrsta = 'cetinar' if R.random() < 0.05 else 'listopadno'
+        guste = noise.noise(Vector((x * 0.028, z * 0.028, 1.0)))
+        sadi(vrsta, x, -z, h_at(x, z) - 0.2, max(0.6, 1.02 + 0.55 * guste + R.uniform(-0.2, 0.2)))
+
+for _ in range(1500):                              # visoka trava i zeljaste biljke na padini uz šetnicu
+    s_ = R.uniform(30, 165); q = -R.uniform(5.0, 30.0)
+    x, z = iz_toka(s_, q)
+    if zauzeto[int((z - z0) / S), int((x - x0) / S)] or abs(q - meandar(s_)) < 6.5: continue
+    sadi('grm', x, -z, h_at(x, z) - 0.15, R.uniform(0.18, 0.42))
+
+for p, s_, q, v in police:                         # drveće i grmlje po policama litice (lijevi zid je obrastao)
+    sum1 = noise.noise(Vector(p) * 0.06)
+    if abs(q) < 13 and s_ < 14: continue
+    if q > 0 and s_ > 6:
+        if sum1 + (0.55 - v) * 0.55 < -0.04: continue
+        if v < 0.76: sadi('listopadno', p[0], p[1], p[2] - 2.4, R.uniform(0.42, 0.74))
+        else: sadi('grm', p[0], p[1], p[2] - 0.7, R.uniform(0.7, 1.3))
+    elif noise.noise(Vector(p) * 0.095 + Vector((7, 1, 3))) > 0.24:
+        sadi('grm', p[0], p[1], p[2] - 0.6, R.uniform(0.6, 1.3))
 for (vrsta, v), lista in grupe.items():
     kit.instance_na_tackama(C_VEG, '%s %d' % (vrsta, v), lista, protos[vrsta][v])
 log('stabala i grmova', sum(len(l) for l in grupe.values()))
