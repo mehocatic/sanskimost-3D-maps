@@ -386,6 +386,25 @@ for s_ in (-1, 1):
     kvad(*uv(0.0, -37.4 + s_ * 0.19), 4.15, 5.7, 0.04, 3.0, ang_u, (0.12, 0.12, 0.125))
 
 
+def na_ogradi(u_):
+    """tačka na sjevernoj ogradi (malo prema terenu) za položaj u duž igrališta"""
+    g = [((p[0] - C[0]) * U[0] + (p[1] - C[1]) * U[1], (p[0] - C[0]) * V[0] + (p[1] - C[1]) * V[1]) for p in OGRADA_S]
+    return uv(u_, float(np.interp(u_, [a for a, _ in g], [b for _, b in g])) + 0.3)
+
+
+# reklamne table sponzora uz sjevernu ogradu, licem prema terenu
+REKLAME = [('', BIJELA, CRNA), ('NK RUDAR', ZELENA, BIJELA), ('MONTAŽA PERŠIĆ', BIJELA, (0.45, 0.02, 0.02)), ('ES MONTAGE', CRNA, BIJELA),
+           ('RESTORAN EMIR', BIJELA, TZELENA), ('', BIJELA, CRNA), ('"WOOD TEAM"', CRNA, BIJELA)]
+for i in range(22):
+    u0_ = -29.0 + i * 2.65
+    a, b = na_ogradi(u0_), na_ogradi(u0_ + 2.5)
+    x, z, ang_ = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, ugao(b[0] - a[0], b[1] - a[1])
+    sadrzaj, pozadina, slova = REKLAME[i % len(REKLAME)]
+    kvad(x, z, 0.15, 2.5, 0.08, 1.45, ang_, pozadina)
+    if sadrzaj:
+        nx_, nz_ = V[0] * 0.07, V[1] * 0.07
+        tekst(sadrzaj, x + nx_, z + nz_, 0.9, 0.45, ang_, slova, 2.3)
+
 # --- igralište: trake košene trave, izlizana mjesta, linije, golovi i zastavice ----------------------------------
 trava = kit.Mreza('Igralište')
 n = 18
