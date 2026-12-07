@@ -27,3 +27,32 @@ SATOR = boja('#5a4034'); SATOR_S = boja('#6b4d3f'); CRVENA = boja('#d8493a'); NA
 ZELENA_S = boja('#8cc63f'); TIRKIZ = boja('#7fcbe0'); PLAVA_C = boja('#2766b4'); PIJESAK = boja('#d8bd8a')
 TUJA = boja('#33501f'); TUJA_S = boja('#40602a'); ROZA = boja('#d99a92'); ZIDIC = boja('#8f8a80')
 
+def pod(pts, rgb, dz, korak=3.0, ocisti=True):
+    P = smjer_ccw([B(p) for p in pts])
+    if ocisti: ocisti_zelenilo(lambda t: unutra(P, t))
+    ploha_po_terenu(m, P, lambda p: zt(p.x, p.y) + dz, rgb, korak)
+    return P
+
+def S100(sx, sy):
+    """piksel pomoćnog Esri snimka (8 px/m, sredina -3140, -490) -> lokalno (x, z)"""
+    return (-3140.0 + (sx - 400) / 8.0, -490.0 + (sy - 320) / 8.0)
+
+def valjak(c, r, z0, h, rgb, seg=12, r2=None, pomak=0.0):
+    r2 = r if r2 is None else r2; p = B(c)
+    for i in range(seg):
+        a0, a1 = pomak + 2 * math.pi * i / seg, pomak + 2 * math.pi * (i + 1) / seg
+        m.poly([(p.x + r * math.cos(a0), p.y + r * math.sin(a0), z0), (p.x + r * math.cos(a1), p.y + r * math.sin(a1), z0),
+                (p.x + r2 * math.cos(a1), p.y + r2 * math.sin(a1), z0 + h), (p.x + r2 * math.cos(a0), p.y + r2 * math.sin(a0), z0 + h)], rgb)
+        m.poly([(p.x, p.y, z0 + h), (p.x + r2 * math.cos(a0), p.y + r2 * math.sin(a0), z0 + h),
+                (p.x + r2 * math.cos(a1), p.y + r2 * math.sin(a1), z0 + h)], rgb)
+
+def glatko(P, n=4):
+    out = []; N = len(P)
+    for i in range(N):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[(i + 1) % N], P[(i + 2) % N]
+        for k_ in range(n):
+            t = k_ / n
+            out.append(tuple(0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t * t
+                                    + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t ** 3) for j in (0, 1)))
+    return out
+
