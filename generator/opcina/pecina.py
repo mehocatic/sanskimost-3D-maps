@@ -165,7 +165,7 @@ def _tunel(o, okv, pod, otvor, dubina, duzina, rubovi, boja, ime):
             x, z = okv.xz(uu, d)
             p = o.P(x, z, hh)
             verts.append(p)
-            boje.append(mijesaj(mijesaj(boja(p, 0.35), (0.04, 0.035, 0.025), 0.35), (0.002, 0.002, 0.002), min(1.0, t * 2.2) ** 0.7))
+            boje.append(mijesaj(mijesaj(boja(p, 0.35), (0.04, 0.035, 0.025), 0.35), (0.002, 0.002, 0.002), min(1.0, 0.25 + t * 2.8) ** 0.8))
     M = len(obris)
     faces = [(k_ * M + i, (k_ + 1) * M + i, (k_ + 1) * M + i + 1, k_ * M + i + 1) for k_ in range(K) for i in range(M - 1)]
     faces.append(tuple(K * M + i for i in range(M)))
@@ -320,3 +320,21 @@ def ocisti(o, okv, u0, u1, d0, d1):
     def unutra(t):
         u, d = okv.ud(t[0], -t[1]); return u0 < u < u1 and d0 < d < d1
     for kljuc in o.grupe: o.grupe[kljuc] = [t for t in o.grupe[kljuc] if not unutra(t)]
+
+
+def plato(o, m, poli, boja, iznad=0.18, prstenova=24):
+    """makadamski plato glatkih rubova (o.ploha ih pravi nazubljene): prstenovi od težišta do ruba poligona"""
+    rub = []
+    for a, b in zip(poli, poli[1:] + poli[:1]):
+        n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 1.2))
+        rub += [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(n)]
+    cx, cz = sum(p[0] for p in poli) / len(poli), sum(p[1] for p in poli) / len(poli)
+
+    def t(p, k):
+        x, z = cx + (p[0] - cx) * k / prstenova, cz + (p[1] - cz) * k / prstenova
+        return (x, -z, o.h_at(x, z) + iznad)
+    for a, b in zip(rub, rub[1:] + rub[:1]):
+        for k in range(prstenova):
+            c = [t(a, k), t(b, k), t(b, k + 1), t(a, k + 1)] if k else [t(a, 0), t(b, 1), t(a, 1)]
+            gore = (c[1][0] - c[0][0]) * (c[2][1] - c[0][1]) - (c[1][1] - c[0][1]) * (c[2][0] - c[0][0]) > 0
+            m.poly(c if gore else c[::-1], boja)
