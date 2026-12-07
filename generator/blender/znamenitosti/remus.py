@@ -246,3 +246,17 @@ for s in (25.0, 40.0, 55.0):                                                    
 for w in (9.0, 24.0, 41.0, 58.0): kutija(w, 6.0, zr, 2.6, 1.8, 0.9, LIM)
 for k_ in range(4): kutija(67.0 + (k_ % 2) * 2.6, 3.2 + (k_ // 2) * 2.6, zr, 2.0, 2.0, 1.1, LIM_T)
 
+# ------------------------------------------------ srednji dio s bijelim krovom ------------------------------
+for w0_, w1_, rgb in ((33.0, 65.0, KROV_B), (0.5, 33.0, KROV_S)):
+    P = pravokutnik(w0_, w1_, 66.0, 90.0); ocisti_zelenilo(lambda t, P=P: unutra(P, t))
+    z = bok(P, H + 0.5, prozori=False)
+    ploha_krova(m, P, z + H + 0.5, rgb)
+    w = w0_ + 2.0
+    while w < w1_ - 0.5:
+        kutija(w, 78.0, z + H + 0.5, 0.16, 23.6, 0.12, LIM); w += 2.4
+for k_ in range(3): kutija(68.5, 71.0 + k_ * 5.5, zt(*TB_(68.5, 71.0 + k_ * 5.5)), 4.0, 3.6, 3.2 + k_ % 2, LIM_T)
+for w, s in ((67.5, 86.0), (70.5, 86.5)):                                              # silosi uz zapadni zid
+    p = TB_(w, s); zz = zt(p.x, p.y)
+    for a in range(4): m.kutija(p.x, p.y, zz, 2.2, 0.95, 7.0, a * math.pi / 4, LIM)
+    m.kutija(p.x, p.y, zz + 7.0, 1.2, 1.2, 0.6, UGAO, LIM_T)
+
