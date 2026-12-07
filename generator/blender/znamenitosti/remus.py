@@ -97,3 +97,11 @@ for r in range(3):
     for k_ in range(6): stablo(97 + k_ * 5.2 + rnd.uniform(-1, 1), 90 + r * 7 + rnd.uniform(-1, 1), rnd.uniform(0.55, 0.8))
 for k_ in range(34): stablo(-17 - rnd.uniform(0, 26), 99 + rnd.uniform(0, 66), rnd.uniform(0.55, 0.95))
 
+def svjetiljka(w, s, ime, vis=8.0):
+    p = TB_(w, s); z0 = zt(p.x, p.y)
+    greda(m, (p.x, p.y, z0), (p.x, p.y, z0 + vis), 0.16, boja('#8d9092'))
+    tanjiri.kutija(p.x, p.y, z0 + vis, 0.9, 0.45, 0.22, UGAO, BIJELO)
+    oznaka(col, 'Svjetiljka ' + ime, (p.x, p.y, z0 + vis - 0.1))
+for j, (w, s) in enumerate(((-20, -12.8), (2, -12.8), (30, -13), (52, -13), (70, -12), (30, 168), (66, 168), (-9, 70), (-9, 120))):
+    svjetiljka(w, s, 'REMUS %d' % (j + 1))
+
