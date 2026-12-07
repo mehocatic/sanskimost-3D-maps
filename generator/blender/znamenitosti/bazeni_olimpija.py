@@ -310,3 +310,21 @@ ograda([(-3173.0, -562.5), (-3154.0, -558.5)], 0.9, TAMNO, zid=BETON, korak=4.0)
 ograda([(-3144.0, -556.5), (-3135.0, -554.0), (-3084.0, -536.0)], 0.9, TAMNO, zid=BETON, korak=4.0)
 ograda([(-3078.0, -533.5), (-3045.0, -520.5)], 1.3, TAMNO, zid=ZIDIC, korak=3.4)
 
+# ================================================ parking =================================================
+def auta_red(od, do, popuna, razmak=2.8):
+    a, b = B(od), B(do); d = b - a; u = d.normalized(); n = Vector((-u.y, u.x)); br = int(d.length // razmak)
+    for j in range(br + 1):
+        p = a + u * (j * razmak)
+        m.poly([(v.x, v.y, zt(v.x, v.y) + 0.16) for v in (p - n * 2.4 - u * 0.06, p - n * 2.4 + u * 0.06, p + n * 2.4 + u * 0.06, p + n * 2.4 - u * 0.06)], CRTA)
+        if j < br and rnd.random() < popuna:
+            c = p + u * razmak / 2
+            auto(m, c, math.atan2(n.y, n.x), zt(c.x, c.y) + 0.12, rnd.choice(AUTA))
+auta_red((-3170.0, -546.5), (-3123.0, -528.5), 0.85)        # uz tuje
+auta_red((-3165.0, -556.0), (-3088.0, -529.0), 0.6)         # uz cestu
+auta_red((-3117.0, -533.0), (-3093.0, -523.5), 0.5)         # pred restoranom
+for od, do in (((-3085.5, -499.0), (-3085.5, -479.0)), ((-3064.0, -488.0), (-3064.0, -470.0))):   # ljeti i na livadi istočno
+    a, b = Vector(od), Vector(do)
+    for j in range(8):
+        if rnd.random() < 0.65:
+            q = a.lerp(b, j / 7); c = B((q.x, q.y)); auto(m, c, rnd.uniform(-0.15, 0.15), zt(c.x, c.y) + 0.05, rnd.choice(AUTA))
+
