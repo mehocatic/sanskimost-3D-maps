@@ -134,5 +134,39 @@ for s in (5.0, 9.5, 14.0, 18.5):
 for s in (2.0, 25.0, 33.0):
     drvo(col, ispred(a, b, s, 4.4, (-1, 1)), 0.62, rnd)
 
+# -------------------------------------- niski objekat zelenog krova --------------------------------
+P = tlocrt('w237029468'); z0 = min(zt(p.x, p.y) for p in P)
+for i in range(len(P)):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    ploha(0, L, -0.8, 5.6, BIJELO)
+    br = max(1, int((L - 0.8) // 3.2)); w = (L - 0.8) / br
+    for j in range(br):
+        s = 0.4 + w * (j + 0.5)
+        ploha(s - w * 0.4, s + w * 0.4, 0.1, 2.7, STAKLO, 0.07)
+        ploha(s - 0.7, s + 0.7, 3.6, 4.9, STAKLO, 0.07)
+    blok(L / 2, 3.0, L + 0.2, 0.9, 0.18, boja('#3f8a63'), 0.0)
+mansarda(m, P, z0 + 5.6, 1.5, 4.0, 0.5, boja('#4f9b78'), vrh=boja('#5fa886'))
+
+# ---------------------------------- nova zgrada u gradnji (neomalterisana) -------------------------
+# na satelitu skelet istočno od dugog bloka, na dronskom snimku iz novembra 2026. zidana od cigle
+G = tlocrt([(531.0, 330.0), (550.0, 323.0), (568.0, 367.0), (549.0, 374.0)])
+z0 = min(zt(p.x, p.y) for p in G)
+ocisti_zelenilo(lambda t: unutra(G, t))
+podloga(m, [(526.0, 329.0), (552.0, 318.0), (574.0, 370.0), (547.0, 380.0)], boja('#a89a80'), 0.05)
+OPEKA = boja('#b9673f'); BETON = boja('#bdb9b0')
+for f in range(6):
+    z = f * 3.0
+    ploha_krova(m, uvuci(G, -0.25), z0 + z + 3.0, BETON)
+    for i in range(len(G)):
+        L, u, n, blok, ploha, tacka = lice(G, m, i, z0)
+        ploha(0, L, z + 2.75, z + 3.0, BETON, 0.25)
+        br = max(1, int(L // 3.6)); w = L / br
+        for j in range(br + 1):
+            blok(min(L - 0.18, max(0.18, j * w)), z, 0.35, 0.35, 2.75, BETON, -0.2)
+        for j in range(br):
+            if f < 5:
+                ploha(j * w, (j + 1) * w, z, z + 2.75, OPEKA, -0.05)
+                ploha(j * w + w * 0.28, j * w + w * 0.72, z + 0.9, z + 2.3, TAMNO, -0.02)
+
 m.objekat(col, kit.mat_atribut('Blokovi Bulevar · boje', 0.75))
 log('blokovi uz Bulevar: %d' % len(CFG['zgrade']))
