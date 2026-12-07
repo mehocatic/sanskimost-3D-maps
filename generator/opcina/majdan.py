@@ -499,6 +499,84 @@ valjak(SAD, 0.18, 0.75, D0 + 1.45, D0 + 1.7, BIJELA, 12)
 valjak(SAD, 0.12, 0.4, D0 + 2.0, D0 + 2.18, BIJELA, 10)
 o.zauzmi([ml(a, b) for a in range(-20, 11, 3) for b in range(-10, 12, 3)], 2.5)
 
+# --- Trg Amira Žilića: Cvijet sjećanja (vijenac na osam stubova sa zvjezdastom rešetkom), jarboli, klupe -----------
+T0 = h_put(*TRG) + 0.2
+BIJ_S, SIVA_S = (0.80, 0.80, 0.78), (0.52, 0.53, 0.52)
+
+
+def okolo(r, u, c=TRG):
+    return c[0] + r * math.cos(u), c[1] + r * math.sin(u)
+
+
+def greda(a, b, h, sirina, debljina, boja):
+    kvad((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, h, math.dist(a, b), sirina, debljina, ugao(b[0] - a[0], b[1] - a[1]), boja)
+
+
+ravna([okolo(5.8, math.tau * i / 24) for i in range(24)], (0.56, 0.53, 0.46), 0.17)
+ravna([(-4833, -6839.9), (-4820, -6839.9), (-4820, -6838.1), (-4833, -6838.1)], (0.56, 0.53, 0.46), 0.15)
+ravna([(-4810, -6839.9), (-4802.5, -6839.9), (-4802.5, -6838.1), (-4810, -6838.1)], (0.56, 0.53, 0.46), 0.15)
+for k in range(8):
+    x, z = okolo(3.9, math.tau * (k + 0.5) / 8)
+    valjak((x, z), 0.28, 0.28, T0 - 0.1, T0 + 0.3, SIVA_S, 8)
+    valjak((x, z), 0.15, 0.14, T0 + 0.3, T0 + 4.5, BIJ_S, 8)
+for k in range(32):                                           # vijenac
+    u0, u1 = math.tau * k / 32, math.tau * (k + 1) / 32
+    d_ = [okolo(4.45, u0), okolo(4.45, u1), okolo(3.45, u1), okolo(3.45, u0)]
+    dolje, gore = [o.P(*p, T0 + 4.5) for p in d_], [o.P(*p, T0 + 4.95) for p in d_]
+    m.poly(gore, BIJ_S); m.poly(dolje[::-1], SIVA_S)
+    for i in (0, 2): m.poly([dolje[i], dolje[i + 1], gore[i + 1], gore[i]], BIJ_S)
+for k in range(8):                                            # latice: zvjezdasta rešetka
+    greda(okolo(3.6, math.tau * k / 8), okolo(3.6, math.tau * (k + 3) / 8), T0 + 4.62 + 0.015 * k, 0.22, 0.16, SIVA_S)
+for k in range(16):
+    greda(okolo(1.55, math.tau * k / 16), okolo(1.55, math.tau * (k + 1) / 16), T0 + 4.7, 0.16, 0.14, BIJ_S)
+kvad(*TRG, T0, 3.6, 0.9, 1.25, 0.12, (0.52, 0.47, 0.37))      # spomen-zid s pločama
+kvad(*TRG, T0 + 1.25, 3.8, 1.05, 0.16, 0.12, (0.66, 0.63, 0.55))
+for s_ in (-0.47, 0.47):
+    kvad(TRG[0] + 0.12 * s_, TRG[1] + s_, T0 + 0.3, 2.8, 0.06, 0.75, 0.12, (0.06, 0.06, 0.065))
+for dx, boja in ((-1.2, (0.60, 0.05, 0.04)), (0.0, (0.75, 0.73, 0.66)), (1.2, (0.05, 0.30, 0.08))):      # cvijeće
+    for s_ in (-1.0, 1.0): valjak((TRG[0] + dx, TRG[1] + s_), 0.3, 0.2, T0, T0 + 0.3, boja, 8)
+
+
+def zastava(x, z, bih):
+    h = h_put(x, z) + 0.2
+    valjak((x, z), 0.11, 0.07, h, h + 8.6, (0.55, 0.56, 0.55), 8)
+    def p(u, v): return o.P(x + 0.1 + u, z + 0.14 * math.sin(u * 2.6), h + v)
+    podloga = (0.02, 0.05, 0.30) if bih else (0.82, 0.82, 0.78)
+    for i in range(6):
+        a, b = i * 0.35, (i + 1) * 0.35
+        m.poly([p(a, 7.1), p(b, 7.1), p(b, 8.5), p(a, 8.5)], podloga)
+    for d in (-0.03, 0.03):
+        if bih: m.poly([(q[0], q[1] + d, q[2]) for q in (p(0.55, 8.48), p(1.7, 8.48), p(1.7, 7.12))], (0.85, 0.65, 0.03))
+        else: m.poly([(q[0], q[1] + d, q[2]) for q in (p(0.65, 8.25), p(1.45, 8.25), p(1.45, 7.7), p(1.05, 7.35), p(0.65, 7.7))], (0.03, 0.12, 0.30))
+
+
+zastava(-4809.8, -6842.8, True)
+zastava(-4820.4, -6834.6, False)
+for x, z in ((-4826.0, -6832.0), (-4827.0, -6848.0), (-4808.5, -6847.0), (-4807.0, -6834.5)):      # klupe okrenute spomeniku
+    a = ugao(TRG[0] - x, TRG[1] - z) + math.pi / 2; h = h_put(x, z) + 0.2
+    n = ((TRG[0] - x) / math.dist(TRG, (x, z)), (TRG[1] - z) / math.dist(TRG, (x, z)))
+    kvad(x, z, h + 0.42, 2.0, 0.55, 0.12, a, (0.35, 0.17, 0.06))
+    kvad(x - n[0] * 0.3, z - n[1] * 0.3, h + 0.6, 2.0, 0.1, 0.55, a, (0.35, 0.17, 0.06))
+    for s_ in (-0.8, 0.8): kvad(x + math.cos(a) * s_, z - math.sin(a) * s_, h, 0.1, 0.5, 0.45, a, (0.05, 0.05, 0.05))
+# Hajr česma: kameni zid s koritom
+HC = (-4863.0, -6843.0); h = h_put(*HC) + 0.1
+kvad(*HC, h, 0.6, 2.2, 1.9, 0.0, (0.55, 0.50, 0.40))
+kvad(HC[0], HC[1], h + 1.9, 0.8, 2.4, 0.2, 0.0, (0.66, 0.62, 0.52))
+kvad(HC[0] + 0.32, HC[1], h + 1.0, 0.08, 0.9, 0.55, 0.0, (0.80, 0.78, 0.70))
+kvad(HC[0] + 0.75, HC[1], h, 0.85, 1.7, 0.45, 0.0, (0.50, 0.46, 0.37))
+kvad(HC[0] + 0.75, HC[1], h + 0.45, 0.6, 1.45, 0.03, 0.0, (0.10, 0.28, 0.32))
+ravna([(-4865, -6846), (-4859.5, -6846), (-4859.5, -6840), (-4865, -6840)], (0.50, 0.47, 0.40), 0.1)
+# živica od tuja uz cestu
+ZIVICA = [(-4866.0, -6857.9), (-4850.0, -6856.4), (-4834.0, -6857.8), (-4821.0, -6854.2), (-4807.5, -6850.2)]
+for x, z in zgusni(ZIVICA, 1.05):
+    if math.hypot(x + 4843, z + 6857) < 1.8: continue          # prolaz
+    h = h_put(x, z); v = R.uniform(1.25, 1.8)
+    valjak((x, z), 0.52, 0.34, h, h + v * 0.55, (0.055, 0.17, 0.04), 7, False)
+    valjak((x, z), 0.34, 0.03, h + v * 0.55, h + v, (0.07, 0.21, 0.05), 7, False)
+o.zauzmi([(x, z) for x in range(-4871, -4801, 3) for z in range(-6858, -6824, 3) if u_poligonu(x, z, PARK)], 2.0)
+LIPE = [(-4857, -6850), (-4846, -6851), (-4837, -6851.5), (-4855, -6832), (-4843, -6833), (-4800.5, -6845), (-4868, -6831), (-4857, -6827.5), (-4836, -6844)]
+for x, z in LIPE: o.sadi('listopadno', x, z, R.uniform(0.85, 1.15))
+
 # --- kraj ----------------------------------------------------------------------------------------------
 m.objekat(o.kolekcija('Majdan'), kit.mat_atribut('Majdan · zidovi', 0.85))
 o.zavrsi()
