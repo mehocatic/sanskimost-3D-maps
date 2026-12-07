@@ -130,3 +130,35 @@ valjak(c, 6.8, zc + 2.9, 0.25, SATOR, 8, pomak=0.4)
 valjak(c, 6.8, zc + 3.15, 2.1, SATOR_S, 8, r2=0.35, pomak=0.4)
 greda(m, (*B(c), zc + 5.2), (*B(c), zc + 6.4), 0.18, TIRKIZ)
 
+# ============================================ tobogani ====================================================
+def kula(c, vis, sir, platforme, rgb=PLAVA_C):
+    """čelični toranj: četiri noge, podesti s ogradom i stepenice"""
+    p = B(c); z = zt(p.x, p.y); h = sir / 2
+    uglovi = [Vector((p.x - h, p.y - h)), Vector((p.x + h, p.y - h)), Vector((p.x + h, p.y + h)), Vector((p.x - h, p.y + h))]
+    for q in uglovi: greda(m, (q.x, q.y, z), (q.x, q.y, z + vis + 1.1), 0.22, rgb)
+    for h_ in platforme:
+        m.kutija(p.x, p.y, z + h_, sir + 0.5, sir + 0.5, 0.18, 0.0, LIM)
+        for a, b in zip(uglovi, uglovi[1:] + uglovi[:1]):
+            greda(m, (a.x, a.y, z + h_ + 1.1), (b.x, b.y, z + h_ + 1.1), 0.09, LIM)
+            greda(m, (a.x, a.y, z + h_ - 0.1), (b.x, b.y, z + h_ - 1.8), 0.09, rgb)
+    dno = 0.0; strana = 1
+    for h_ in platforme:                                    # kosa stepeništa uz toranj
+        a = (p.x - h * strana, p.y - h - 0.7, z + dno); b = (p.x + h * strana, p.y - h - 0.7, z + h_)
+        greda(m, a, b, 0.5, LIM); greda(m, (a[0], a[1], a[2] + 1.0), (b[0], b[1], b[2] + 1.0), 0.08, rgb)
+        dno = h_; strana = -strana
+    return z
+
+kula(S100(138, 372), 8.0, 4.2, (4.0, 8.0))
+# crveni tobogan sa spiralom, zeleni s petljom, narandžasti S prema doskočnom bazenu
+def spirala(c, r, h0, h1, krugova, a0, rgb, deb=1.1):
+    n = int(18 * krugova); tacke = []
+    for i in range(n + 1):
+        t = i / n; a = a0 + 2 * math.pi * krugova * t
+        tacke.append((c[0] + r * math.cos(a), c[1] + r * math.sin(a), h0 + (h1 - h0) * t))
+    return tacke
+sp = spirala(S100(50, 372), 2.9, 6.2, 2.4, 1.25, 0.0, CRVENA)
+cijev([(*S100(120, 366), 8.2), (*S100(96, 350), 7.0)] + sp + [(*S100(80, 400), 1.8), (*S100(118, 420), 1.2), (*S100(168, 470), 0.6)], 1.1, CRVENA)
+zl = spirala(S100(46, 318), 3.0, 7.0, 3.6, 0.9, -0.6, ZELENA_S)
+cijev([(*S100(128, 362), 8.2), (*S100(95, 318), 7.6)] + zl + [(*S100(40, 372), 3.0), (*S100(52, 420), 2.0), (*S100(90, 452), 1.1), (*S100(172, 482), 0.6)], 1.05, boja('#3f9e4a'))
+cijev([(*S100(140, 384), 8.2), (*S100(108, 400), 6.4), (*S100(90, 424), 5.0), (*S100(104, 446), 3.8), (*S100(138, 440), 2.8),
+       (*S100(150, 458), 1.8), (*S100(160, 478), 1.0), (*S100(180, 486), 0.6)], 1.1, NARANDZA)
