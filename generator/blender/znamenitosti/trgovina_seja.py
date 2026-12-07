@@ -184,3 +184,15 @@ for i in range(4):
 i = stranica(KR, (0, -1)); L, u, n, blok, ploha, tacka = lice(KR, m, i, zk)
 for s in (L - 4.0, L - 10.5): ploha(s - 1.5, s + 1.5, 0.05, 3.0, boja('#7d8286'), 0.09)       # rolo vrata prema parkingu
 
+# ------------------------------------------------ niži dio s ravnim krovom (zapadno) -------------------------
+NZ = pravokutnik(W, 32.0, 22.0, 35.0); zn = z_tla(NZ); HN = 4.4
+zidovi(NZ, zn, HN, boja('#ccd3dc'))
+ploha_krova(m, NZ, zn + HN, RAVNI)
+for i in range(4):
+    L, u, n, blok, ploha, tacka = lice(NZ, m, i, zn)
+    blok(L / 2, HN - 0.3, L + 0.2, 0.2, 0.5, PLAVA, -0.08)
+    for j in range(int(L // 3.6)):
+        s = 2.0 + j * 3.6; ploha(s - 1.0, s + 1.0, 0.9, 2.7, BIJELO, 0.05); ploha(s - 0.9, s + 0.9, 1.0, 2.6, STAKLO, 0.08)
+for w_, s_ in ((23.5, 25.0), (28.0, 31.0)):
+    p = TB_(w_, s_); m.kutija(p.x, p.y, zn + HN, 1.8, 1.2, 0.7, 0.4, LIM)
+
