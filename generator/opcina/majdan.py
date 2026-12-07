@@ -27,7 +27,7 @@ DZ_DVOR = [(-4828, -6893), (-4797, -6893), (-4794, -6857), (-4826, -6864)]
 SKOLA_DVOR = [(-4846, -6824), (-4801, -6829), (-4799, -6795), (-4844, -6790)]
 BETON = [(-4791, -6759), (-4803, -6742), (-4772, -6720), (-4760, -6736)]
 TERENF = [(-4646, -6681), (-4680, -6629), (-4767, -6686), (-4734, -6737)]
-MEZARJA = [(-4887, -6676), (-4847, -7421)]
+MEZARJA = [(-4887, -6676), (-4850.5, -7416.5)]
 
 
 def ugao(dx, dz):
@@ -724,6 +724,15 @@ valjak(gm, 0.8, 1.5, h + 13.0, h + 14.0, BIJELA, 12, False)
 valjak(gm, 1.5, 1.5, h + 14.0, h + 14.8, (0.62, 0.61, 0.55), 12)
 valjak(gm, 0.95, 0.04, h + 17.0, h + 21.0, (0.05, 0.14, 0.08), 12, False)
 o.zauzmi([(GU[0] + a, GU[1] + b) for a in range(-10, 9, 3) for b in range(-8, 9, 3)], 3.0)
+gu_u, gu_v = (0.71, -0.70), (0.70, 0.71)
+ravna([(GU[0] + gu_u[0] * a + gu_v[0] * b, GU[1] + gu_u[1] * a + gu_v[1] * b) for a, b in ((-9.0, -7.0), (8.0, -7.0), (8.0, 7.0), (-9.0, 7.0))], (0.52, 0.50, 0.44))
+ulica = min((p for c in o.pod['ceste'] for p in zgusni([tuple(t) for t in c['t']], 2.0)), key=lambda p: math.hypot(p[0] - GU[0], p[1] - GU[1]))
+duz = math.hypot(ulica[0] - GU[0], ulica[1] - GU[1]); sm = ((ulica[0] - GU[0]) / duz, (ulica[1] - GU[1]) / duz); popr = (-sm[1] * 1.5, sm[0] * 1.5)
+if duz > 9.0:                                                # popločan prilaz od ulice
+    pocetak = (GU[0] + sm[0] * 6.0, GU[1] + sm[1] * 6.0)
+    ravna([(pocetak[0] + popr[0], pocetak[1] + popr[1]), (ulica[0] + popr[0], ulica[1] + popr[1]),
+           (ulica[0] - popr[0], ulica[1] - popr[1]), (pocetak[0] - popr[0], pocetak[1] - popr[1])], (0.52, 0.50, 0.44), 0.16)
+    o.zauzmi(zgusni([pocetak, ulica], 2.0), 2.0)
 
 # --- mezarja: bijeli nišani (raspored je procjena) ---------------------------------------------------------------
 for cx, cz in MEZARJA:
@@ -737,6 +746,9 @@ for cx, cz in MEZARJA:
             kvad(x, z, h - 0.1, 0.34, 0.26, v, ugao(0.7, 0.7), boja)
             kvad(x, z, h + v - 0.1, 0.45, 0.4, 0.26, ugao(0.7, 0.7) + 0.8, boja)
     o.zauzmi([(cx + a, cz + b) for a in range(-14, 15, 3) for b in range(-13, 14, 3)], 2.0)
+    uglovi = [(cx + i * 2.7 + j * 1.2, cz + j * 3.2 - i * 0.8) for i, j in ((-5.4, -4.4), (5.4, -4.4), (5.4, 4.4), (-5.4, 4.4))]
+    ograda(uglovi + uglovi[:1], 3.0, 1.05, stub=(0.10, 0.16, 0.12), zidic=(0.55, 0.53, 0.47), gustina=0.55)     # ograda mezarja
+    o.zauzmi(zgusni(uglovi + uglovi[:1], 2.0), 1.5)
 
 # --- ostale kuće: Microsoftovi tlocrti i OSM, s prilazom od ceste, vrtom ili voćkama ------------------------------
 ZIDOVI = [(0.82, 0.78, 0.68), (0.84, 0.83, 0.79), (0.84, 0.83, 0.79), (0.80, 0.62, 0.38), (0.66, 0.30, 0.17), (0.74, 0.74, 0.62), (0.80, 0.55, 0.45)]
@@ -841,7 +853,7 @@ for x, z, a, boja in ((-4800.5, -6865.0, 2.1, (0.55, 0.56, 0.58)), (-4797.2, -68
     o.auto(m, x, z, a, boja)
 
 # --- raslinje: šuma po padinama, voćke po dvorištima, vrbe uz potok ---------------------------------------------
-POGLEDI = [(MOST, 30.0), (HRAM, 34.0), (DZAMIJA, 34.0), (TRG, 22.0), ((-4822.0, -6814.0), 28.0), (KRUZNI, 24.0)]
+POGLEDI = [(MOST, 30.0), (HRAM, 34.0), (DZAMIJA, 34.0), (TRG, 22.0), ((-4822.0, -6814.0), 28.0), (KRUZNI, 24.0)] + [(c, 23.0) for c in MEZARJA] + [(GU, 20.0)]
 
 
 def uslov(x, z, i, j):
