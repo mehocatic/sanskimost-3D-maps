@@ -336,3 +336,17 @@ tekst(col, 'Natpis na visokoj zgradi', 'www.Elios.info', p, lc[2], 0.34, 2.4, bo
 c = sa(lc, A, 0, 10.4); lc[4](c - 0.4, c + 0.4, AH - 1.8, AH - 0.7, boja('#7f8a63'), 0.08)
 greda(m, lc[5](sa(lc, A, 0, 4.9), 0.2, 0.12), lc[5](sa(lc, A, 0, 4.9), AH, 0.12), 0.14, TAMNO)   # oluk
 
+# duge strane: losos polja, prozori i dva stupca balkona
+for strana, v_ in (((0, -1), 0.0), ((0, 1), AW)):
+    lc = A.lice(P, strana, z0)
+    for u0_, u1_ in ((0.0, 0.5), (10.5, 15.5), (22.0, 27.5)):
+        a, b = sorted((sa(lc, A, u0_, v_), sa(lc, A, u1_, v_))); pruga(lc, a, b, PODNOZJE, AH, LOSOS)
+    prozori_spratova(lc, [sa(lc, A, u, v_) for u in (1.8, 8.8, 11.9, 14.2, 20.6, 23.4, 26.0, 28.6)], z0, 1.05)
+    for u in (5.2, 17.7):
+        for k_ in range(BRS): balkon(A, lc, sa(lc, A, u, v_), PODNOZJE + k_ * SPR, 3.4)
+lc = A.lice(P, (1, 0), z0)                      # južna strana
+prozori_spratova(lc, [2.0, 4.8, 8.2, 11.0], z0)
+a, b = lc[0] / 2 - 0.9, lc[0] / 2 + 0.9; pruga(lc, a, b, PODNOZJE, AH, LOSOS)
+lc = A.lice(P, (0, -1), z0)
+c = sa(lc, A, 8.8, 0.0); lc[4](c - 1.4, c + 1.4, 0.0, 1.95, VRATA_G, 0.08)                      # garažna vrata
+
