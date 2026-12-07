@@ -115,3 +115,26 @@ LUK = [luk(j / N) for j in range(N + 1)]
 HALA = poli([(0, 0), (G0, 0)] + LUK + [(G1, 0), (71.4, 0), (73.0, 8.0), (64.0, 10.0), (64.0, 66.0), (0, 66.0)])
 z0 = z_tla(HALA); ocisti_zelenilo(lambda t: unutra(HALA, t))
 
+def traka_lima(P, i, z, h, sokl=0.5):
+    """zid od vodoravno valovitog lima"""
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z)
+    ploha(0, L, -0.8, sokl, SOKL); ploha(0, L, sokl, h, LIM)
+    r = sokl + 0.45
+    while r < h - 0.1: ploha(0, L, r, r + 0.07, LIM_R, 0.02); r += 0.45
+    ploha(0, L, h - 0.14, h + 0.12, BIJELO, 0.05)
+    return L, u, n, blok, ploha, tacka
+
+def prozor(ploha, s0, s1, za, zb):
+    ploha(s0 - 0.09, s1 + 0.09, za - 0.09, zb + 0.09, LIM_T, 0.05); ploha(s0, s1, za, zb, STAKLO, 0.08)
+
+def okrugli(tacka, s, z, r):
+    for rr, van, rgb in ((r + 0.14, 0.06, LIM_T), (r, 0.09, STAKLO)):
+        pts = [tacka(s + rr * math.cos(a * math.pi / 8), z + rr * math.sin(a * math.pi / 8), van) for a in range(16)]
+        obje_strane(m, pts, rgb)
+    greda(m, tacka(s, z - r, 0.1), tacka(s, z + r, 0.1), 0.05, LIM_T)
+
+def prednja(a, b):
+    """lice od tačke a do b (w, s) na pročelju; s teče slijeva nadesno gledano s ceste"""
+    P = [TB_(*a), TB_(*b), TB_((a[0] + b[0]) / 2, 30.0)]
+    return P
+
