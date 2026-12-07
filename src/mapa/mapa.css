@@ -15,3 +15,7 @@ body.kt-nocna #kt-karta{background:#0f1830}
 .kt-nocna .kt-dugmad button:hover{background:#2a3760}
 .kt-nocna #kt-atribucija{color:#c3cbe4;background:#1b2644c0}
 .kt-svjetla{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.kt-oznake{position:fixed;inset:0;pointer-events:none;z-index:3}
+.kt-oznake[hidden]{display:none}
+.kt-oznaka{position:absolute;left:0;top:0;pointer-events:auto;border:0;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;color:#fff;background:#2f4a28;box-shadow:0 1px 4px #0004}
+.kt-blizu .kt-oznaka{opacity:.7}.kt-blizu .kt-oznaka:hover{opacity:1}

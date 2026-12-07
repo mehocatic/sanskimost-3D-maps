@@ -11,3 +11,6 @@ __pycache__/
 
 # preuzeti 3D modeli: licenca ne dozvoljava dijeljenje fajlova
 /modeli/
+
+# pretopljeni rubovi za kartu općine (pravi ih generator/opcina/rubovi.py)
+/public/mapa/*-rub-*
