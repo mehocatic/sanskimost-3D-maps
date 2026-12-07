@@ -1,6 +1,6 @@
 # Faza znamenitosti (generator): bitne javne zgrade i firme, po Google satelitu, Street Viewu i
 # fotografijama: policija, sud, dom zdravlja i bolnica, Robot, Bingo kod stadiona, Hiper Kort, Mega
-# Centar, autobuska stanica s peronima, stadion NK Podgrmeč, džamije, Remus, GAT, Bosnia Granit i Eše.
+# Centar, autobuska stanica s peronima, stadion NK Podgrmeč, džamije, GAT, Bosnia Granit i Eše.
 import bpy, os, sys, math, random
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -463,7 +463,6 @@ def hala(osm, zid, traka, rkrov, vis, red, prema, vrata=3):
     auta_u_nizu(blizu_vani(P, i, 0.05, 10.0), blizu_vani(P, i, 0.6, 10.0), popuna=0.7)
     return P, i
 
-hala('w1145939239', boja('#dcdedd'), PLAVA, boja('#c9ccce'), 8.0, 'REMUS', (1, 0.4), 5)
 hala('w686399779', boja('#c9cdd1'), boja('#24457c'), boja('#aeb3b7'), 8.4, 'GAT d.o.o.', (-0.8, -0.5), 3)
 hala('w686399797', boja('#d8d8d3'), boja('#4a4e55'), boja('#c0c2c1'), 7.2, 'BOSNIA GRANIT', (0.9, -0.4), 2)
 q = B((432, 1806))                                        # naslagani blokovi granita
