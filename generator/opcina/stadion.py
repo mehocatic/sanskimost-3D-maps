@@ -727,6 +727,13 @@ w.objekat(o.kolekcija('Voda'), kit.mat_atribut('Stadion · voda', 0.15))
 for c in o.pod['ceste']:                                       # sjeverna uličica na snimku završava kod klupa
     if c['v'] == 'service':
         c['t'] = [p for p in c['t'] if not (-5700 < p[0] < -5640 and -2080 < p[1] < -2030)]
+ULICA = [(-5581.0, -2031.0), (-5583.5, -2022.0), (-5592.0, -1999.0), (-5602.0, -1972.5), (-5615.0, -1947.5), (-5625.0, -1929.0),
+         (-5633.5, -1914.0), (-5639.0, -1895.0)]                 # ulica uz stadion po satelitu (OSM je ~5 m bliže zidu)
+for c in o.pod['ceste']:
+    if c['v'] == 'residential':
+        blizu = [i for i, (x, z) in enumerate(c['t']) if -5645 < x < -5576 and -2032 < z < -1890]
+        if len(blizu) > 3:
+            c['t'] = c['t'][:blizu[0]] + [list(p) for p in ULICA] + c['t'][blizu[-1] + 1:]
 o.putevi(preskoci=('secondary',))
 cesta = kit.Mreza('Glavna cesta')                              # R405: širi asfalt sa srednjom linijom
 for c in o.pod['ceste']:
