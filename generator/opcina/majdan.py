@@ -652,6 +652,190 @@ def zebra(lat, lon):
 for lat, lon in ((44.8287956, 16.6054945), (44.8283975, 16.6050127), (44.8284229, 16.6053383), (44.8285127, 16.605377), (44.8284228, 16.6057656)):
     zebra(lat, lon)
 
+# --- stadion NK Bratstvo i betonsko igralište ------------------------------------------------------------------
+A_, B_, C_, D_ = TERENF
+DU = ((D_[0] - A_[0]) / math.dist(A_, D_), (D_[1] - A_[1]) / math.dist(A_, D_))
+KU = ((B_[0] - A_[0]) / math.dist(A_, B_), (B_[1] - A_[1]) / math.dist(A_, B_))
+DUZ, SIRI = math.dist(A_, D_), math.dist(A_, B_)
+
+
+def tp(a, b):
+    return A_[0] + DU[0] * a + KU[0] * b, A_[1] + DU[1] * a + KU[1] * b
+
+
+ig = kit.Mreza('Igralista')
+for k in range(12):
+    a0, a1 = DUZ * k / 12, DUZ * (k + 1) / 12
+    ravna([tp(a0, 0), tp(a1, 0), tp(a1, SIRI), tp(a0, SIRI)], (0.24, 0.47, 0.12) if k % 2 else (0.30, 0.55, 0.15), 0.12, ig)
+
+
+def linija(tacke, eps=0.17, sirina=0.22, boja=(0.82, 0.82, 0.78)):
+    g = zgusni(tacke, 2.0)
+    kit.traka(ig, [(x, -z, o.h_at(x, z)) for x, z in g], sirina, eps, boja)
+
+
+r0, r1, s0_, s1_ = 3.0, DUZ - 3.0, 3.0, SIRI - 3.0
+linija([tp(r0, s0_), tp(r1, s0_), tp(r1, s1_), tp(r0, s1_), tp(r0, s0_)])
+linija([tp(DUZ / 2, s0_), tp(DUZ / 2, s1_)])
+linija([tp(DUZ / 2 + 9.15 * math.cos(math.tau * i / 32), SIRI / 2 + 9.15 * math.sin(math.tau * i / 32)) for i in range(33)])
+for kraj, s_ in ((r0, 1), (r1, -1)):
+    for dubina, pola in ((16.5, 20.0), (5.5, 9.0)):
+        linija([tp(kraj, SIRI / 2 - pola), tp(kraj + s_ * dubina, SIRI / 2 - pola), tp(kraj + s_ * dubina, SIRI / 2 + pola), tp(kraj, SIRI / 2 + pola)])
+    for b in (SIRI / 2 - 3.66, SIRI / 2 + 3.66):
+        x, z = tp(kraj, b); kvad(x, z, tlo(x, z), 0.18, 0.18, 2.5, 0.0, BIJELA)
+    greda(tp(kraj, SIRI / 2 - 3.66), tp(kraj, SIRI / 2 + 3.66), tlo(*tp(kraj, SIRI / 2)) + 2.44, 0.16, 0.16, BIJELA)
+    for b in np.arange(SIRI / 2 - 3.6, SIRI / 2 + 3.7, 0.9):
+        greda(tp(kraj, b), tp(kraj - s_ * 1.8, b), tlo(*tp(kraj, b)) + 2.4, 0.04, 0.04, (0.60, 0.60, 0.58))
+        x, z = tp(kraj - s_ * 1.8, b); kvad(x, z, tlo(x, z), 0.05, 0.05, 2.4, 0.0, (0.60, 0.60, 0.58))
+ograda([tp(-1.5, -1.5), tp(DUZ + 1.5, -1.5), tp(DUZ + 1.5, SIRI + 1.5), tp(-1.5, SIRI + 1.5), tp(-1.5, -1.5)], 3.0, 1.1, (0.62, 0.63, 0.62), None, 1.6,
+       lambda x, z: tlo(x, z))
+o.zauzmi([tp(a, b) for a in np.arange(-3, DUZ + 4, 4) for b in np.arange(-3, SIRI + 4, 4)], 3.0)
+ravna(BETON, (0.40, 0.40, 0.39), 0.16, ig)
+bc = (sum(p[0] for p in BETON) / 4, sum(p[1] for p in BETON) / 4)
+bu = ((BETON[2][0] - BETON[1][0]) / math.dist(BETON[1], BETON[2]), (BETON[2][1] - BETON[1][1]) / math.dist(BETON[1], BETON[2]))
+bv = (-bu[1], bu[0])
+
+
+def bp(a, b):
+    return bc[0] + bu[0] * a + bv[0] * b, bc[1] + bu[1] * a + bv[1] * b
+
+
+linija([bp(-17.5, -9), bp(17.5, -9), bp(17.5, 9), bp(-17.5, 9), bp(-17.5, -9)], 0.2, 0.16)
+linija([bp(0, -9), bp(0, 9)], 0.2, 0.16)
+linija([bp(3 * math.cos(math.tau * i / 20), 3 * math.sin(math.tau * i / 20)) for i in range(21)], 0.2, 0.16)
+for s_ in (-1, 1):
+    for b in (-1.5, 1.5):
+        x, z = bp(17.4 * s_, b); kvad(x, z, tlo(x, z), 0.14, 0.14, 2.1, 0.0, (0.55, 0.05, 0.04))
+    greda(bp(17.4 * s_, -1.5), bp(17.4 * s_, 1.5), tlo(*bp(17.4 * s_, 0)) + 2.05, 0.14, 0.14, (0.55, 0.05, 0.04))
+o.zauzmi([bp(a, b) for a in range(-20, 21, 3) for b in range(-12, 13, 3)], 2.0)
+ig.objekat(o.kolekcija('Putevi'), kit.mat_atribut('Majdan · igralište', 0.9))
+
+# --- džamija Gornji Utriš (izgled je procjena: seoska džamija s četverovodnim krovom i munarom) -------------------
+GU = (-4786.0, -7357.5)
+h = tlo(*GU)
+zgrada(GU, (0.71, -0.70), 11.0, 9.2, h, 5.0, krov=(0.36, 0.09, 0.04), sljeme=2.8, spratova=1, cetverovodni=True)
+gm = (GU[0] - 6.8, GU[1] + 3.0)
+valjak(gm, 0.9, 0.8, h - 0.3, h + 17.0, BIJELA, 12)
+valjak(gm, 0.8, 1.5, h + 13.0, h + 14.0, BIJELA, 12, False)
+valjak(gm, 1.5, 1.5, h + 14.0, h + 14.8, (0.62, 0.61, 0.55), 12)
+valjak(gm, 0.95, 0.04, h + 17.0, h + 21.0, (0.05, 0.14, 0.08), 12, False)
+o.zauzmi([(GU[0] + a, GU[1] + b) for a in range(-10, 9, 3) for b in range(-8, 9, 3)], 3.0)
+
+# --- mezarja: bijeli nišani (raspored je procjena) ---------------------------------------------------------------
+for cx, cz in MEZARJA:
+    for i in range(-5, 6):
+        for j in range(-4, 5):
+            x = cx + i * 2.7 + j * 1.2 + R.uniform(-0.8, 0.8); z = cz + j * 3.2 - i * 0.8 + R.uniform(-0.8, 0.8)
+            a_, b_ = o.indeks(x, z)
+            if R.random() < 0.4 or o.zauzeto[a_, b_] or not o.u_okviru(x, z) or (i / 5.5) ** 2 + (j / 4.5) ** 2 > 1: continue
+            h = tlo(x, z); v = R.uniform(0.9, 1.6)
+            boja = (0.80, 0.78, 0.70) if R.random() < 0.8 else (0.32, 0.32, 0.29)
+            kvad(x, z, h - 0.1, 0.34, 0.26, v, ugao(0.7, 0.7), boja)
+            kvad(x, z, h + v - 0.1, 0.45, 0.4, 0.26, ugao(0.7, 0.7) + 0.8, boja)
+    o.zauzmi([(cx + a, cz + b) for a in range(-14, 15, 3) for b in range(-13, 14, 3)], 2.0)
+
+# --- ostale kuće: Microsoftovi tlocrti i OSM, s prilazom od ceste, vrtom ili voćkama ------------------------------
+ZIDOVI = [(0.82, 0.78, 0.68), (0.84, 0.83, 0.79), (0.84, 0.83, 0.79), (0.80, 0.62, 0.38), (0.66, 0.30, 0.17), (0.74, 0.74, 0.62), (0.80, 0.55, 0.45)]
+KROVOVI = [(0.50, 0.11, 0.05), (0.38, 0.085, 0.045), (0.58, 0.18, 0.07), (0.24, 0.12, 0.08), (0.16, 0.15, 0.15)]
+ms = citaj(os.path.join(OVDJE, '..', '..', 'data', 'opcina', 'ms-stari-majdan.json'))
+kuce = [(b['points'], b['height']) for b in ms]
+kuce += [([tuple(p) for p in p_], 5.5) for p_ in o.pod['zgrade'] if all(o.u_okviru(x, z) for x, z in p_)]
+ceste_t = [zgusni([tuple(t) for t in c['t']], 3.0) for c in o.pod['ceste']
+           if c['v'] in STILOVI and any(o.u_okviru(x, z, 0) for x, z in c['t'])]
+ceste_n = np.array([p for g in ceste_t for p in g])
+sjedista = []
+for pts, vis in kuce:
+    if tuple(pts[0]) == tuple(pts[-1]): pts = pts[:-1]
+    cx = sum(p[0] for p in pts) / len(pts); cz = sum(p[1] for p in pts) / len(pts)
+    ivice = sorted(((math.hypot(b[0] - a[0], b[1] - a[1]), b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:] + pts[:1])), reverse=True)
+    _, dx, dz = ivice[0]; L = math.hypot(dx, dz); u = (dx / L, dz / L); v = (-u[1], u[0])
+    a_ = [(p[0] - cx) * u[0] + (p[1] - cz) * u[1] for p in pts]; b_ = [(p[0] - cx) * v[0] + (p[1] - cz) * v[1] for p in pts]
+    sx, sy = max(a_) - min(a_), max(b_) - min(b_)
+    i, j = o.indeks(cx, cz)
+    if any(math.hypot(cx - a, cz - b) < 13 for a, b in POSEBNE) or d_voda[i, j] < 6.0: continue
+    if any(u_poligonu(cx, cz, p) for p in (PORTA, PARK, DZ_DVOR, SKOLA_DVOR, TERENF, BETON)): continue
+    if any(math.hypot(cx - a, cz - b) < 13 for a, b in MEZARJA) or math.hypot(cx - GU[0], cz - GU[1]) < 12: continue
+    spratova = 1 if vis < 5.0 or sx * sy < 55 else 2
+    zgrada((cx, cz), u, max(sx, 4.0), max(sy, 3.5), min(tlo(cx + u[0] * a, cz + u[1] * a) for a in (-sx / 3, 0, sx / 3)),
+           3.1 if spratova == 1 else 5.4, zid=R.choice(ZIDOVI), krov=R.choice(KROVOVI), sljeme=min(2.9, max(1.2, sy * 0.30)),
+           spratova=spratova, cetverovodni=R.random() < 0.3 and sx > sy * 1.15, strehe=0.45)
+    sjedista.append((cx, cz, u, max(sx, 4.0), max(sy, 3.5)))
+    o.zauzmi([(cx + u[0] * a + v[0] * b, cz + u[1] * a + v[1] * b) for a in np.arange(-sx / 2, sx / 2 + 1, 3) for b in np.arange(-sy / 2, sy / 2 + 1, 3)], 2.5)
+log('kuća', len(sjedista))
+
+
+def slobodno(x, z, svoja):
+    i, j = o.indeks(x, z)
+    if d_voda[i, j] < 6.0: return False
+    return not any(s_ is not svoja and math.hypot(x - s_[0], z - s_[1]) < max(s_[3], s_[4]) * 0.6 + 1.0 for s_ in sjedista)
+
+
+dvor = kit.Mreza('Dvorista')
+for kuca_ in sjedista:
+    cx, cz, u, sx, sy = kuca_
+    d = np.hypot(ceste_n[:, 0] - cx, ceste_n[:, 1] - cz); n = int(np.argmin(d))
+    if 7.0 < d[n] < 30.0:                                     # šljunčani prilaz do ulaza
+        cil = (float(ceste_n[n, 0]), float(ceste_n[n, 1]))
+        sm = ((cil[0] - cx) / d[n], (cil[1] - cz) / d[n])
+        pocetak = (cx + sm[0] * min(sx, sy) * 0.55, cz + sm[1] * min(sx, sy) * 0.55)
+        g = zgusni([pocetak, cil], 2.0)
+        if all(slobodno(x, z, kuca_) for x, z in g):
+            kit.traka(dvor, [(x, -z, o.h_at(x, z)) for x, z in g], 2.4, 0.18, (0.50, 0.45, 0.34))
+            o.zauzmi(g, 1.5)
+    v = (-u[1], u[0]); s_ = 1 if R.random() < 0.5 else -1
+    vc = (cx + v[0] * s_ * (sy / 2 + 5.5), cz + v[1] * s_ * (sy / 2 + 5.5))
+    i, j = o.indeks(*vc)
+    if o.u_okviru(*vc) and not o.zauzeto[i, j] and slobodno(*vc, kuca_) and R.random() < 0.4:      # povrtnjak u ravnim lijehama
+        for k in range(5):
+            b = -2.4 + k * 1.2
+            g = [(vc[0] + u[0] * a + v[0] * b, vc[1] + u[1] * a + v[1] * b) for a in (-3.5, 0.0, 3.5)]
+            kit.traka(dvor, [(x, -z, o.h_at(x, z)) for x, z in g], 0.7, 0.2, (0.20, 0.13, 0.07) if k % 2 else (0.20, 0.36, 0.09))
+        o.zauzmi([(vc[0] + u[0] * a, vc[1] + u[1] * a) for a in (-3, 0, 3)], 3.0)
+    elif o.u_okviru(*vc) and not o.zauzeto[i, j] and slobodno(*vc, kuca_) and R.random() < 0.6:
+        o.sadi('listopadno', vc[0], vc[1], R.uniform(0.45, 0.65))
+dvor.objekat(o.kolekcija('Putevi'), kit.mat_atribut('Majdan · dvorišta', 0.95))
+
+# --- stubovi uz R404 i parkirani automobili ----------------------------------------------------------------------
+for c in o.pod['ceste']:
+    if c['v'] != 'secondary': continue
+    g = zgusni([tuple(t) for t in c['t']], 4.0)
+    for n in range(3, len(g) - 1, 9):
+        (ax, az), (bx, bz) = g[n], g[n + 1]
+        L = math.hypot(bx - ax, bz - az) or 1
+        x, z = ax - (bz - az) / L * 5.0, az + (bx - ax) / L * 5.0
+        if not o.u_okviru(x, z) or math.hypot(x - KRUZNI[0], z - KRUZNI[1]) < 28 or u_poligonu(x, z, PARK) or math.hypot(x - DZAMIJA[0], z - DZAMIJA[1]) < 24: continue
+        h = h_put(x, z)
+        valjak((x, z), 0.17, 0.12, h - 0.2, h + 8.0, (0.42, 0.40, 0.35), 7)
+        kvad(x, z, h + 7.6, 0.1, 1.2, 0.1, ugao(bx - ax, bz - az), (0.20, 0.18, 0.15))
+for x, z, a, boja in ((-4801.0, -6865.5, 2.1, (0.55, 0.56, 0.58)), (-4799.0, -6870.5, 2.1, (0.03, 0.05, 0.10)),
+                      (-4818.0, -6826.4, 0.13, (0.50, 0.04, 0.03)), (-4869.5, -6874.0, 1.2, (0.62, 0.63, 0.64))):
+    if (x, z) != (-4869.5, -6874.0): o.auto(m, x, z, a, boja)
+
+# --- raslinje: šuma po padinama, voćke po dvorištima, vrbe uz potok ---------------------------------------------
+POGLEDI = [(MOST, 30.0), (HRAM, 34.0), (DZAMIJA, 34.0), (TRG, 22.0), ((-4822.0, -6814.0), 28.0), (KRUZNI, 24.0)]
+
+
+def uslov(x, z, i, j):
+    if any(math.hypot(x - c[0], z - c[1]) < r for c, r in POGLEDI): return 0
+    if suma_f[i, j] > 0.45: return 1.0
+    if kuce_f[i, j] > 0.06: return 0.6 if R.random() < 0.2 else 0
+    return 0.75 if R.random() < 0.07 else 0
+
+
+o.suma(4.9, uslov, cetinari=0.08)
+for v_ in vode:
+    for n in range(0, len(v_), 2):
+        x, z = v_[n]
+        for s_ in (-1, 1):
+            if R.random() < 0.45: continue
+            px, pz = x + R.uniform(-1.5, 1.5), z + s_ * R.uniform(5.5, 8.5)
+            i, j = o.indeks(px, pz)
+            if not o.u_okviru(px, pz) or d_voda[i, j] < 4.6 or o.zauzeto[i, j] or math.hypot(px - MOST[0], pz - MOST[1]) < 16: continue
+            if any(math.hypot(px - c[0], pz - c[1]) < r for c, r in POGLEDI[1:]) or math.hypot(px - MOST[0], pz - MOST[1]) < 30 or R.random() < 0.5:
+                o.sadi('grm', px, pz, R.uniform(0.8, 1.6))
+            else:
+                o.sadi('listopadno', px, pz, R.uniform(0.55, 0.85))
+
 # --- kraj ----------------------------------------------------------------------------------------------
 m.objekat(o.kolekcija('Majdan'), kit.mat_atribut('Majdan · zidovi', 0.85))
 o.zavrsi()
