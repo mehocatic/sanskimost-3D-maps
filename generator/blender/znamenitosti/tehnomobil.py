@@ -95,3 +95,28 @@ def dvovodni(f, u0, u1, v0, v1, z, vis, rgb, zid, uzduz_u=True, pre=0.45, prez=0
         if ima: obje_strane(m, [T(a, c0, z), T(a, c1, z), T(a, sr, z + vis - 0.06)], zid)
 
 
+def cetverovodni(f, u0, u1, v0, v1, z, vis, rgb, pre=0.7):
+    """krov na četiri vode sa sljemenom duž u i tamnom strehom"""
+    a0, a1, c0, c1 = u0 - pre, u1 + pre, v0 - pre, v1 + pre
+    sr = (c0 + c1) / 2; uv = min((c1 - c0) / 2, (a1 - a0) / 2 - 0.2)
+    def T(a, c, zz):
+        q = f.p(a, c); return (q.x, q.y, zz)
+    s0, s1 = T(a0 + uv, sr, z + vis), T(a1 - uv, sr, z + vis)
+    uglovi = [T(a0, c0, z), T(a1, c0, z), T(a1, c1, z), T(a0, c1, z)]
+    obje_strane(m, [uglovi[0], uglovi[1], s1, s0], rgb); obje_strane(m, [uglovi[2], uglovi[3], s0, s1], rgb)
+    obje_strane(m, [uglovi[1], uglovi[2], s1], rgb); obje_strane(m, [uglovi[3], uglovi[0], s0], rgb)
+    for i in range(4): greda(m, uglovi[i], uglovi[(i + 1) % 4], 0.28, STREHA)
+    greda(m, s0, s1, 0.24, STREHA)
+
+
+def dimnjak(f, u, v, z, h=1.6):
+    f.kutija(u, v, z, 0.7, 0.7, h, boja('#7a6a62')); f.kutija(u, v, z + h, 0.85, 0.85, 0.18, TAMNO)
+
+
+def pod(pts, rgb, dz, korak=2.5, ocisti=True):
+    P = smjer_ccw([B(p) for p in pts])
+    if ocisti: ocisti_zelenilo(lambda t: unutra(P, t))
+    ploha_po_terenu(m, P, lambda p: zt(p.x, p.y) + dz, rgb, korak)
+    return P
+
+
