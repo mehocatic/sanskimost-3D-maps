@@ -250,3 +250,31 @@ for i in range(len(RES)):
             ploha(s - 0.75, s + 0.75, H1 + 0.8, H1 + 2.5, TAMNO, 0.05); ploha(s - 0.65, s + 0.65, H1 + 0.9, H1 + 2.4, STAKLO, 0.08)
             if j % 2 == 0: ploha(s - 0.45, s + 0.45, 1.0, 2.2, STAKLO, 0.05)
         if L > 4: blok(L - 0.5, 0.2, 0.14, 0.12, H2 - 0.2, TAMNO)         # oluk
+# ravni krov sa širokim vijencem (smeđi nad zaobljenim dijelom)
+V = uvuci(RES, -0.9)
+for i in range(len(V)):
+    j = (i + 1) % len(V)
+    rgb = SMEDJE if na_krivini(i) else BIJELO
+    obje_strane(m, [(V[i].x, V[i].y, zr + H2), (V[j].x, V[j].y, zr + H2), (V[j].x, V[j].y, zr + H2 + 0.9), (V[i].x, V[i].y, zr + H2 + 0.9)], rgb)
+ploha_krova(m, V, zr + H2, BIJELO)
+ploha_krova(m, V, zr + H2 + 0.88, KROV)
+for x_, z_ in ((-3102.0, -508.0), (-3108.0, -503.0), (-3099.0, -497.0)):
+    p = B((x_, z_)); m.kutija(p.x, p.y, zr + H2 + 0.9, 1.4, 1.0, 0.55, 0.4, LIM)
+# ulaz s lukom na istočnom kraju sjevernog pročelja i natpis prema cesti
+def prema(smjer):
+    d = Vector((smjer[0], -smjer[1])).normalized()
+    return max(range(len(RES)), key=lambda i: (RES[(i + 1) % len(RES)] - RES[i]).length ** 0.5 * normala(RES, i).dot(d))
+i = prema((0.37, -0.93)); L, u, n, blok, ploha, tacka = lice(RES, m, i, zr)
+s = 2.6
+ploha(s - 1.1, s + 1.1, 0.1, 2.3, TAMNO, 0.07)
+m.poly([tacka(s + 1.1 * math.cos(math.pi * j / 10), 2.3 + 1.1 * math.sin(math.pi * j / 10), 0.07) for j in range(11)], TAMNO)
+tekst(col, 'Natpis OLIMPIJA', 'OLIMPIJA', tacka(L * 0.55, H2 - 0.65, 0.12), n, 1.1, 11.0, tuple(boja('#1f5fa8')), 1.6)
+tekst(col, 'Natpis RESTORAN', 'RESTORAN', tacka(L * 0.55, 3.0, 0.12), n, 0.6, 6.0, tuple(SMEDJE), 1.2)
+
+# kapija s lukom između restorana i tuja (ulaz na bazene)
+a, b = B((-3121.8, -522.8)), B((-3116.2, -520.6)); d = b - a; ang = math.atan2(d.y, d.x); zk = zt(a.x, a.y)
+for q in (a, b): m.kutija(q.x, q.y, zk, 0.8, 0.8, 3.4, ang, BIJELO); m.kutija(q.x, q.y, zk + 3.4, 1.0, 1.0, 0.25, ang, SMEDJE)
+luk = [a.lerp(b, t / 12) for t in range(13)]
+for t, (p, q) in enumerate(zip(luk[:-1], luk[1:])):
+    greda(m, (p.x, p.y, zk + 3.0 + 1.3 * math.sin(math.pi * t / 12)), (q.x, q.y, zk + 3.0 + 1.3 * math.sin(math.pi * (t + 1) / 12)), 0.45, SMEDJE)
+
