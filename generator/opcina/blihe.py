@@ -143,56 +143,107 @@ ca = me.color_attributes.new('Boja', 'FLOAT_COLOR', 'POINT'); ca.data.foreach_se
 me.materials.append(kit.mat_atribut('Teren · pokrivač', 0.95))
 C_TER = kolekcija('Teren'); C_TER.objects.link(D.objects.new('Teren', me))
 
-# --- ljuska litice: gusta mreža s policama i vodoravnim slojevima ------------------------------
-def W(s, t_, z):
-    x, zz = iz_toka(s, t_); return (x, -zz, z - ZR)
+# --- litica: gusta mreža s rebrima, policama i mrljama boje po tjemenima -------------------------
+def W(s, q, z):
+    x, zz = iz_toka(s, q); return (x, -zz, z - ZR)
+
+
+def W_(p):  # (x, y, z) -> (s, q)
+    return u_tok(p[0], -p[1])
+
+
+def mijesaj(a, b, f):
+    f = min(max(f, 0.0), 1.0)
+    return tuple(x + (y - x) * f for x, y in zip(a, b))
+
+
+def boja_stijene(p, visina, lijevo):
+    """boja vapnenca u tački p; visina 0 (dno) .. 1 (vrh)"""
+    v = Vector(p)
+    c = mijesaj((0.25, 0.25, 0.22), (0.53, 0.48, 0.36), 0.55 + 1.1 * noise.noise(v * 0.07) + 0.5 * noise.noise(v * 0.22))
+    oker = noise.noise(Vector((v.x * 0.055, v.y * 0.055, v.z * 0.030)) + Vector((17, 5, 2)))
+    c = mijesaj(c, (0.55, 0.31, 0.09), (oker - 0.02) * 3.2 * min(1.0, visina * 1.8))
+    pruga = noise.noise(Vector((v.x * 0.42, v.y * 0.42, v.z * 0.030)))
+    c = mijesaj(c, (0.11, 0.12, 0.11), (pruga - 0.14) * 3.0)
+    if visina < 0.42 and math.sin(v.z * 1.55 + 3.5 * noise.noise(v * 0.05)) > 0.35:      # vodoravni slojevi pri dnu
+        c = mijesaj(c, (0.13, 0.13, 0.11), 0.55)
+    zelen = noise.noise(v * 0.095 + Vector((3, 31, 7))) + (0.22 if lijevo else -0.12) + (0.45 - visina) * 0.35
+    return mijesaj(c, (0.07, 0.16, 0.03), (zelen - 0.16) * 3.0)
 
 
 def rub_potkovice():
-    """tačke ruba klisure (s, t) i normala prema stijeni: lijevi zid, polukrug iza slapa, desni zid"""
+    """tačke ruba klisure (s, q) i normala prema stijeni: desni zid, polukrug iza slapa, lijevi zid"""
     out = []
-    for s in np.arange(105, SC, -1.6): out.append((s, -(RAD / 1.08 + (s - SC) * 0.12), 0.0, -1.0))
-    for u in np.linspace(-math.pi / 2, -3 * math.pi / 2, 90):
+    for s_ in np.arange(KRAJ_D, SC, -1.1): out.append((s_, -float(np.clip(RAD / 1.08 - (s_ - SC) * 0.32, 13, None)), 0.0, -1.0))
+    for u in np.linspace(-math.pi / 2, -3 * math.pi / 2, 112):
         cs, sn = math.cos(u), math.sin(u)
         out.append((SC + RAD * cs, RAD * sn / 1.08, cs, sn))
-    for s in np.arange(SC, 105, 1.6): out.append((s, RAD / 1.08 + (s - SC) * 0.12, 0.0, 1.0))
+    for s_ in np.arange(SC + 1.1, KRAJ_L, 1.1): out.append((s_, float(np.clip(RAD / 1.08 - (s_ - SC) * 0.32, 13, None)), 0.0, 1.0))
     return out
 
 
-C_LIT = kolekcija('Litica'); lm = kit.Mreza('Litica')
-BOJE_L = [(0.64, 0.60, 0.51), (0.50, 0.47, 0.41), (0.72, 0.68, 0.58), (0.52, 0.38, 0.25), (0.34, 0.33, 0.30), (0.60, 0.56, 0.47)]
-rub_k = rub_potkovice(); NV = 40; mreza = []
-for s, t_, ns, nt in rub_k:
-    w = 7.0 + max(s, 0) * 0.16
-    vx, vz = iz_toka(s + ns * (w + 2.5), t_ + nt * (w + 2.5))
-    vrh = h_at(vx, vz) + ZR + 0.3
-    if abs(t_) < 7 and s < 0: vrh = VRH - 1.6                # zasjek kroz koji voda prelazi
-    dno = DNO - max(0, s - 55) * 0.13 - 2.0
-    kolona = []
+def objekat_boje(ime, verts, faces, boje, mat, kol):
+    m = D.meshes.new(ime); m.from_pydata(verts, [], faces); m.update()
+    a = m.color_attributes.new('Boja', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', [x for c in boje for x in (*c, 1.0)])
+    m.materials.append(mat); o_ = D.objects.new(ime, m); kol.objects.link(o_); return o_
+
+
+C_LIT = kolekcija('Litica'); mat_litica = kit.mat_atribut('Blihe · litica', 0.95)
+rub_k = rub_potkovice(); NV = 66
+verts, boje, police = [], [], []
+for ik, (s_, q, ns, nt) in enumerate(rub_k):
+    w = 7.0 + max(s_, 0) * 0.10
+    vx, vz = iz_toka(s_ + ns * (w + 2.5), q + nt * (w + 2.5))
+    dno = DNO - max(0, s_ - 36) * 0.11 - 2.0
+    kraj = KRAJ_D if q < 0 else KRAJ_L
+    e = float(glatko((kraj - s_) / 30.0)) if s_ > SC else 1.0
+    vrh = h_at(vx, vz) + ZR + 0.3 + 2.4 * noise.noise(Vector((s_ * 0.12, q * 0.12, 5.0))) * e
+    vrh = dno + max(vrh - dno, 3.0) * (0.10 + 0.90 * e)
+    if s_ < 2 and abs(q) < 14: vrh = min(vrh, VRH - 1.6 + max(0.0, abs(q) - 5) * 2.4)      # zasjek kroz koji voda prelazi
     for iv in range(NV + 1):
         v = iv / NV; z = dno + (vrh - dno) * v
-        q = Vector((s * 0.09 + t_ * 0.05, t_ * 0.09, z * 0.055))
-        polica = noise.noise(Vector((z * 0.23, s * 0.02, t_ * 0.02)))
-        van = w * (v ** 2.2) + 2.8 * noise.noise(q) + 1.4 * noise.noise(q * 3.1) + 1.8 * polica
-        if abs(t_) < 8 and s < 6: van = max(van, w * v * 0.2) if v < 0.97 else w * v
-        kolona.append(W(s + ns * van, t_ + nt * van, z + 0.7 * noise.noise(q * 4.0)))
-    mreza.append(kolona)
-for i in range(len(mreza) - 1):
+        a_ = Vector((s_ * 0.09 + q * 0.05, q * 0.09, z * 0.055))
+        rebro = noise.noise(Vector((s_ * 0.17, q * 0.17, z * 0.018)))
+        polica = noise.noise(Vector((z * 0.23, s_ * 0.02, q * 0.02)))
+        van = w * (v ** 2.6) + 2.2 * noise.noise(a_) + 0.9 * noise.noise(a_ * 3.1) + 1.5 * polica + 3.2 * rebro * (1 - 0.5 * v)
+        nisa = 0.0
+        if s_ < 10 and abs(q) < 13:                          # svod mahovinaste niše pri dnu slapa
+            svod = DNO + 22 * math.sqrt(max(0.0, 1 - (q / 13.0) ** 2))
+            nisa = min(1.0, max(0.0, (svod - z) / 5.0))
+            van = van * (1 - 0.6 * nisa) + 5.0 * nisa
+        if abs(q) < 8 and s_ < 6 and nisa == 0: van = max(van * 0.5, w * v * 0.2) if v < 0.97 else w * v
+        p = W(s_ + ns * van, q + nt * van, z + 0.6 * noise.noise(a_ * 4.0))
+        verts.append(p)
+        c = boja_stijene(p, v, q > 0 and s_ > 8)
+        if nisa > 0:
+            mah = mijesaj((0.016, 0.045, 0.018), (0.09, 0.19, 0.035), 0.4 + 1.6 * noise.noise(Vector(p) * 0.23))
+            c = mijesaj(c, mah, nisa * 1.3)
+        boje.append(c)
+        if ik % 3 == 1 and iv % 4 == 2 and 2 < iv < NV - 1 and nisa == 0 and e > 0.2:
+            police.append((W(s_ + ns * (van - 1.0), q + nt * (van - 1.0), z), s_, q, v))
+faces = []
+for i in range(len(rub_k) - 1):
     for iv in range(NV):
-        quad = [mreza[i][iv], mreza[i][iv + 1], mreza[i + 1][iv + 1], mreza[i + 1][iv]]
-        cz = sum(p[2] for p in quad) / 4; cx = sum(p[0] for p in quad) / 4; cy = sum(p[1] for p in quad) / 4
-        sl = noise.noise(Vector((cx * 0.018, cy * 0.018, cz * 0.19)))
-        mrlja = noise.noise(Vector((cx * 0.11, cy * 0.11, cz * 0.025)))
-        bi = int(abs(sl * 9.0 + mrlja * 2.2)) % len(BOJE_L)
-        f = 1 + R.uniform(-0.09, 0.09)
-        lm.poly(quad, tuple(c * f for c in BOJE_L[bi]))
-lm.objekat(C_LIT, kit.mat_atribut('Blihe · litica', 0.95))
-police = [mreza[i][iv] for i in range(2, len(mreza) - 2) for iv in range(5, NV - 2) if noise.noise(Vector(mreza[i][iv]) * 0.075) > 0.28]
+        a_ = i * (NV + 1) + iv; b_ = a_ + NV + 1
+        faces.append((a_, a_ + 1, b_ + 1, b_))
+objekat_boje('Litica', verts, faces, boje, mat_litica, C_LIT)
+
+# šiljata stijena na desnoj strani, nizvodno od slapa
+PS, PQ, PVIS = 74.0, -36.0, 40.0
+bx, bz = iz_toka(PS, PQ); pz = h_at(bx, bz) - 4
+verts, boje, NR, NL = [], [], 22, 24
+for il in range(NL + 1):
+    v = il / NL
+    for ir in range(NR):
+        u = math.tau * ir / NR
+        r = 11.0 * (1 - v) ** 0.75 + 0.5
+        r *= 1 + 0.55 * noise.noise(Vector((math.cos(u) * 1.8, math.sin(u) * 1.8, v * 4.0))) + 0.22 * noise.noise(Vector((u * 3, v * 14, 2)))
+        p = (bx + math.cos(u) * r * 1.25 + 4 * v, -bz + math.sin(u) * r * 0.8, pz + PVIS * v)
+        verts.append(p); boje.append(boja_stijene(p, v, False))
+        if il % 3 == 1 and ir % 3 == 0 and noise.noise(Vector(p) * 0.13) > 0.05: police.append((p, PS, PQ, v))
+faces = [(il * NR + ir, il * NR + (ir + 1) % NR, (il + 1) * NR + (ir + 1) % NR, (il + 1) * NR + ir) for il in range(NL) for ir in range(NR)]
+objekat_boje('Siljak', verts, faces, boje, mat_litica, C_LIT)
 R.shuffle(police)
-
-
-def W_(p):  # (x, y, z) -> (s, t)
-    return u_tok(p[0], -p[1])
 
 
 vodene = kit.Mreza('Tokovi'); vodeni_put = []
