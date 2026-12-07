@@ -56,5 +56,19 @@ for t, sm in ((0.02, 1), (0.98, -1)):                     # koševi na plavim st
     m.kutija(q.x, q.y - 0.45 * sm, zz + 2.9, 1.8, 0.1, 1.05, 0.2, BIJELO)
     m.kutija(q.x, q.y - 0.75 * sm, zz + 3.05, 0.45, 0.5, 0.06, 0.2, NARANDZASTA)
 
+# ----------------------------------------- rukometni teren -----------------------------------------
+R = [(236.0, 73.4), (260.7, 68.8), (263.4, 93.0), (239.3, 96.0)]
+podloga(m, R, ASFALT, 0.09, ocisti=False)
+pravougaonik(R, 0.04, 0.05, 0.96, 0.95)
+linija(U(R, 0.5, 0.05), U(R, 0.5, 0.95))
+for s0, sm in ((0.04, 1), (0.96, -1)):
+    luk = [U(R, s0 + sm * 0.24 * math.sin(math.pi * i / 12), 0.5 - 0.38 * math.cos(math.pi * i / 12)) for i in range(13)]
+    for a, b in zip(luk, luk[1:]): linija(a, b)
+    a, b = B(U(R, s0, 0.43)), B(U(R, s0, 0.57))           # gol s crveno-bijelim stativama
+    for q in (a, b):
+        z = zt(q.x, q.y)
+        for k_ in range(4): greda(m, (q.x, q.y, z + k_ * 0.5), (q.x, q.y, z + (k_ + 1) * 0.5), 0.14, CRVENA if k_ % 2 == 0 else BIJELO)
+    greda(m, (a.x, a.y, zt(a.x, a.y) + 2.0), (b.x, b.y, zt(b.x, b.y) + 2.0), 0.14, BIJELO)
+
 m.objekat(col, kit.mat_atribut('Partizan · boje', 0.8))
 log('Partizan: igralište')
