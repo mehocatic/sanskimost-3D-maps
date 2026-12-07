@@ -479,3 +479,26 @@ H_.kutija((1.4 + HD) / 2, 2.4, z0 + HH, HD - 1.4, 4.8, 0.7, BRESKVA)
 dvovodni(H_, 1.4, HD, 4.8, HW, z0 + HH, 2.2, KROV_CRIJEP, BRESKVA, uzduz_u=True, pre=0.6, prez=0.5)
 dimnjak(H_, 9.0, 7.0, z0 + HH + 0.9)
 
+# ================================================ DVORIŠTA ===================================================
+pod([(-492.6, -147.2), (-472.0, -148.5), (-468.6, -145.2), (-464.0, -132.0), (-473.0, -127.0), (-486.0, -122.0)], BETON, 0.12)
+pod([(-499.6, -133.0), (-492.4, -135.6), (-488.0, -121.5), (-495.8, -119.6)], BETON, 0.13)
+pod([(-472.0, -148.8), (-455.0, -154.8), (-453.8, -151.8), (-470.5, -145.8)], BETON, 0.11)      # prolaz uz sjevernu stranu
+pod([(-398.5, -170.0), (-392.5, -153.5), (-401.5, -150.5), (-408.0, -167.5)], ASFALT, 0.12)     # parking pred istočnim ulazom
+for j in range(4):                                                                              # crte parkinga
+    a, b = B((-482.0 + j * 2.8, -147.4 + j * 0.15)), B((-480.4 + j * 2.8, -142.6 + j * 0.15))
+    greda(m, (a.x, a.y, zt(a.x, a.y) + 0.15), (b.x, b.y, zt(b.x, b.y) + 0.15), 0.1, CRTA)
+
+
+def zivica(a, b, h=1.7, sir=0.9):
+    a, b = B(a), B(b); d = b - a; L = d.length; ang = math.atan2(d.y, d.x)
+    br_ = int(L / 0.9) + 1
+    for j in range(br_):
+        c = a + d * ((j + 0.5) / br_)
+        ocisti_zelenilo(lambda t, c=c: (t - c).length < 1.0)
+        m.kutija(c.x, c.y, zt(c.x, c.y), L / br_ * 1.06, sir + rnd.uniform(-0.15, 0.1), h + rnd.uniform(-0.15, 0.2), ang,
+                 ZIVICA if rnd.random() < 0.7 else ZIVICA_2)
+
+
+zivica((-492.0, -148.6), (-474.5, -150.6))
+zivica((-474.5, -150.6), (-456.0, -156.8), 1.6)
+
