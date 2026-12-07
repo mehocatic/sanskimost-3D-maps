@@ -70,5 +70,28 @@ for s0, sm in ((0.04, 1), (0.96, -1)):
         for k_ in range(4): greda(m, (q.x, q.y, z + k_ * 0.5), (q.x, q.y, z + (k_ + 1) * 0.5), 0.14, CRVENA if k_ % 2 == 0 else BIJELO)
     greda(m, (a.x, a.y, zt(a.x, a.y) + 2.0), (b.x, b.y, zt(b.x, b.y) + 2.0), 0.14, BIJELO)
 
+# -------------------------------------------- tribine ----------------------------------------------
+# plava čelična konstrukcija sa stepenastim klupama sjeverno od rukometnog terena
+a0, b0 = Vector((236.5, 70.6)), Vector((261.0, 66.0))
+d_ = (b0 - a0).normalized(); sj = Vector((d_.y, -d_.x))
+if sj.y > 0: sj = -sj                                     # lokalno: sjever je manji z
+for red in range(4):
+    p, q = a0 + sj * (red * 1.15), b0 + sj * (red * 1.15)
+    c = (B(tuple(p)) + B(tuple(q))) / 2; dd = B(tuple(q)) - B(tuple(p)); z = zt(c.x, c.y)
+    m.kutija(c.x, c.y, z + 0.4 + red * 0.45, dd.length, 0.55, 0.14, math.atan2(dd.y, dd.x), BETON)
+k_ = 0.0
+while k_ <= (b0 - a0).length + 0.01:                      # nosači i zadnja ograda
+    p = a0 + d_ * k_; q = p + sj * 4.2
+    pa, qa = B(tuple(p)), B(tuple(q)); zp, zq = zt(pa.x, pa.y), zt(qa.x, qa.y)
+    greda(m, (pa.x, pa.y, zp + 0.4), (qa.x, qa.y, zq + 1.9), 0.14, PLAVA)
+    greda(m, (qa.x, qa.y, zq), (qa.x, qa.y, zq + 3.0), 0.16, PLAVA)
+    k_ += 2.7
+a_, b_ = a0 + sj * 4.2, b0 + sj * 4.2
+for h in (2.4, 3.0):
+    greda(m, (a_.x, -a_.y, zt(a_.x, -a_.y) + h), (b_.x, -b_.y, zt(b_.x, -b_.y) + h), 0.12, PLAVA)
+# niske drvene klupe između dva terena
+for x0, x1 in ((230.9, 235.3), (232.2, 236.6)):
+    zid(m, [(x0, 74.0), (x1, 97.0)], 0.4, 0.45, DRVO)
+
 m.objekat(col, kit.mat_atribut('Partizan · boje', 0.8))
 log('Partizan: igralište')
