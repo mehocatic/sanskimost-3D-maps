@@ -209,3 +209,14 @@ for c, rgb in (((-3132.0, -516.0), CRVENA), ((-3173.0, -508.0), CRVENA), ((-3195
     suncobran(c, rgb, r=2.3, vis=2.7)
 niz_suncobrana((-3189.0, -492.0), (-3182.0, -474.0), 5, (BIJELO,), r=1.5)
 
+# ========================================= pomoćni objekti ================================================
+def kucica(P, h, zid, krov, vrata_prema=None):
+    z = min(zt(p.x, p.y) for p in P)
+    for i in range(len(P)):
+        L, u, n, blok, ploha, tacka = lice(P, m, i, z)
+        ploha(0, L, -0.5, h, zid)
+        for j in range(int(L // 2.4)):
+            s = 1.4 + j * 2.4; ploha(s - 0.5, s + 0.5, 1.0, 2.2, STAKLO, 0.05)
+    mansarda(m, P, z + h, 1.4, 2.2, 0.45, krov)
+kucica(smjer_ccw([B(p) for p in ((-3125.5, -462.5), (-3118.5, -459.5), (-3121.0, -453.5), (-3128.0, -456.5))]), 3.0, ROZA, SMEDJE)
+
