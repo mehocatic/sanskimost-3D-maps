@@ -220,3 +220,33 @@ def kucica(P, h, zid, krov, vrata_prema=None):
     mansarda(m, P, z + h, 1.4, 2.2, 0.45, krov)
 kucica(smjer_ccw([B(p) for p in ((-3125.5, -462.5), (-3118.5, -459.5), (-3121.0, -453.5), (-3128.0, -456.5))]), 3.0, ROZA, SMEDJE)
 
+# =========================================== restoran =====================================================
+RES = tlocrt([(-3114.4, -519.8), (-3091.0, -510.6), (-3093.1, -505.0), (-3101.0, -486.9), (-3107.5, -488.8), (-3110.2, -491.6),
+              (-3112.5, -495.4), (-3114.3, -499.3), (-3115.6, -503.6), (-3116.4, -508.0), (-3116.6, -512.2), (-3116.0, -516.4)])
+ocisti_zelenilo(lambda t: unutra(RES, t))
+zr = min(zt(p.x, p.y) for p in RES); H1, H2 = 3.6, 6.9
+def na_krivini(i):
+    """stranice zaobljenog pročelja (prema bazenima, zapad i jugozapad)"""
+    n = normala(RES, i); a, b = RES[i], RES[(i + 1) % len(RES)]
+    return n.x < -0.4 and (a + b).x / 2 < -3105.0
+for i in range(len(RES)):
+    L, u, n, blok, ploha, tacka = lice(RES, m, i, zr)
+    ploha(0, L, -0.6, 0.35, SOKL)
+    if na_krivini(i):
+        ploha(0, L, 0.35, H1, boja('#e6e1d6'))
+        ploha(0.2, L - 0.2, 0.4, 2.9, STAKLO, 0.05)                      # staklo prizemlja
+        ploha(0, L, H1, H2, BIJELO)
+        ploha(0.15, L - 0.15, H1 + 0.7, H2 - 0.55, STAKLO, 0.05)          # veliki prozori restorana
+        ploha(L / 2 - 0.05, L / 2 + 0.05, H1 + 0.7, H2 - 0.55, BIJELO, 0.08)
+        blok(L / 2, H1 - 0.15, L + 0.35, 1.9, 0.3, BIJELO, 0.0)           # terasa
+        blok(L / 2, H1 + 1.15, L + 0.35, 0.12, 0.1, TAMNO, 1.8)           # ograda terase
+        greda(m, tacka(0.1, 0.0, 1.7), tacka(0.1, H1, 1.7), 0.22, BIJELO)
+        greda(m, tacka(0.1, H1, 1.85), tacka(0.1, H1 + 1.15, 1.85), 0.07, TAMNO)
+    else:
+        ploha(0, L, 0.35, H2, BIJELO)
+        br = int((L - 1.0) // 5.0)
+        for j in range(br):
+            s = (L - br * 5.0) / 2 + 5.0 * (j + 0.5)
+            ploha(s - 0.75, s + 0.75, H1 + 0.8, H1 + 2.5, TAMNO, 0.05); ploha(s - 0.65, s + 0.65, H1 + 0.9, H1 + 2.4, STAKLO, 0.08)
+            if j % 2 == 0: ploha(s - 0.45, s + 0.45, 1.0, 2.2, STAKLO, 0.05)
+        if L > 4: blok(L - 0.5, 0.2, 0.14, 0.12, H2 - 0.2, TAMNO)         # oluk
