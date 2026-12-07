@@ -558,7 +558,9 @@ for c in pod['ceste']:
         m_ = max(1, int(math.hypot(bx - ax, bz - az) / 3))
         gusto += [(ax + (bx - ax) * i / m_, az + (bz - az) * i / m_) for i in range(m_)]
     gusto.append(p[-1]); putevi += gusto
-    kit.traka(cm, [(x, -z, h_at(x, z)) for x, z in gusto], 3.2, 0.25, (0.62, 0.52, 0.36), pratiteren=True)
+    asfalt = c['v'] in ('service', 'secondary')           # prilaz parkingu je asfaltiran (bez linija)
+    kit.traka(cm, [(x, -z, h_at(x, z)) for x, z in gusto], 4.6 if asfalt else 3.2, 0.25,
+              (0.23, 0.23, 0.22) if asfalt else (0.62, 0.52, 0.36), pratiteren=True)
 cm.objekat(kolekcija('Putevi'), kit.mat_atribut('Blihe · put', 0.9))
 
 # --- kuće iz OSM-a --------------------------------------------------------------------------
