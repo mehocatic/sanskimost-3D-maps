@@ -172,3 +172,40 @@ for dv, h_ in ((-1.65, 9.0), (1.65, 6.4)):                  # reklamni paneli
     q = p + Vector((EV.x, -EV.y)) * dv
     m.kutija(q.x, q.y, z + 0.3, 1.7, 0.1, h_, math.atan2(-EU.y, EU.x), CRVENA)
 
+# ========================================= suncobrani i ležaljke ==========================================
+def suncobran(c, rgb, r=1.7, vis=2.4, kvadrat=False, rub=None):
+    p = B(c); z = zt(p.x, p.y) + 0.14
+    greda(m, (p.x, p.y, z), (p.x, p.y, z + vis), 0.09, LIM)
+    seg, pom = (4, math.pi / 4 + 0.38) if kvadrat else (10, 0.0)
+    valjak(c, r * (1.2 if kvadrat else 1.0), z + vis - 0.55, 0.6, rgb, seg, r2=0.1, pomak=pom)
+    if rub: valjak(c, r * (1.22 if kvadrat else 1.02), z + vis - 0.68, 0.13, rub, seg, pomak=pom)
+
+def lezaljke(c, ang, rgb=BIJELO):
+    p = B(c); z = zt(p.x, p.y) + 0.14
+    for s in (-1, 1):
+        q = p + Vector((math.cos(ang), math.sin(ang))) * (0.9 * s)
+        m.kutija(q.x, q.y, z, 0.7, 1.8, 0.3, ang, rgb)
+
+def niz_suncobrana(od, do, br, boje, kvadrat=True, r=1.6, rub=None, lez=True):
+    a, b = Vector(od), Vector(do)
+    for j in range(br):
+        q = a.lerp(b, j / max(1, br - 1))
+        suncobran((q.x, q.y), boje[j % len(boje)], r=r, kvadrat=kvadrat, rub=rub)
+        if lez: lezaljke((q.x + 0.3, q.y + 1.1), -0.4)
+
+TB2 = (TIRKIZ, BIJELO, TIRKIZ)
+niz_suncobrana(G(3, -3.6), G(38, -3.6), 11, TB2, rub=BIJELO)                     # sjeverni rub velikog bazena
+niz_suncobrana(G(11, SIR + 3.4), G(44, SIR + 3.4), 11, TB2, rub=BIJELO)          # južni rub
+niz_suncobrana(G(DUZ + 3.6, 3.0), G(DUZ + 3.6, 19.0), 5, TB2, rub=BIJELO)        # istočni kraj
+niz_suncobrana((-3178.0, -459.5), (-3129.0, -443.5), 13, (TIRKIZ, BIJELO), rub=PLAVA_C)
+niz_suncobrana((-3168.0, -452.0), (-3132.0, -449.0), 8, (BIJELO, TIRKIZ), lez=False)
+niz_suncobrana((-3213.0, -461.5), (-3182.0, -462.5), 8, (BIJELO,), r=1.5, lez=False)
+niz_suncobrana((-3181.0, -534.0), (-3173.0, -510.0), 9, (CRVENA, NARANDZA), r=1.5, lez=False)   # crveni uz zapadnu stranu
+niz_suncobrana((-3176.5, -535.0), (-3139.0, -522.5), 10, (ZELENA_S,), kvadrat=False, r=1.4, lez=False)
+niz_suncobrana((-3174.0, -529.5), (-3142.0, -519.0), 8, (ZELENA_S,), kvadrat=False, r=1.3, lez=False)
+for c, rgb in (((-3132.0, -516.0), CRVENA), ((-3173.0, -508.0), CRVENA), ((-3195.0, -505.0), CRVENA), ((-3194.0, -492.0), CRVENA),
+               ((-3190.0, -473.0), CRVENA), ((-3182.0, -466.0), CRVENA), ((-3201.0, -471.0), CRVENA), ((-3148.0, -443.0), NARANDZA),
+               ((-3135.0, -440.5), NARANDZA)):
+    suncobran(c, rgb, r=2.3, vis=2.7)
+niz_suncobrana((-3189.0, -492.0), (-3182.0, -474.0), 5, (BIJELO,), r=1.5)
+
