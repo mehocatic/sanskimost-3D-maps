@@ -267,6 +267,7 @@
       "gimnazija",
       "zdena", "lovac", "korzo", "zelena", "prijedorska", "parking_konzum", "front", "vatrogasni", "vkb17_mansarde", "front_blokovi", "dvorana_bingo", "skola_kikic", "mala_venecija", "na_sani", "bitne_zgrade", "kort",
       "bulevar_fis",
+      "bulevar_blokovi",
       "partizan",
       "stadion_podgrmec", "cat_deluxe", "skola_mahala", "hipodrom_bazen", "trgovina_seja", "remus", "bazeni_olimpija", "svjetla", "kruzni_tokovi",
       "tehnomobil",
@@ -301,6 +302,7 @@
       "ms_486_135": "nema je više: parcela novog KORT-a (modul kort)",
       "w1081180662": "nema je više: parcela novog KORT-a (modul kort)",
       "w211332454": "bulevar_fis",
+      "w1081180670": "bulevar_blokovi",
       "w1081180660": "bulevar_fis",
       "w731722141": "bitne_zgrade",
       "w509629132": "bitne_zgrade",
@@ -905,6 +907,13 @@
       "w77938267": {"kota": 164.4, "duzina": 130.0, "sirina": 6.5, "trotoar": 2.0},
       "w165012206": {"kota": 165.6, "duzina": 120.0, "sirina": 8.0, "trotoar": 2.2}
     }
+  },
+  "bulevar_blokovi": {
+    "opis": "blokovi oko raskršća Bulevara 7. korpusa i Muse Ćazima Ćatića (Street View, avgust 2024). ritam po osama: p prozor, b balkon, l ostakljena lođa, t i u obojena polja",
+    "zgrade": [
+      {"osm": "w1081180670", "etaza": 5, "zid": "#ecebe6", "naglasak": "#d99a5b", "prizemlje": "#e9e7e0", "ritam": "pblptplbp", "lokali": true, "tenda": "#718a6c", "streha": "#5b3f33", "krov": "#7f8284",
+       "natpisi": [{"red": "MALI KUTAK IZOBILJA", "prema": [-1, 0.25], "mjesto": 0.28, "sirina": 6.5, "podloga": "#f1efe8", "slova": "#c0271f"}]}
+    ]
   },
   "uklonjene_ceste": {
     "opis": "OSM ceste kojih više nema (po satelitu)",
