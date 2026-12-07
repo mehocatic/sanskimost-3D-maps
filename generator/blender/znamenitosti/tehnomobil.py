@@ -80,3 +80,18 @@ def red_prozora(lc, s0, s1, za, zb, razmak=2.6, sir=1.2, **kw):
         c = s0 + korak * (j + 0.5); prozor(ploha, c - sir / 2, c + sir / 2, za, zb, **kw)
 
 
+def dvovodni(f, u0, u1, v0, v1, z, vis, rgb, zid, uzduz_u=True, pre=0.45, prez=0.5, zabati=(True, True)):
+    """krov na dvije vode nad pravokutnikom; sljeme duž u (uzduz_u) ili duž v; zabati u boji zida"""
+    def T(a, c, zz):
+        q = f.p(a, c) if uzduz_u else f.p(c, a); return (q.x, q.y, zz)
+    a0, a1, c0, c1 = (u0, u1, v0, v1) if uzduz_u else (v0, v1, u0, u1)
+    sr = (c0 + c1) / 2; pad = vis / ((c1 - c0) / 2); zs = z - pre * pad
+    for rub in (c0 - pre, c1 + pre):
+        obje_strane(m, [T(a0 - prez, rub, zs), T(a1 + prez, rub, zs), T(a1 + prez, sr, z + vis), T(a0 - prez, sr, z + vis)], rgb)
+        greda(m, T(a0 - prez, rub, zs), T(a1 + prez, rub, zs), 0.18, STREHA)
+        for a in (a0 - prez, a1 + prez): greda(m, T(a, rub, zs), T(a, sr, z + vis), 0.2, STREHA)
+    greda(m, T(a0 - prez, sr, z + vis), T(a1 + prez, sr, z + vis), 0.24, STREHA)
+    for a, ima in zip((a0, a1), zabati):
+        if ima: obje_strane(m, [T(a, c0, z), T(a, c1, z), T(a, sr, z + vis - 0.06)], zid)
+
+
