@@ -303,6 +303,7 @@
       "w1081180662": "nema je više: parcela novog KORT-a (modul kort)",
       "w211332454": "bulevar_fis",
       "w1081180670": "bulevar_blokovi",
+      "w225592145": "bulevar_blokovi",
       "w1080917701": "bulevar_blokovi",
       "w1081180660": "bulevar_fis",
       "w731722141": "bitne_zgrade",
@@ -915,7 +916,10 @@
       {"osm": "w1081180670", "etaza": 5, "zid": "#ecebe6", "naglasak": "#d99a5b", "prizemlje": "#e9e7e0", "ritam": "pblptplbp", "lokali": true, "tenda": "#718a6c", "streha": "#5b3f33", "krov": "#7f8284",
        "natpisi": [{"red": "MALI KUTAK IZOBILJA", "prema": [-1, 0.25], "mjesto": 0.28, "sirina": 6.5, "podloga": "#f1efe8", "slova": "#c0271f"}]},
       {"osm": "w1080917701", "etaza": 5, "zid": "#efeee8", "naglasak": "#e6dccb", "prizemlje": "#9c5a3c", "ritam": "plbptlp", "lokali": true, "tenda": "#6f8468", "streha": "#53392f", "krov": "#b9bab8",
-       "natpisi": [{"red": "ASA OSIGURANJE", "prema": [-0.7, 0.7], "mjesto": 0.22, "sirina": 5.0, "podloga": "#eef0f2", "slova": "#17407e"}]}
+       "natpisi": [{"red": "ASA OSIGURANJE", "prema": [-0.7, 0.7], "mjesto": 0.22, "sirina": 5.0, "podloga": "#eef0f2", "slova": "#17407e"}]},
+      {"osm": "w225592145", "etaza": 6, "zid": "#e7e6e2", "naglasak": "#d0342c", "naglasak2": "#a9abad", "prizemlje": "#d9d7d0", "balkon": "#d0342c", "ritam": "ptbpulb", "lokali": true, "tenda": "#a7aaab", "krov": "#c4c6c5", "linija": "#c4c5c3",
+       "natpisi": [{"red": "Raiffeisen BANK", "prema": [0.7, -0.7], "mjesto": 0.35, "sirina": 5.0, "podloga": "#f2d21a", "slova": "#17181a"},
+                   {"red": "GRAWE", "prema": [0.7, -0.7], "mjesto": 0.68, "sirina": 3.6, "podloga": "#14683c", "slova": "#f2f3f0"}]}
     ]
   },
   "uklonjene_ceste": {
