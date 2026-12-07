@@ -33,6 +33,10 @@ def s3(a, b):                                                # piksel snimka pre
     return -5925.4 + 0.663 * a, -2024.2 + 0.663 * b
 
 
+def s4(a, b):                                                # piksel snimka sjeverno od stadiona (njive)
+    return -5660.5 + 0.664 * (a - 400), -2146.1 + 0.664 * (b - 286)
+
+
 def ugao(dx, dz):
     return math.atan2(-dz, dx)
 
@@ -76,7 +80,18 @@ col = o.osnovne_boje()
 traka_ = np.floor((X * 0.95 - Z * 0.31) / 21.0 + np.floor((X * 0.31 + Z * 0.95) / 150.0) * 7).astype(int)
 paleta = np.array([(0.36, 0.50, 0.17), (0.43, 0.52, 0.20), (0.50, 0.45, 0.21), (0.30, 0.46, 0.15), (0.45, 0.34, 0.19), (0.37, 0.55, 0.21)])
 njive = (o.C == 40) | ((o.C == 30) & (Z < -2075))
-col[njive, :3] = paleta[np.abs(traka_ * 2654435761 % 97) % len(paleta)][njive]
+def zamuti(a, r=5, puta=3):
+    for _ in range(puta):
+        for os_ in (0, 1):
+            a = sum(np.roll(a, k, os_) for k in range(-r, r + 1)) / (2 * r + 1)
+    return a
+
+
+col[..., :3] = np.where((o.C == 40)[..., None], (0.34, 0.54, 0.20), col[..., :3])
+tezina = zamuti(njive.astype(float))
+tezina[(X > -5815) & (X < -5390) & (Z < -2034)] *= 0.12
+tezina = tezina[..., None]
+col[..., :3] = col[..., :3] * (1 - tezina) + paleta[np.abs(traka_ * 2654435761 % 97) % len(paleta)] * tezina
 col[ravan, :3] = (0.33, 0.49, 0.18)
 col[maska(LIVADA), :3] = (0.37, 0.51, 0.19)
 fabricko = maska(FABRIKA)
@@ -576,6 +591,41 @@ for x in np.arange(-5960, -5320, 38.0):
 
 m.objekat(kol, kit.mat_atribut('Stadion · zidovi', 0.85))
 
+# --- njive sjeverno od stadiona: ravne parcele sa satelita, s brazdama, i drvored među njima ---------------------
+polja = kit.Mreza('Njive')
+ZAUZETE_NJIVE = np.zeros_like(o.zauzeto)
+
+
+def njiva(ugaoni, boja, razmak=3.0, brazda=0.86):
+    """četiri ugla na snimku: gornji lijevi, gornji desni, donji desni, donji lijevi"""
+    A, B, C_, D = (s4(*q) for q in ugaoni)
+    sirina = (math.dist(A, B) + math.dist(D, C_)) / 2; duzina = (math.dist(A, D) + math.dist(B, C_)) / 2
+    nu, nv = max(2, int(sirina / razmak) * 2), max(2, int(duzina / 2.5))
+
+    def tk(fu, fv, iznad):
+        x = (A[0] * (1 - fu) + B[0] * fu) * (1 - fv) + (D[0] * (1 - fu) + C_[0] * fu) * fv
+        z = (A[1] * (1 - fu) + B[1] * fu) * (1 - fv) + (D[1] * (1 - fu) + C_[1] * fu) * fv
+        return (x, -z, o.h_at(x, z) + iznad)
+    for i in range(nu):
+        c_ = tuple(c * (brazda if i % 2 else 1.0) for c in boja)
+        for j in range(nv):
+            plocha([tk(i / nu, j / nv, 0.14), tk((i + 1) / nu, j / nv, 0.14), tk((i + 1) / nu, (j + 1) / nv, 0.14), tk(i / nu, (j + 1) / nv, 0.14)], c_, polja)
+    ZAUZETE_NJIVE[:] |= maska([A, B, C_, D])
+
+
+ORANICA, STRNISTE, KUKURUZ, DJETELINA = (0.40, 0.29, 0.17), (0.55, 0.46, 0.22), (0.22, 0.38, 0.11), (0.34, 0.50, 0.17)
+njiva(((183, 95), (243, 92), (262, 300), (214, 305)), DJETELINA, 4.0, 0.93)
+njiva(((258, 150), (300, 148), (318, 384), (256, 388)), (0.30, 0.36, 0.16))
+njiva(((312, 300), (440, 262), (466, 372), (326, 390)), KUKURUZ, 2.6, 0.72)
+njiva(((468, 222), (502, 214), (578, 430), (542, 434)), ORANICA)
+njiva(((506, 213), (590, 194), (655, 438), (582, 432)), DJETELINA, 5.0, 0.93)
+njiva(((652, 224), (698, 210), (773, 446), (716, 453)), STRNISTE, 3.0, 0.90)
+njiva(((701, 209), (734, 198), (792, 438), (776, 445)), (0.29, 0.45, 0.14), 4.0, 0.92)
+njiva(((560, 30), (622, 24), (688, 183), (640, 192)), DJETELINA, 4.0, 0.92)
+njiva(((660, 24), (690, 22), (730, 170), (701, 178)), STRNISTE, 3.0, 0.90)
+njiva(((694, 20), (738, 18), (770, 158), (736, 166)), ORANICA)
+polja.objekat(o.kolekcija('Njive'), kit.mat_atribut('Stadion · njive', 0.95))
+
 # --- kuće: OSM i Microsoftovi tlocrti -------------------------------------------------------------------------
 k = kit.Mreza('Kuće')
 ZIDOVI = [(0.82, 0.78, 0.68), (0.78, 0.62, 0.42), (0.85, 0.84, 0.80), (0.66, 0.30, 0.18), (0.80, 0.66, 0.44)]
@@ -623,7 +673,9 @@ for c in o.pod['ceste']:
         kit.traka(cesta, [(x, -z, o.h_at(x, z)) for x, z in g[n_:n_ + 3]], 0.25, 0.36, (0.75, 0.74, 0.68), pratiteren=True)
 cesta.objekat(o.kolekcija('Putevi'), kit.mat_atribut('Stadion · asfalt', 0.85))
 
-o.zauzeto |= ravan | fabricko | maska(LIVADA)
+o.zauzeto |= ravan | fabricko | maska(LIVADA) | ZAUZETE_NJIVE
+for x, z in zgusni([s4(646, 232), s4(668, 300), s4(692, 380), s4(712, 440)], 4.5):
+    o.sadi('listopadno', x + R.uniform(-1.2, 1.2), z + R.uniform(-1.2, 1.2), R.uniform(0.6, 1.0))
 o.zauzmi([uv(a, b) for a in range(-60, 57, 4) for b in range(-38, 38, 4)], 3.0)
 o.zauzmi([(SX, SZ), (SX + 8, SZ + 4), (SX - 6, SZ - 3)], 7.0)
 gustis = maska(GUSTIS) & ~o.zauzeto
