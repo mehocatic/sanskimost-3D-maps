@@ -106,3 +106,21 @@ red_parkinga((-1961.0, -343.2), (-1919.0, -360.8), 0.55)                        
 red_parkinga(T(23.5, 0.5), T(23.5, 20.5), 0.75)                                       # uz zapadnu stranu trgovine
 red_parkinga(T(35.0, 1.0), T(35.0, 31.0), 0.5)                                        # srednji red
 red_parkinga(T(44.0, 8.0), T(44.0, 34.0), 0.35)                                       # zapadni red
+# ivičnjak i zeleni pojas uz cestu (ulaz ostaje otvoren na zapadu)
+a_, b_ = Vector((-1962.0, -346.6)), Vector((-1913.0, -367.2))
+for j in range(20):
+    p, q = a_.lerp(b_, j / 20), a_.lerp(b_, (j + 0.93) / 20)
+    c = B(tuple((p + q) / 2)); d = q - p
+    m.kutija(c.x, c.y, zt(c.x, c.y), d.length, 0.35, 0.28, math.atan2(-d.y, d.x), IVICNJAK)
+
+def svjetiljka(c, ime, vis=8.0):
+    p = B(c); z0 = zt(p.x, p.y)
+    greda(m, (p.x, p.y, z0), (p.x, p.y, z0 + vis), 0.16, boja('#8d9092'))
+    tanjiri.kutija(p.x, p.y, z0 + vis, 0.9, 0.45, 0.22, 0.4, BIJELO)
+    oznaka(col, 'Svjetiljka ' + ime, (p.x, p.y, z0 + vis - 0.1))
+for j, c in enumerate(((-1955.0, -347.0), (-1928.0, -358.5), T(29.0, 11.0), T(40.0, 26.0), T(22.0, -1.8))):
+    svjetiljka(c, 'SEJA %d' % (j + 1))
+# znak ULAZ / P na zapadnom ulazu
+p = B((-1966.0, -343.0)); z0 = zt(p.x, p.y)
+greda(m, (p.x, p.y, z0), (p.x, p.y, z0 + 3.0), 0.12, TAMNO); m.kutija(p.x, p.y, z0 + 2.4, 1.8, 0.1, 1.0, 0.4, PLAVA)
+
