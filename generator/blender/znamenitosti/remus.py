@@ -349,3 +349,6 @@ sljeme_s(-33.0, -15.0, 70.2, 89.0, 5.2, 1.3, boja('#bfc3c3'), SIVI_ZID)
 P = pravokutnik(-38.0, -29.5, 1.0, 9.5); ocisti_zelenilo(lambda t: unutra(P, t))
 z = bok(P, 3.8, prozori=False); ploha_krova(m, P, z + 3.8, boja('#9a9c98'))
 
+m.objekat(col, kit.mat_atribut('REMUS · boje', 0.7))
+tanjiri.objekat(col, kit.mat_boja('Rasvjeta · tanjir REMUS', (0.95, 0.93, 0.86), 0.3, 0, 0.6))
+log('REMUS: tvornica, parking i istočne hale, stabala %d' % br_stabala[0])
