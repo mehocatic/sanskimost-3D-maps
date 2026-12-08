@@ -42,3 +42,15 @@ def kvadrati():
             if all(unutra(PLATO, q) for q in ugl):
                 ploha_krova(m, smjer_ccw(ugl), zp + 0.03, PLOCA if rnd.random() < 0.65 else PLOCA_T)
 kvadrati()
+for i in range(len(PLATO)):                               # potporni rub do tla i niski zid-klupa
+    a, b = PLATO[i], PLATO[(i + 1) % len(PLATO)]; d = b - a; L = d.length
+    br = max(1, int(L / 2.4)); t = math.atan2(d.y, d.x)
+    for j in range(br):
+        p, q = a + d * (j / br), a + d * ((j + 1) / br)
+        m.poly([(p.x, p.y, zt(p.x, p.y) - 0.2), (q.x, q.y, zt(q.x, q.y) - 0.2), (q.x, q.y, zp), (p.x, p.y, zp)], BETON)
+        if L > 6.0 and not (i == 0 and j == br // 2):
+            s = a + d * ((j + 0.5) / br)
+            for k_ in (-0.7, 0.7):
+                r = s + d / L * k_; m.kutija(r.x, r.y, zp, 0.3, 0.4, 0.45, t, BETON)
+            m.kutija(s.x, s.y, zp + 0.45, L / br - 0.35, 0.55, 0.3, t, ZID)
+
