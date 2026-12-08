@@ -138,3 +138,14 @@ for k in (-0.32, -0.1, 0.12, 0.34):
     dvostrano([L(p, q, H0 + 0.955) for p, q in ((k - 0.02, -s), (k + 0.02, -s), (k + 0.02, s), (k - 0.02, s))], (0.20, 0.19, 0.18))
 m.objekat(o.kolekcija('Spomen'), kit.mat_atribut('Hrastova glavica · spomen', 0.75))
 
+# --- prilazni put (šljunak), ostali putevi i šuma -------------------------------------------------------
+p_ = kit.Mreza('Prilaz')
+put = [(C0[0] + a, C0[1] + b) for a, b in ((15, -3), (30, -7), (45, -10), (60, -17), (78, -21), (91, -23), (109, -17), (123, -10), (138, -6))]
+put = zgusni(put, 2.0)
+kit.traka(p_, [(x, -z, o.h_at(x, z)) for x, z in put], 3.4, 0.2, (0.45, 0.39, 0.27), pratiteren=True)
+p_.objekat(o.kolekcija('Putevi'), kit.mat_atribut('Hrastova glavica · put', 0.95))
+o.putevi(preskoci=('service',))
+o.zauzmi(put, 4.0)
+o.zauzeto |= cist
+
+
