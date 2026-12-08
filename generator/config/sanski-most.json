@@ -352,10 +352,18 @@
       "zlatna_jesen",
       "lijeva_obala",
       "ziraat", "palazzo",
+      "kljucka_istok",
       "asfalt"
     ],
     "preskoci_centar": ["Zelena stambeno-poslovna zgrada w510397159", "Zgrada UniCredit banke w1080919898", "Parking kod Konzuma", "Parking kod Konzuma.001"],
     "zamjenjuju_osm": {
+      "w1080811873": "kljucka_istok",
+      "w1080811876": "kljucka_istok",
+      "w1080811877": "kljucka_istok",
+      "w1080811878": "kljucka_istok",
+      "w1080811879": "kljucka_istok",
+      "w1080811880": "kljucka_istok",
+      "w1080811881": "kljucka_istok",
       "w227926269": "palazzo",
       "w295993730": "katolicka_crkva",
       "w295993751": "katolicka_crkva",
