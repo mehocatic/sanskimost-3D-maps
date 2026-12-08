@@ -54,3 +54,31 @@ for i in range(len(PLATO)):                               # potporni rub do tla 
                 r = s + d / L * k_; m.kutija(r.x, r.y, zp, 0.3, 0.4, 0.45, t, BETON)
             m.kutija(s.x, s.y, zp + 0.45, L / br - 0.35, 0.55, 0.3, t, ZID)
 
+# ---------------------------------------- spomenik ----------------------------------------------------
+MJ = 1.3                                                  # visina oko 17 m (procjena sa fotografija)
+def W(a, b, z):
+    p = C + (u * a + v * b) * MJ
+    return (p.x, p.y, zp + z * MJ)
+
+def prsten(r, z, n=8, faza=0.0, sx=1.0, sy=0.8):
+    return [W(r * sx * math.cos(faza + i * 2 * math.pi / n), r * sy * math.sin(faza + i * 2 * math.pi / n), z) for i in range(n)]
+
+def plast(A, Bb, boje):
+    n = len(A)
+    for i in range(n):
+        j = (i + 1) % n
+        obje_strane(m, [A[i], A[j], Bb[j], Bb[i]], boje[i % len(boje)])
+
+def sjecivo(smjer, r0, r1, z0, z1, vrh_r, vrh_z, sir):
+    """šiljasta lomljena ploha: korijen uz os, trbuh prema van, vrh gore"""
+    d = Vector((math.cos(smjer), math.sin(smjer))); n = Vector((-d.y, d.x))
+    def T(r, s, z): return W(d.x * r + n.x * s, d.y * r + n.y * s, z)
+    L0, D0 = T(r0, sir * 0.5, z0), T(r0, -sir * 0.5, z0)
+    L1, D1 = T(r1, sir * 0.62, z1), T(r1, -sir * 0.62, z1)
+    H = T(r1 + 0.55, 0.0, z1 + 0.3); V = T(vrh_r, 0.0, vrh_z)
+    I = T(r0 * 0.4, 0.0, z1 + (vrh_z - z1) * 0.45)
+    for pts, rgb in (([L0, H, L1], METAL), ([L0, D0, H], METAL_S), ([D0, D1, H], METAL_T),
+                     ([L1, H, V], METAL), ([H, D1, V], METAL_S), ([L1, V, I], METAL_T), ([V, D1, I], METAL_S),
+                     ([L0, L1, I], METAL_T), ([D1, D0, I], METAL_T)):
+        obje_strane(m, pts, rgb)
+
