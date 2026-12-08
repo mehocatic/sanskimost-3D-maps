@@ -43,7 +43,9 @@ def sloj(ime, v, env, dnevnik):
 
 def cijela(v):
     imena = ['opcina-%s' % v] + ['%s-%s-rub' % (i, v) for i in PRETAPANJE] + ['ostro-%s' % v]
-    return all(os.path.exists(os.path.join(MAPA, '%s-%d.dzi' % (i, a))) for i in imena for a in AZ)
+    # noćni gradski rub stoji uz gradske noćne pločice
+    gdje = lambda i: os.environ.get('GRAD_IZLAZ', MAPA) if i == 'grad-noc-rub' else MAPA
+    return all(os.path.exists(os.path.join(gdje(i), '%s-%d.dzi' % (i, a))) for i in imena for a in AZ)
 
 
 def main():
