@@ -133,3 +133,25 @@ ograda(T((576, 176), (570, 236), (533, 334), (493, 442), (458, 508), (380, 574),
 ograda(T((262, 652), (212, 608), (200, 520), (234, 466), (290, 406), (337, 348), (386, 262), (430, 207)))   # zapad
 ograda(T((430, 207), (480, 224)), 4.0)
 
+# ---------------------------------------------------------------- paviljon -----------------------------------------
+px, pz = PAV
+hpv = o.h_at(px, pz)
+
+
+def osmo(r, h, pomak=0.0):
+    return [(px + r * math.cos(math.tau * (i + pomak) / 8), -pz + r * math.sin(math.tau * (i + pomak) / 8), h) for i in range(8)]
+
+
+def prsten(r0, h0_, r1, h1, boja):
+    a, b = osmo(r0, h0_, 0.5), osmo(r1, h1, 0.5)
+    for i in range(8):
+        j = (i + 1) % 8
+        m.poly([a[i], a[j], b[j], b[i]], boja)
+
+
+def poklopac(r, h, boja, dolje=False):
+    p = osmo(r, h, 0.5)
+    m.poly(p[::-1] if dolje else p, boja)
+
+
+prsten(3.6, hpv - 0.6, 3.6, hpv + 0.35, PLOCE); poklopac(3.6, hpv + 0.35, PLOCE)
