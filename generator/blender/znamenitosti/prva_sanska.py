@@ -176,3 +176,20 @@ for s in (22.5, 25.5, 28.5, 31.5):
     kutija(s, 0.9, 0.0, 0.8, 0.55, 0.45, BETON)
     kutija(s, 0.9, 0.45, 0.62, 0.4, 0.2, boja('#4f7a3c'))
 
+# --- dugo dvospratno bijelo krilo (zabat prema dvorištu) ---------------------------------------------
+H = 6.8
+dugo = pravougaonik(-9.3, 7.8, -56.2, -8.1)
+for i in range(len(dugo)):
+    L, u_, n, blok, ploha, tacka = lice(dugo, m, i, Z0)
+    ploha(0.0, L, -1.2, 0.5, SOKL)
+    ploha(0.0, L, 0.5, H, BIJELO)
+    if L > 30:
+        for za in (1.2, 4.3): red_prozora(blok, ploha, L, za, 1.6, 2.1, 3.1, od=1.0, do=L - 1.0)
+    else:
+        if n.dot(NB) > 0.9:
+            prozor(blok, ploha, L / 2, 4.5, 1.5, 2.4, 3)
+            red_prozora(blok, ploha, L, 1.1, 1.7, 1.8, 3.2, od=1.0, do=8.0)
+        else:
+            for za in (1.2, 4.3): red_prozora(blok, ploha, L, za, 1.6, 1.8, 3.6, od=1.5, do=L - 1.5)
+dvovodni(-9.3, 7.8, -56.2, -8.1, H, 2.7, 'd', BIJELO)
+
