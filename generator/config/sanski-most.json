@@ -364,10 +364,16 @@
       "kljucka_zapad",
       "domet",
       "domet_dvoriste",
+      "iza_hotela",
       "asfalt"
     ],
     "preskoci_centar": ["Zgrada banke na Trgu oslobodilaca w959151441", "Zelena stambeno-poslovna zgrada w510397159", "Zgrada UniCredit banke w1080919898", "Parking kod Konzuma", "Parking kod Konzuma.001"],
     "zamjenjuju_osm": {
+      "w959149487": "iza_hotela",
+      "w959149488": "iza_hotela",
+      "ms_-235_83": "iza_hotela",
+      "ms_-202_106": "iza_hotela",
+      "w959149489": "iza_hotela",
       "ms_669_707": "domet_dvoriste",
       "w237036599": "domet",
       "w1081183644": "domet",
