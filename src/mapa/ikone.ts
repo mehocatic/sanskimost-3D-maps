@@ -7,11 +7,10 @@ import kuca from 'lucide/icons/house.svg?raw';
 import opcina from 'lucide/icons/map.svg?raw';
 import sunce from 'lucide/icons/sun.svg?raw';
 import mjesec from 'lucide/icons/moon.svg?raw';
-import lupa from 'lucide/icons/search.svg?raw';
 import zatvori from 'lucide/icons/x.svg?raw';
 import dolje from 'lucide/icons/chevron-down.svg?raw';
 
-export const IKONE = { plus, minus, lijevo, desno, kuca, opcina, sunce, mjesec, lupa, zatvori, dolje };
+export const IKONE = { plus, minus, lijevo, desno, kuca, opcina, sunce, mjesec, zatvori, dolje };
 export type Ikona = keyof typeof IKONE;
 
 // svaki element s data-ikona dobija svoj crtež
