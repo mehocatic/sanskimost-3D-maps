@@ -123,3 +123,18 @@ def mezar(q):
         if rnd.random() < 0.75: nisan(noge, z, rnd.uniform(0.4, 0.7), rnd.choice(SIVI + BIJELI[:1]), False)
 
 
+KORAK_D, KORAK_P = 2.95, 1.72
+cen = sum(P, Vector((0, 0))) / len(P)
+ivica = [(p.x, -p.y) for p in P] + [(P[0].x, -P[0].y)]
+broj = 0
+for i in range(-70, 71):
+    for j in range(-110, 111):
+        q = cen + DUZ * (i * KORAK_D) + POPR * (j * KORAK_P)
+        q += DUZ * (math.sin(j * 0.23) * 0.35 + rnd.uniform(-0.12, 0.12)) + POPR * rnd.uniform(-0.1, 0.1)
+        if not unutra(P, q) or udaljenost(q, ivica) < 1.7: continue
+        if udaljenost(q, GLAVNI) < 3.3 or udaljenost(q, ULAZNI) < 3.5: continue
+        if any(udaljenost(q, st) < 2.1 for st in STAZE): continue
+        if (q - B(KUCA)).length < 7.5 or unutra([B(p) for p in PROSIRENJE], q): continue
+        if rnd.random() < 0.07: continue                   # prazna mjesta
+        mezar(q); broj += 1
+
