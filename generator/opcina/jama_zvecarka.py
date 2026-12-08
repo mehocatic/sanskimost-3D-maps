@@ -158,3 +158,25 @@ for i in range(n_):
             c = od(P0, rr, k); t_ = (-math.sin(k), math.cos(k))
             dvostrano([o.P(c[0] + t_[0] * u, c[1] + t_[1] * u, H0 + h + w) for u, w in ((0, v / 2), (0.06, 0), (0, -v / 2), (-0.06, 0))], (0.03, 0.035, 0.04))
 
+# kamene stepenice do ozidanog otvora, potporni zid uz njih
+NJ = (-J[1], J[0])
+n_st = 12
+for i in range(n_st):
+    d_ = 4.5 + i * 0.36
+    h = H0 - (i + 1) * (H0 - (TLO - 2.6)) / n_st
+    x, z = P0[0] + J[0] * d_, P0[1] + J[1] * d_
+    kvad(x, z, TLO - 3.4, 0.42, 1.6, h - (TLO - 3.4), math.atan2(-J[1], J[0]), mijesaj(BETON, KAMEN[1], R.random()))
+    for strana in (-1.15, 1.15):
+        for red in range(int((h + 0.55 - (TLO - 3.0)) / RED)):
+            kvad(x + NJ[0] * strana, z + NJ[1] * strana, TLO - 3.0 + red * RED, 0.34, 0.4, RED - 0.02, math.atan2(-J[1], J[0]), R.choice(KAMEN))
+for k in np.linspace(KJ - 1.9, KJ + 1.9, 34):                # polukružni potporni zid ispod platoa
+    for red in range(int((H0 - (TLO - 2.4)) / RED)):
+        if abs(math.remainder(k - KJ, math.tau)) < 0.24: continue
+        kvad(*od(P0, 4.55, k + 0.06 * (red % 2)), TLO - 2.4 + red * RED, 0.42, 0.52, RED - 0.02, -k, R.choice(KAMEN))
+disk(OTVOR, 1.9, TLO - 2.62, BETON, 24)
+for red in range(4):
+    for i in range(16):
+        k = math.tau * (i + 0.5 * (red % 2)) / 16
+        luk_zid(OTVOR, 1.05, 0.34, TLO - 2.62 + red * RED, TLO - 2.62 + (red + 1) * RED - 0.02, k, k + math.tau / 16 - 0.03, R.choice(KAMEN), 2)
+disk(OTVOR, 0.9, TLO - 2.55, (0.008, 0.008, 0.008), 24)
+
