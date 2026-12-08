@@ -78,3 +78,9 @@ for i, j in zip(*np.nonzero(vidljivo > 0.55)):
         r = R.uniform(0.5, 2.0) if R.random() < 0.92 else R.uniform(2.2, 3.8)
         o.grudva((x, -z, o.h_at(x, z) + r * 0.15), r, mats[R.randrange(4)], 0.6, 0.4)
 
+o.zauzeto |= vidljivo > 0.35
+o.suma(5.4, lambda x, z, i, j: 1.0 - 0.5 * jac[i, j], cetinari=0.04)
+for i, j in zip(*np.nonzero((jac > 0.02) & (vidljivo < 0.75))):   # šiblje koje zarasta rubove
+    if R.random() < 0.10:
+        o.sadi('grm', float(X[i, j]) + R.uniform(-1.5, 1.5), float(Z[i, j]) + R.uniform(-1.5, 1.5), R.uniform(0.5, 1.4))
+o.zavrsi()
