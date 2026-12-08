@@ -91,3 +91,18 @@ def nisan(x, z, visina, sirina, boja):
         m.poly([q[i], q[(i + 1) % 4], vrh], boja)
 
 
+broj = 0
+x0, z0 = t(360, 400)
+for i in range(-45, 46):
+    for j in range(-60, 61):
+        x = x0 + RED[0] * j * 1.55 + OSA[0] * i * 3.3
+        z = z0 + RED[1] * j * 1.55 + OSA[1] * i * 3.3
+        if not any(u_poligonu(x, z, p) for p in POLJA): continue
+        if segment_d(x, z, STAZA) < 2.4 or segment_d(x, z, POPRECNA) < 2.0 or segment_d(x, z, KA_PAVILJONU) < 1.8: continue
+        if math.hypot(x - PAV[0], z - PAV[1]) < 6.5: continue
+        b = BIJ if R.random() < 0.85 else BIJ2
+        nisan(x - OSA[0] * 0.95, z - OSA[1] * 0.95, R.uniform(1.45, 1.65), 0.27, b)      # uzglavni
+        nisan(x + OSA[0] * 0.95, z + OSA[1] * 0.95, 0.55, 0.2, b)                        # nožni
+        m.kutija(x, -z, o.h_at(x, z) - 0.1, 0.6, 1.7, 0.2, -ANG, (0.12, 0.26, 0.05), False)
+        broj += 1
+
