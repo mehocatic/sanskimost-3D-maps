@@ -162,3 +162,7 @@ Jezernicama od Mašinskog mosta (ukupno oko 1 km; trase po satelitskim snimcima,
 (`faze/zidovi.py`) spušta pojas prema rijeci za `pad` metara i po potrebi odmakne zid od ceste, a modul `zidovi_sane`
 (mora biti prvi) gradi blokove i kapu i iza zida vraća ravno tlo u mrežu terena. Novi zid = novi zapis s tačkama
 [x, z] u `zidovi_sane.zidovi`; `stil` je `stari` ili `novi`.
+
+## Bitni objekti
+
+- `bosnia_granit`: hala sa staklenom stijenom, solarnim panelima, zastavama i placem s kamenom (Street View, fotografija).
