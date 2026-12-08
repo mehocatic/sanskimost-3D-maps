@@ -138,3 +138,15 @@ for i in range(-70, 71):
         if rnd.random() < 0.07: continue                   # prazna mjesta
         mezar(q); broj += 1
 
+# ---------------------------------------------------------------- ograda ----------------------------------------
+# niska ograda po obrisu; prekid na prilazu kod kapije i na putu
+rub = OBRIS + [OBRIS[0]]
+for a, b in zip(rub, rub[1:]):
+    a_, b_ = B(a), B(b); n = max(1, round((b_ - a_).length / 2.6))
+    for i in range(n):
+        p, q = a_.lerp(b_, i / n), a_.lerp(b_, (i + 1) / n); c = (p + q) / 2
+        if udaljenost(c, GLAVNI) < 3.5 or udaljenost(c, ULAZNI) < 4.0 or unutra([B(t) for t in PROSIRENJE], c): continue
+        zp, zq = zt(p.x, p.y), zt(q.x, q.y)
+        greda(m, (p.x, p.y, zp - 0.1), (p.x, p.y, zp + 1.15), 0.12, OGRADA)
+        for h in (0.55, 1.05): greda(m, (p.x, p.y, zp + h), (q.x, q.y, zq + h), 0.06, OGRADA)
+
