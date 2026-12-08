@@ -176,6 +176,17 @@ q = T(LU * 0.42, 1.2); z = zt(q.x, q.y)
 m.kutija(q.x, q.y, z, 0.25, 0.25, 14.0, 0, TAMNO)
 m.kutija(q.x, q.y, z + 14.0, 1.4, 0.5, 0.45, ang_u, TAMNO)
 
+# --------------------------------------- klupe za igrače -------------------------------------------
+ZUTA = boja('#e8c31f')
+for s, duz in ((16.0, 3.0), (40.0, 4.6), (57.0, 4.6)):   # žute natkrivene klupe uz istočnu liniju
+    q = T(s, LV + 2.3); z = zt(q.x, q.y)
+    zad = q + vv * 0.7
+    m.kutija(zad.x, zad.y, z, duz, 0.1, 1.9, ang_u, ZUTA)
+    for du in (-duz / 2, duz / 2):
+        r = q + uu * du; m.kutija(r.x, r.y, z, 0.1, 1.5, 1.7, ang_u, ZUTA)
+    m.kutija(q.x, q.y, z + 1.9, duz + 0.2, 1.7, 0.12, ang_u, ZUTA)
+    m.kutija(q.x, q.y, z + 0.42, duz - 0.3, 0.45, 0.1, ang_u, TAMNO)
+
 # ------------------------------- pomoćni teren s umjetnom travom -----------------------------------
 A = [Vector((260.0, 342.5)), Vector((281.0, 333.8)), Vector((297.3, 370.0)), Vector((276.0, 378.8))]
 def pm(s, t):
