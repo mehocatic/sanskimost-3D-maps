@@ -242,3 +242,35 @@ def dvoriste(d, h_at):
         d.kvadar(u, v, z - 0.3, 0.35, 0.35, 2.0 * k, DRVO)
         for polu, h0, h1 in ((2.1, 1.4, 5.0), (1.6, 3.6, 7.0), (1.1, 5.6, 9.0)):
             d.valjak(u, v, polu * k, 0.08, z + h0 * k, z + h1 * k, ZELENILO, 9)
+
+
+def groblje(m, h_at):
+    """redovi nadgrobnih ploča s krstovima, staze i ograda"""
+    r = random.Random(1918)
+    a, b, c, dd = GROBLJE
+    ux, uz = b[0] - a[0], b[1] - a[1]; vx, vz = dd[0] - a[0], dd[1] - a[1]
+    ang = math.atan2(-uz, ux)
+
+    def p(s, t):
+        return (a[0] + ux * s + vx * t, a[1] + uz * s + vz * t)
+
+    for i in range(11):
+        for j in range(5):
+            if r.random() < 0.2: continue
+            x, z = p((i + 0.6) / 11.6 + r.uniform(-0.01, 0.01), (j + 0.6) / 5.4)
+            h = h_at(x, z)
+            rgb = GRANIT if r.random() < 0.65 else MERMER
+            m.kutija(x, -z, h - 0.1, 1.9, 0.95, 0.38, ang, boja('#a29e95') if r.random() < 0.6 else GRANIT, dno=False)
+            gx, gz = x + math.cos(ang) * 1.05, z - math.sin(ang) * 1.05
+            if r.random() < 0.55:
+                m.kutija(gx, -gz, h - 0.1, 0.22, 0.85, r.uniform(0.9, 1.25), ang, rgb, dno=False)
+                m.kutija(gx, -gz, h + 1.1, 0.09, 0.09, 0.5, ang, rgb)
+                m.kutija(gx, -gz, h + 1.36, 0.09, 0.36, 0.09, ang, rgb)
+            else:
+                m.kutija(gx, -gz, h - 0.1, 0.16, 0.16, 1.7, ang, rgb, dno=False)
+                m.kutija(gx, -gz, h + 1.05, 0.14, 0.75, 0.15, ang, rgb)
+            if r.random() < 0.35:
+                m.kutija(x, -z, h + 0.28, 0.35, 0.35, 0.25, ang, boja(r.choice(('#c4562f', '#d9b32c', '#b7446e'))))
+    d = Dzamija(m, a[0], -a[1], 0.0, 90.0)
+    tacke = [(x, -z, h_at(x, z)) for x, z in (a, b, c, dd, a)]
+    d.ograda(tacke, 'mreza', 2.8, [(a[0], -a[1] - 0.0, 3.0)])
