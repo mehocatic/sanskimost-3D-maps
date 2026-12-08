@@ -42,3 +42,10 @@ ploha(0.4, od - 0.3, 0.5, 6.9, boja('#dfe3e4'), 0.05)               # svijetli o
 for j in range(1, 5): s = 0.4 + (od - 0.7) * j / 5; ploha(s - 0.04, s + 0.04, 0.5, 6.9, METAL, 0.07)
 blok(L * 0.82, 7.4, 11.0, 0.14, 1.7, BIJELO, 0.04)
 tekst(col, 'Natpis Bosnia Granit', 'BOSNIA GRANIT', tacka(L * 0.82, 8.25, 0.34), n, 1.2, 10.4, tuple(PLAVA), 2.0)
+
+# kontejner uz desni kraj pročelja
+blok(L * 0.84, 0.1, 6.0, 2.4, 2.7, BIJELO, 1.2)
+for ds in (-1.9, 0.0, 1.9):
+    ploha(L * 0.84 + ds - 0.65, L * 0.84 + ds + 0.65, 1.0, 2.3, STAKLO, 3.63)
+blok(L * 0.84, 2.8, 6.2, 2.5, 0.12, SOKL, 1.15)
+
