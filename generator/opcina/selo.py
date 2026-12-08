@@ -46,3 +46,17 @@ def kuce(o, preskoci=()):
     m.objekat(o.kolekcija('Kuće'), kit.mat_atribut(o.ime + ' · kuće', 0.85))
 
 
+def zelenilo(o, slobodno=(), korak=4.6, vocnjaci=260):
+    """šuma po pokrivaču, a u naselju rijetka stabla i grmovi; slobodno = poligoni bez raslinja"""
+    for poli in slobodno:
+        xs = [p[0] for p in poli]; zs = [p[1] for p in poli]
+        o.zauzmi([(x, z) for x in np.arange(min(xs) - 3, max(xs) + 3, 1.5) for z in np.arange(min(zs) - 3, max(zs) + 3, 1.5)
+                  if u_poligonu(x, z, list(poli)) or min(math.hypot(x - a, z - b) for a, b in zgusni(list(poli) + [poli[0]], 1.5)) < 3], 1.0)
+    o.suma(korak, lambda x, z, i, j: 1.0 if o.C[i, j] == 10 else 0.7, cetinari=0.05)
+    for _ in range(vocnjaci):
+        x = o.R.uniform(o.xs[0] + 5, o.xs[-1] - 5); z = o.R.uniform(o.zs[0] + 5, o.zs[-1] - 5)
+        i, j = o.indeks(x, z)
+        if not o.zauzeto[i, j] and o.C[i, j] != 80:
+            o.sadi('grm' if o.R.random() < 0.65 else 'listopadno', x, z, o.R.uniform(0.35, 0.7))
+
+
