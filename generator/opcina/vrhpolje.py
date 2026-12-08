@@ -57,3 +57,26 @@ for u in (-4.6, -3.1, -1.6, 1.6, 3.1, 4.6):
     blok(u, 0.5, 1.46, 0.45, 2.55, 2.68, KAMEN)
     for h in np.arange(1.32, 2.4, 0.13):
         blok(u - 0.1, 0.69, 0.9, 0.02, h, h + 0.03, (0.34, 0.34, 0.36))
+# trouglasta stela s ljiljanom: pojasevi po visini, otvor izrezan
+VRH, DNO, SIR = 8.8, 1.15, 5.6
+
+
+def ljiljan(u, h):
+    """True unutar izreza u obliku ljiljana, oko (0, 6.2)"""
+    y = h - 6.2
+    srednja = (u / 0.42) ** 2 + ((y - 0.45) / 1.15) ** 2 < 1
+    bocne = any(((u - s * 0.78) / 0.42) ** 2 + ((y - 0.15) / 0.62) ** 2 < 1 and ((u - s * 0.55) / 0.3) ** 2 + ((y + 0.1) / 0.45) ** 2 >= 1 for s in (-1, 1))
+    vez = abs(u) < 0.85 and -0.55 < y < -0.28
+    dno = abs(u) < 0.2 + 0.6 * max(0.0, -y - 0.6) and -1.15 < y < -0.5
+    return srednja or bocne or vez or dno
+
+
+korak = 0.14
+for h in np.arange(DNO, VRH, korak):
+    pola = 0.35 + (SIR / 2 - 0.35) * (h - DNO) / (VRH - DNO)
+    u = -pola
+    while u < pola - 1e-6:
+        du = min(0.14, pola - u)
+        if not ljiljan(u + du / 2, h + korak / 2):
+            blok(u + du / 2, -2.4, du + 0.005, 0.42, h, h + korak + 0.005, STELA if (u + du / 2) < pola * 0.35 else mijesaj(STELA, (0, 0, 0), 0.12))
+        u += 0.14
