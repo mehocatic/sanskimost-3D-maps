@@ -87,3 +87,17 @@ pod([(-1048, 140), (-1044, 140), (-1044, 176), (-1048, 176)], PLOCE)
 pod([(-1103, 160), (-1099, 158), (-1086, 170), (-1087, 176), (-1091, 174)], PLOCE)
 pod([(-1088, 158.5), (-1085, 158.5), (-1085, 170), (-1088, 170)], PLOCE)
 
+c = B((-1080.0, 126.5))                                       # ostrvo kružnog prilaza
+ocisti_zelenilo(lambda t: (t - c).length < 7.0)
+for i in range(18):
+    a0, a1 = i * math.tau / 18, (i + 1) * math.tau / 18
+    a = c + Vector((math.cos(a0), math.sin(a0))) * 4.8; b = c + Vector((math.cos(a1), math.sin(a1))) * 4.8
+    greda(m, (a.x, a.y, zt(a.x, a.y) + 0.15), (b.x, b.y, zt(b.x, b.y) + 0.15), 0.3, PLOCE)
+zc = zt(c.x, c.y)
+m.kutija(c.x, c.y, zc, 0.5, 0.5, 2.4, 0.3, DRVO)
+def prsten(r, h): return [(c.x + r * math.cos(i * math.tau / 9), c.y + r * math.sin(i * math.tau / 9), zc + h) for i in range(9)]
+nivoi = [(0.6, 1.9), (2.1, 2.5), (2.4, 3.6), (1.9, 4.7), (0.9, 5.4), (0.05, 5.7)]       # žuta jesenja krošnja
+for j, ((r0, h0), (r1, h1)) in enumerate(zip(nivoi[:-1], nivoi[1:])):
+    a_, b_ = prsten(r0, h0), prsten(r1, h1)
+    for i in range(9): m.poly([a_[i], a_[(i + 1) % 9], b_[(i + 1) % 9], b_[i]], ZUTA if (i + j) % 3 else boja('#c96a26'))
+
