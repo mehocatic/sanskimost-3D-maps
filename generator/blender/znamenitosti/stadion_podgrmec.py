@@ -27,6 +27,8 @@ def na_travi(pts, rgb, dz):
     Q = smjer_ccw([T(s, t) for s, t in pts]); ploha_po_terenu(m, Q, lambda p: zt(p.x, p.y) + dz, rgb, 3.0)
 
 ocisti_zelenilo(lambda t: unutra(smjer_ccw([T(-9, -13), T(LU + 5, -13), T(LU + 5, LV + 5), T(-9, LV + 5)]), t))
+for s0, s1, t0, t1 in ((LU + 4, LU + 12, -6, LV + 16), (64, LU + 5, LV + 4, LV + 16)):   # južni zid i svlačionice bez drveća
+    ocisti_zelenilo(lambda t, q=smjer_ccw([T(s0, t0), T(s1, t0), T(s1, t1), T(s0, t1)]): unutra(q, t))
 # sjeverno od stadiona do pomoćnog terena je pokošena livada, bez drveća
 podloga(m, [(257, 342), (282, 332), (300, 340), (343, 365), (352, 379), (298, 407), (264, 392)], boja('#6d944a'), 0.03)
 na_travi([(-8, -3), (LU + 3, -3), (LU + 3, LV + 3), (-8, LV + 3)], TRAVA[0], 0.035)
