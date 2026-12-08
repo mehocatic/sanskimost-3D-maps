@@ -140,3 +140,15 @@ for k_ in range(7):
         q = A + u * (s + 1.32) + v * 4.0
         auto(m, q, ang + math.pi, zt(q.x, q.y) + 0.06, AUTA[(k_ * 5 + 1) % len(AUTA)])
 
+# ---------------------------------------- plato sjeverno i kiosk --------------------------------------
+PLATO = smjer_ccw([B(p) for p in ((-233.0, 257.4), (-245.6, 261.6), (-249.5, 255.0), (-244.0, 248.5), (-236.0, 248.0), (-231.5, 252.0))])
+ocisti_zelenilo(lambda t: unutra(PLATO, t) or (t - sredina).length < 13.0)
+ploha_po_terenu(m, PLATO, lambda p: zt(p.x, p.y) + 0.075, PLOCE, 1.5)
+K = B((-242.8, 254.6)); zk = zt(K.x, K.y)
+def sest(r, z): return [(K.x + r * math.cos(i * math.tau / 6), K.y + r * math.sin(i * math.tau / 6), zk + z) for i in range(6)]
+def plast(a, b, rgb):
+    for i in range(6): obje_strane(m, [a[i], a[(i + 1) % 6], b[(i + 1) % 6], b[i]], rgb)
+plast(sest(1.45, 0.0), sest(1.45, 1.0), OKVIR); plast(sest(1.45, 1.0), sest(1.45, 2.2), STAKLO); plast(sest(1.47, 2.2), sest(1.47, 2.6), CRVENA)
+plast(sest(2.1, 2.6), sest(0.8, 3.3), OKVIR); plast(sest(0.8, 3.3), sest(0.55, 3.65), CRNO); plast(sest(0.9, 3.65), sest(0.05, 4.2), OKVIR)
+obje_strane(m, [(K.x - 2.6, K.y + 0.2, zk + 2.35), (K.x - 1.2, K.y - 1.4, zk + 2.35), (K.x - 1.2, K.y + 1.4, zk + 2.35)], boja('#1f6b45'))
+
