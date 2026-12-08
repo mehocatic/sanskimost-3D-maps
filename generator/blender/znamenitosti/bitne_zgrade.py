@@ -463,7 +463,6 @@ def hala(osm, zid, traka, rkrov, vis, red, prema, vrata=3):
     auta_u_nizu(blizu_vani(P, i, 0.05, 10.0), blizu_vani(P, i, 0.6, 10.0), popuna=0.7)
     return P, i
 
-hala('w686399779', boja('#c9cdd1'), boja('#24457c'), boja('#aeb3b7'), 8.4, 'GAT d.o.o.', (-0.8, -0.5), 3)
 trgovina('w686404065', 'EŠE', boja('#e9e5d8'), boja('#3f7f3a'), (-1, 0), vis=4.2, slovo=1.2)
 
 # ======================================= džemat Kruhari-Jezernice ===================================
