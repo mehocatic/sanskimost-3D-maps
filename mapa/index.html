@@ -11,19 +11,15 @@
 <body>
 <main id="kt-karta" aria-label="Izometrijska karta Sanskog Mosta"></main>
 
-<section id="kt-ploca" class="kt-ploca" aria-label="Pretraga karte">
+<section id="kt-ploca" class="kt-ploca" aria-label="Mjesta na karti">
   <header>
     <h1>Sanski Most</h1>
     <button id="kt-sazmi" data-ikona="dolje" aria-label="Prikaži ili sakrij popis" aria-controls="kt-sadrzaj" aria-expanded="true"></button>
   </header>
-  <label class="kt-trazi">
-    <span data-ikona="lupa" aria-hidden="true"></span>
-    <input id="kt-unos" type="search" placeholder="Mjesto ili ulica…" autocomplete="off" aria-label="Traži mjesto ili ulicu" />
-  </label>
   <div id="kt-sadrzaj">
-    <div id="kt-kategorije" class="kt-kategorije" role="group" aria-label="Vrste mjesta"></div>
-    <ul id="kt-rezultati"></ul>
-    <p id="kt-nema" hidden>Nema takvog mjesta na karti.</p>
+    <p class="kt-otkrij">Otkrij</p>
+    <div id="kt-teme" class="kt-teme" role="group" aria-label="Teme"></div>
+    <ul id="kt-mjesta"></ul>
   </div>
 </section>
 
