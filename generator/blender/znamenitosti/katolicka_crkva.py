@@ -44,3 +44,18 @@ def kriz(p, z, vis, t, deb=0.14, rgb=KRIZ):
     d = t * vis * 0.28
     greda(m, (p[0] - d.x, p[1] - d.y, z + vis * 0.68), (p[0] + d.x, p[1] + d.y, z + vis * 0.68), deb, rgb)
 
+# ---------------------------------------- brod -----------------------------------------------------
+DUZ, POLA, STREHA, USPON = 21.0, 6.2, 6.6, 4.6
+N = P4(0, DUZ, -POLA, POLA)
+for i in range(4):
+    L, t, n, blok, ploha, tacka = lice(N, m, i, z0)
+    ploha(0, L, 0, 0.7, SOKL, 0.02); ploha(0, L, 0.7, STREHA, OPEKA)
+    ploha(0, L, STREHA - 0.3, STREHA, SVIJETLO, 0.06)
+    if abs(n.dot(v)) > 0.9:                              # bočni zidovi: pilastri i lučni prozori
+        polja = 5
+        for j in range(polja + 1): blok(0.2 + (L - 0.4) * j / polja, 0.0, 0.42, 0.16, STREHA, SVIJETLO)
+        for j in range(polja):
+            s = 0.2 + (L - 0.4) * (j + 0.5) / polja
+            lucni(tacka(s, 0), t, n, 1.15, 2.9, z0 + 2.1)
+    else:
+        for s in (0.2, L - 0.2): blok(s, 0.0, 0.42, 0.16, STREHA, SVIJETLO)
