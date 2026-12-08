@@ -1,6 +1,6 @@
 # Faza znamenitosti (generator): dvorište OŠ "5. oktobar" i vrtića "Krajiška radost" (ulica 17. VKB),
 # po satelitskom snimku i Street Viewu: betonsko igralište s koševima i golovima iza škole, natpis na
-# zabatu, ograda i dječije igralište kod vrtića. Same zgrade gradi generator zgrada (dodane_zgrade).
+# zabatu, ograda i dječije igralište kod vrtića. Zgradu škole gradi generator zgrada (dodane_zgrade), a vrtić modul vrtic.py.
 import bpy, os, sys, math, random
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
