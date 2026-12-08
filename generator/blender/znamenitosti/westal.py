@@ -15,17 +15,20 @@ m = kit.Mreza('Westal')
 
 LIM = boja('#9fb0bf'); LIM_T = boja('#8798a8'); KROV = boja('#c3c8cc'); BIJELO = boja('#ecebe6')
 STAKLO = boja('#46586b'); OKVIR = boja('#d9dcdd'); CRVENA = boja('#c4252b'); PLAVA = boja('#2b4f8f')
-ASFALT = boja('#77787a'); BETON = boja('#b3aea3'); TAMNO = boja('#34363b')
+BETON = boja('#b3aea3'); TAMNO = boja('#34363b')
 
 def teren_z(P): return min(zt(p.x, p.y) for p in P)
 
 # ------------------------------------------- dvorište i parking ------------------------------------
 podloga(m, [(335, 521), (340, 512), (348, 508), (396, 482.5), (401, 500), (401, 529), (383, 531), (383, 549), (345, 551), (334, 545), (333, 530)],
         BETON, 0.06)                                         # plac sa skladištem materijala
-PARKING = [(396, 489), (414, 480), (428, 476), (445, 484), (448, 490), (457, 508), (434, 515), (441, 541),
-           (401, 543), (401, 500)]
-podloga(m, PARKING, ASFALT, 0.08)
-podloga(m, [(414, 480), (466, 446), (474, 449), (445, 478), (428, 484)], ASFALT, 0.09)   # prilaz od kružnog toka
+# jedan asfalt, isti kao na cestama (materijal 'Asfalt ·' na kraju izjednači modul asfalt)
+am = kit.Mreza('Westal asfalt')
+podloga(am, [(396, 491), (404.6, 484.9), (426.2, 472.8), (462.5, 451.6), (478, 444), (488, 446), (493, 460),
+             (500, 489), (512, 542), (491, 545), (473, 545), (441, 544), (401, 543), (398, 531)],
+        kit.boja('asfalt'), 0.055)                       # Westal i Čavkunović
+podloga(am, [(404.6, 484.9), (426.2, 472.8), (462.5, 451.6), (473, 445), (470, 429), (447, 434), (425, 454),
+             (413, 462), (408, 474)], kit.boja('asfalt'), 0.057)   # parking pred Bingom
 
 def vozilo(x, z, ugao):
     p = B((x, z)); auto(m, p, ugao, zt(p.x, p.y) + 0.1, rnd.choice(AUTA))
@@ -204,5 +207,6 @@ zid(m, [(333.0, 530.0), (334.0, 546.0), (345.0, 552.0), (383.0, 549.5)], 1.8, 0.
 # ograda između Binga i dvorišta Čavkunovića (po korisniku)
 ograda(m, [(397.0, 481.5), (404.6, 484.9), (426.2, 472.8), (462.5, 451.6), (474.0, 445.5)], 1.8, METAL, 1.2, (0.12, 0.55, 0.97), 0.1)
 
+am.objekat(col, kit.mat_boja('Asfalt · Westal', kit.boja('asfalt'), 0.85))
 m.objekat(col, kit.mat_atribut('Westal · boje', 0.75))
 log('Westal: hala, parking i skladište')
