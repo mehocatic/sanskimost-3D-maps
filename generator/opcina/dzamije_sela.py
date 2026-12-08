@@ -391,3 +391,33 @@ def krilo_f(d, u0, u1, v0, v1, H, krov=KRILO_F):
     d.vijenac(a, b, H, 0.4, KREC, 0.3, cu, cv)
     d.tijelo(a - 0.15, b - 0.15, H + 0.4, H + 0.52, KREC, cu, cv, vrh=krov)
     return a, b, cu, cv
+
+
+def fajtovci(d, h_at):
+    """džamija generala Mehmeda Alagića (Google satelit, Street View i fotografije): bijelo stepenasto tijelo
+    sa sivozelenom rebrastom kupolom na osmougaonom tamburu, niža krila s lučnim prozorima, visoka munara s
+    dvije šerefe na sjeverozapadu i istočni ulaz; na jugoistoku turbe generala, otvorena rešetkasta kupola na
+    četiri mermerna stuba. Procjena su visine i prozori na sjevernoj strani."""
+    # središnje tijelo u dvije etaže
+    d.tijelo(11.0, 9.4, -2.2, 0.7, SOKL_F, -3.2, -1.4)
+    d.tijelo(11.0, 9.4, 0.7, 8.4, KREC, -3.2, -1.4)
+    d.vijenac(11.0, 9.4, 8.4, 0.45, KREC, 0.35, -3.2, -1.4)
+    d.tijelo(10.8, 9.2, 8.85, 9.0, KREC, -3.2, -1.4, vrh=RAVNI_F)
+    d.tijelo(8.0, 8.0, 9.0, 10.5, KREC, -0.8, 0.0)
+    d.vijenac(8.0, 8.0, 10.5, 0.35, KREC, 0.3, -0.8)
+    d.tijelo(7.8, 7.8, 10.85, 10.95, KREC, -0.8, vrh=RAVNI_F)
+    for strana, br in (('desno', 4), ('iza', 3), ('ulaz', 3)):       # dva reda lučnih prozora
+        f = d.lice(strana, 11.0, 9.4, -3.2, -1.4)
+        for i in range(br):
+            sj = (i - (br - 1) / 2) * 3.6
+            f.prozor(sj, 1.5, 1.5, 1.7, SMEDJA, rub=0.12)
+            f.prozor(sj, 5.6, 1.3, 1.1, SMEDJA, rub=0.12)
+    # tambur s prozorima, velika kupola i alem
+    d.valjak(0, 0, 6.9, 6.9, 10.9, 12.4, KREC, 8, vrh=KRILO_F, faza=math.pi / 8)
+    for i in range(8):
+        an = i * math.tau / 8
+        for pomak in (-1.1, 0.0, 1.1):
+            d.kvadar(math.cos(an) * 6.38 - math.sin(an) * pomak, math.sin(an) * 6.38 + math.cos(an) * pomak,
+                     11.25, 0.34, 0.34, 0.75, STAKLO)
+    d.valjak(0, 0, 6.7, 6.5, 12.4, 12.75, KRILO_F, 24)
+    d.kupola(0, 0, 6.35, 12.75, KUPOLA_F, 0.78, 28, REBRA_F)
