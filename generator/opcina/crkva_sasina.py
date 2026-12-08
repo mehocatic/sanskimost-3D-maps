@@ -29,3 +29,7 @@ KAPA = boja('#33363c'); OKVIR = boja('#b98a45'); STAKLO = boja('#5a4332'); CRIJE
 CRIJEP_T = boja('#7e3426'); PLOCE = boja('#a9a59c'); SLJUNAK = boja('#bdb6a8'); SOKL = boja('#8d877c')
 STEPENICE = boja('#8e4a3c'); LIM = boja('#6f757c'); GRANIT = boja('#3d3f44'); MERMER = boja('#d8d6cf')
 ZELENILO = boja('#2f5a2e')
+
+
+def zauzeto(x, z):
+    return any(math.hypot(x - a, z - b) < r for a, b, r in ZONE)
