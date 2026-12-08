@@ -177,3 +177,14 @@ def trijem(d):
     d.kvadar(kraj + 0.15, 0.0, 3.0, 0.08, 3.9, 0.62, BIJELA)          # "Otvorite vrata Kristu"
     for h, sir in ((3.38, 3.1), (3.13, 2.5)):
         d.kvadar(kraj + 0.1, 0.0, h, 0.02, sir, 0.1, VIJENAC)
+
+
+def sjenica(d, h_at, u, v):
+    z = tlo(d, h_at, u, v) - d.z0
+    ug = [(u + 2.5 * math.cos(i * math.tau / 6), v + 2.5 * math.sin(i * math.tau / 6)) for i in range(6)]
+    for i in range(6):
+        au, av = ug[i]; bu, bv = ug[(i + 1) % 6]
+        d.kvadar(u + (au - u) * 0.82, v + (av - v) * 0.82, z - 0.3, 0.16, 0.16, 2.8, DRVO)
+        d.poly([(au, av, z + 2.4), (bu, bv, z + 2.4), (u, v, z + 3.9)], CRIJEP if i % 2 else CRIJEP_T)
+    d.kvadar(u, v, z + 3.7, 0.9, 0.9, 0.35, CRIJEP_T)
+    d.kvadar(u, v, z - 0.2, 1.2, 1.2, 1.0, DRVO)
