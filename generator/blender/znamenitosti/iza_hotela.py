@@ -72,3 +72,29 @@ for i in range(len(P)):
         ploha(L * 0.34, L * 0.78, 3.9, 7.0, ZUCKA, 0.04)
         for f in range(3): prozor(ploha, L * 0.56, 1.1, 1.9 + f * 3.0, 3.2 + f * 3.0)
 krov_bloka(P, z0 + H + 0.2, boja('#a9a8a3'), jug, SIVA_B)
+
+# ============================================ crveni blok (w959149488) ===================================
+CRV = boja('#c57a69'); CRV_B = boja('#b86f5e'); OTPALO = boja('#c9a08c')
+P = tlocrt('w959149488'); z0 = min(zt(p.x, p.y) for p in P); H = 10.0
+ocisti_zelenilo(lambda t: unutra(uvuci(P, -2.0), t))
+duge = [i for i in range(len(P)) if (P[(i + 1) % len(P)] - P[i]).length > 20]
+for i in range(len(P)):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    ploha(0, L, -0.8, 0.9, SOKL)
+    ploha(0, L, 0.9, H, CRV if L > 20 else CRV_B)
+    blok(L / 2, H, L + 0.5, 0.35, 0.28, boja('#8c5f52'), 0.0)
+    if L > 20:
+        for f in range(3):
+            z = 1.0 + f * 3.0
+            for j in range(8):
+                s = L * (j + 0.5) / 8
+                rol = (rnd.uniform(0.4, 1.0), boja('#b5b3ae')) if rnd.random() < 0.35 else None
+                prozor(ploha, s, 2.0 if j % 3 else 1.1, z + 0.9, z + 2.25, STAKLO, rol)
+                if rnd.random() < 0.18:
+                    blok(s + 1.3, z + 0.7, 0.8, 0.3, 0.55, boja('#d8d8d4'), 0.05)   # klima
+    else:
+        for s, z, w, h in ((0.3, 7.2, 3.5, 2.5), (L - 3.0, 1.0, 2.6, 3.4), (L * 0.3, 4.4, 1.6, 1.4)):
+            ploha(s, s + w, z, z + h, OTPALO, 0.02)
+        for f in range(3): prozor(ploha, L * 0.62, 0.9, 1.9 + f * 3.0, 3.2 + f * 3.0)
+        blok(L * 0.15, 1.0, 0.16, 0.16, H - 1.0, boja('#6f6a66'), 0.05)
+krov_bloka(P, z0 + H + 0.2, boja('#c3c1bb'), duge[0], CRV_B)
