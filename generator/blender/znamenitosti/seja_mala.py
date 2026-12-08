@@ -161,3 +161,22 @@ for h in (3.9, 6.5):
     m.kutija(q.x + 0.72, q.y, zk + h, 0.06, 1.2, 1.2, 0.04, STAKLO)
 for s in (-1, 1):
     obje_strane(m, [t(-1034.9, -238.4 - s * 2.1, 8.3), t(-1034.9, -238.4, 9.5), t(-1039.0, -238.4, 9.5), t(-1039.0, -238.4 - s * 2.1, 8.3)], KROV)
+
+# --------------------------------------------- dvorište, kapija i parking --------------------------------------
+podloga(m, [(-1036.1, -236.0), (-1029.6, -236.4), (-1029.0, -268.4), (-1034.2, -268.6)], PLOCE, 0.08)
+podloga(m, [(-1052.0, -231.0), (-1030.0, -231.5), (-1030.2, -236.2), (-1052.2, -235.6)], PLOCE, 0.07)
+zid(m, [(-1029.5, -236.4), (-1028.9, -268.4)], 0.14, 0.3, IVICNJAK)
+for i, z in enumerate((-238.6, -241.4, -244.2, -249.4, -252.2, -257.5, -262.8)):
+    q = B((-1032.3, z))
+    auto(m, q, math.radians(4 if i % 3 else -6), zt(q.x, q.y) + 0.08, rnd.choice((AUTA[1], AUTA[1], AUTA[5], AUTA[2], AUTA[4])))
+# ukrasna željezna kapija južno od kuće
+for z in (-231.4, -235.9):
+    q = B((-1035.9, z)); m.kutija(q.x, q.y, zt(q.x, q.y), 0.3, 0.3, 2.2, 0.05, TAMNO)
+for j in range(15):
+    q = B((-1035.9, -231.7 - j * 0.28)); z = zt(q.x, q.y)
+    m.kutija(q.x, q.y, z + 0.15, 0.06, 0.07, 1.6 + 0.35 * math.sin(math.pi * j / 14), 0.05, TAMNO)
+for h in (0.35, 1.45):
+    greda(m, (-1035.9, 231.6, zt(-1035.9, 231.6) + h), (-1035.9, 235.8, zt(-1035.9, 235.8) + h), 0.08, TAMNO)
+
+m.objekat(col, kit.mat_atribut('Mala SEJA · boje', 0.8))
+log('mala SEJA: blok s trgovinom, bijela kuća i parking')
