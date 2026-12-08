@@ -438,17 +438,40 @@ for c in o.pod['ceste']:
 glavna.objekat(o.kolekcija('Putevi'), kit.mat_atribut('Kamengrad · asfalt', 0.85))
 
 mezarje = maska(MEZARJE)
-o.zauzeto |= mezarje | kamenolom | goli | maska(DVORISTE) | maska(SKOLSKO)
+o.zauzeto |= mezarje | kamenolom | maska(DVORISTE) | maska(SKOLSKO)
+o.zauzeto |= (np.abs(ta) < 58) & (tb > 8) & (tb < 18)
+o.zauzmi(tragovi, 1.9)
 o.zauzmi([MUS], 12.0)
 
 
 def uslov(x, z, i, j):
+    a_, b_ = ta[i, j], tb[i, j]
+    if abs(a_) < 52 and -15 < b_ < 8:                         # zaravan na stijeni: rijetko nisko drveće
+        return 0.45 if R.random() < 0.25 else 0
+    if abs(a_) < 34 and 22 < b_ < 48: return 0.55 if R.random() < 0.3 else 0      # Palanka zarasla, ali vidljiva
+    if abs(a_) < 75 and -45 < b_ < 75: return 0.55
     if njive[i, j] and R.random() < 0.7: return 0             # otvorene njive u dolini
     if math.hypot(x - MUS[0], z - MUS[1]) < 55 and o.C[i, j] != 10: return 0
     return 1.0
 
 
 o.suma(4.9, uslov, cetinari=0.1)
+for _ in range(2100):                                         # šuma i šikara na strmini pod stijenom
+    a_, b_ = R.uniform(-80, 80), R.uniform(18, 80)
+    x_, z_ = tv(a_, b_)
+    i_, j_ = o.indeks(x_, z_)
+    if o.zauzeto[i_, j_]: continue
+    palanka = -30 < a_ < 37 and 24 < b_ < 47
+    if palanka or b_ < 24: o.sadi('grm', x_, z_, R.uniform(0.4, 1.1))
+    else: o.sadi('listopadno', x_, z_, R.uniform(0.55, 0.95))
+for a0_, a1_, n_ in ((34, 80, 340), (-80, -42, 200)):          # krajevi stijene urastaju u šumu
+    for _ in range(n_):
+        x_, z_ = tv(R.uniform(a0_, a1_), R.uniform(14, 30))
+        o.sadi('listopadno' if R.random() < 0.55 else 'grm', x_, z_, R.uniform(0.55, 1.0))
+for _ in range(380):                                          # grmlje po zaravni i oko zidina
+    x_, z_ = tv(R.uniform(-56, 54), R.uniform(-24, 9))
+    i_, j_ = o.indeks(x_, z_)
+    if not o.zauzeto[i_, j_]: o.sadi('grm', x_, z_, R.uniform(0.35, 1.0))
 for i, j in zip(*np.nonzero(zarasli)):
     if R.random() < 0.12: o.sadi('grm', float(X[i, j]), float(Z[i, j]), R.uniform(0.7, 1.8))
 for x, z in STABLA: o.sadi('listopadno', x, z, 2.1)
