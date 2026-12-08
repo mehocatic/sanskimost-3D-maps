@@ -87,3 +87,18 @@ for a in (TA0 + 0.5, (TA0 + TA1) / 2, TA1 - 0.3):              # betonski stubov
     for b in (-TB + 0.3, 0.0, TB - 0.3):
         q = W(a, b); dno = zt(*q) - 0.6
         if dno < POD - 0.5: m.kutija(q[0], q[1], dno, 0.42, 0.42, POD - 0.45 - dno, ang, BETON_T)
+def ograda(a0, b0, a1, b1):
+    L = math.hypot(a1 - a0, b1 - b0); br = max(1, int(L / 1.5))
+    for i in range(br + 1):
+        k_ = i / br; q = W(a0 + (a1 - a0) * k_, b0 + (b1 - b0) * k_)
+        m.kutija(q[0], q[1], POD, 0.09, 0.09, 1.05, ang, CRNA)
+    for h in (0.4, 0.7, 1.03): greda(m, W(a0, b0, POD + h), W(a1, b1, POD + h), 0.06, CRNA)
+ograda(TA1 - 0.1, -TB + 0.1, TA1 - 0.1, TB - 0.1)
+for s in (-1, 1): ograda(TA0 + 0.2, s * (TB - 0.1), TA1 - 0.1, s * (TB - 0.1))
+for a in (TA0 + 2.6, TA0 + 6.0, TA0 + 9.4):                    # stolovi i stolice
+    for b in (-3.4, 0.0, 3.4):
+        q = W(a, b)
+        m.kutija(q[0], q[1], POD, 0.1, 0.1, 0.7, ang, CRNA); m.kutija(q[0], q[1], POD + 0.7, 0.8, 0.8, 0.07, ang, STOL)
+        for da in (-0.75, 0.75):
+            r = W(a + da, b); m.kutija(r[0], r[1], POD, 0.4, 0.45, 0.45, ang, CRNA)
+            r = W(a + da * 1.25, b); m.kutija(r[0], r[1], POD + 0.45, 0.08, 0.45, 0.45, ang, CRNA)
