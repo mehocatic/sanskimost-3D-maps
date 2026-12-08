@@ -192,3 +192,15 @@ for _ in range(45):
     o.grudva(o.P(x, z, o.h_at(x, z) + o.ZR + R.uniform(0, 0.25)), R.uniform(0.15, 0.4), kamen_mat, 0.6, 0.4)
 m.objekat(o.kolekcija('Spomen'), kit.mat_atribut('Zvečarka · spomen', 0.7))
 
+# --- cesta R405 s izblijedjelom srednjom linijom, ostali putevi, raslinje ------------------------------
+c_ = kit.Mreza('Cesta')
+g = [(x, z) for x, z in cesta if o.u_okviru(x, z, 0)]
+kit.traka(c_, [(x, -z, o.h_at(x, z)) for x, z in g], 6.2, 0.22, (0.22, 0.22, 0.22), pratiteren=True)
+for n_ in range(0, len(g) - 1):
+    kit.traka(c_, [(x, -z, o.h_at(x, z)) for x, z in g[n_:n_ + 2]], 0.14, 0.28, (0.55, 0.55, 0.52), pratiteren=True)
+c_.objekat(o.kolekcija('Putevi'), kit.mat_atribut('Zvečarka · asfalt', 0.85))
+o.putevi(preskoci=('secondary',))
+o.zauzmi(cesta, 5.0)
+o.zauzeto |= prosirenje | (d_pl < 11) | (d_ot < 4.5)
+
+
