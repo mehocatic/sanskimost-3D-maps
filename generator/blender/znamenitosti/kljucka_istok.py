@@ -103,3 +103,17 @@ k.dvovodni(1.9, CRIJEP)
 k.dimnjak(0.72, 3.0, 2.6, boja('#8f8a82'))
 k.plocnik()
 
+# ============================================ roza kuća na uglu (w1080811881) ==========================
+LOSOS = boja('#d4897b'); JARKA = boja('#df3b40')
+k = Kuca(m, col, 'w1080811881', 6.5, LOSOS)
+k.pojas(0.45, 3.1, JARKA, 0.04, 0.0, 0.62)
+for t in (0.22, 0.52, 0.82):
+    k.prozor(t, 1.25, 3.9, 5.35, boja('#b9b0a8'), roleta=(1.0, boja('#b7b9ba')), precke=0)
+k.vrata(0.24, 1.3, 2.55, boja('#e8c867'), boja('#6b4430'))
+k.natpis(0.3, 3.2, 'ŠIŠIĆ', 0.45, 2.4, boja('#6c2c7a'), boja('#f0e4ee'))
+k.izlog(0.60, 0.70, 0.3, 2.5, BIJELO, polja=1, gore=0.5)
+k.prozor(0.86, 1.1, 1.1, 2.6, boja('#b9b0a8'), boja('#6d5a78'))
+k.oluk(0.99, boja('#5a4a42'))
+k.dvovodni(2.0, boja('#5e4a46'))
+k.plocnik()
+
