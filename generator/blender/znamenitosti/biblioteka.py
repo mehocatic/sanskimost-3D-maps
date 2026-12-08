@@ -45,3 +45,12 @@ for dx, dy in ((4, 6), (6, -9), (1, -3)):                    # svjetlarnici i ve
     q = c + Vector((dx, dy))
     if unutra(P, q): m.kutija(q.x, q.y, z0 + H, 1.6, 1.2, 0.45, 0.2, boja('#c4c6c4'))
 
+# ulaz na zaobljenom zidu: vrata, nadstrešnica, stepenik i natpis
+L, u, n, blok, ploha, tacka = lice(P, m, ulazna, z0)
+s = L / 2
+ploha(s - 1.0, s + 1.0, 0.1, 2.9, BIJELO, 0.08); ploha(s - 0.85, s + 0.85, 0.2, 2.75, STAKLO, 0.11)
+ploha(s - 0.035, s + 0.035, 0.2, 2.75, BIJELO, 0.13)
+blok(s, 3.05, 4.4, 1.7, 0.24, boja('#c9704a'), 0.0)
+blok(s, 0.0, 3.4, 1.6, 0.2, boja('#9c978e'), 0.0)
+tekst(col, 'Natpis biblioteka', 'NARODNA BIBLIOTEKA', tacka(s, 4.2, 0.2), n, 0.55, 8.0, tuple(BIJELO), 1.5)
+blok(L + 1.1, 1.4, 0.55, 0.06, 0.4, boja('#2f6b4a'), 0.02)   # zelena tabla uz ulaz
