@@ -260,3 +260,12 @@ for van in (0.01, -0.01):
     obje_strane(m, [(c.x + o_.x, c.y + o_.y, z + 5.9), (e.x + o_.x, e.y + o_.y, z + 5.9),
                     (c.x + o_.x, c.y + o_.y, z + 5.05)], ZUTA)
 
+# --- automobili parkirani okomito uz prilaznu ulicu -------------------------------------------------
+KRAJ = Vector((523.0, -238.0)); ULICA = Vector((-0.61, -0.79)); BOK = Vector((-0.79, 0.61))
+podloga(m, [tuple(KRAJ + ULICA * a + BOK * b) for a, b in ((4, 3.0), (40, 3.0), (40, 8.2), (4, 8.2))], ASFALT, 0.07)
+smjer = Vector((BOK.x, -BOK.y))
+for i in range(12):
+    if i in (4, 9): continue
+    p = B(tuple(KRAJ + ULICA * (5.6 + i * 2.95) + BOK * 5.6))
+    auto(m, p, math.atan2(smjer.y, smjer.x), zt(p.x, p.y) + 0.08, rnd.choice(AUTA))
+
