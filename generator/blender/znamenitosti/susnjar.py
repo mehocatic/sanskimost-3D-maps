@@ -31,3 +31,14 @@ def rijetko(q):                                           # od gustog raslinja o
     return (int(q.x * 7.3) * 31 + int(q.y * 5.7) * 17) % 7 != 0
 ocisti_zelenilo(lambda q: unutra(PLATO, q) or (q - C).length < 24.0 or (unutra(PARK, q) and rijetko(q)))
 
+# ---------------------------------------- plato ------------------------------------------------------
+ploha_krova(m, PLATO, zp, FUGA)
+def kvadrati():
+    s = 2.0
+    for i in range(-18, 19):
+        for j in range(-14, 15):
+            c = C + u * (i * s) + v * (j * s)
+            ugl = [c + u * a + v * b for a, b in ((-0.95, -0.95), (0.95, -0.95), (0.95, 0.95), (-0.95, 0.95))]
+            if all(unutra(PLATO, q) for q in ugl):
+                ploha_krova(m, smjer_ccw(ugl), zp + 0.03, PLOCA if rnd.random() < 0.65 else PLOCA_T)
+kvadrati()
