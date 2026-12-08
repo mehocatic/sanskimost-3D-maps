@@ -110,3 +110,47 @@ q = B(T(0.0, 0.2)); m.kutija(q.x, q.y, Z0 + 2.8, 7.0, 3.8, 0.28, 0.07, RUB)
 q = B(T(0.0, -1.25)); m.kutija(q.x, q.y, Z0, 2.0, 0.12, 2.35, 0.07, VRATA)
 m.kutija(q.x, q.y - 0.02, Z0 + 0.1, 0.08, 0.14, 2.1, 0.07, BIJELO)
 q = B(T(0.0, 0.2)); m.kutija(q.x, q.y, Z0 - 0.5, 6.4, 3.2, 0.62, 0.07, PLOCE)
+
+# --------------------------------------------- dvorište i igralište ------------------------------------------
+podloga(m, [(-1003.0, -241.0), (-975.0, -239.0), (-975.2, -236.0), (-1003.2, -238.0)], PLOCE, 0.06, ocisti=False)
+podloga(m, [(-983.8, -240.0), (-980.0, -239.8), (-980.4, -230.8), (-984.2, -231.0)], PLOCE, 0.07, ocisti=False)
+# pješčanik
+podloga(m, [(-1017.0, -240.5), (-1008.0, -240.0), (-1008.3, -233.0), (-1017.2, -233.5)], PIJESAK, 0.09, ocisti=False)
+zid(m, [(-1017.0, -240.5), (-1008.0, -240.0), (-1008.3, -233.0), (-1017.2, -233.5), (-1017.0, -240.5)], 0.28, 0.28, DRVO)
+# tobogan između paviljona
+q = B((-1001.5, -238.5)); z = zt(q.x, q.y)
+for dx, dy in ((-0.6, -0.5), (0.6, -0.5), (-0.6, 0.5), (0.6, 0.5)):
+    m.kutija(q.x + dx, q.y + dy, z, 0.14, 0.14, 2.6, 0.07, PLAVA)
+m.kutija(q.x, q.y, z + 1.6, 1.5, 1.3, 0.14, 0.07, ZUTA)
+m.kutija(q.x, q.y, z + 2.6, 1.6, 1.4, 0.18, 0.07, CRVENA)
+for s in (-0.28, 0.28):
+    greda(m, (q.x + 0.7, q.y + s, z + 1.65), (q.x + 3.6, q.y + s, z + 0.25), 0.1, CRVENA)
+obje_strane(m, [(q.x + 0.7, q.y - 0.28, z + 1.6), (q.x + 3.6, q.y - 0.28, z + 0.2), (q.x + 3.6, q.y + 0.28, z + 0.2), (q.x + 0.7, q.y + 0.28, z + 1.6)], ZUTA)
+# vrtuljak i klackalica
+q = B((-1011.0, -262.0)); z = zt(q.x, q.y)
+for i in range(8):
+    a = i * math.tau / 8
+    greda(m, (q.x, q.y, z + 0.5), (q.x + math.cos(a) * 1.4, q.y + math.sin(a) * 1.4, z + 0.45), 0.12, (CRVENA, ZUTA, PLAVA, ZELENA)[i % 4])
+m.kutija(q.x, q.y, z, 0.25, 0.25, 0.9, 0.0, PLAVA)
+q = B((-1011.5, -271.0)); z = zt(q.x, q.y)
+m.kutija(q.x, q.y, z, 0.3, 0.3, 0.6, 0.0, STUB)
+greda(m, (q.x - 1.7, q.y, z + 0.3), (q.x + 1.7, q.y, z + 0.95), 0.2, CRVENA)
+# klupe uz prilaz
+for x, z_ in ((-988.5, -234.5), (-976.5, -233.5)):
+    q = B((x, z_)); z = zt(q.x, q.y)
+    m.kutija(q.x, q.y, z + 0.4, 1.8, 0.5, 0.1, 0.07, DRVO); m.kutija(q.x, q.y + 0.25, z + 0.55, 1.8, 0.1, 0.45, 0.07, DRVO)
+    for s in (-0.7, 0.7): m.kutija(q.x + s, q.y, z, 0.12, 0.45, 0.4, 0.07, STUB)
+for x, z_, v in ((-1013.0, -255.0, 0.7), (-1012.5, -278.0, 0.65), (-1013.5, -247.0, 0.6), (-968.0, -258.0, 0.8)):
+    drvo(col, (x, z_), v, rnd)
+
+# parking prema južnoj ulici: asfalt, crte i automobili
+podloga(m, [(-1004.0, -230.6), (-966.0, -229.2), (-966.0, -224.6), (-1004.0, -226.0)], ASFALT, 0.08)
+for i in range(15):
+    x = -1002.8 + i * 2.6; z_ = -228.3 + (x + 1004.0) * 0.037
+    q = B((x, z_)); m.kutija(q.x, q.y, zt(q.x, q.y) + 0.085, 0.1, 4.0, 0.012, 0.037, BIJELO)
+for i in (1, 2, 5, 6, 7, 9, 12):
+    x = -1001.5 + i * 2.6; z_ = -228.3 + (x + 1004.0) * 0.037
+    q = B((x, z_)); auto(m, q, math.radians(90) + 0.037, zt(q.x, q.y) + 0.08, rnd.choice(AUTA))
+
+m.objekat(col, kit.mat_atribut('Vrtić · boje', 0.8))
+log('vrtić Krajiška radost: paviljoni, igralište i parking')
