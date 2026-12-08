@@ -117,3 +117,5 @@ k.oluk(0.99, boja('#5a4a42'))
 k.dvovodni(2.0, boja('#5e4a46'))
 k.plocnik()
 
+m.objekat(col, kit.mat_atribut('Ključka istok · boje', 0.8))
+log('Ključka istok: šest zgrada od apoteke do ugla 10. oktobra')
