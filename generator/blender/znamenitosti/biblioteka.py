@@ -39,3 +39,9 @@ for i in range(len(P)):
             ploha(L * t - 0.18, L * t + 0.18, 5.2, 5.5, BIJELO, 0.05)
     elif i not in zaobljene and L > 3.0:
         prozori(ploha, 0.5, L - 0.5, 2.2, 1.1, 1.3, 3.5, BIJELO, STAKLO)
+ploha_krova(m, P, z0 + H + 0.05, KROV)
+c = sum(P, Vector((0, 0))) / len(P)
+for dx, dy in ((4, 6), (6, -9), (1, -3)):                    # svjetlarnici i ventilacija
+    q = c + Vector((dx, dy))
+    if unutra(P, q): m.kutija(q.x, q.y, z0 + H, 1.6, 1.2, 0.45, 0.2, boja('#c4c6c4'))
+
