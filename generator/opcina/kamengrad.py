@@ -75,6 +75,25 @@ d_voda = np.full(X.shape, 1e9)
 for v in vode: d_voda = np.minimum(d_voda, udaljenost(X, Z, v[::1]))
 o.H = o.H - 1.3 * glatko((6.0 - d_voda) / 3.5)
 
+# --- stijena Starog grada: zaravan na hrptu, odsjek prema jugoistoku i terasa Donjeg grada ------------
+def h0(a, b):
+    return float(o.H0[o.indeks(*tv(a, b))])
+
+
+A_ = np.arange(-70.0, 71.0, 5.0)
+PLAT = np.convolve(np.pad([h0(a, -4) + 2.0 for a in A_], 3, mode='edge'), np.ones(7) / 7, mode='valid')
+TERASA = np.convolve(np.pad([h0(a, 32) for a in A_], 3, mode='edge'), np.ones(7) / 7, mode='valid')
+ta = (X - TC[0]) * TU[0] + (Z - TC[1]) * TU[1]
+tb = (X - TC[0]) * TV[0] + (Z - TC[1]) * TV[1]
+kraj = glatko((64.0 - np.abs(ta)) / 14.0)
+plat, terasa = np.interp(ta, A_, PLAT), np.interp(ta, A_, TERASA)
+f = kraj * glatko((tb + 24.0) / 10.0) * (tb < 10.5)
+o.H = o.H * (1 - f) + plat * f
+pad = np.interp(tb, [10.5, 14.0, 24.0], [0.0, 0.7, 1.0])
+ispod = (plat - 20.0) * (1 - pad) + terasa * pad
+f = kraj * (tb >= 10.5) * glatko((52.0 - tb) / 12.0)
+o.H = o.H * (1 - f) + ispod * f
+
 # --- boje terena: njive u trakama, mezarje, stijene -------------------------------------------------
 col = o.osnovne_boje()
 traka_ = np.floor((X * 0.90 + Z * 0.44) / 19.0 + np.floor((X * -0.44 + Z * 0.90) / 130.0) * 7).astype(int)
