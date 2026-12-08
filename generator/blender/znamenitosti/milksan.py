@@ -95,5 +95,81 @@ hala([(-165.8, -152.2), (-159.0, -161.7), (-150.2, -156.2), (-156.3, -146.5)], 4
 P, z0 = hala([(-177.5, -111.5), (-171.0, -116.5), (-165.5, -109.5), (-172.0, -104.5)], 3.4, BIJELA)
 ploha_krova(m, uvuci(P, 0.2), z0 + 3.42, boja('#d4d6d6'))
 
+# dvorište: svijetli beton s juga, asfalt sa sjevera
+podloga(m, [(-151.8, -143.6), (-131.0, -131.8), (-114.2, -120.5), (-116.0, -112.0), (-127.0, -104.5),
+            (-136.0, -103.0), (-147.0, -108.0), (-160.8, -115.5), (-150.0, -134.5)], boja('#aaa69d'), 0.075)
+am = kit.Mreza('Milk-San asfalt')
+for ploha_tla in ([(-190.0, -146.0), (-184.0, -168.0), (-170.0, -176.0), (-151.0, -170.0), (-141.0, -160.0),
+                   (-146.0, -154.0), (-165.0, -148.0), (-178.0, -127.0)],
+                  [(-114.2, -120.5), (-108.0, -131.5), (-104.5, -134.0), (-100.0, -139.0), (-103.0, -128.0),
+                   (-112.0, -108.0), (-116.0, -112.0)]):
+    podloga(am, ploha_tla, kit.boja('asfalt'), 0.055)
+am.objekat(col, kit.mat_boja('Asfalt · Milk-San', kit.boja('asfalt'), 0.85))
+
+def tank(p, r, h):
+    q = B(p); z = zt(q.x, q.y)
+    for dx, dy in ((-0.6, -0.6), (0.6, -0.6), (-0.6, 0.6), (0.6, 0.6)):
+        m.kutija(q.x + dx * r, q.y + dy * r, z, 0.25, 0.25, 1.0, 0, TAMNA)
+    valjak(m, q, r, z + 0.9, h, INOX, 16, r * 0.35)
+    for k in (0.33, 0.66):
+        valjak(m, q, r + 0.05, z + 0.9 + h * k, 0.12, TAMNA, 16)
+
+tank((-136.0, -129.5), 1.8, 5.4)
+tank((-131.8, -127.2), 1.2, 4.2)
+
+def cisterna(p, ang, rgb, tankom=True):
+    """kamion: kabina i cisterna (ili sanduk), dužina u smjeru ang"""
+    q = B(p); z = zt(q.x, q.y); u = Vector((math.cos(ang), math.sin(ang)))
+    k = q + u * 3.6
+    m.kutija(k.x, k.y, z + 0.6, 2.0, 2.4, 1.9, ang, boja('#e8e9ea'))
+    m.kutija(k.x + u.x * 0.6, k.y + u.y * 0.6, z + 1.55, 0.85, 2.42, 0.7, ang, STAKLO)
+    c = q - u * 0.9
+    m.kutija(c.x, c.y, z + 0.6, 6.6, 1.4, 0.35, ang, TAMNA)
+    if tankom:
+        v = Vector((-u.y, u.x))
+        a, b = c - u * 3.2, c + u * 3.2
+        for i in range(10):
+            f0, f1 = math.tau * i / 10, math.tau * (i + 1) / 10
+            def t(p, f): return (p.x + v.x * math.cos(f) * 1.15, p.y + v.y * math.cos(f) * 1.15, z + 2.05 + math.sin(f) * 1.1)
+            obje_strane(m, [t(a, f0), t(b, f0), t(b, f1), t(a, f1)], rgb)
+        for kraj in (a, b):
+            obje_strane(m, [(kraj.x + v.x * math.cos(math.tau * i / 10) * 1.15, kraj.y + v.y * math.cos(math.tau * i / 10) * 1.15,
+                             z + 2.05 + math.sin(math.tau * i / 10) * 1.1) for i in range(10)], rgb)
+    else:
+        m.kutija(c.x, c.y, z + 0.95, 6.6, 2.5, 2.5, ang, rgb)
+    for du in (-3.0, -1.6, 3.4):
+        t_ = q + u * du
+        m.kutija(t_.x, t_.y, z, 1.0, 2.5, 0.95, ang, boja('#232326'))
+
+cisterna((-141.5, -121.0), math.radians(-28), INOX)
+cisterna((-134.0, -113.0), math.radians(62), boja('#eef0f2'), False)
+cisterna((-172.0, -160.0), math.radians(55), boja('#eef0f2'), False)
+# prikolica uz sjevernu stranu
+q = B((-156.5, -166.0)); m.kutija(q.x, q.y, zt(q.x, q.y) + 0.9, 11.0, 4.0, 2.8, math.radians(-30), boja('#e9e8e3'))
+# palete, bačve i kontejneri po dvorištu
+for _ in range(34):
+    p = (rnd.uniform(-155.0, -145.0), rnd.uniform(-119.0, -112.0))
+    q = B(p); z = zt(q.x, q.y)
+    if rnd.random() < 0.5:
+        valjak(m, q, 0.34, z, rnd.uniform(0.8, 1.0), boja(rnd.choice(('#b8392f', '#e6e6e2', '#2f5f9e'))), 8)
+    else:
+        m.kutija(q.x, q.y, z, 1.2, 1.0, rnd.uniform(0.3, 1.3), rnd.uniform(-0.2, 0.2) - 0.5,
+                 boja(rnd.choice(('#a8875a', '#d9d8d2', '#6f7580'))))
+for p, rgb in (((-125.5, -118.0), '#d9d8d2'), ((-122.5, -116.5), '#2f5f9e'), ((-120.5, -114.0), '#8b8f94')):
+    q = B(p); m.kutija(q.x, q.y, zt(q.x, q.y), 2.4, 1.6, 1.4, math.radians(-30), boja(rgb))
+
+# dugi sivi magacin sjeverozapadno: svijetli zidovi, limeni krov na dvije vode, tamni zabati
+P = tlocrt('w977819773'); z0 = min(zt(p.x, p.y) for p in P)
+ocisti_zelenilo(lambda t: unutra(P, t))
+ZID = boja('#cbc5b2')
+for i in range(len(P)):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    ploha(0, L, -0.8, 5.6, ZID)
+    if L > 20:
+        prozori(P, z0, i, 2.0, L - 1.5, 3.4, 1.0, 1.6, 4.6)
+    else:
+        ploha(L / 2 - 1.8, L / 2 + 1.8, 0.0, 3.6, boja('#5c636b'), 0.04)
+dvovodni(m, P, z0 + 5.6, 2.6, 0.45, boja('#a9acae'), boja('#5c636b'))
+
 m.objekat(col, kit.mat_atribut('Milk-San · boje', 0.7))
 log('Milk-San: mljekara')
