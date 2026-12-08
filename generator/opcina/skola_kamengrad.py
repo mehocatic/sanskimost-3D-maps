@@ -28,3 +28,23 @@ def zaravni(zaravni_):
     zaravni_(x, z, 34.0, 18.0)
 
 
+def nacrtaj(o):
+    m = kit.Mreza('Škola Skender Kulenović')
+    kol = o.kolekcija('Škola Skender Kulenović')
+    tlo = o.h_at(*T((420, 210))[0])
+
+    def tijelo(px, py, du, dv, ugao, h, sljeme, prozori=(), spratova=2, dh=0.0):
+        """krilo škole: zidovi, sokl, prozori na navedenim stranama i limeni dvovodni krov"""
+        (x, z), = T((px, py))
+        g = Zgrada(o, m, x, z, du, dv, ugao, tlo)
+        for ime in ('sjever', 'jug', 'istok', 'zapad'):
+            L, ploha, blok = g.strana(ime)
+            ploha(0, L, -1.2, h + dh, ZID); ploha(0, L, -1.2, 0.5, SOKL, 0.04)
+            if ime in prozori:
+                br = max(2, int(L / 3.1)); w = L / br
+                for j in range(br):
+                    for f in range(spratova):
+                        prozor(ploha, w * (j + 0.5), 1.1 + f * 3.35, min(1.9, w - 0.8), 1.9, 3)
+        krov(g, h + dh, h + dh, h + dh + sljeme, 0.0, LIM, RUB, ZID, 0.55)
+        return g
+
