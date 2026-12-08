@@ -1,0 +1,33 @@
+# Faza znamenitosti (generator): Memorijalni kompleks Šušnjar sa spomenikom žrtvama fašizma
+# (Petar Krstić, 1970.), po Google satelitu, OSM ogradi platoa i fotografijama (do 2025.).
+# - spomenik: visoka srebrnobijela skulptura od lomljenih šiljastih ploha na suženom postolju
+# - plato od kvadratnih ploča po obrisu iz OSM-a, niski tamni zidovi-klupe oko njega
+# - blago uzdignuta travnata zaravan i staza od ulice
+# Mjere skulpture su procjena sa fotografija; natpisi se ne dodaju.
+import bpy, os, sys, math, random
+from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dijelovi import *
+from zajedno import log
+
+col = kolekcija('Šušnjar')
+m = kit.Mreza('Šušnjar')
+rnd = random.Random(1941)
+
+PLOCA = boja('#a9a69d'); PLOCA_T = boja('#98958c'); FUGA = boja('#77746c'); ZID = boja('#4b443d')
+METAL = boja('#d3d6d6'); METAL_S = boja('#b9bdc0'); METAL_T = boja('#969ba1'); SJENA = boja('#3a3d42')
+STAZA = boja('#bdb6a6'); BETON = boja('#8f8c84')
+
+PLATO = smjer_ccw([B(p) for p in ((1346, 471), (1366, 506), (1361, 509), (1366, 518), (1356, 522), (1338, 521),
+                                  (1334, 512), (1331, 513), (1328, 505), (1329, 497), (1321, 479), (1325, 477), (1326, 480))])
+C = B((1338.5, 491.5))                                    # spomenik (OSM čvor)
+u = (B((1366, 506)) - B((1346, 471))).normalized()        # dulja os platoa
+v = Vector((-u.y, u.x)); ang = math.atan2(u.y, u.x)
+zp = max(zt(p.x, p.y) for p in PLATO) + 0.35              # ravan plato
+
+PARK = [B(p) for p in ((1269, 434), (1276, 463), (1235, 475), (1246, 520), (1258, 561), (1330, 557), (1383, 556),
+                       (1401, 541), (1377, 484), (1391, 477), (1381, 452), (1365, 441), (1345, 431), (1329, 430), (1313, 429))]
+def rijetko(q):                                           # od gustog raslinja ostaje otprilike svako sedmo stablo
+    return (int(q.x * 7.3) * 31 + int(q.y * 5.7) * 17) % 7 != 0
+ocisti_zelenilo(lambda q: unutra(PLATO, q) or (q - C).length < 24.0 or (unutra(PARK, q) and rijetko(q)))
+
