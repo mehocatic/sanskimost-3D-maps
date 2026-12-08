@@ -46,3 +46,12 @@ for osm in ('w1080811875', 'w1080811882'):
                     for (a0, d0), (a1, d1) in zip(luk, luk[1:]):
                         obje_strane(m, [tacka(a0, z, d0), tacka(a1, z, d1), tacka(a1, z + 0.95, d1), tacka(a0, z + 0.95, d0)], BIJELO)
                         greda(m, tacka(a0, z + 1.0, d0), tacka(a1, z + 1.0, d1), 0.07, CRNO)
+    mansarda(m, P, z0 + H, 3.0, 1.5, 0.45, MANSARDA, vrh=MANSARDA_T)
+    for i in range(len(P)):                                   # krovni prozori u mansardi
+        L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+        br = int(L // 3.4)
+        for j in range(br):
+            s = L / br * (j + 0.5)
+            blok(s, H + 0.55, 1.35, 0.75, 1.55, KREM, -0.75)
+            ploha(s - 0.45, s + 0.45, H + 0.75, H + 1.85, STAKLO, 0.02)
+            blok(s, H + 2.1, 1.65, 1.15, 0.18, MANSARDA_T, -0.95)
