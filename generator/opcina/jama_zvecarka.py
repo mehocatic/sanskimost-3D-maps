@@ -56,3 +56,33 @@ col[prosirenje, :3] = (np.array((0.42, 0.39, 0.31)) + o.sum_polje(prosirenje, 0.
 col[d_c < 4.4, :3] = (0.42, 0.40, 0.33)
 o.teren(col)
 
+m = kit.Mreza('Spomen-obilježje')
+
+
+def kvad(x, z, h0, sx, sy, visina, ang, boja):
+    m.kutija(x, -z, h0 - o.ZR, sx, sy, visina, ang, boja)
+
+
+def dvostrano(p, boja):
+    m.poly(p, boja); m.poly(p[::-1], boja)
+
+
+def luk_zid(c, r, deb, h0, h1, k0, k1, boja, n=14):
+    """puni komad kružnog zida između uglova k0 i k1"""
+    for i in range(n):
+        a = k0 + (k1 - k0) * i / n; b = k0 + (k1 - k0) * (i + 1) / n
+        u = [o.P(*od(c, r + deb / 2, k), h) for k, h in ((a, h0), (b, h0), (b, h1), (a, h1))]
+        v = [o.P(*od(c, r - deb / 2, k), h) for k, h in ((a, h0), (b, h0), (b, h1), (a, h1))]
+        dvostrano(u, boja); dvostrano(v, boja)
+        dvostrano([u[3], u[2], v[2], v[3]], boja)
+
+
+def disk(c, r, h, boja, n=48):
+    dvostrano([o.P(*od(c, r, math.tau * i / n), h) for i in range(n)], boja)
+
+
+# plato
+H0 = TLO + 0.35
+luk_zid(P0, 4.25, 0.35, TLO - 1.2, H0, 0.0, math.tau, BETON, 48)
+disk(P0, 4.35, H0, BETON)
+
