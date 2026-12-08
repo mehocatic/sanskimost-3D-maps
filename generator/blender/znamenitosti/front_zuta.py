@@ -134,3 +134,16 @@ def juzni_kraj(L, blok, ploha, tacka, istok_s):
         balkon(blok, ploha, s, G + f * KAT, 3.4, 1.0, f == SPRATOVA - 1)
     oluk(blok, istok_s(0.25))
 
+def lodje(L, blok, ploha, tacka):
+    """pročelja prema jugu i istoku između stepenica: oker lođe s balkonima"""
+    zid(ploha, 0, L, BEZ_S)
+    sir = min(3.4, L - 0.8); s = L / 2 if L < 9 else L * 0.36
+    ploha(s - sir / 2 - 0.15, s + sir / 2 + 0.15, 0.35, H, OKER, 0.025)
+    for f in range(SPRATOVA):
+        balkon(blok, ploha, s, G + f * KAT, sir, 0.95, rnd.random() < 0.12, 0.03)
+        if rnd.random() < 0.2: blok(s + rnd.uniform(-1.0, 1.0), G + f * KAT + 1.0, 0.9, 0.06, 0.5, boja(rnd.choice(('#e9e7e2', '#5f7fa8', '#a8453c'))), 1.0)
+    prozor(ploha, s, 1.0, 1.2, 1.1, 0.03)
+    if L >= 9:
+        for f in range(SPRATOVA): prozor(ploha, L * 0.78, G + f * KAT + 0.95)
+        garaza(ploha, L * 0.78)
+
