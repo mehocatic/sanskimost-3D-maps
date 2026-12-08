@@ -1,0 +1,27 @@
+# Faza znamenitosti (generator): Starački dom "Zlatna jesen" (Prvomajska 51A, Centar Fenix) uz Zdenu.
+# Tlocrti iz OSM-a, krovovi, kružni prilaz i parking po satelitu, a boje zidova i natpis po fotografiji
+# ulaza (bijela fasada, tamnosivi ulaz). Visine, prozori i uređenje dvorišta su procjena.
+import os, sys, math, random
+from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dijelovi import *
+from krovovi import krov_nad, prozori, klupa
+from zajedno import log
+
+col = kolekcija('Dom Zlatna jesen'); m = kit.Mreza('Zlatna jesen'); rnd = random.Random(51)
+BIJELO = boja('#edebe4'); SIVA = boja('#5c6066'); SOKL = boja('#8d8a84'); STAKLO = boja('#475a6c')
+CRIJEP = boja('#8e4236'); CRIJEP_S = boja('#c47c55'); ASFALT = boja('#77787a'); PLOCE = boja('#b9b3a8')
+ZUTA = boja('#d9862b'); DRVO = boja('#8a5a32'); TAMNO = boja('#34363a'); CRTA = boja('#e8e6df')
+
+def zidovi(osm, H, etaza):
+    P = tlocrt(osm); z0 = min(zt(p.x, p.y) for p in P)
+    for i in range(len(P)):
+        L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+        ploha(0, L, -0.8, 0.6, SOKL); ploha(0, L, 0.6, H, BIJELO)
+        blok(L / 2, H - 0.2, L + 0.3, 0.2, 0.22, SIVA)
+        for f in range(etaza):
+            z = 0.6 + f * 3.0
+            prozori(ploha, 0.5, L - 0.5, 2.8, 1.3, z + 0.8, z + 2.2, SIVA, STAKLO)
+    ploha_krova(m, P, z0 + H, BIJELO)
+    return P, z0
+
