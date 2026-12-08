@@ -141,3 +141,15 @@ def dvoriste(o, kol):
     t.objekat(kol, kit.mat_atribut('Škola SK · tlo', 0.9))
 
 
+def drvece(o):
+    """visoki borovi i smrče iza živice, dva stabla uz parking"""
+    R = o.R
+    for a, b in ((358, 108), (382, 121), (405, 133), (452, 156), (470, 166), (487, 176), (504, 184)):
+        (x, z), = T((a, b))
+        o.sadi('cetinar', x + R.uniform(-0.8, 0.8), z + R.uniform(-0.8, 0.8), R.uniform(1.25, 1.6))
+    for a, b in ((428, 141), (505, 268), (520, 318)):
+        (x, z), = T((a, b))
+        o.sadi('listopadno', x, z, R.uniform(0.95, 1.2))
+    for a, b in ((290, 180), (285, 250), (280, 470)):
+        (x, z), = T((a, b))
+        o.sadi('listopadno', x, z, R.uniform(0.8, 1.1))
