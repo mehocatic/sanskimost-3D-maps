@@ -177,3 +177,10 @@ st = dict(zid=boja('#e3b4a3'), zabat=boja('#aeb8dc'), akcent=boja('#8d9bd0'), kr
           balkoni=[boja('#93a2d6')], puna=True, prema=(0.45, -0.89), duzina=49)
 P, z0, H = zgrada('w1081183645', 4, st, 'WOSWLOWSWO', 'OWSOWWOSWL')
 krov(osa(tlocrti['w1081183645'], (622.8, 703.6), (666.9, 681.5)), z0 + H, st, (0.2, 0.5, 0.8), strana=-1)
+
+# ============================================ zeleni blok (w1081183643) =================================
+# svijetlozeleni zid s oker trakama i smeđim balkonima
+st = dict(zid=boja('#bcd6c6'), zabat=boja('#b6d0c0'), akcent=boja('#c4803f'), krov=boja('#74443a'),
+          balkoni=[boja('#7a4a2e')], puna=False, ploca=boja('#c4803f'), prema=(-0.79, -0.62), duzina=34)
+P, z0, H = zgrada('w1081183643', 5, st, 'LWSWWSL', 'WWLWLWW')
+krov(osa(tlocrti['w1081183643'], (736.3, 717.2), (715.5, 690.5)), z0 + H, st, ())
