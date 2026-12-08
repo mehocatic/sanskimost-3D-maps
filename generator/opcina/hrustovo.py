@@ -10,7 +10,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ostrvo import Ostrvo, kit
 import pecina as pe
 import selo
-import dzamije_sela as DS
 
 o = Ostrvo('hrustovo', 61)
 CX, CZ = (o.xs[0] + o.xs[-1]) / 2 + 1.0, (o.zs[0] + o.zs[-1]) / 2 - 10.0
@@ -64,12 +63,6 @@ for i in range(26):
     k = math.tau * i / 26
     o.sadi('grm', CX + 3.9 * math.cos(k), CZ + 3.9 * math.sin(k), 0.28, TLO + 0.2)
 o.zauzmi([(CX + a, CZ + b) for a in range(-9, 10, 2) for b in range(-9, 10, 2)], 1.5)
-# seoska džamija (130 m sjeverno od spomenika) umjesto obične kuće na njenom tlocrtu
-DX, DZ = DS.MJESTA['Hrustovo']
-md = kit.Mreza('Džamija Hrustovo')
-DS.gradi(md, {'x': DX, 'z': DZ, 'model': 'Hrustovo'}, o.h_at)
-md.objekat(o.kolekcija('Džamija'), kit.mat_atribut('Hrustovo · džamija', 0.75))
-o.zauzmi([(DX + a, DZ + b) for a in range(-14, 15, 2) for b in range(-14, 15, 2)], 1.5)
-selo.kuce(o, [(DX, DZ, 14.0)])
+selo.kuce(o)
 selo.zelenilo(o)
 o.zavrsi()
