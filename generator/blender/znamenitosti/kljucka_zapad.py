@@ -177,3 +177,28 @@ k.vijenac(6.75, 0.2, boja('#a79e88'), 0.25)
 k.dvovodni(1.8, CRIJEP_T)
 k.plocnik()
 
+# ============================================ prizemne kuće nasuprot škole ==============================
+def prizemnica(tlo, zid, krov, H=3.4, ograda=True, vrata=0.7):
+    k = Kuca(m, col, tlo, H, zid, etaze=1)
+    k.prozor(0.22, 1.3, 1.1, 2.4, boja('#6a4332'), roleta=(0.4, boja('#7a4c36')), precke=1)
+    k.prozor(0.50, 1.3, 1.1, 2.4, boja('#6a4332'), roleta=(0.4, boja('#7a4c36')), precke=1)
+    k.vrata(vrata + 0.12, 1.0, 2.3, boja('#5a3426'), boja('#4a2a1e'))
+    k.klima(0.37, 2.4)
+    k.cetverovodni(2.0, krov, pre=0.55)
+    k.dimnjak(0.5, 4.0, 2.4, boja('#a9a59c'))
+    if ograda:                                          # niska metalna ograda i grmovi u predbašti
+        a, b = Vector(k.tacka(0.0, 0, 2.2)[:2]), Vector(k.tacka(k.L, 0, 2.2)[:2])
+        br = int((b - a).length / 0.4)
+        for j in range(br + 1):
+            p = a.lerp(b, j / br); z = zt(p.x, p.y)
+            greda(m, (p.x, p.y, z), (p.x, p.y, z + 1.05), 0.05, ZELJEZO)
+        for h in (0.25, 0.95): greda(m, (a.x, a.y, zt(a.x, a.y) + h), (b.x, b.y, zt(b.x, b.y) + h), 0.07, ZELJEZO)
+        for t in (0.12, 0.36, 0.62):
+            p = Vector(k.tacka(t * k.L, 0, 1.2)[:2]); z = zt(p.x, p.y)
+            m.kutija(p.x, p.y, z, 1.1, 1.0, 0.9, rnd.random(), boja('#4c7a38'))
+            m.kutija(p.x, p.y, z + 0.8, 0.75, 0.7, 0.45, rnd.random(), boja('#5f8f45'))
+    k.plocnik(od_ose=3.5)
+    return k
+
+prizemnica('w813973198', boja('#e6d3a2'), CRIJEP)
+prizemnica('w813973199', boja('#dcdad2'), boja('#93503f'))
