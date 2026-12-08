@@ -39,3 +39,6 @@ ulaz = od + (do - od) * 0.86
 ploha(ulaz - 1.2, ulaz + 1.2, 0.05, 2.7, BIJELO, 0.12); ploha(ulaz - 1.05, ulaz + 1.05, 0.1, 2.55, STAKLO, 0.14)
 ploha(ulaz - 0.04, ulaz + 0.04, 0.1, 2.55, BIJELO, 0.16)
 ploha(0.4, od - 0.3, 0.5, 6.9, boja('#dfe3e4'), 0.05)               # svijetli ostakljeni dio lijevo
+for j in range(1, 5): s = 0.4 + (od - 0.7) * j / 5; ploha(s - 0.04, s + 0.04, 0.5, 6.9, METAL, 0.07)
+blok(L * 0.82, 7.4, 11.0, 0.14, 1.7, BIJELO, 0.04)
+tekst(col, 'Natpis Bosnia Granit', 'BOSNIA GRANIT', tacka(L * 0.82, 8.25, 0.34), n, 1.2, 10.4, tuple(PLAVA), 2.0)
