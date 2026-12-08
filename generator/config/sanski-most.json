@@ -354,7 +354,7 @@
       "stanicna",
       "westal",
       "partizan",
-      "stadion_podgrmec", "cat_deluxe", "skola_mahala", "hipodrom_bazen", "trgovina_seja", "remus", "bazeni_olimpija", "svjetla", "kruzni_tokovi",
+      "stadion_podgrmec", "cat_deluxe", "skola_mahala", "hipodrom_bazen", "trgovina_seja", "seja_mala", "vrtic", "prva_sanska", "remus", "bazeni_olimpija", "svjetla", "kruzni_tokovi",
       "tehnomobil",
       "katolicka_crkva", "susnjar",
       "bosnia_granit",
@@ -395,6 +395,13 @@
       "w959149508": "sup",
       "w959149509": "sup",
       "w1081739695": "sup",
+      "w1082192142": "seja_mala",
+      "w1082192143": "seja_mala",
+      "dodana-vrtic-1": "vrtic",
+      "dodana-vrtic-2": "vrtic",
+      "dodana-vrtic-3": "vrtic",
+      "dodana-vrtic-4": "vrtic",
+      "w226962360": "prva_sanska",
       "w1080915310": "partizan",
       "w1080811873": "kljucka_istok",
       "w1080811876": "kljucka_istok",
@@ -1118,8 +1125,8 @@
   },
   "skola_vrtic": {
     "igraliste": {"x": [-912, -860], "z": [-314, -286]},
-    "vrtic_ograda": {"x": [-1014, -956], "z": [-290, -228]},
-    "sprave": [[-1004, -233], [-996, -232], [-964, -276], [-964, -262]],
+    "vrtic_ograda": {"x": [-1019, -956], "z": [-290, -231]},
+    "sprave": [[-964, -276], [-964, -262], [-1014, -236]],
     "natpis": {"mjesto": [-863.8, -246.0], "normala": [1.0, 0.07]}
   },
   "novogradnja_17vkb": {
