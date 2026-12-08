@@ -341,6 +341,7 @@
       "bulevar_fis",
       "bulevar_blokovi",
       "stanicna",
+      "westal",
       "partizan",
       "stadion_podgrmec", "cat_deluxe", "skola_mahala", "hipodrom_bazen", "trgovina_seja", "remus", "bazeni_olimpija", "svjetla", "kruzni_tokovi",
       "tehnomobil",
@@ -402,6 +403,7 @@
       "w1080915298": "stanicna",
       "w1080915302": "stanicna",
       "ms_400_445": "stadion_podgrmec",
+      "w225173530": "westal",
       "w1081180660": "bulevar_fis",
       "w731722141": "bitne_zgrade",
       "w509629132": "bitne_zgrade",
@@ -1025,7 +1027,7 @@
   },
   "uklonjene_ceste": {
     "opis": "OSM ceste kojih više nema (po satelitu)",
-    "ceste": {"w302498200": "servisni put preko parcele novog KORT-a"}
+    "ceste": {"w302498200": "servisni put preko parcele novog KORT-a", "w854226258": "petlja kojom je sada skladište Westala", "w854226259": "unutrašnji put preko Westalovog parkinga", "w1413990145": "unutrašnji put preko Westalovog parkinga"}
   },
   "dodane_zgrade": {
     "opis": "zgrade kojih u OSM-u nema ili su ondje jedan nepravilan tlocrt, a krov mora biti iz više krila (po satelitu i Street Viewu)",
