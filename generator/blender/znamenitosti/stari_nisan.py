@@ -16,3 +16,21 @@ ocisti_zelenilo(lambda t: (t - C).length < 9.0)
 krug = smjer_ccw([C + Vector((math.cos(i * math.tau / 20), math.sin(i * math.tau / 20))) * 4.6 for i in range(20)])
 ploha_po_terenu(m, krug, lambda p: zt(p.x, p.y) + 0.32, ZEMLJA, 0.5)
 
+def prsten(c, r, h, nagib, br=8):
+    return [(c.x + r * math.cos((i + 0.5) * math.tau / br) + nagib * (h - z), c.y + r * math.sin((i + 0.5) * math.tau / br), h)
+            for i in range(br)]
+
+def tijelo(c, nivoi, rgb, nagib, br=8):
+    """kameni stub od prstenova (visina nad tlom, poluprečnik), blago nagnut"""
+    for (h0, r0), (h1, r1) in zip(nivoi[:-1], nivoi[1:]):
+        a, b = prsten(c, r0, z + h0, nagib, br), prsten(c, r1, z + h1, nagib, br)
+        for i in range(br): m.poly([a[i], a[(i + 1) % br], b[(i + 1) % br], b[i]], rgb)
+    m.poly(prsten(c, nivoi[-1][1], z + nivoi[-1][0], nagib, br), rgb)
+
+# bašluk (uzglavni nišan): osmostrani stub, vrat i turban s naborima
+g = C + Vector((-0.9, 0.0))
+m.kutija(g.x, g.y, z - 0.1, 1.15, 1.15, 0.45, 0.2, SJENA)
+tijelo(g, [(0.3, 0.40), (2.15, 0.34), (2.3, 0.24), (2.5, 0.24)], KAMEN, 0.07)
+tijelo(g, [(2.5, 0.30), (2.62, 0.52), (2.8, 0.46), (2.9, 0.57), (3.1, 0.50), (3.22, 0.55), (3.45, 0.36), (3.62, 0.14)], KAMEN, 0.07, 10)
+tijelo(g, [(0.3, 0.41), (0.9, 0.40)], LISAJ, 0.07)
+# čeonik uz noge: niži, nagnut na drugu stranu
