@@ -73,3 +73,13 @@ KAMEN = [boja(h) for h in ('#6d6a68', '#9b9794', '#3f3d3f', '#a4796a', '#c8c4bd'
 for j in range(16):                                        # uspravne ploče granita, lijeva polovina
     q = uv(1.5 + j * 1.15, 5.0 + (j % 3) * 1.4); z = zt(q.x, q.y)
     m.kutija(q.x, q.y, z + 0.1, 0.85, 0.22, 1.3 + (j % 4) * 0.25, ang, KAMEN[j % 5])
+for j in range(26):                                        # bijeli nišani i spomenici, desna polovina
+    q = uv(sirina * 0.6 + (j % 13) * 1.35, 9.0 + (j // 13) * 2.2); z = zt(q.x, q.y)
+    m.kutija(q.x, q.y, z + 0.1, 0.6, 0.35, 0.2, ang, SOKL)
+    m.kutija(q.x, q.y, z + 0.3, 0.34, 0.2, 0.8 + (j % 3) * 0.25, ang, boja('#eae8e1') if j % 4 else KAMEN[2])
+for j in range(5):                                         # velike bijele vreće
+    q = uv(7.0 + j * 1.5 + rnd.uniform(-0.3, 0.3), 14.0 + rnd.uniform(-0.5, 0.5))
+    m.kutija(q.x, q.y, zt(q.x, q.y), 1.2, 1.1, 0.9, ang + rnd.uniform(-0.4, 0.4), boja('#dddbd4'))
+for j in range(12):                                        # složeni blokovi uz bočni rub placa
+    q = uv(sirina + 1.5 - (j % 3) * 2.2, 2.0 + (j // 3) * 2.0)
+    m.kutija(q.x, q.y, zt(q.x, q.y), 1.7, 1.3, 0.7 + (j % 3) * 0.3, ang + 0.1 * (j % 4), KAMEN[j % 5])
