@@ -108,3 +108,12 @@ for p, q in zip(IGRALISTE, IGRALISTE[1:] + IGRALISTE[:1]):
         g.kutija(x, -z, o.h_at(x, z), 0.1, 0.1, 3.6, 0.0, (0.30, 0.32, 0.30))
     for h in (1.2, 2.4, 3.55):
         pe.greda(g, (p[0], -p[1], o.h_at(*p) + h), (q[0], -q[1], o.h_at(*q) + h), 0.05, 0.05, (0.30, 0.32, 0.30))
+# tribine uz jugozapadnu stranicu (od a prema d)
+n_ = (-(d[1] - a[1]), d[0] - a[0]); L_ = math.hypot(*n_); n_ = (n_[0] / L_, n_[1] / L_)
+if n_[0] > 0: n_ = (-n_[0], -n_[1])
+for red in range(4):
+    p = (a[0] + n_[0] * (1.0 + 0.8 * red), a[1] + n_[1] * (1.0 + 0.8 * red))
+    q = (d[0] + n_[0] * (1.0 + 0.8 * red), d[1] + n_[1] * (1.0 + 0.8 * red))
+    pe.greda(g, (p[0], -p[1], TLO - o.ZR), (q[0], -q[1], TLO - o.ZR), 0.8, 0.4 + 0.4 * red, (0.70, 0.69, 0.66) if red % 2 else (0.60, 0.59, 0.56))
+g.objekat(o.kolekcija('Sport'), kit.mat_atribut('Vrhpolje · sport', 0.85))
+
