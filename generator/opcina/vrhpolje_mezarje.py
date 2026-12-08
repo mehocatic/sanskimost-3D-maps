@@ -73,3 +73,21 @@ def segment_d(x, z, linija):
     return float(udaljenost(np.array(x), np.array(z), linija))
 
 
+# ---------------------------------------------------------------- nišani ------------------------------------------
+# redovi idu od sjeverozapada ka jugoistoku (smjer 135°), a duža osa mezara od jugozapada ka sjeveroistoku
+RED = (math.cos(math.radians(45)), math.sin(math.radians(45)))        # x istok, z jug
+OSA = (math.sin(math.radians(45)), -math.cos(math.radians(45)))       # od uzglavlja (JZ) ka nogama (SI)
+ANG = math.radians(45)
+
+
+def nisan(x, z, visina, sirina, boja):
+    """uzan bijeli kameni stub sa šiljatim vrhom"""
+    h = o.h_at(x, z)
+    m.kutija(x, -z, h - 0.15, sirina, sirina * 0.8, visina + 0.15, ANG, boja, False)
+    c, s = math.cos(ANG), math.sin(ANG)
+    q = [(x + (a * c - b * s) * sirina / 2, -z + (a * s + b * c) * sirina * 0.4, h + visina) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    vrh = (x, -z, h + visina + 0.2)
+    for i in range(4):
+        m.poly([q[i], q[(i + 1) % 4], vrh], boja)
+
+
