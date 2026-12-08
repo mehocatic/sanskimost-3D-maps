@@ -151,27 +151,28 @@ def oznaka(col, ime, mjesto, **osobine):
 
 ROTACIJA = {'plava': '#2f6bff', 'crvena': '#ff2a1f'}
 
-def rotacija(col, p, ang, z, razmak=0.45, boje=('plava', 'crvena')):
-    """rotaciono svjetlo na krovu vozila: dvije kutije poprijeko i oznaka za treptanje"""
+def rotacija(col, p, ang, z, razmak=0.45, boje=('plava', 'crvena'), trepce=True):
+    """rotaciono svjetlo na krovu vozila: dvije kutije poprijeko; kad trepce, i oznaka za treptanje"""
     v = Vector((-math.sin(ang), math.cos(ang)))
     for strana, ime in zip((1, -1), boje):
         q = p + v * (razmak * strana)
         mr = kit.Mreza('Rotacija ' + ime); mr.kutija(q.x, q.y, z, 0.42, 0.6, 0.26, ang, boja(ROTACIJA[ime]))
         mr.objekat(col, kit.mat_boja('Rotacija ' + ime, boja(ROTACIJA[ime]), 0.35))
+        if not trepce: continue
         oznaka(col, 'Treptaj ' + ime, (q.x, q.y, z + 0.3), faza=0 if strana > 0 else 1,
                sx=v.x * strana, sy=v.y * strana)                  # na koju stranu vozila pada odsjaj
 
 def policijski_auto(col, m, p, ang, z):
-    """bijelo-plavi policijski automobil s rotacijom"""
+    """bijelo-plavi policijski automobil; parkiranim je rotacija ugašena (vozi se samo onaj na karti)"""
     auto(m, p, ang, z, boja('#eeece5'))
     plava = boja('#1f4a9c'); ca, sa = math.cos(ang), math.sin(ang)
     m.kutija(p.x, p.y, z + 0.5, 4.22, 1.84, 0.22, ang, plava)
     m.kutija(p.x + ca * 1.45, p.y + sa * 1.45, z + 0.9, 1.1, 1.7, 0.05, ang, plava)
     m.kutija(p.x - ca * 0.3, p.y - sa * 0.3, z + 1.55, 0.35, 1.3, 0.08, ang, boja('#2b2d31'))
-    rotacija(col, Vector((p.x - ca * 0.3, p.y - sa * 0.3)), ang, z + 1.6, 0.36)
+    rotacija(col, Vector((p.x - ca * 0.3, p.y - sa * 0.3)), ang, z + 1.6, 0.36, trepce=False)
 
 def hitna_pomoc(col, m, p, ang, z):
-    """bijelo ambulantno kombi vozilo s crvenom trakom i rotacijom"""
+    """bijelo ambulantno kombi vozilo s crvenom trakom; rotacija je ugašena"""
     bijela, crvena, staklo_ = boja('#f4f3ef'), boja('#d0322a'), boja('#566a7c')
     u = Vector((math.cos(ang), math.sin(ang)))
     q = p - u * 0.6; m.kutija(q.x, q.y, z + 0.4, 3.9, 2.1, 2.0, ang, bijela)
@@ -183,7 +184,7 @@ def hitna_pomoc(col, m, p, ang, z):
     q = p + u * 1.8; m.kutija(q.x, q.y, z + 1.25, 0.9, 1.98, 0.7, ang, staklo_); m.kutija(q.x, q.y, z + 1.95, 0.95, 2.02, 0.14, ang, bijela)
     for du in (-1.8, 1.7):
         r = p + u * du; m.kutija(r.x, r.y, z, 0.78, 2.18, 0.62, ang, boja('#262628'))
-    rotacija(col, p + u * 1.15, ang, z + 2.4, 0.55, ('plava', 'plava'))
+    rotacija(col, p + u * 1.15, ang, z + 2.4, 0.55, ('plava', 'plava'), trepce=False)
 
 def podloga(m, pts, rgb, dz=0.07, ocisti=True):
     """ploha po terenu iz lokalnih tačaka (x, z); po potrebi ukloni generičko zelenilo ispod"""
