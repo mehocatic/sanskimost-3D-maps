@@ -103,3 +103,36 @@ for f in (0.2, 0.4, 0.6, 0.8):
     x, z = K_J[0] + smjer[0] * f, K_J[1] + smjer[1] * f
     m.kutija(x, -z, VODA - o.ZR - 2.5, 1.6, 7.0, HM - VODA + 2.0, ang, (0.46, 0.44, 0.40))
 
+# --- spomen-obilježje: ploča, kosi klin i uspravno krilo -----------------------------------------------
+BETON, TAMNI = (0.52, 0.52, 0.50), (0.05, 0.05, 0.06)
+h0 = o.h_at(*SP) + 0.05
+F = (-smjer[1] / L, smjer[0] / L)
+if F[0] > 0: F = (-F[0], -F[1])                            # kosa strana gleda na put (zapad)
+T = (-F[1], F[0])
+
+
+def S(v, u, h):
+    """v prema putu, u uz put, h iznad ploče"""
+    return (SP[0] + F[0] * v + T[0] * u, -(SP[1] + F[1] * v + T[1] * u), h0 + h)
+
+
+def prizma(profil, sirina, boja):
+    """profil [(v, h)] izvučen po širini"""
+    for u in (-sirina / 2, sirina / 2):
+        p = [S(v, u, h) for v, h in profil]
+        m.poly(p, boja); m.poly(p[::-1], boja)
+    for (va, ha), (vb, hb) in zip(profil, profil[1:] + profil[:1]):
+        p = [S(va, -sirina / 2, ha), S(vb, -sirina / 2, hb), S(vb, sirina / 2, hb), S(va, sirina / 2, ha)]
+        m.poly(p, boja); m.poly(p[::-1], boja)
+
+
+prizma([(-1.4, -0.3), (3.6, -0.3), (3.6, 0.18), (-1.4, 0.18)], 3.4, (0.60, 0.59, 0.55))
+prizma([(-0.5, 0.18), (1.8, 0.18), (2.0, 0.55), (1.7, 0.9), (0.1, 1.75), (-0.5, 1.9)], 1.5, BETON)
+prizma([(-0.55, 1.2), (-0.05, 1.2), (-0.05, 3.3), (-0.42, 3.35)], 0.55, BETON)
+p = [S(v, u, h) for v, u, h in ((1.52, -0.55, 1.01), (1.52, 0.55, 1.01), (0.35, 0.55, 1.64), (0.35, -0.55, 1.64))]
+p = [(x, y, z + 0.03) for x, y, z in p]
+m.poly(p, TAMNI); m.poly(p[::-1], TAMNI)
+selo.zastava(o, m, SP[0] - F[0] * 1.9 + T[0] * 0.8, SP[1] - F[1] * 1.9 + T[1] * 0.8, h0 + o.ZR, 10.0,
+             ((0.03, 0.08, 0.35), (0.80, 0.62, 0.05)))
+m.objekat(o.kolekcija('Spomen'), kit.mat_atribut('Vrhpolje most · spomen i most', 0.7))
+
