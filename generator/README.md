@@ -166,3 +166,4 @@ Jezernicama od Mašinskog mosta (ukupno oko 1 km; trase po satelitskim snimcima,
 ## Bitni objekti
 
 - `bosnia_granit`: hala sa staklenom stijenom, solarnim panelima, zastavama i placem s kamenom (Street View, fotografija).
+- `stari_hotel`: stari hotel na Banjalučkoj 11, danas Hotel Asi (zgrada uz ulicu, sala za svadbe i dogradnja).
