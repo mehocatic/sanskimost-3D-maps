@@ -60,3 +60,13 @@ def zelenilo(o, slobodno=(), korak=4.6, vocnjaci=260):
             o.sadi('grm' if o.R.random() < 0.65 else 'listopadno', x, z, o.R.uniform(0.35, 0.7))
 
 
+def ravnaj(o, cx, cz, r0, r1):
+    """zaravni teren oko objekta: ravno do r0, blagi prelaz do r1; vraća nadmorsku visinu zaravni"""
+    from ostrvo import glatko
+    d = np.hypot(o.X - cx, o.Z - cz)
+    h = float(np.median(o.H[d < r0]))
+    f = glatko((r1 - d) / (r1 - r0))
+    o.H = o.H * (1 - f) + h * f
+    return h
+
+
