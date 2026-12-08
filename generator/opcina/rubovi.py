@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFilter
 OVDJE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(OVDJE, '..', 'faze'))
 sys.path.insert(0, OVDJE)
-from zajedno import konfig, okvir, citaj, log
+from zajedno import konfig, okvir, citaj, log, uz_varijantu
 from slojevi import MAPA, PRETAPANJE, teren, visina, na_sliku
 
 Image.MAX_IMAGE_PIXELS = None
@@ -71,12 +71,12 @@ def piramida(a, ime):
 for ime in sys.argv[1:]:
     for pogled in citaj(os.path.join(MAPA, ime + '.json'))['pogledi']:
         az = pogled['azimut']
-        a = ucitaj('%s-%d' % (ime, az)); H, W = a.shape[:2]
+        a = ucitaj('%s-%d' % (uz_varijantu(ime), az)); H, W = a.shape[:2]
         m = maska(ime, pogled, W, H)
         for y in range(0, H, 1024):
             h = min(1024, H - y)
             traka = m.crop((0, y // UMANJI, m.width, math.ceil((y + h) / UMANJI))).resize((m.width * UMANJI, math.ceil(h / UMANJI) * UMANJI), Image.BILINEAR)
             tr = np.asarray(traka, np.uint16)[:h, :W]
             a[y:y + h, :, 3] = (a[y:y + h, :, 3].astype(np.uint16) * tr // 255).astype(np.uint8)
-        piramida(a, '%s-rub-%d' % (ime, az))
+        piramida(a, '%s-rub-%d' % (uz_varijantu(ime), az))
         log(ime, az, W, 'x', H)
