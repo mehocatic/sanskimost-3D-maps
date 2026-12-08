@@ -331,6 +331,18 @@ okno = math.radians(92)
 ox_, oz_ = tv(24 + 6.15 * math.cos(okno), 4 + 5.3 * math.sin(okno))
 kvad(ox_, oz_, o.h_at(ox_, oz_) + o.ZR + 3.2, 0.6, 0.35, 0.8, ugao(*TU), (0.015, 0.012, 0.01))
 kvad(ox_, oz_, o.h_at(ox_, oz_) + o.ZR + 4.0, 0.34, 0.35, 0.22, ugao(*TU), (0.015, 0.012, 0.01))
+# visok uzak ostatak kule (vidi se i na satelitu kao dugačka sjenka)
+sx_, sz_ = tv(-10, 3.5)
+tragovi.append((sx_, sz_))
+dno = o.h_at(sx_, sz_) + o.ZR - 1.0
+for r_ in range(int(13.0 / RED)):
+    t_ = r_ * RED / 13.0
+    sir = 4.4 * (1 - t_) ** 0.55 + 0.7
+    pom = 1.3 * t_ + 0.4 * noise.noise(Vector((r_ * 0.31, 7.0, 0.0)))
+    for k_ in range(int(sir / 0.7) + 1):
+        a_ = -10 - sir / 2 + k_ * 0.7 + pom
+        x_, z_ = tv(a_, 3.5 + 0.25 * noise.noise(Vector((k_ * 0.9, r_ * 0.4, 1.0))))
+        kvad(x_, z_, dno + r_ * RED, 0.72, 1.9 - 0.7 * t_, RED - 0.03, ugao(*TU), R.choice(ZIDINE))
 for _ in range(240):                                         # gromade u kamenolomu
     x = R.uniform(-7970, -7800); z = R.uniform(-2315, -2120)
     i, j = o.indeks(x, z)
