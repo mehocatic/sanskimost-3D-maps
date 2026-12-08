@@ -37,3 +37,17 @@ for r in ceste_:
 for j, (t, pola) in enumerate(ose):
     traka(asf, t, -pola - 0.1, pola + 0.1, 0.085 + j * 0.003, ASFALT)
 
+def na_kolovozu(p, dodatak=0.2):
+    for t, pola in ose:
+        for a, b in zip(t, t[1:]):
+            d = b - a
+            s = max(0.0, min(1.0, (p - a).dot(d) / d.length_squared))
+            if (p - a - d * s).length < pola + dodatak: return True
+    return False
+
+# --- popločan ugao oko spomenika, u klinu između Mahale i Ćehajića (kolovoz leži preko ruba) -------
+SPOMENIK = B((-113.0, 548.0))
+UGAO = smjer_ccw([B(p) for p in ((-111.6, 541.0), (-103.6, 557.0), (-111.5, 562.0), (-119.0, 558.0), (-117.0, 546.0))])
+ocisti_zelenilo(lambda t: unutra(UGAO, t) or (t - SPOMENIK).length < 7.0)
+ploha_po_terenu(m, UGAO, lambda p: zt(p.x, p.y) + 0.06, PLOCE, 1.2)
+
