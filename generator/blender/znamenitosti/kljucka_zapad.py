@@ -85,3 +85,26 @@ k.oluk(0.99)
 k.ravni(boja('#716b64'), 0.7, boja('#4c4440'))
 k.plocnik()
 
+# ============================================ stara kuća s kamenim balkonom (16) ========================
+STARA = boja('#cfb274'); OLJUSTENO = boja('#a58a66')
+k = Kuca(m, col, 'w1564244786', 7.2, STARA, bok=boja('#bfa57c'), sokl=KAMEN)
+k.pojas(0.45, 3.35, boja('#d6d0c2'), 0.03)
+for j in range(5): k.pojas(0.75 + j * 0.55, 0.79 + j * 0.55, boja('#b5ad9c'), 0.05)
+for t in (0.2, 0.82):
+    k.izlog(t - 0.11, t + 0.11, 0.55, 2.9, boja('#4a403a'), boja('#cfccc2'), polja=1, gore=0.65)
+k.natpis(0.2, 2.6, 'KIN ZID', 0.3, 1.6, BIJELO, boja('#6a2c2a'))
+k.vrata(0.54, 1.5, 2.75, boja('#6d655c'), boja('#c9c6bc'))
+for t in (0.2, 0.54, 0.84):
+    k.pojas(3.9, 6.05, boja('#d8d0bc'), 0.06, t - 0.1, t + 0.1)
+    k.prozor(t, 1.1, 4.1, 5.85, boja('#bfb7a4'), boja('#40464a'), precke=1)
+k.balkon(0.57, k.L * 0.4, 3.85, 1.0, boja('#a59d8c'), boja('#b8b0a0'), stubici=0.34)
+for t in (0.46, 0.68): k.blok(t * k.L, 3.05, 0.35, 0.55, 0.6, boja('#a59d8c'), 0.0)      # konzole
+k.natpis(0.57, 3.2, '1914', 0.34, 1.4, boja('#8a7f68'))
+for od, z, s_, v_ in ((0.02, 6.2, 0.12, 0.6), (0.62, 2.9, 0.1, 0.45), (0.38, 0.5, 0.07, 0.7)):
+    k.pojas(z, z + v_, OLJUSTENO, 0.08, od, od + s_)                             # otpala žbuka
+k.vijenac(6.8, 0.3, boja('#d8d0bc'), 0.25)
+k.blok(0.54 * k.L, 7.1, 2.0, 0.35, 0.95, STARA, -0.25)                           # atika iznad sredine
+k.blok(0.54 * k.L, 8.05, 2.3, 0.45, 0.18, boja('#d8d0bc'), -0.3)
+k.dvovodni(1.4, CRIJEP_T, pre=0.2)
+k.plocnik()
+
