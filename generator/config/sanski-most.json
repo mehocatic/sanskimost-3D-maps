@@ -351,12 +351,15 @@
       "stari_nisan",
       "zlatna_jesen",
       "lijeva_obala",
-      "ziraat", "palazzo",
+      "ziraat", "palazzo", "square", "banke",
       "asfalt"
     ],
-    "preskoci_centar": ["Zelena stambeno-poslovna zgrada w510397159", "Zgrada UniCredit banke w1080919898", "Parking kod Konzuma", "Parking kod Konzuma.001"],
+    "preskoci_centar": ["Zgrada banke na Trgu oslobodilaca w959151441", "Zelena stambeno-poslovna zgrada w510397159", "Zgrada UniCredit banke w1080919898", "Parking kod Konzuma", "Parking kod Konzuma.001"],
     "zamjenjuju_osm": {
       "w227926269": "palazzo",
+      "w1080811875": "square",
+      "w1080811882": "square",
+      "w959151441": "banke",
       "w295993730": "katolicka_crkva",
       "w295993751": "katolicka_crkva",
       "w1082021764": "zlatna_jesen",
