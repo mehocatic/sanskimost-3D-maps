@@ -58,3 +58,16 @@ for i in range(len(P)):
         krov_nad(m, (sred[0], -sred[1]), math.degrees(math.atan2(n.y, n.x)), 2.2, 1.7, z0 + H + 1.85, 0.8,
                  SKRILJ, zabat=KREM, pre=0.2)
 
+# --- sala za svadbe iza hotela: niska, s ravnim svijetlim krovom -----------------------------------
+for osm, vis in (('w1080814804', 5.2), ('w1080814803', 3.4)):
+    S = tlocrt(osm); zs = min(zt(p.x, p.y) for p in S)
+    for i in range(len(S)):
+        L, u, n, blok, ploha, tacka = lice(S, m, i, zs)
+        ploha(0, L, -0.8, 0.45, SOKL); ploha(0, L, 0.45, vis, KREM)
+        blok(L / 2, vis - 0.05, L + 0.2, 0.2, 0.4, VIJENAC, -0.05)
+        br = int(L // 3.4)
+        for j in range(br):
+            s = L * (j + 0.5) / br
+            if vis > 4: luk(m, tacka, s, 1.7, 0.8, 3.0, VIJENAC, 0.05); luk(m, tacka, s, 1.4, 0.95, 3.0, STAKLO, 0.08)
+            else: ploha(s - 0.7, s + 0.7, 1.0, 2.4, VIJENAC, 0.05); ploha(s - 0.6, s + 0.6, 1.1, 2.3, STAKLO, 0.08)
+    ploha_krova(m, S, zs + vis, KROV)
