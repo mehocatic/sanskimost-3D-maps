@@ -187,6 +187,38 @@ for s, duz in ((16.0, 3.0), (40.0, 4.6), (57.0, 4.6)):   # žute natkrivene klup
     m.kutija(q.x, q.y, z + 1.9, duz + 0.2, 1.7, 0.12, ang_u, ZUTA)
     m.kutija(q.x, q.y, z + 0.42, duz - 0.3, 0.45, 0.1, ang_u, TAMNO)
 
+# ------------------------------------- žuta zgrada svlačionica --------------------------------------
+S_ = tlocrt('ms_400_445'); zs = min(zt(p.x, p.y) for p in S_)
+ZID_S = boja('#e9c53c'); VS = 3.2
+ocisti_zelenilo(lambda t: unutra(S_, t))
+teren = sum(SR, Vector((0, 0))) / 4
+for i in range(len(S_)):
+    L_, u_, n_, blok, ploha, tacka = lice(S_, m, i, zs)
+    ploha(0, L_, -0.6, VS, ZID_S)
+    blok(L_ / 2, -0.2, L_ + 0.04, 0.06, 0.6, boja('#8f8a7c'), 0.0)
+    if L_ < 12 or n_.dot(teren - S_[i]) < 0: continue       # vrata i prozori gledaju na teren
+    br = int(L_ // 3.2); w = L_ / br
+    for j in range(br):
+        s = w * (j + 0.5)
+        if j % 2: ploha(s - 0.5, s + 0.5, 0.05, 2.2, boja('#6d4a32'), 0.05)
+        else:
+            ploha(s - 0.65, s + 0.65, 1.1, 2.3, BIJELO, 0.04); ploha(s - 0.55, s + 0.55, 1.2, 2.2, TAMNO, 0.06)
+    blok(L_ / 2, 2.55, L_ * 0.5, 1.5, 0.1, BIJELO, 0.0)      # nadstrešnica nad ulazima
+# krov na dvije vode od lima, južni dio plavi
+i = max(range(len(S_)), key=lambda i: (S_[(i + 1) % len(S_)] - S_[i]).length)
+a_, b_ = S_[i], S_[(i + 1) % len(S_)]
+duzina = (b_ - a_).length; os_ = (b_ - a_) / duzina; nu = Vector((-os_.y, os_.x))
+sir = max((p - a_).dot(nu) for p in S_)
+if os_.y < 0:                                              # os ide od sjevera prema jugu
+    def kr(s, w, h): p = a_ + os_ * s + nu * w; return (p.x, p.y, zs + h)
+else:
+    def kr(s, w, h): p = a_ + os_ * (duzina - s) + nu * w; return (p.x, p.y, zs + h)
+for s0, s1, rgb in ((-0.3, duzina * 0.76, boja('#a9adb2')), (duzina * 0.76, duzina + 0.3, boja('#3d6fb0'))):
+    obje_strane(m, [kr(s0, -0.4, VS), kr(s1, -0.4, VS), kr(s1, sir / 2, VS + 1.0), kr(s0, sir / 2, VS + 1.0)], rgb)
+    obje_strane(m, [kr(s0, sir / 2, VS + 1.0), kr(s1, sir / 2, VS + 1.0), kr(s1, sir + 0.4, VS), kr(s0, sir + 0.4, VS)], rgb)
+for s in (0.0, duzina):
+    obje_strane(m, [kr(s, 0, VS), kr(s, sir, VS), kr(s, sir / 2, VS + 1.0)], ZID_S)
+
 # ------------------------------- pomoćni teren s umjetnom travom -----------------------------------
 A = [Vector((260.0, 342.5)), Vector((281.0, 333.8)), Vector((297.3, 370.0)), Vector((276.0, 378.8))]
 def pm(s, t):
