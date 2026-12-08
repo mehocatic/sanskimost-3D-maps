@@ -67,3 +67,16 @@ for i in range(len(P)):
         tekst(col, 'Natpis Sparkasse', 'SPARKASSE', tacka(L - 2.5, 3.65, 0.12), n, 0.66, 3.4, tuple(PLAVA), 1.2)
         ploha(L - 0.65, L - 0.15, 3.38, 3.92, CRVENA, 0.1)
         tekst(col, 'Znak Sparkasse', 'S', tacka(L - 0.4, 3.65, 0.14), n, 0.5, 0.4, tuple(BIJELA), 1.2)
+        # nadstrešnice od crijepa na crnim stubovima
+        for s0, s1, z, dub in ((BBI - 2.6, BBI + 1.6, 3.0, 1.5), (BBI + 0.2, BBI + 2.5, 3.75, 2.1), (BBI + 3.0, L - 0.2, 2.8, 2.4)):
+            obje_strane(m, [tacka(s0, z + 0.45, 0.05), tacka(s1, z + 0.45, 0.05), tacka(s1, z, dub), tacka(s0, z, dub)], STREHA)
+            ploha(s0, s1, z - 0.18, z + 0.02, STREHA_T, dub)
+            s = s0
+            while s < s1:
+                greda(m, tacka(s, z + 0.47, 0.05), tacka(s, z + 0.02, dub), 0.07, STREHA_T); s += 0.45
+            for s in (s0 + 0.25, s1 - 0.25): greda(m, tacka(s, 0.0, dub - 0.15), tacka(s, z, dub - 0.15), 0.14, CRNO)
+        # podest, stepenice i niski zid rampe
+        blok((BBI - 1.0 + L) / 2, -0.3, L - BBI + 1.0, 2.3, 0.65, BETON_T)
+        blok((BBI - 1.0 + L) / 2, -0.3, L - BBI + 1.4, 0.45, 0.45, BETON, 2.3)
+        blok(BBI / 2 - 0.6, -0.3, BBI - 1.2, 0.22, 0.95, SOKL, 2.1)
+        blok(BBI / 2 - 0.6, 0.65, BBI - 1.1, 0.32, 0.12, BETON, 2.05)
