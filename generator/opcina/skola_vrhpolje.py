@@ -33,3 +33,22 @@ def zaravni(o):
     return selo.ravnaj(o, x, z, 34.0, 60.0)
 
 
+def nacrtaj(o):
+    T = mjesta(o)
+    m = kit.Mreza('Škola Vrhpolje')
+    kol = o.kolekcija('Škola Vrhpolje')
+
+    # --- glavna zgrada: zapadni zabat prema prilazu, južno pročelje prema livadi --------------------
+    (x, z), = T((380, 285))
+    g = Zgrada(o, m, x, z, 44.5, 19.0, 7.5)
+    HS, HJ, HR, SV = 6.2, 7.2, 10.6, -1.9
+    for ime in ('sjever', 'jug', 'istok', 'zapad'):
+        L, ploha, blok = g.strana(ime)
+        h = HJ if ime == 'jug' else HS
+        ploha(0, L, -1.0, h, ZID); ploha(0, L, -1.0, 0.45, SOKL, 0.04)
+    for u in (-g.du / 2, g.du / 2):                       # zabat iznad zidova, i na strani s višom strehom
+        g.poly([(u, -g.dv / 2, HS), (u, g.dv / 2, HS), (u, g.dv / 2, HJ), (u, SV, HR - 0.05)], ZID)
+    krov(g, HS, HJ, HR, SV, KROV, RUB, ZID, 0.7, zabati=False)
+    g.kutija(-g.du / 2 + 3.0, -6.0, 7.0, 0.9, 0.9, 3.2, ZID)                    # dimnjak
+    g.kutija(-g.du / 2 + 3.0, -6.0, 10.2, 1.15, 1.15, 0.2, SOKL)
+
