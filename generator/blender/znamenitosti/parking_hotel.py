@@ -34,3 +34,13 @@ for b0, b1 in ((0.03, 0.31), (0.69, 0.97)):
             p, q = B(u_lotu(a, b0)), B(u_lotu(a, b1)); s = (p + q) / 2
             auto(m, s, math.atan2(q.y - p.y, q.x - p.x) + (math.pi if rnd.random() < 0.5 else 0),
                  zt(s.x, s.y) + 0.16, AUTA[rnd.randrange(len(AUTA))])
+
+# ograda od tankih stubića s dvije žice uz ulicu, istočnu stranu i blok; zapadno je ulaz
+ograda(m, [u_lotu(0.0, 0.76), u_lotu(0.0, 1.0), u_lotu(1.0, 1.0), u_lotu(1.0, 0.0), u_lotu(0.0, 0.0),
+           u_lotu(0.0, 0.24)], 1.15, STUB, 2.6, (0.55, 1.0), 0.05)
+
+# rasvjetni stubovi
+for a, b in ((0.25, 1.0), (0.62, 1.0), (0.9, 0.0), (0.4, 0.0)):
+    x, y, z = tl(u_lotu(a, b))
+    greda(m, (x, y, z), (x, y, z + 5.2), 0.14, boja('#9a9fa3'))
+    m.kutija(x, y, z + 5.2, 0.55, 0.35, 0.25, 0.5, boja('#e6e8e8'))
