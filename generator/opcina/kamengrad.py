@@ -292,26 +292,35 @@ o.zauzmi([sl(9 + r_ * math.cos(u_ / 10), r_ * math.sin(u_ / 10)) for r_ in range
 for s_ in (-2.6, 2.6):
     kvad(PRILAZ[-1][0], PRILAZ[-1][1] + s_, o.h_at(PRILAZ[-1][0], PRILAZ[-1][1] + s_) + o.ZR - 0.2, 0.9, 0.9, 3.0, 0.4, SB)
 
-# --- Stari grad Kamengrad: ostaci zidina na hrptu --------------------------------------------------------
-ZIDINE = (0.78, 0.72, 0.55)
-for (ax, az), (bx, bz) in zip(TVRDJAVA, TVRDJAVA[1:] + TVRDJAVA[:1]):
-    g = zgusni([(ax, az), (bx, bz)], 2.4)
-    for (px, pz), (qx, qz) in zip(g[:-1], g[1:]):
-        n_ = noise.noise(Vector((px * 0.07, pz * 0.07, 3.0)))
-        if n_ < -0.18: continue                              # urušeni dijelovi
-        v = max(0.8, 3.2 + 5.0 * n_ + R.uniform(-0.6, 0.6))
+# --- Stari grad Kamengrad: ostaci na stijeni -----------------------------------------------------------
+ZIDINE = [(0.46, 0.44, 0.37), (0.55, 0.52, 0.43), (0.36, 0.35, 0.31), (0.50, 0.43, 0.30), (0.60, 0.58, 0.50)]
+glavni, m = m, kit.Mreza('Stari grad')
+RED = 0.55
+tragovi = []
+
+
+def zid(tacke, visina, deb=1.7, rupe=-1.0, sjeme=0.0):
+    """zid po tačkama (a, b): redovi kamena do nepravilnog, urušenog vrha; rupe = prag ispod kojeg zida nema"""
+    g = zgusni([tv(a, b) for a, b in tacke], 1.1)
+    tragovi.extend(g)
+    for n_, ((px, pz), (qx, qz)) in enumerate(zip(g[:-1], g[1:])):
+        sm = noise.noise(Vector((n_ * 0.11, sjeme, 0.5)))
+        if sm < rupe: continue
+        v = visina * (1.0 + 0.7 * sm) + 1.1 * noise.noise(Vector((n_ * 0.5, sjeme, 4.0)))
         cx, cz = (px + qx) / 2, (pz + qz) / 2
-        kvad(cx, cz, o.h_at(cx, cz) + o.ZR - 1.5, math.hypot(qx - px, qz - pz) + 0.3, 1.9, v + 1.5, ugao(qx - px, qz - pz), mijesaj(ZIDINE, TAMNI, R.random() * 0.2))
-for (cx, cz), r_, v in ((TVRDJAVA[0], 5.0, 7.5), (TVRDJAVA[1], 3.6, 5.0), (TVRDJAVA[2], 2.8, 3.4)):
-    h = o.h_at(cx, cz) + o.ZR
-    for i in range(18):
-        u = math.tau * i / 18
-        if 2 <= i <= 5: continue
-        kvad(cx + r_ * math.cos(u), cz + r_ * math.sin(u), h - 2.0, 1.4, math.tau * r_ / 18 + 0.2, v + 2.0 + R.uniform(-1.4, 0.8), -u, mijesaj(ZIDINE, TAMNI, R.random() * 0.15))
-for _ in range(260):
-    x = R.uniform(-8230, -8120); z = R.uniform(-1420, -1330)
-    i, j = o.indeks(x, z)
-    if goli[i, j]: o.grudva(o.P(x, z, o.h_at(x, z) + o.ZR), R.uniform(0.4, 1.4), kit.mat_boja('Kamengrad · kamen', (0.62, 0.58, 0.45), 0.95, 0, 0), 0.55, 0.4)
+        dno = o.h_at(cx, cz) + o.ZR - 1.2
+        L = math.hypot(qx - px, qz - pz) + 0.12
+        for r_ in range(int((max(v, 0.5) + 1.2) / RED)):
+            kvad(cx, cz, dno + r_ * RED, L, deb + R.uniform(-0.25, 0.15), RED - 0.04, ugao(qx - px, qz - pz), R.choice(ZIDINE))
+        if v > 2.5 and R.random() < 0.16: o.sadi('grm', cx, cz, R.uniform(0.35, 0.7), h=dno + int((v + 1.2) / RED) * RED)
+
+
+def kula(a, b, r, k0, k1, visina, n=0, sjeme=0.0):
+    """kula: luk od k0 do k1 (stepeni; 0 = prema SI, 90 = prema JI); n > 0 daje ravne stranice (poligon)"""
+    kk = np.linspace(math.radians(k0), math.radians(k1), (n or 14) + 1)
+    zid([(a + r * math.cos(k), b + r * math.sin(k)) for k in kk], visina, 1.5, sjeme=sjeme)
+
+
 for _ in range(240):                                         # gromade u kamenolomu
     x = R.uniform(-7970, -7800); z = R.uniform(-2315, -2120)
     i, j = o.indeks(x, z)
