@@ -4,7 +4,7 @@
 # (BH Pošta je u modulu centar_zgrade)
 # - blok uz parking (w1080811905): 5 etaža, staklene radnje u prizemlju, sivo-bež fasada s oker
 #   panelima balkona, veliki sivi murali (vodopad) na oba zabatna zida, antene na krovu
-# - ZiraatBank / Apoteka (w1080811874, ugao Ključke): žuta rotonda sa zlatnom staklenom kupolom
+# - ZiraatBank / Apoteka (w1080811874): stara zgrada se uklanja, model je u modulu ziraat
 # - zapadno od Ključke (w1080811906): bež stambena zgrada na 5 etaža
 # - zgrade uz južnu stranu kružnog toka: tamnosivi krovovi, krem/žute fasade; lososova zgrada istočno
 import bpy, bmesh, math, random
@@ -41,9 +41,6 @@ M_KROV = mat('Trg zgrade · ravni krov', (0.48, 0.48, 0.47))
 M_CELIK = mat('Trg zgrade · čelik', (0.70, 0.70, 0.72), 0.4, 0.7)
 M_BLOK = mat('Blok · sivo-bež fasada', (0.74, 0.71, 0.65))
 M_OKER = mat('Blok · oker paneli', (0.84, 0.63, 0.24))
-M_ROT_Z = mat('ZiraatBank · žuta', (0.95, 0.78, 0.12))
-M_ROT_K = mat('ZiraatBank · zlatna kupola', (0.80, 0.62, 0.25), 0.25, 0.8)
-M_ROT_C = mat('ZiraatBank · crveni pojas', (0.80, 0.10, 0.10))
 
 def P(pts): return [(x, -z) for x, z in pts]
 def prism(name, poly, z0, z1, m):
@@ -157,29 +154,8 @@ for (a, b) in (((-39.8, -224.5), (-35.4, -233.6)), ((-11.7, -210.8), (-7.3, -219
     me = D.meshes.new('Blok uz parking · mural'); bm.to_mesh(me); bm.free(); me.materials.append(M_MURAL)
     o = D.objects.new('Blok uz parking · mural', me); col.objects.link(o)
 
-# ================= ZiraatBank / Apoteka: žuta rotonda (w1080811874) ==========================
-# Street View iz Ključke: ugaona zgrada istočno od Ključke, zakošeni ugao prema kružnom toku;
-# žute trake s trakastim prozorima, zlatna staklena kupola nad rotondom, crveni pojas ZiraatBank.
+# ================= ZiraatBank / Apoteka (w1080811874): model je u modulu ziraat ==============
 remove_building('Zgrada w1080811874')
-RP = P([(28.3,228.0),(18.7,231.8),(15.5,223.8),(15.8,221.1),(21.1,215.6),(23.9,216.7),(25.5,215.6),(30.8,216.8)])
-RC = Vector((20.6, -221.4)); RR = 5.4
-DRUM = [(RC.x + RR * math.cos(2 * math.pi * k / 28), RC.y + RR * math.sin(2 * math.pi * k / 28)) for k in range(28)]
-rz = ground(RP + DRUM)
-for nm, poly, ztop in (('zgrada', RP, 3.4 + 2 * 2.8), ('rotonda', DRUM, 3.4 + 2 * 2.8 + 0.6)):
-    prism('ZiraatBank · %s prizemlje' % nm, offset(poly, -0.25), rz, rz + 3.4, M_STAKLO)
-    prism('ZiraatBank · %s crveni pojas' % nm, offset(poly, 0.06), rz + 2.6, rz + 3.3, M_ROT_C)
-    for k in range(2):
-        zb = rz + 3.4 + k * 2.8
-        prism('ZiraatBank · %s žuti pojas %d' % (nm, k), offset(poly, 0.04), zb, zb + 0.8, M_ROT_Z)
-        prism('ZiraatBank · %s trakasti prozori %d' % (nm, k), poly, zb + 0.8, zb + 2.8, M_STAKLO)
-    prism('ZiraatBank · %s vijenac' % nm, offset(poly, 0.15), rz + ztop, rz + ztop + 0.4, M_ROT_Z)
-rt = rz + 3.4 + 2 * 2.8
-prism('ZiraatBank · ravni krov', offset(RP, -0.2), rt + 0.05, rt + 0.3, M_KROV)
-bm = bmesh.new()
-g = bmesh.ops.create_cone(bm, cap_ends=True, segments=28, radius1=RR + 0.2, radius2=0.7, depth=3.4)
-bmesh.ops.translate(bm, verts=g['verts'], vec=(RC.x, RC.y, rt + 1.0 + 1.7))
-me = D.meshes.new('ZiraatBank · zlatna kupola'); bm.to_mesh(me); bm.free(); me.materials.append(M_ROT_K)
-o = D.objects.new('ZiraatBank · zlatna kupola', me); col.objects.link(o)
 
 # ================= bež stambena zgrada zapadno od Ključke (w1080811906) =====================
 remove_building('Zgrada w1080811906')
