@@ -147,3 +147,28 @@ def lodje(L, blok, ploha, tacka):
         for f in range(SPRATOVA): prozor(ploha, L * 0.78, G + f * KAT + 0.95)
         garaza(ploha, L * 0.78)
 
+# --- zidovi po stranicama tlocrta ------------------------------------------------------------------
+for i in range(len(P)):
+    L, u_, n, blok, ploha, tacka = lice(P, m, i, z0)
+    if L < 0.25: continue
+    (ua, va), (ub, vb) = uv(P[i]), uv(P[(i + 1) % len(P)])
+    nx, nz = n.x, -n.y
+    nu, nv = nx * CA + nz * SA, -nx * SA + nz * CA
+    od_istoka = (lambda d, L=L, obr=ua < ub: L - d if obr else d)
+    if nv < -0.7 and L > 9: sekcija(L, blok, ploha, tacka, od_istoka)
+    elif nu > 0.7 and ua > 20: slijepo(L, blok, ploha, tacka, (lambda d, L=L, obr=va > vb: L - d if obr else d))
+    elif nv > 0.7 and va > 20: juzni_kraj(L, blok, ploha, tacka, od_istoka)
+    elif nu < -0.7 and ua < -23:                              # zapadna strana (procjena)
+        zid(ploha, 0, L, BEZ)
+        br = max(2, int(L / 4.2))
+        for j in range(br):
+            s = L * (j + 0.5) / br
+            for f in range(SPRATOVA): prozor(ploha, s, G + f * KAT + 0.95, 1.3, 1.35)
+            if j % 2 == 0: garaza(ploha, s, 2.6)
+        oluk(blok, L / br)
+    elif (nv > 0.7 or nu > 0.7) and L >= 4.2: lodje(L, blok, ploha, tacka)
+    else:
+        zid(ploha, 0, L, BEZ_S)
+        if L > 2.4:
+            for f in range(SPRATOVA): prozor(ploha, L / 2, G + f * KAT + 0.95, min(1.1, L - 1.0), 1.25)
+
