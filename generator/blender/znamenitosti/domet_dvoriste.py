@@ -78,4 +78,37 @@ for i in range(len(P)):
 ploha_krova(m, P, z0 + 2.75, boja('#8d887d'))
 for p, rgb in (((657.4, 709.6), boja('#2f5fa8')), ((656.9, 708.0), boja('#2f5fa8')), ((681.2, 704.8), boja('#3c7a45'))):
     q = B(p); z = zt(q.x, q.y)                                               # kontejneri
-    m.kutija(q.x, q.y, z + 0.15, 1.35, 1.05, 1.0, 0.35, rgb); m.kutija(q.x, q.y, z + 1.15, 1.45, 1.15, 0.16, 0.35, TAMNO if False else boja('#33383d'))
+    m.kutija(q.x, q.y, z + 0.15, 1.35, 1.05, 1.0, 0.35, rgb); m.kutija(q.x, q.y, z + 1.15, 1.45, 1.15, 0.16, 0.35, boja('#33383d'))
+
+# ============================================ popločani parkinzi i parkirani auti ========================
+OPEKA = boja('#a9a198'); ASF = boja('#8b8a88')
+podloga(m, [(633.0, 700.0), (664.5, 685.0), (669.5, 697.0), (639.5, 712.5)], OPEKA, 0.07)       # južno od zapadnog
+podloga(m, [(669.0, 688.0), (684.0, 679.0), (716.0, 664.0), (722.0, 678.0), (702.0, 692.0), (683.0, 699.5),
+            (672.0, 699.0)], ASF, 0.07)                                                          # kod L bloka
+podloga(m, [(664.0, 648.5), (707.0, 628.0), (710.5, 636.0), (668.0, 657.0)], OPEKA, 0.07)        # pred sjevernim
+podloga(m, [(657.0, 718.0), (662.5, 716.5), (673.5, 754.0), (668.5, 756.0)], OPEKA, 0.08)        # uz narandžasti
+podloga(m, [(761.0, 643.5), (838.0, 612.0), (840.0, 617.0), (763.0, 649.0)], ASF, 0.07)          # pred dugim
+
+def red_auta(a, b, razmak=2.7, popuna=0.7, uzduz=False):
+    """auti u redu od a do b; poprijeko (okomito na red) ili uzduž"""
+    a, b = B(a), B(b); L = (b - a).length; u = (b - a) / L
+    ang = math.atan2(u.y, u.x) + (0.0 if uzduz else math.pi / 2)
+    korak = 5.2 if uzduz else razmak
+    s = korak / 2
+    while s < L:
+        if rnd.random() < popuna:
+            p = a + u * s; auto(m, p, ang, zt(p.x, p.y) + 0.1, AUTA[rnd.randrange(len(AUTA))])
+        s += korak
+
+red_auta((636.5, 701.5), (660.0, 690.0))
+red_auta((676.0, 686.0), (702.0, 673.5), popuna=0.65)
+red_auta((685.0, 697.0), (701.0, 689.0), popuna=0.5)
+red_auta((660.5, 719.0), (671.0, 753.0), popuna=0.75)
+red_auta((667.0, 650.5), (690.0, 639.5), popuna=0.4)
+red_auta((766.0, 650.5), (830.0, 624.0), popuna=0.45)
+
+for p, vel in (((683.0, 756.0), 0.8), ((698.5, 752.0), 0.65), ((703.0, 735.0), 0.55), ((762.0, 662.0), 0.6)):
+    drvo(col, p, vel, rnd)
+
+m.objekat(col, kit.mat_atribut('Domet dvorište · boje', 0.85))
+log('Domet: teren, igralište, garaže i parkinzi')
