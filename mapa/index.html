@@ -10,15 +10,46 @@
 </head>
 <body>
 <main id="kt-karta" aria-label="Izometrijska karta Sanskog Mosta"></main>
-<div class="kt-dugmad" role="group" aria-label="Upravljanje kartom">
-  <button id="kt-doba" aria-label="Uključi noć" title="Uključi noć (N)" hidden>☾</button>
-  <button id="kt-sve" aria-label="Cijela općina" title="Cijela općina" hidden>⌂</button>
-  <button id="kt-lijevo" aria-label="Okreni lijevo" title="Okreni lijevo (Q ili desni klik i povlačenje)">⟲</button>
-  <button id="kt-desno" aria-label="Okreni desno" title="Okreni desno (E ili desni klik i povlačenje)">⟳</button>
-  <button id="kt-plus" aria-label="Uvećaj" title="Uvećaj">+</button>
-  <button id="kt-minus" aria-label="Umanji" title="Umanji">−</button>
+
+<section id="kt-ploca" class="kt-ploca" aria-label="Pretraga karte">
+  <header>
+    <h1>Sanski Most</h1>
+    <button id="kt-sazmi" data-ikona="dolje" aria-label="Prikaži ili sakrij popis" aria-controls="kt-sadrzaj" aria-expanded="true"></button>
+  </header>
+  <label class="kt-trazi">
+    <span data-ikona="lupa" aria-hidden="true"></span>
+    <input id="kt-unos" type="search" placeholder="Mjesto ili ulica…" autocomplete="off" aria-label="Traži mjesto ili ulicu" />
+  </label>
+  <div id="kt-sadrzaj">
+    <div id="kt-kategorije" class="kt-kategorije" role="group" aria-label="Vrste mjesta"></div>
+    <ul id="kt-rezultati"></ul>
+    <p id="kt-nema" hidden>Nema takvog mjesta na karti.</p>
+  </div>
+</section>
+
+<div class="kt-alati" role="group" aria-label="Upravljanje kartom">
+  <div class="kt-grupa">
+    <button id="kt-kompas" aria-label="Kompas: okreni kartu" title="Kompas (klik okreće kartu)">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><g id="kt-igla"><path class="kt-sjever" d="M16 4l5 12H11z"/><path class="kt-jug" d="M16 28l-5-12h10z"/></g></svg>
+    </button>
+    <button id="kt-lijevo" data-ikona="lijevo" aria-label="Okreni lijevo" title="Okreni lijevo (Q ili desni klik i povlačenje)"></button>
+    <button id="kt-desno" data-ikona="desno" aria-label="Okreni desno" title="Okreni desno (E ili desni klik i povlačenje)"></button>
+  </div>
+  <div class="kt-grupa kt-zum">
+    <button id="kt-plus" data-ikona="plus" aria-label="Uvećaj" title="Uvećaj"></button>
+    <button id="kt-minus" data-ikona="minus" aria-label="Umanji" title="Umanji"></button>
+  </div>
+  <div class="kt-grupa">
+    <button id="kt-pocetak" data-ikona="kuca" aria-label="Centar grada" title="Centar grada"></button>
+    <button id="kt-sve" data-ikona="opcina" aria-label="Cijela općina" title="Cijela općina" hidden></button>
+    <button id="kt-doba" data-ikona="mjesec" aria-label="Uključi noć" title="Uključi noć (N)" hidden></button>
+  </div>
 </div>
-<span id="kt-atribucija"></span>
+
+<details class="kt-izvori">
+  <summary>© OpenStreetMap · izvori</summary>
+  <span id="kt-atribucija"></span>
+</details>
 <script type="module" src="../src/mapa/main.ts"></script>
 </body>
 </html>
