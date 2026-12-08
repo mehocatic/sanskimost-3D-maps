@@ -163,3 +163,13 @@ for i in range(len(P)):
     ploha_po_terenu(m, pts, lambda p: zt(p.x, p.y) + 0.065, PLOCE, 1.2)
     greda(m, (a.x + n.x * sirina, a.y + n.y * sirina, zt(a.x, a.y) + 0.09), (b.x + n.x * sirina, b.y + n.y * sirina, zt(b.x, b.y) + 0.09), 0.18, BETON)
 
+# ---------------------------------------- ugao prema trgu: leja i znak --------------------------------
+for x, z in ((-227.0, 276.3), (-226.4, 274.6)):
+    q = B((x, z)); zq = zt(q.x, q.y)
+    m.kutija(q.x, q.y, zq, 1.9, 1.5, 0.28, 0.3, BETON); m.kutija(q.x, q.y, zq + 0.28, 1.6, 1.2, 0.04, 0.3, boja('#6d5c46'))
+q = B((-225.8, 277.2)); zq = zt(q.x, q.y)
+m.kutija(q.x, q.y, zq, 0.1, 0.1, 2.4, 0.0, BETON_T)
+m.kutija(q.x, q.y, zq + 2.1, 0.7, 0.08, 0.7, 0.0, CRVENA); m.kutija(q.x, q.y, zq + 2.38, 0.5, 0.11, 0.14, 0.0, LINIJA)
+
+m.objekat(col, kit.mat_atribut('Sparkasse i BBI · boje', 0.75))
+log('Sparkasse i BBI: zgrada, parking i plato, tlo %.2f' % z0)
