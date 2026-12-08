@@ -127,3 +127,12 @@ class Kuca:
         self.m.kutija(p.x, p.y, self.z0 + self.H, 0.55, 0.5, z, ang, rgb)
         self.m.kutija(p.x, p.y, self.z0 + self.H + z, 0.7, 0.65, 0.12, ang, SOKL)
 
+    # ------------------------------------------------------------------ pločnik od pročelja do kolovoza
+    def plocnik(self, rgb=boja('#a8776a'), od_ose=3.5):
+        a, b = self.P[self.pr], self.P[(self.pr + 1) % len(self.P)]
+        def rub(p):
+            q = na_osi(p); d = p - q
+            return q + d.normalized() * min(od_ose, d.length - 0.1)
+        Q = smjer_ccw([a, rub(a), rub(b), b])
+        ocisti_zelenilo(lambda t: unutra(Q, t))
+        ploha_po_terenu(self.m, Q, lambda p: zt(p.x, p.y) + 0.09, rgb, 1.0)
