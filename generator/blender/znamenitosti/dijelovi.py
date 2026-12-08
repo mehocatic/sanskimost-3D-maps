@@ -222,3 +222,23 @@ def zid(m, tacke, visina, debljina, rgb, kapa=None):
             z = min(zt(p.x, p.y), zt(q.x, q.y)); ang = math.atan2(u.y, u.x)
             m.kutija(c.x, c.y, z - 0.2, (q - p).length + 0.02, debljina, visina + 0.2, ang, rgb)
             if kapa: m.kutija(c.x, c.y, z + visina, (q - p).length + 0.02, debljina + 0.1, 0.1, ang, kapa)
+
+def dvovodni(m, P, z, vis, pre, rgb, zabat):
+    """krov na dvije vode nad četverougaonim tlocrtom P; sljeme ide po dužoj strani, zabati u boji zida"""
+    if (P[1] - P[0]).length < (P[2] - P[1]).length: P = P[1:] + P[:1]
+    Q = uvuci(P, -pre)
+    r0, r1 = (Q[3] + Q[0]) / 2, (Q[1] + Q[2]) / 2
+    def t(p, h): return (p.x, p.y, h)
+    m.poly([t(Q[0], z), t(Q[1], z), t(r1, z + vis), t(r0, z + vis)], rgb)
+    m.poly([t(Q[2], z), t(Q[3], z), t(r0, z + vis), t(r1, z + vis)], rgb)
+    for a, b in ((P[1], P[2]), (P[3], P[0])):
+        m.poly([t(a, z), t(b, z), t((a + b) / 2, z + vis * 0.96)], zabat)
+    ploha_krova(m, Q, z - 0.02, rgb)
+
+def valjak(m, p, r, z0, h, rgb, seg=14, vrh=0.0):
+    """uspravan valjak na Blender tački p; vrh > 0 dodaje kupasti poklopac te visine"""
+    K = [(p.x + r * math.cos(math.tau * i / seg), p.y + r * math.sin(math.tau * i / seg)) for i in range(seg)]
+    for i in range(seg):
+        a, b = K[i], K[(i + 1) % seg]
+        m.poly([(a[0], a[1], z0), (b[0], b[1], z0), (b[0], b[1], z0 + h), (a[0], a[1], z0 + h)], rgb)
+        m.poly([(a[0], a[1], z0 + h), (b[0], b[1], z0 + h), (p.x, p.y, z0 + h + vrh)], rgb)
