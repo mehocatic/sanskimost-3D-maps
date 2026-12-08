@@ -69,3 +69,12 @@ for put in PUTEVI:
 m.objekat(o.kolekcija('Putevi'), kit.mat_atribut('Kop · put', 0.95))
 o.putevi(preskoci=('track',))
 
+# gromade i hrpe jalovine po etažama
+boje = ((0.30, 0.14, 0.08), (0.42, 0.24, 0.13), (0.22, 0.10, 0.07), (0.50, 0.38, 0.26))
+mats = [kit.mat_boja('Kop · ruda %d' % i, c, 0.95, 0, 0) for i, c in enumerate(boje)]
+for i, j in zip(*np.nonzero(vidljivo > 0.55)):
+    if R.random() < 0.05:
+        x, z = float(X[i, j]) + R.uniform(-1, 1), float(Z[i, j]) + R.uniform(-1, 1)
+        r = R.uniform(0.5, 2.0) if R.random() < 0.92 else R.uniform(2.2, 3.8)
+        o.grudva((x, -z, o.h_at(x, z) + r * 0.15), r, mats[R.randrange(4)], 0.6, 0.4)
+
