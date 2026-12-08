@@ -123,3 +123,17 @@ k.oluk(0.015, boja('#4a4038'))
 k.ravni(boja('#615a55'), 0.75, boja('#3e3835'))
 k.plocnik()
 
+# ============================================ Brijačnica Emil (20) ======================================
+OKER = boja('#c2a77c'); TEGET = boja('#2f3044'); VINO = boja('#8c2f36')
+k = Kuca(m, col, 'w1564244788', 6.6, OKER, sokl=TEGET)
+k.pojas(0.45, 3.3, TEGET, 0.03)
+k.izlog(0.12, 0.66, 0.75, 2.85, BIJELO, boja('#6d3038'), polja=4, gore=0.5)
+k.vrata(0.8, 1.05, 2.6, BIJELO, boja('#5a4c52'))
+k.natpis(0.38, 1.85, 'BRIJAČNICA', 0.26, 2.6, BIJELO, ime='Emil 1')
+k.natpis(0.38, 1.35, 'EMIL', 0.46, 2.0, BIJELO, ime='Emil 2')
+k.pojas(3.9, 5.65, boja('#a99274'), 0.04, 0.38, 0.80)
+k.prozor(0.59, 1.35, 4.1, 5.45, BIJELO, precke=0)
+k.blok(0.04 * k.L, 3.35, 0.12, 0.7, 0.75, boja('#e8e6e0'), 0.0)                   # okrugli znak uz ugao
+k.ravni(boja('#5d5752'), 0.8, boja('#352f2d'))
+k.plocnik()
+
