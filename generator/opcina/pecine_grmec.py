@@ -51,3 +51,17 @@ for u, pola, vis in OTVORI:
     rupa = (np.abs(U - u) < pola + 1.2) & (D > -1.0) & (D < 13.0)
     o.H[rupa] = np.minimum(o.H[rupa], POD - 0.3)
 
+col = o.osnovne_boje()
+s = o.sum_polje((np.abs(U) < 40) & (np.abs(D) < 40), 0.18)
+tlo = glatko((SIR * 0.55 - np.abs(U) + s * 9) / 7.0) * glatko((3 - D) / 3.0) * glatko((D + 15 + s * 9) / 8.0)    # zemlja mekih, nepravilnih rubova
+pe.oboji(col, tlo, np.array((0.24, 0.20, 0.12)) + s[..., None] * 0.12)
+if IME == 'japra-izvor':
+    potok = zgusni([F.xz(0, 1)] + [(CX + a, CZ + b) for a, b in ((-12, 11), (-31, 28), (-58, 48), (-103, 66), (-137, 75))], 2.0)
+    d_p = udaljenost(o.X, o.Z, potok)
+    korito = glatko((6.0 - d_p) / 3.5) * glatko((2.0 - D) / 2.0)
+    razina = np.minimum(o.H, POD) - 1.1
+    o.H = o.H * (1 - korito) + razina * korito
+    col[d_p < 7.0, :3] = (0.22, 0.22, 0.14)
+    col[d_p < 4.0, :3] = (0.12, 0.17, 0.10)
+o.teren(col)
+
