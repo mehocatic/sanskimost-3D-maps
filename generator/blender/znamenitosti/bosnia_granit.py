@@ -62,3 +62,14 @@ while d < dubina - 3.0:
         s += 3.4
     d += 3.1
 
+def uv(s, v):
+    q = a_ + uu * s + nn * v; return q
+
+# plac pred halom: šljunak, ploče i blokovi, bijeli nadgrobni spomenici i vreće
+plac = smjer_ccw([uv(-4, 0.3), uv(sirina + 4, 0.3), uv(sirina + 4, 17), uv(-4, 17)])
+ocisti_zelenilo(lambda t: unutra(plac, t))
+ploha_po_terenu(m, plac, lambda p: zt(p.x, p.y) + 0.07, SLJUNAK, 2.0)
+KAMEN = [boja(h) for h in ('#6d6a68', '#9b9794', '#3f3d3f', '#a4796a', '#c8c4bd')]
+for j in range(16):                                        # uspravne ploče granita, lijeva polovina
+    q = uv(1.5 + j * 1.15, 5.0 + (j % 3) * 1.4); z = zt(q.x, q.y)
+    m.kutija(q.x, q.y, z + 0.1, 0.85, 0.22, 1.3 + (j % 4) * 0.25, ang, KAMEN[j % 5])
