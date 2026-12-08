@@ -1,0 +1,74 @@
+# Faza znamenitosti (generator): zgrade iza Hotel Centra i Kina Sana po Google Street Viewu: stari sivi
+# stambeni blok s narandžastim poljima, crveni blok, šljunčani parking s drvenim i zidanim garažama.
+import os, sys, math, random
+from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dijelovi import *
+from krovovi import krov_nad
+from zajedno import log
+
+col = kolekcija('Iza Hotela Centar'); m = kit.Mreza('Iza hotela')
+rnd = random.Random(1971)
+BIJELO = boja('#e6e4de'); STAKLO = boja('#46535e'); TAMNO = boja('#33302e'); SOKL = boja('#7f786d')
+CIGLA = boja('#a4654c')
+
+def prozor(ploha, s, sir, za, zb, staklo=STAKLO, roleta=None, okvir=BIJELO):
+    ploha(s - sir / 2 - 0.08, s + sir / 2 + 0.08, za - 0.08, zb + 0.08, okvir, 0.05)
+    ploha(s - sir / 2, s + sir / 2, za, zb, staklo, 0.07)
+    ploha(s - 0.03, s + 0.03, za, zb, okvir, 0.09)
+    if roleta: ploha(s - sir / 2, s + sir / 2, zb - (zb - za) * roleta[0], zb, roleta[1], 0.1)
+
+def krov_bloka(P, z, rgb, i_duga, bok):
+    """niski dvovodni limeni krov s dimnjacima; i_duga je duža stranica"""
+    a, b = P[i_duga], P[(i_duga + 1) % len(P)]; u = (b - a).normalized(); v = Vector((-u.y, u.x))
+    uu = [p.dot(u) for p in P]; vv = [p.dot(v) for p in P]
+    c = u * (min(uu) + max(uu)) / 2 + v * (min(vv) + max(vv)) / 2
+    duz, sir = max(uu) - min(uu), max(vv) - min(vv)
+    krov_nad(m, (c.x, -c.y), math.degrees(math.atan2(u.y, u.x)), duz, sir, z, 1.3, rgb, zabat=bok, pre=0.35)
+    ang = math.atan2(u.y, u.x)
+    for j in range(6):
+        q = c + u * (-duz / 2 + (j + 0.5) * duz / 6) + v * rnd.uniform(-1.2, 1.2)
+        m.kutija(q.x, q.y, z + 0.5, 0.6, 0.5, 1.5, ang, boja('#9a8c80'))
+
+# ============================================ stari sivi blok (w959149487) ===============================
+SIVA = boja('#b9ae97'); SIVA_B = boja('#a49a88'); NAR = boja('#c8852e'); ZUCKA = boja('#c6c795')
+P = tlocrt('w959149487'); z0 = min(zt(p.x, p.y) for p in P); H = 10.0
+ocisti_zelenilo(lambda t: unutra(uvuci(P, -2.0), t))
+duge = [i for i in range(len(P)) if (P[(i + 1) % len(P)] - P[i]).length > 20]
+jug = max(duge, key=lambda i: normala(P, i).dot(Vector((0.6, -0.8))))
+for i in range(len(P)):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    ploha(0, L, -0.8, 1.0, SOKL)
+    ploha(0, L, 1.0, H, SIVA if i == jug else SIVA_B)
+    blok(L / 2, H, L + 0.5, 0.35, 0.28, boja('#8d857a'), 0.0)
+    if L > 20:
+        for j in range(8):                                                    # podrumski prozori
+            ploha(L * (j + 0.5) / 8 - 0.5, L * (j + 0.5) / 8 + 0.5, 0.3, 0.75, TAMNO, 0.04)
+        for f in range(3):
+            z = 1.0 + f * 3.0
+            if i == jug: ploha(0, L, z + 0.68, z + 0.82, boja('#8f8576'), 0.04)
+            for j in range(9):
+                s = L * (j + 0.5) / 9
+                if i == jug and (j + 2 * f) % 7 == 2:                          # narandžasta polja
+                    ploha(s - 1.15, s + 0.15, z + 0.85, z + 2.2, NAR, 0.05); prozor(ploha, s + 0.8, 0.9, z + 0.9, z + 2.2)
+                    continue
+                staklo = boja('#3f64a8') if (j * 3 + f) % 11 == 4 else STAKLO
+                rol = (rnd.uniform(0.6, 1.0), boja('#a9a8a6')) if rnd.random() < 0.3 else None
+                prozor(ploha, s, 2.1 if i == jug else 1.2, z + 0.9, z + 2.2, staklo, rol)
+        if i == jug:                                                          # veš na prvom spratu
+            greda(m, tacka(0.6, 1.75, 0.55), tacka(L * 0.52, 1.75, 0.55), 0.04, TAMNO)
+            boje = [boja(h) for h in ('#c8423a', '#3d6fb0', '#e8e6e0', '#2f2f35', '#d6b04a', '#8aa7c9')]
+            s = 1.0
+            while s < L * 0.5:
+                sir = rnd.uniform(0.35, 0.75)
+                obje_strane(m, [tacka(s, 1.72, 0.55), tacka(s + sir, 1.72, 0.55), tacka(s + sir, 0.85, 0.55),
+                                tacka(s, 0.85, 0.55)], boje[rnd.randrange(len(boje))])
+                s += sir + rnd.uniform(0.12, 0.5)
+        else:                                                                 # otpala žbuka na sjevernoj strani
+            for s, z, w, h in ((0.5, 6.8, 4.0, 2.6), (L * 0.36, 3.6, 2.2, 1.6), (L - 4.5, 1.2, 3.6, 2.8)):
+                ploha(s, s + w, z, z + h, CIGLA, 0.02)
+    else:                                                                     # zabati: cigla i blijeda žbuka
+        ploha(0, L, 7.0, H, CIGLA, 0.03); ploha(0, L * 0.34, 1.0, 7.0, CIGLA, 0.03)
+        ploha(L * 0.34, L * 0.78, 3.9, 7.0, ZUCKA, 0.04)
+        for f in range(3): prozor(ploha, L * 0.56, 1.1, 1.9 + f * 3.0, 3.2 + f * 3.0)
+krov_bloka(P, z0 + H + 0.2, boja('#a9a8a3'), jug, SIVA_B)
