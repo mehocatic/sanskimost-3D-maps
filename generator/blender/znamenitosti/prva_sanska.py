@@ -128,3 +128,51 @@ for i in range(len(krilo)):
     blok(L / 2, VIS - 0.08, L + 0.3, 0.28, 0.14, RUB)
 ploha_krova(m, krilo, Z0 + VIS - 0.12, RAVNI)
 
+# udubljeni ulaz: bočne zelene strane, zastakljen zid, vrata, pod, stepenice i rampa
+POD = 0.6
+sr = (ULAZ0 + ULAZ1) / 2
+pod = pravougaonik(ULAZ0, ULAZ1, -UVUCEN, 0.0)
+ploha_krova(m, pod, Z0 + POD, STEPEN)
+ploha_krova(m, pod, Z0 + 3.24, VIJENAC)
+for s in (ULAZ0, ULAZ1):
+    a, b = FB(s, 0), FB(s, -UVUCEN)
+    obje_strane(m, [(a.x, a.y, Z0 - 0.5), (b.x, b.y, Z0 - 0.5), (b.x, b.y, Z0 + 3.25), (a.x, a.y, Z0 + 3.25)], ZELENA_T)
+kutija(sr, -UVUCEN - 0.06, 0.0, ULAZ1 - ULAZ0, 0.12, 3.25, ZELENA_T)
+zadnji = -UVUCEN + 0.04
+kutija(sr, zadnji, POD, 6.0, 0.06, 2.45, OKVIR)
+for ds, sir in ((-2.15, 1.5), (2.15, 1.5)):                      # prozori lijevo i desno od vrata
+    kutija(sr + ds, zadnji + 0.04, POD + 0.9, sir, 0.04, 1.35, STAKLO)
+    kutija(sr + ds, zadnji + 0.07, POD + 0.9, 0.06, 0.03, 1.35, OKVIR)
+    kutija(sr + ds, zadnji + 0.07, POD + 1.75, sir, 0.03, 0.06, OKVIR)
+for ds in (-0.62, 0.0, 0.62):                                    # staklena vrata
+    kutija(sr + ds, zadnji + 0.05, POD + 0.1, 0.54, 0.04, 1.95, STAKLO)
+    kutija(sr + ds, zadnji + 0.08, POD + 1.0, 0.54, 0.03, 0.06, OKVIR)
+kutija(sr, zadnji + 0.05, POD + 2.12, 2.0, 0.04, 0.3, STAKLO)
+for ds in (-1.6, 1.6):                                           # svjetiljke pod stropom
+    kutija(sr + ds, -UVUCEN / 2, 3.17, 1.1, 0.16, 0.06, BIJELO)
+for i in range(4):                                               # četiri stepenika
+    kutija(sr, 0.2 + i * 0.36, -0.4, ULAZ1 - ULAZ0 - 0.2, 0.4, 0.4 + POD - 0.15 * (i + 1) + 0.15, STEPEN)
+    kutija(sr, 0.38 + i * 0.36, POD - 0.15 * i - 0.04, ULAZ1 - ULAZ0 - 0.2, 0.05, 0.04, BETON)
+# rampa sjeveroistočno od ulaza, sa zidićem i crnim rukohvatom
+r0, r1 = ULAZ1 + 0.1, ULAZ1 + 4.6
+a, b, c, d_ = FB(r0, 0.05), FB(r1, 0.05), FB(r1, 1.35), FB(r0, 1.35)
+obje_strane(m, [(a.x, a.y, Z0 + POD), (b.x, b.y, Z0 + 0.06), (c.x, c.y, Z0 + 0.06), (d_.x, d_.y, Z0 + POD)], BETON)
+kutija(ULAZ1 + 0.25, 0.75, -0.3, 0.3, 1.5, 0.3 + POD + 0.35, SOKL)
+kutija(ULAZ0 - 0.25, 0.75, -0.3, 0.3, 1.5, 0.3 + POD + 0.35, SOKL)
+p, q = FB(r0, 1.35), FB(r1, 1.35)
+greda(m, (p.x, p.y, Z0 + POD + 0.9), (q.x, q.y, Z0 + 0.96), 0.07, CRNA)
+for t in (0.0, 0.5, 1.0):
+    k_ = p.lerp(q, t); h = POD * (1 - t) + 0.06 * t
+    greda(m, (k_.x, k_.y, Z0 + h - 0.05), (k_.x, k_.y, Z0 + h + 0.9), 0.07, CRNA)
+# plava tabla s imenom na vijencu iznad ulaza
+kutija(sr, 0.16, 3.26, 5.2, 0.08, 0.82, PLAVA)
+for i in range(14):                                              # grb: zlatni prsten
+    ug = math.tau * i / 14
+    kutija(sr + 2.15 + 0.25 * math.cos(ug), 0.21, 3.67 + 0.25 * math.sin(ug) - 0.035, 0.08, 0.04, 0.07, ZUTA)
+t_ = FB(sr - 0.4, 0.23)
+tekst(col, 'Prva sanska · tabla', 'OSNOVNA ŠKOLA\n„PRVA SANSKA ŠKOLA“', (t_.x, t_.y, Z0 + 3.67), NB, 0.34, 4.1, boja('#f3f3ee'))
+# betonske žardinjere uz pročelje
+for s in (22.5, 25.5, 28.5, 31.5):
+    kutija(s, 0.9, 0.0, 0.8, 0.55, 0.45, BETON)
+    kutija(s, 0.9, 0.45, 0.62, 0.4, 0.2, boja('#4f7a3c'))
+
