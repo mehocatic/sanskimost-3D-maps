@@ -88,3 +88,13 @@ class Kuca:
         self.blok(s, z + 0.95, sir, 0.14, 0.1, ograda, dub - 0.14)
         for k in (-1, 1): self.blok(s + k * (sir / 2 - 0.05), z + 0.95, 0.1, dub, 0.1, ograda, 0.0)
 
+    def klima(self, t, z):
+        self.blok(t * self.L, z, 0.85, 0.32, 0.55, boja('#d8d8d4'), 0.05)
+        self.blok(t * self.L - 0.16, z + 0.09, 0.36, 0.04, 0.36, boja('#6c6e70'), 0.38)
+
+    def oluk(self, t, rgb=LIM, vis=None):
+        self.blok(t * self.L, 0.2, 0.14, 0.14, (vis or self.H) - 0.2, rgb, 0.08)
+
+    def vijenac(self, z, vis, rgb, van=0.18):
+        self.blok(self.L / 2, z, self.L + 0.1, van, vis, rgb, 0.0)
+
