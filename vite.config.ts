@@ -1,6 +1,6 @@
 import { defineConfig, type Plugin } from 'vite';
 import { resolve, join, extname } from 'node:path';
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readdirSync, rmSync, statSync } from 'node:fs';
 
 // Pločice cijele općine (nekoliko GB) nisu u gitu: dok ih nema u public/mapa, razvojni server ih čita
 // iz radnog foldera u kojem se renderuju (ili iz foldera MAPA_PLOCICE).
@@ -23,9 +23,24 @@ function plociceOpcine(): Plugin {
   };
 }
 
+// Objava s pločicama na zasebnom hostingu (VITE_PLOCICE): u dist/mapa ostaje samo stranica.
+function bezPlocica(): Plugin {
+  let dist = '';
+  return {
+    name: 'bez-plocica',
+    apply: 'build',
+    configResolved(c) { dist = resolve(c.root, c.build.outDir); },
+    closeBundle() {
+      const mapa = join(dist, 'mapa');
+      if (!process.env.VITE_PLOCICE || !existsSync(mapa)) return;
+      for (const ime of readdirSync(mapa)) if (ime !== 'index.html') rmSync(join(mapa, ime), { recursive: true, force: true });
+    },
+  };
+}
+
 // Dvije stranice: interaktivni 3D atlas (index.html) i izometrijska karta iz generatora (mapa/index.html).
 export default defineConfig({
-  plugins: [plociceOpcine()],
+  plugins: [plociceOpcine(), bezPlocica()],
   build: {
     rollupOptions: {
       input: {
