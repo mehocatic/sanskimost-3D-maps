@@ -101,3 +101,14 @@ for j, ((r0, h0), (r1, h1)) in enumerate(zip(nivoi[:-1], nivoi[1:])):
     a_, b_ = prsten(r0, h0), prsten(r1, h1)
     for i in range(9): m.poly([a_[i], a_[(i + 1) % 9], b_[(i + 1) % 9], b_[i]], ZUTA if (i + j) % 3 else boja('#c96a26'))
 
+for p, kut in (((-1093, 163), 0.0), ((-1081, 164), 1.57), ((-1096, 170), 0.8), ((-1049.5, 150), 1.57)):
+    q = B(p); klupa(m, q, kut, zt(q.x, q.y) + 0.08, DRVO, TAMNO)
+for p in ((-1100, 164), (-1092, 167), (-1090, 161), (-1104, 156), (-1097, 175)):     # cvjetne gredice
+    q = B(p); z = zt(q.x, q.y)
+    m.kutija(q.x, q.y, z, 2.2, 1.1, 0.3, rnd.uniform(0, 1.5), boja('#6b4a35'))
+    for _ in range(7):
+        r = q + Vector((rnd.uniform(-0.8, 0.8), rnd.uniform(-0.4, 0.4)))
+        m.kutija(r.x, r.y, z + 0.3, 0.3, 0.3, 0.28, rnd.random(), boja(rnd.choice(('#c8433a', '#e8b42e', '#d86a9a', '#e8e4da'))))
+
+m.objekat(col, kit.mat_atribut('Zlatna jesen · boje', 0.75))
+log('starački dom Zlatna jesen: tri zgrade i dvorište')
