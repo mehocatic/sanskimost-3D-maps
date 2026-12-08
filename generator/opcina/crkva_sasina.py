@@ -210,3 +210,35 @@ def zupni_dom(d, h_at):
         d.kvadar(u, v, z + 7.4, 0.6, 0.6, 2.0, boja('#a4533c'))
     d.tijelo(2.2, 4.2, z - 0.8, z + 3.1, boja('#e8e2d4'), cu + a + 2.2, cv - 0.8, vrh=LIM)
     d.kvadar(cu + a + 2.2, cv - 0.8, z + 3.1, 4.9, 8.9, 0.25, LIM)
+
+
+def dvoriste(d, h_at):
+    ploce(d, h_at, -15.0, -8.0, -6.5, 6.5, PLOCE, 1.2)
+    ploce(d, h_at, -8.0, 9.0, -6.8, -5.2, PLOCE, 1.6)
+    ploce(d, h_at, -34.0, -15.0, -5.0, 9.0, SLJUNAK, 1.5)
+    ploce(d, h_at, -22.0, -12.0, 9.0, 13.0, SLJUNAK, 1.5)
+    for u, v in ((-14.6, -5.6), (-14.6, -3.0), (-14.6, 3.0), (-14.6, 5.6), (-11.5, -6.2), (-8.8, -6.2)):
+        z = tlo(d, h_at, u, v) - d.z0
+        d.valjak(u, v, 0.25, 0.42, z + 0.15, z + 0.85, MERMER, 8)
+        d.valjak(u, v, 0.5, 0.12, z + 0.8, z + 1.3, boja('#c4562f') if v < 0 else boja('#d9b32c'), 8)
+    # parkirani automobili uz južni rub parkinga
+    for u, rgb in ((-27.0, '#d9d9d6'), (-23.5, '#2f3a52'), (-20.0, '#8c1f1f')):
+        z = tlo(d, h_at, u, -3.2) - d.z0
+        d.kvadar(u, -3.2, z + 0.45, 1.8, 4.2, 0.7, boja(rgb))
+        d.kvadar(u, -3.0, z + 1.15, 1.65, 2.2, 0.6, boja('#27313c'))
+        d.kvadar(u, -3.0, z + 1.72, 1.7, 2.0, 0.1, boja(rgb))
+        for s in (-1.35, 1.35):
+            d.kvadar(u, -3.2 + s, z + 0.2, 1.9, 0.65, 0.55, boja('#1d1e20'))
+    # pomoćne šupe iza crkve
+    for u, v, a, b, rgb in ((19.5, 15.0, 2.6, 2.0, CRIJEP_T), (26.0, 7.5, 2.4, 1.8, LIM)):
+        z = tlo(d, h_at, u, v) - d.z0
+        d.tijelo(a, b, z - 0.6, z + 2.3, boja('#8a6b4a'), u, v)
+        d.cetverovodni(a, b, z + 2.3, 1.0, rgb, 0.35, None, u, v)
+    ograda(d, h_at, [(-11.0, 14.0), (-10.5, 25.5), (25.0, 26.0), (36.0, -10.0), (14.0, -22.0), (-9.0, -23.0), (-24.0, -16.0)], 'mreza')
+    # četinari uz ogradu, prema cesti i groblju
+    r = random.Random(7)
+    for u, v in ((-25.0, -14.5), (-18.0, -19.0), (-7.0, -21.0), (3.0, -20.5), (31.0, -9.0), (30.0, 20.0), (-44.0, 8.0), (-46.0, 18.0), (-45.0, 28.0)):
+        z = tlo(d, h_at, u, v) - d.z0; k = r.uniform(0.85, 1.25)
+        d.kvadar(u, v, z - 0.3, 0.35, 0.35, 2.0 * k, DRVO)
+        for polu, h0, h1 in ((2.1, 1.4, 5.0), (1.6, 3.6, 7.0), (1.1, 5.6, 9.0)):
+            d.valjak(u, v, polu * k, 0.08, z + h0 * k, z + h1 * k, ZELENILO, 9)
