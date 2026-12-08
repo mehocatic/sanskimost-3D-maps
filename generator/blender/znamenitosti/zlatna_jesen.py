@@ -64,3 +64,11 @@ for ds in (-2.4, 2.4):
     greda(m, tacka(s + ds, 1.15, 0.1), tacka(s + ds, 0.9, 2.4), 0.07, boja('#c0c4c8'))
     greda(m, tacka(s + ds, 0.2, 2.4), tacka(s + ds, 0.9, 2.4), 0.07, boja('#c0c4c8'))
 
+# pomoćna zgrada zapadno
+Pp = tlocrt('w1082021762'); zp = min(zt(p.x, p.y) for p in Pp)
+for i in range(len(Pp)):
+    L, u, n, blok, ploha, tacka = lice(Pp, m, i, zp)
+    ploha(0, L, -0.8, 3.6, BIJELO)
+    prozori(ploha, 0.4, L - 0.4, 3.2, 1.3, 1.0, 2.4, SIVA, STAKLO)
+krov_nad(m, (-1121.7, 159.2), 55.2, 21.9, 6.5, zp + 3.6, 1.8, CRIJEP, zabat=BIJELO)
+
