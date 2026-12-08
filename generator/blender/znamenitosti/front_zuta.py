@@ -34,3 +34,16 @@ def xy(u, v):
     """(u, v) -> Blender tačka"""
     return B((x0 + u * CA - v * SA, z_0 + u * SA + v * CA))
 
+def prozor(ploha, s, z, sir=1.15, vis=1.35, van=0.0, roleta=None):
+    ploha(s - sir / 2 - 0.09, s + sir / 2 + 0.09, z - 0.09, z + vis + 0.2, OKVIR_, van + 0.03)
+    ploha(s - sir / 2, s + sir / 2, z, z + vis, STAKLO, van + 0.06)
+    if sir > 0.8: ploha(s - 0.03, s + 0.03, z, z + vis, OKVIR_, van + 0.08)
+    r = rnd.random() if roleta is None else roleta
+    if r < 0.55:                                               # spuštena roleta, negdje samo dopola
+        dno = z if r < 0.34 else z + vis * 0.55
+        ploha(s - sir / 2, s + sir / 2, dno, z + vis, ROLO, van + 0.1)
+
+def garaza(ploha, s, sir=2.7, van=0.0):
+    ploha(s - sir / 2, s + sir / 2, 0.05, 2.2, GARAZA, van + 0.07)
+    for t in range(1, 5): ploha(s - sir / 2, s + sir / 2, 0.05 + t * 0.43, 0.08 + t * 0.43, FUGA, van + 0.09)
+
