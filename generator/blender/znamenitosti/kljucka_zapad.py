@@ -159,3 +159,21 @@ k.vijenac(7.2, 0.4, UKRAS, 0.35)
 k.cetverovodni(1.6, CRIJEP_T, pre=0.3)
 k.plocnik()
 
+# ============================================ kuća "Dejla" (28) =========================================
+SIVOKREM = boja('#c8bfa9'); CRVENA_V = boja('#8c2f33')
+k = Kuca(m, col, 'w1564244790', 7.0, SIVOKREM, bok=boja('#bfb6a0'))
+for t in (0.2, 0.72):
+    k.prozor(t, 1.4, 4.4, 5.9, boja('#a79e88'), boja('#2f3438'), precke=2)
+    k.blok(t * k.L, 4.2, 1.8, 0.2, 0.12, boja('#b3ab97'), 0.0)
+for j in range(6): k.pojas(0.5 + j * 0.5, 0.53 + j * 0.5, boja('#a89f8a'), 0.05, 0.86, 1.0)
+k.pojas(0.1, 3.0, boja('#4a4440'), 0.07, 0.55, 0.85)
+k.pojas(0.1, 2.25, CRVENA_V, 0.1, 0.56, 0.84)                                      # crvena garažna vrata
+k.izlog(0.565, 0.835, 2.35, 2.9, boja('#4a4440'), boja('#59666e'), polja=3, gore=0)
+for t in (0.66, 0.75): k.pojas(0.1, 2.25, boja('#5c2024'), 0.12, t - 0.003, t + 0.003)
+k.natpis(0.34, 2.9, 'DEJLA', 0.55, 3.0, boja('#6a6f78'), boja('#dbd6c6'), ime='Dejla 1')
+k.natpis(0.34, 2.15, 'TRGOVINA I UGOSTITELJSTVO', 0.2, 3.0, boja('#6a6f78'), boja('#dbd6c6'), ime='Dejla 2')
+k.prozor(0.12, 1.4, 1.1, 2.55, boja('#a79e88'), boja('#4a3f3a'), precke=1)
+k.vijenac(6.75, 0.2, boja('#a79e88'), 0.25)
+k.dvovodni(1.8, CRIJEP_T)
+k.plocnik()
+
