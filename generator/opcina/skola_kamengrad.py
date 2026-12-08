@@ -18,3 +18,13 @@ def T(*p):
     return [(-7266.0 + (a - 445) * 0.275, -2280.0 + (b - 230) * 0.275) for a, b in p]
 
 
+def zona():
+    """školsko zemljište: bez generičkih kuća i slučajnog drveća"""
+    return T((330, 95), (545, 210), (610, 235), (600, 270), (530, 330), (520, 430), (490, 500), (285, 465), (292, 350), (290, 160))
+
+
+def zaravni(zaravni_):
+    (x, z), = T((410, 300))
+    zaravni_(x, z, 34.0, 18.0)
+
+
