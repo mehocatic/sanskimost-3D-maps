@@ -104,3 +104,11 @@ for smjer, r0, r1, z0_, z1_, vr, vz, sir in (
         (2.45, 1.6, 3.1, 2.9, 5.2, 3.9, 9.0, 2.0), (3.35, 1.5, 2.8, 4.8, 7.4, 2.7, 11.2, 1.9),
         (4.45, 1.6, 2.7, 3.2, 5.9, 3.1, 8.6, 2.2), (5.5, 1.4, 2.4, 5.4, 7.8, 2.2, 10.8, 1.6)):
     sjecivo(smjer, r0, r1, z0_, z1_, vr, vz, sir)
+# duboke okrugle niše u trupu (sprijeda i straga)
+for s in (-1, 1):
+    for rr, rgb, van in ((1.25, METAL_S, 2.55), (0.9, SJENA, 2.62)):
+        obje_strane(m, [W(rr * math.cos(i * math.pi / 7), s * van, 4.9 + rr * 1.25 * math.sin(i * math.pi / 7)) for i in range(8)], rgb)
+# nisko postolje
+pr = prsten(2.6, 0.0, 10, 0.0, 1.0, 1.0); pr2 = prsten(2.5, 0.35, 10, 0.0, 1.0, 1.0)
+plast(pr, pr2, (PLOCA_T,)); obje_strane(m, pr2, PLOCA)
+
