@@ -1,0 +1,25 @@
+# Faza znamenitosti (generator): stari hotel na Banjalučkoj 11 (danas Hotel Asi), po Google satelitu i
+# fotografijama: krem pročelje s lučnim otvorima i zeleni zid s natpisom kraj ulaza, strmi sivi krov sa
+# zabatnim prozorima potkrovlja, a iza niska sala za svadbe s ravnim svijetlim krovom i dograđeni trakt.
+import os, sys, math
+from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dijelovi import *
+from krovovi import krov_nad, prozori, luk
+from zajedno import log
+
+col = kolekcija('Stari hotel'); m = kit.Mreza('Stari hotel')
+KREM = boja('#e8dfc6'); VIJENAC = boja('#f3eedf'); SOKL = boja('#8b857a'); STAKLO = boja('#47586a')
+OKVIR = boja('#2e2c2a'); SKRILJ = boja('#6f7074'); BIJELO = boja('#eceae2'); KROV = boja('#d9d9d3')
+ZELENO = boja('#3f6b33'); ZLATO = boja('#d9b45a')
+
+# --- glavna zgrada uz ulicu ------------------------------------------------------------------------
+P = tlocrt('w1080814805'); z0 = min(zt(p.x, p.y) for p in P); H = 7.2
+ulica = Vector((1.0, -0.15)).normalized()
+pr = max(range(len(P)), key=lambda i: normala(P, i).dot(ulica))
+for i in range(len(P)):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    ploha(0, L, -0.8, 0.45, SOKL); ploha(0, L, 0.45, H, KREM)
+    for z in (0.95, 1.55, 2.15, 2.75): ploha(0, L, z - 0.03, z + 0.03, SOKL, 0.02)      # rustika u prizemlju
+    blok(L / 2, 3.65, L + 0.2, 0.18, 0.22, VIJENAC)
+    blok(L / 2, H - 0.25, L + 0.5, 0.3, 0.3, VIJENAC)
