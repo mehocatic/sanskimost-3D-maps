@@ -137,3 +137,18 @@ def nacrtaj(o):
     t.objekat(kol, kit.mat_atribut('Škola Vrhpolje · tlo', 0.9))
 
 
+def drvece(o):
+    """dva stabla pred zabatom, voćke južno od prilaza, tuje uz parking i grmlje uz igralište"""
+    T = mjesta(o); R = o.R
+    for x, z in T((272, 288), (284, 268)):
+        o.sadi('listopadno', x, z, 0.9)
+    for a in range(140, 292, 19):
+        (x, z), = T((a, 322 + (a - 140) * 0.17))
+        o.sadi('listopadno', x, z + 3.0, R.uniform(0.45, 0.6))
+    for a in range(232, 300, 9):
+        (x, z), = T((a, 250))
+        o.sadi('cetinar', x, z, R.uniform(0.25, 0.35))
+    for a, b in ((540, 340), (560, 350), (590, 345), (615, 350), (660, 300), (655, 245), (610, 215), (475, 385), (520, 388),
+                 (330, 195), (355, 190), (385, 200), (410, 185), (440, 195)):
+        (x, z), = T((a, b))
+        o.sadi('listopadno', x + R.uniform(-2, 2), z + R.uniform(-2, 2), R.uniform(0.7, 1.0))
