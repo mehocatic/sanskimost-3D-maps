@@ -56,3 +56,11 @@ ploha(s - 2.1, s + 2.1, 0.1, 3.0, BIJELO, 0.16); ploha(s - 1.95, s + 1.95, 0.15,
 for ds in (-0.9, 0.0, 0.9): ploha(s + ds - 0.04, s + ds + 0.04, 0.15, 2.85, BIJELO, 0.21)
 blok(s, 3.15, 7.6, 2.6, 0.24, SIVA, 0.0)
 for ds in (-3.4, 3.4): blok(s + ds, 0.0, 0.2, 0.2, 3.15, SIVA, 2.2)
+blok(s, 3.55, 7.0, 0.14, 1.1, TAMNO, 0.16)
+tekst(col, 'Natpis dom 1', 'Starački dom', tacka(s, 4.35, 0.42), n, 0.45, 5.0, tuple(BIJELO), 1.5)
+tekst(col, 'Natpis dom 2', '"ZLATNA JESEN"', tacka(s, 3.87, 0.42), n, 0.55, 6.4, tuple(ZUTA), 2.0)
+blok(s, 0.0, 5.0, 2.4, 0.25, PLOCE, 0.0)
+for ds in (-2.4, 2.4):
+    greda(m, tacka(s + ds, 1.15, 0.1), tacka(s + ds, 0.9, 2.4), 0.07, boja('#c0c4c8'))
+    greda(m, tacka(s + ds, 0.2, 2.4), tacka(s + ds, 0.9, 2.4), 0.07, boja('#c0c4c8'))
+
