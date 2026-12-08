@@ -170,3 +170,10 @@ for i in range(len(P)):
     F = lice(P, m, i, z0)
     if F[2].dot(Vector((0.9, 0.43))) > 0.9 and F[0] > 20:
         for j, v in enumerate('WOWOW'): polje(F, v, F[0] * (j + 0.5) / 5, F[0] / 5, 5, st)
+
+# ============================================ zapadni blok (w1081183645) ================================
+# rozi zid, plavičasti zabati i zaobljeni plavi balkoni, prizemlje + 3
+st = dict(zid=boja('#e3b4a3'), zabat=boja('#aeb8dc'), akcent=boja('#8d9bd0'), krov=boja('#74403a'),
+          balkoni=[boja('#93a2d6')], puna=True, prema=(0.45, -0.89), duzina=49)
+P, z0, H = zgrada('w1081183645', 4, st, 'WOSWLOWSWO', 'OWSOWWOSWL')
+krov(osa(tlocrti['w1081183645'], (622.8, 703.6), (666.9, 681.5)), z0 + H, st, (0.2, 0.5, 0.8), strana=-1)
