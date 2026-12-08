@@ -120,3 +120,23 @@ for i in range(len(P)):
 ploha_krova(m, tjeme, z0 + H + 2.5, KROV)
 ploha_krova(m, dno, z0 + H - 0.17, BETON)
 
+# ---------------------------------------- parking iza zgrade ------------------------------------------
+A, Bz = B((-245.1, 261.8)), B((-239.6, 277.8))                # zapadni zid: sjeverni i južni ugao
+u = (Bz - A).normalized(); v = (A - sredina).dot(Vector((-u.y, u.x)))
+v = Vector((-u.y, u.x)) * (1 if v > 0 else -1)                # od zida prema van (na zapad)
+Lz = (Bz - A).length
+def traka(s0, s1, d0, d1, rgb, dz):
+    pts = smjer_ccw([A + u * s + v * d for s, d in ((s0, d0), (s1, d0), (s1, d1), (s0, d1))])
+    ocisti_zelenilo(lambda t: unutra(pts, t))
+    ploha_po_terenu(m, pts, lambda p: zt(p.x, p.y) + dz, rgb, 1.5)
+traka(-1.0, Lz + 0.5, 0.0, 1.5, PLOCE, 0.09)
+traka(-1.0, Lz + 0.5, 1.5, 6.8, ASFALT, 0.06)
+ang = math.atan2(v.y, v.x)
+for k_ in range(7):
+    s = 0.3 + k_ * 2.65
+    for d in (1.8, 4.1, 5.9):
+        q = A + u * s + v * d; m.kutija(q.x, q.y, zt(q.x, q.y) + 0.07, 1.7 if d < 5 else 1.4, 0.1, 0.02, ang, LINIJA)
+    if k_ < 6 and k_ != 2:
+        q = A + u * (s + 1.32) + v * 4.0
+        auto(m, q, ang + math.pi, zt(q.x, q.y) + 0.06, AUTA[(k_ * 5 + 1) % len(AUTA)])
+
