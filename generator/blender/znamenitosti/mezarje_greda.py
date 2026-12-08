@@ -237,3 +237,14 @@ for a_ in (-1.9, 0.0, 1.9):
 
 for p, v in KROSNJE:
     drvo(col, p, v, rnd)
+TUJA = [boja('#274a30'), boja('#31563a')]
+for p in TUJE:                                              # uzane tamne tuje među mezarima
+    q = B(p); z = zt(q.x, q.y); h = rnd.uniform(3.6, 5.6); r = rnd.uniform(0.5, 0.75); rgb = rnd.choice(TUJA)
+    dno = [(q.x + math.cos(math.tau * i / 8) * r, q.y + math.sin(math.tau * i / 8) * r, z + 0.5) for i in range(8)]
+    sred = [(q.x + math.cos(math.tau * i / 8) * r * 0.8, q.y + math.sin(math.tau * i / 8) * r * 0.8, z + h * 0.65) for i in range(8)]
+    for i in range(8):
+        j = (i + 1) % 8
+        m.poly([dno[i], dno[j], sred[j], sred[i]], rgb)
+        m.poly([sred[i], sred[j], (q.x, q.y, z + h)], rgb)
+        m.poly([(q.x, q.y, z), dno[j], dno[i]], rgb)
+
