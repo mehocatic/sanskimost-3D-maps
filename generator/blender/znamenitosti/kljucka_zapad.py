@@ -210,3 +210,5 @@ k.natpis(0.35, 3.0, 'DANICOM NAMJEŠTAJ PO MJERI', 0.28, 5.5, BIJELO, boja('#2d4
 k.dvovodni(2.4, CRIJEP_T)
 k.plocnik()
 
+m.objekat(col, kit.mat_atribut('Ključka zapad · boje', 0.8))
+log('Ključka zapad: od broja 6 do kuća nasuprot škole')
