@@ -52,3 +52,16 @@ def nacrtaj(o):
     g.kutija(-g.du / 2 + 3.0, -6.0, 7.0, 0.9, 0.9, 3.2, ZID)                    # dimnjak
     g.kutija(-g.du / 2 + 3.0, -6.0, 10.2, 1.15, 1.15, 0.2, SOKL)
 
+    L, ploha, blok = g.strana('zapad')                    # t = 0 na sjevernom uglu
+    sred = g.dv / 2 + SV
+    ploha(sred - 1.55, sred + 1.55, 7.35, 9.55, (0.60, 0.62, 0.62), 0.05)      # staklene prizme pod sljemenom
+    ploha(sred - 1.4, sred + 1.4, 7.5, 9.4, BLOKOVI, 0.08)
+    for i in range(1, 6): ploha(sred - 1.4 + i * 0.47, sred - 1.36 + i * 0.47, 7.5, 9.4, (0.55, 0.58, 0.58), 0.1)
+    for i in range(1, 4): ploha(sred - 1.4, sred + 1.4, 7.5 + i * 0.47, 7.54 + i * 0.47, (0.55, 0.58, 0.58), 0.1)
+    natpis(kol, g, 'zapad', sred - 0.4, 6.75, [('OSNOVNA ŠKOLA', 0.6), ('„VRHPOLJE“', 1.0)], 1.15)
+    prozor(ploha, sred, 3.4, 3.0, 1.9, 3, DRVO)
+    ploha(sred - 1.0, sred - 0.05, 3.6, 4.7, (0.03, 0.06, 0.35), 0.15)          # zastava u prozoru
+    ploha(sred - 0.7, sred - 0.25, 3.85, 4.45, (0.75, 0.58, 0.04), 0.17)
+    prozor(ploha, sred, 0.7, 3.0, 1.7, 3, DRVO)
+    prozor(ploha, 2.6, 0.7, 1.9, 1.7, 2, DRVO)
+
