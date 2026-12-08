@@ -28,3 +28,21 @@ o.teren(o.osnovne_boje())
 o.putevi()
 m = kit.Mreza('Spomenik')
 
+# F = prema posjetiocu (jugozapad, prema putu), R_ = udesno
+F = (-0.82, 0.57); RR = (F[1], -F[0])
+
+
+def L(u, v, h):
+    """u udesno, v prema posjetiocu, h iznad tla"""
+    return (CX + RR[0] * u + F[0] * v, -(CZ + RR[1] * u + F[1] * v), TLO + h - o.ZR)
+
+
+def blok(u, v, du, dv, h0, h1, boja):
+    q = [(u - du / 2, v - dv / 2), (u + du / 2, v - dv / 2), (u + du / 2, v + dv / 2), (u - du / 2, v + dv / 2)]
+    for a, b in zip(q, q[1:] + q[:1]):
+        s = [L(*a, h0), L(*b, h0), L(*b, h1), L(*a, h1)]
+        m.poly(s, boja); m.poly(s[::-1], boja)
+    for h, tk in ((h1, q), (h0, q[::-1])):
+        m.poly([L(*p, h) for p in tk], boja); m.poly([L(*p, h) for p in tk[::-1]], boja)
+
+
