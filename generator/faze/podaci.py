@@ -76,6 +76,9 @@ for e in citaj(putanja(MS)) if MS else []:
     if not dodiruje(e['points']): continue
     van['buildings'].append({'id': e['id'], 'kind': 'yes', 'points': e['points'], 'height': e['height'],
                              'heightSource': 'procjena: MS tlocrt', 'tags': {'building': 'yes'}})
+# ceste kojih više nema (npr. na parceli nove trgovine), po OSM id-u: konfiguracija uklonjene_ceste
+NEMA = set(k.get('uklonjene_ceste', {}).get('ceste', {}))
+van['roads'] = [r for r in van['roads'] if r['id'] not in NEMA]
 # izvor visine po zgradi (za izvještaj): osm visina / etaže / procjena / ručno / pravilo
 izv = {}
 for b in van['buildings']:

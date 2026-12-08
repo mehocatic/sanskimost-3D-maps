@@ -1,6 +1,6 @@
 # Faza znamenitosti (generator): bitne javne zgrade i firme, po Google satelitu, Street Viewu i
-# fotografijama: policija, sud, dom zdravlja i bolnica, Robot, Bingo kod stadiona, Hiper Kort, Mega
-# Centar, autobuska stanica s peronima, stadion NK Podgrmeč, džamije, GAT, Bosnia Granit i Eše.
+# fotografijama: policija, sud, dom zdravlja i bolnica, Robot, Bingo kod stadiona, Mega
+# Centar, autobuska stanica s peronima, džamije, GAT, Bosnia Granit i Eše.
 import bpy, os, sys, math, random
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -286,9 +286,6 @@ def trgovina(osm, red, zid, traka, prema, etaza=1, vis=4.6, slovo=1.1):
     return P, i
 
 Pb, ib = trgovina('w509621747', 'BINGO', BIJELO, CRVENA, (0.72, -0.7), vis=4.4, slovo=1.3)
-Pk, ik = trgovina('w225592691', 'HIPER KORT', boja('#e4e2db'), boja('#1f5fa8'), (-1, 0.2), vis=5.0)
-pod([blizu_vani(Pk, ik, 0.0, 1.5), blizu_vani(Pk, ik, 1.0, 1.5), blizu_vani(Pk, ik, 1.0, 9.0), blizu_vani(Pk, ik, 0.0, 9.0)], ASFALT)
-auta_u_nizu(blizu_vani(Pk, ik, 0.05, 5.5), blizu_vani(Pk, ik, 0.95, 5.5))
 Pm, im_ = trgovina('w731722141', 'MEGA CENTAR', boja('#e8e6e0'), CRVENA, (0.2, 1), etaza=2, vis=3.9)
 trgovina('w509629132', 'MEGA CENTAR', boja('#e8e6e0'), PLAVA, (0.2, 1), vis=4.4, slovo=0.8)
 q = B(blizu_vani(Pm, im_, 0.7, 2.4)); zz = zt(q.x, q.y)       # dostavni kamion
@@ -329,62 +326,6 @@ def autobus(p, ang_, rgb):
 ang_bus = math.atan2(u.y, u.x)
 for t, rgb in ((0.22, boja('#e6e7e8')), (0.68, boja('#2b5ea8'))):
     q = A_ + u * (L * t) + v * 6.0; autobus((q.x, -q.y), ang_bus, rgb)
-
-# ========================================= stadion NK Podgrmeč ======================================
-SR = [B(p) for p in ((298, 407), (348, 502), (402, 474), (352, 379))]
-O = SR[0]; U = SR[1] - SR[0]; V = SR[3] - SR[0]; LU, LV = U.length, V.length; uu, vv_ = U / LU, V / LV
-def T(s, t): return O + uu * s + vv_ * t
-def na_travi(pts, rgb, dz):
-    P_ = smjer_ccw([T(s, t) for s, t in pts]); ploha_po_terenu(m, P_, lambda p: zt(p.x, p.y) + dz, rgb, 3.0)
-ocisti_zelenilo(lambda t: unutra(smjer_ccw([T(-3, -3), T(LU + 3, -3), T(LU + 3, LV + 3), T(-3, LV + 3)]), t))
-pruga = (LU - 4) / 12
-for i in range(12):
-    na_travi([(2 + i * pruga, 2), (2 + (i + 1) * pruga, 2), (2 + (i + 1) * pruga, LV - 2), (2 + i * pruga, LV - 2)],
-             boja('#5f9a45') if i % 2 else boja('#6fab50'), 0.05)
-def crta(s0, t0, s1, t1, deb=0.22):
-    a, b = Vector((s0, t0)), Vector((s1, t1)); d_ = (b - a).normalized(); n_ = Vector((-d_.y, d_.x)) * deb / 2
-    na_travi([tuple(a - n_), tuple(b - n_), tuple(b + n_), tuple(a + n_)], CRTA, 0.09)
-def okvir_crta(s0, t0, s1, t1):
-    crta(s0, t0, s1, t0); crta(s1, t0, s1, t1); crta(s1, t1, s0, t1); crta(s0, t1, s0, t0)
-okvir_crta(3, 3, LU - 3, LV - 3); crta(LU / 2, 3, LU / 2, LV - 3)
-for k_ in range(32):
-    a0, a1 = k_ * math.tau / 32, (k_ + 1) * math.tau / 32
-    crta(LU / 2 + 9 * math.cos(a0), LV / 2 + 9 * math.sin(a0), LU / 2 + 9 * math.cos(a1), LV / 2 + 9 * math.sin(a1))
-for kraj, sm in ((3, 1), (LU - 3, -1)):
-    okvir_crta(kraj, LV / 2 - 18, kraj + sm * 15, LV / 2 + 18)
-    okvir_crta(kraj, LV / 2 - 8, kraj + sm * 5, LV / 2 + 8)
-    for t in (LV / 2 - 3.66, LV / 2 + 3.66):
-        q = T(kraj, t); greda(m, (q.x, q.y, zt(q.x, q.y)), (q.x, q.y, zt(q.x, q.y) + 2.44), 0.16, BIJELO)
-        r = T(kraj - sm * 1.8, t); greda(m, (q.x, q.y, zt(q.x, q.y) + 2.44), (r.x, r.y, zt(r.x, r.y)), 0.1, BIJELO)
-    a, b = T(kraj, LV / 2 - 3.66), T(kraj, LV / 2 + 3.66)
-    greda(m, (a.x, a.y, zt(a.x, a.y) + 2.44), (b.x, b.y, zt(b.x, b.y) + 2.44), 0.16, BIJELO)
-for s0, t0, s1, t1 in ((0, 0, LU, 0), (LU, 0, LU, LV), (LU, LV, 0, LV), (0, LV, 0, 0)):      # ograda terena
-    a, b = T(s0, t0), T(s1, t1); br = int((b - a).length // 3)
-    for i in range(br):
-        p, q = a.lerp(b, i / br), a.lerp(b, (i + 1) / br)
-        greda(m, (p.x, p.y, zt(p.x, p.y)), (p.x, p.y, zt(p.x, p.y) + 1.1), 0.1, LIM)
-        greda(m, (p.x, p.y, zt(p.x, p.y) + 1.05), (q.x, q.y, zt(q.x, q.y) + 1.05), 0.1, LIM)
-# natkrivena tribina na zapadnoj strani (OSM w1080917710)
-P = tlocrt('w1080917710'); imena.append('w1080917710')
-duge = sorted(range(len(P)), key=lambda i: -(P[(i + 1) % len(P)] - P[i]).length)[:2]
-cs = sum(SR, Vector((0, 0))) / 4
-pr = min(duge, key=lambda i: ((P[i] + P[(i + 1) % len(P)]) / 2 - cs).length)
-a, b = P[pr], P[(pr + 1) % len(P)]; d = b - a; L = d.length; u = d / L; n = normala(P, pr); ang = math.atan2(u.y, u.x)
-dub = max((p - a).dot(-n) for p in P); zz = min(zt(p.x, p.y) for p in P)
-for r in range(4):
-    q = a + u * (L / 2) - n * (0.6 + r * dub / 4.6)
-    m.kutija(q.x, q.y, zz, L, dub / 4.6, 0.55 + r * 0.5, ang, boja('#b4b1a8'))
-    s = 0.6
-    while s < L - 0.6:
-        c = a + u * s - n * (0.6 + r * dub / 4.6)
-        m.kutija(c.x, c.y, zz + 0.55 + r * 0.5, 0.55, 0.45, 0.22, ang, PLAVA if int(s / 8) % 2 == 0 else BIJELO); s += 0.75
-for k_ in range(int(L // 6) + 1):
-    q = a + u * min(L - 0.2, k_ * 6 + 0.2) - n * (dub + 0.2)
-    m.kutija(q.x, q.y, zz, 0.25, 0.25, 5.2, ang, TAMNO)
-q = a + u * (L / 2) - n * (dub * 0.55)
-m.kutija(q.x, q.y, zz + 5.2, L + 1.0, dub + 1.6, 0.18, ang, boja('#3f6ea8'))
-q = a + u * (L / 2) + n * 0.25
-tekst(col, 'Natpis stadion', 'NK PODGRMEČ', (q.x - n.x * (0.55 * dub - 0.2), q.y - n.y * (0.55 * dub - 0.2), zz + 5.65), n, 0.9, 12.0, tuple(BIJELO), 1.0)
 
 # =============================================== džamije ============================================
 def prsten(c, r, z, br=8, faza=0.0):
@@ -475,36 +416,6 @@ trgovina('w686404065', 'EŠE', boja('#e9e5d8'), boja('#3f7f3a'), (-1, 0), vis=4.
 P = tlocrt('ms_669_707'); z0 = min(zt(p.x, p.y) for p in P)
 i = najbolja(P, (0, 1))
 natpis(P, z0, i, 'DŽEMAT KRUHARI-JEZERNICE', 3.0, 8.0, 0.5, boja('#1f5a3a'))
-
-# ====================================== sportsko igralište Partizan =================================
-def linije(pts, rgb=CRTA, dz=0.13, deb=0.14):
-    for a, b in zip(pts, pts[1:] + pts[:1]):
-        a_, b_ = B(a), B(b); d_ = (b_ - a_).normalized(); n_ = Vector((-d_.y, d_.x)) * deb / 2
-        m.poly([(q.x, q.y, zt(q.x, q.y) + dz) for q in (a_ - n_, b_ - n_, b_ + n_, a_ + n_)], rgb)
-def gol(x, z, sirina=3.0, visina=2.0):
-    for dz_ in (-sirina / 2, sirina / 2):
-        q = B((x, z + dz_)); greda(m, (q.x, q.y, zt(q.x, q.y)), (q.x, q.y, zt(q.x, q.y) + visina), 0.12, BIJELO)
-    a_, b_ = B((x, z - sirina / 2)), B((x, z + sirina / 2))
-    greda(m, (a_.x, a_.y, zt(a_.x, a_.y) + visina), (b_.x, b_.y, zt(b_.x, b_.y) + visina), 0.12, BIJELO)
-pod([(214, 62), (270, 56), (272, 118), (216, 120)], boja('#b8b0a0'), 0.04)
-pod([(237, 68), (258, 68), (259.5, 91), (239, 93)], boja('#9a9c9e'), 0.08, ocisti=False)
-linije([(238.2, 69.4), (256.8, 69.4), (258.2, 89.8), (240.0, 91.4)])
-linije([(247.5, 69.4), (249.0, 90.6)])
-for x0_, sm in ((238.9, 1), (257.6, -1)):
-    luk = [(x0_ + sm * 6 * math.cos(t * math.pi / 10 - math.pi / 2), 80.5 + 6 * math.sin(t * math.pi / 10 - math.pi / 2)) for t in range(11)]
-    for a, b in zip(luk[:-1], luk[1:]): linije([a, b])
-    gol(x0_, 80.5)
-pod([(216, 65), (228, 65), (230, 91), (218, 93)], boja('#7d6f9e'), 0.08, ocisti=False)
-linije([(216.8, 66), (227.3, 66), (229.1, 90.2), (218.7, 91.8)])
-linije([(219.8, 66), (224.4, 66), (224.7, 72), (220.1, 72)], boja('#e08a4a'))
-for x, z in ((222.2, 66.6), (223.8, 90.6)):
-    q = B((x, z)); zz = zt(q.x, q.y)
-    m.kutija(q.x, q.y, zz, 0.18, 0.18, 3.4, 0, TAMNO); m.kutija(q.x, q.y, zz + 2.9, 1.8, 0.1, 1.05, 0, BIJELO)
-    m.kutija(q.x, q.y - 0.1, zz + 3.05, 0.6, 0.06, 0.45, 0, CRVENA)
-pod([(242, 95), (253, 93), (257, 115), (245, 116)], boja('#6fa04c'), 0.09, ocisti=False)
-for r in range(4):                                         # zelene stepenaste klupe sjeverno
-    a_, b_ = B((236, 65 - r * 1.5)), B((266, 60.5 - r * 1.5)); c = (a_ + b_) / 2; d_ = b_ - a_
-    m.kutija(c.x, c.y, zt(c.x, c.y), d_.length, 0.6, 0.45 + r * 0.45, math.atan2(d_.y, d_.x), boja('#4f7a4a'))
 
 # ============================ ograđeni plac s halom uz Bulevar 5. korpusa ===========================
 plac = [(-955, 684), (-908, 699), (-854, 690), (-873, 741), (-917, 763), (-945, 733)]
