@@ -30,7 +30,7 @@ MJESTA += [('tvrdjava-kamengrad', 'Stari grad Kamengrad', 44.77925, 16.56310, 13
            ('hrastova-glavica', 'Hrastova glavica', 44.84446, 16.48521, 45)]
 MJESTA += [('kerkezova', 'Kerkezova pećina', 44.74844, 16.40885, 45), ('dvogrla', 'Pećina Dvogrla', 44.64999, 16.59853, 135),
            ('celic', 'Čelić pećina', 44.66088, 16.59271, 225), ('japra-izvor', 'Izvor Japre', 44.77738, 16.40246, 225),
-           ('kop-majdan', 'Kop kod Starog Majdana', 44.84150, 16.59720, 225), ('usorci', 'Škola Usorci', 44.85347, 16.70585, 135),
+           ('kop-majdan', 'Kop kod Starog Majdana', 44.84440, 16.59610, 225), ('usorci', 'Škola Usorci', 44.85347, 16.70585, 135),
            ('pancic', 'Škola „Josif Pančić“', 44.69168, 16.82365, 315), ('hrustovo', 'Spomen-obilježje u Hrustovu', 44.67437, 16.71791, 225),
            ('vrhpolje', 'Spomenik u Vrhpolju', 44.66958, 16.74835, 225), ('vrhpolje-most', 'Spomenik na mostu u Vrhpolju', 44.68992, 16.73700, 225)]
 NA_DRUGOM = {'kljevacko-vrelo', 'tvrdjava-kamengrad'}   # detaljno prikazano na tuđem sloju (ostrva Hrustovačke pećine i Kamengrada)
