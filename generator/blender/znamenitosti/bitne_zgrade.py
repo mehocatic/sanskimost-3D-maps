@@ -435,34 +435,7 @@ dzamija('w346175347', 25.0)
 dzamija('w387996518', 27.0, boja('#4f7f6a'))
 dzamija('w294800384', 22.0)
 
-# ================================================ firme =============================================
-def hala(osm, zid, traka, rkrov, vis, red, prema, vrata=3):
-    P = tlocrt(osm); z0 = min(zt(p.x, p.y) for p in P); imena.append(osm)
-    for i in range(len(P)):
-        L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
-        ploha(0, L, -0.8, 1.1, SOKL); ploha(0, L, 1.1, vis, zid)
-        ploha(0, L, vis - 1.0, vis - 0.15, traka, 0.04)
-        s = 2.0
-        while s < L: ploha(s - 0.04, s + 0.04, 1.1, vis - 1.0, LIM_T, 0.03); s += 2.0
-        br = int(L // 7)
-        for j in range(br):
-            s = L * (j + 0.5) / br; ploha(s - 1.6, s + 1.6, vis - 2.7, vis - 1.5, STAKLO, 0.06)
-    krov(P, z0 + vis, 'ravni', rkrov)
-    for k_ in range(10):
-        c = sredina(P).lerp(P[k_ % len(P)], 0.25 + 0.05 * k_)
-        if unutra(P, c): m.kutija(c.x, c.y, z0 + vis, 4.0, 1.4, 0.25, (P[1] - P[0]).angle_signed(Vector((1, 0))), STAKLO if k_ % 2 else LIM_T)
-    i = najbolja(P, prema)
-    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
-    for j in range(vrata):
-        s = L * (j + 0.5) / vrata - 2.0
-        if s - 2.0 < 0: continue
-        ploha(s - 2.0, s + 2.0, 0.05, 4.0, boja('#7d8286'), 0.09)
-        for k_ in range(8): ploha(s - 2.0, s + 2.0, 0.4 + k_ * 0.45, 0.45 + k_ * 0.45, TAMNO, 0.11)
-    natpis(P, z0, i, red, vis - 0.55, 14.0, 1.0, traka, pomak=0.5)
-    pod([blizu_vani(P, i, 0.0, 0.3), blizu_vani(P, i, 1.0, 0.3), blizu_vani(P, i, 1.0, 14.0), blizu_vani(P, i, 0.0, 14.0)], ASFALT, 0.05)
-    auta_u_nizu(blizu_vani(P, i, 0.05, 10.0), blizu_vani(P, i, 0.6, 10.0), popuna=0.7)
-    return P, i
-
+# GAT i apoteka Eše su u modulu firme, a Bosnia Granit u modulu bosnia_granit.
 
 # ======================================= džemat Kruhari-Jezernice ===================================
 P = tlocrt('ms_669_707'); z0 = min(zt(p.x, p.y) for p in P)
