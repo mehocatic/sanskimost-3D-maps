@@ -99,3 +99,14 @@ lucni(pp, v, -u, 2.1, 3.2, z0 + 6.9)
 q = W(TA0 - 0.16, 0)
 greda(m, (q[0], q[1], z0 + 7.5), (q[0], q[1], z0 + 9.6), 0.34, BIJELO)
 greda(m, (q[0] - v.x * 0.8, q[1] - v.y * 0.8, z0 + 8.7), (q[0] + v.x * 0.8, q[1] + v.y * 0.8, z0 + 8.7), 0.34, BIJELO)
+# portal i trijem na dva stuba
+lucni(W(TA0, 0), v, -u, 1.9, 3.1, z0 + 0.35, SVIJETLO, boja('#5a3d28'))
+for s in (-1.75, 1.75):
+    p = W(TA0 - 1.7, s); m.kutija(p[0], p[1], z0, 0.34, 0.34, 3.55, ang, BIJELO)
+p = W(TA0 - 0.95, 0); m.kutija(p[0], p[1], z0 + 3.55, 2.1, 4.1, 0.35, ang, BIJELO)
+for s in (-1, 1):
+    obje_strane(m, [W(TA0 - 2.1, s * 2.15, z0 + 3.9), W(TA0, s * 2.15, z0 + 3.9), W(TA0, 0, z0 + 4.8), W(TA0 - 2.1, 0, z0 + 4.8)], CRIJEP)
+obje_strane(m, [W(TA0 - 2.05, -2.1, z0 + 3.9), W(TA0 - 2.05, 2.1, z0 + 3.9), W(TA0 - 2.05, 0, z0 + 4.75)], SVIJETLO)
+for i in range(3):
+    p = W(TA0 - 2.1 - i * 0.35, 0); m.kutija(p[0], p[1], z0, 0.4, 4.4 + i * 0.5, 0.36 - i * 0.12, ang, SOKL)
+
