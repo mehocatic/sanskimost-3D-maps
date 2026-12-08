@@ -184,3 +184,17 @@ st = dict(zid=boja('#bcd6c6'), zabat=boja('#b6d0c0'), akcent=boja('#c4803f'), kr
           balkoni=[boja('#7a4a2e')], puna=False, ploca=boja('#c4803f'), prema=(-0.79, -0.62), duzina=34)
 P, z0, H = zgrada('w1081183643', 5, st, 'LWSWWSL', 'WWLWLWW')
 krov(osa(tlocrti['w1081183643'], (736.3, 717.2), (715.5, 690.5)), z0 + H, st, ())
+
+# ============================================ narandžasti južni blok (w237036603) =======================
+# terakota s krem pojasevima i narandžastim parapetima balkona, tlocrt u tri smaknuta dijela
+st = dict(zid=boja('#c76844'), zabat=boja('#c25f3e'), akcent=boja('#e6d0a8'), krov=boja('#6f3c34'),
+          balkoni=[boja('#d9763f')], puna=True, okvir=boja('#eadfc6'), prema=(0.96, 0.27), duzina=20)
+P, z0, H = zgrada('w237036603', 5, st, 'WSLW', 'WLSW')
+for i in range(len(P)):                                          # krem pojasevi među etažama
+    F = lice(P, m, i, z0)
+    for f in range(1, 5): F[4](0, F[0], f * KAT + 0.35, f * KAT + 0.5, st['akcent'], 0.015)
+for j, (dio, a_, b_) in enumerate((
+        ([(656.6, 767.3), (669.6, 763.8), (664.4, 745.0), (651.4, 748.1)], (669.6, 763.8), (664.4, 745.0)),
+        ([(647.6, 749.1), (662.7, 745.5), (657.6, 726.9), (643.0, 732.3)], (662.7, 745.5), (657.6, 726.9)),
+        ([(640.5, 733.0), (655.3, 727.5), (651.2, 712.8), (636.1, 716.9)], (655.3, 727.5), (651.2, 712.8)))):
+    krov(osa(dio, a_, b_), z0 + H + 0.03 * j, st, (0.5,), vis=2.6)
