@@ -109,3 +109,15 @@ def dvoriste(o, kol):
             for q, w in zip(pol, pol[1:]): crta(q, w)
         return p
 
+    p = teren(406, 420, 36.0, 19.0, 13.5, 2.8)             # mali nogomet
+    for s in (-1, 1):                                       # golovi
+        for j in (-1.5, 1.5):
+            x, z = p(s * 18.2, j); t.kutija(x, -z, o.h_at(x, z), 0.14, 0.14, 2.1, 0.0, BIJELO)
+        x, z = p(s * 18.2, 0); t.kutija(x, -z, o.h_at(x, z) + 2.05, 0.12, 3.1, 0.12, -math.radians(13.5), BIJELO)
+    p = teren(443, 346, 28.0, 14.0, 26.3, 1.8)              # košarka
+    for s in (-1, 1):
+        x, z = p(s * 14.6, 0); h = o.h_at(x, z)
+        t.kutija(x, -z, h, 0.16, 0.16, 3.1, 0.0, METAL)
+        x, z = p(s * 14.2, 0); t.kutija(x, -z, h + 2.8, 0.1, 1.7, 1.05, -math.radians(26.3), BIJELO)
+        x, z = p(s * 13.85, 0); t.kutija(x, -z, h + 2.9, 0.5, 0.5, 0.06, 0.0, (0.60, 0.16, 0.03))
+
