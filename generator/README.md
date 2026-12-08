@@ -201,3 +201,10 @@ Viewu (avgust 2024.); mjere, začelja i strane koje se ne vide su procjena.
 `kljucka_istok` i `kljucka_zapad` su zgrade od Gradskog mosta do OŠ "Hasan Kikić" po Street Viewu; zajednički
 dijelovi su u `kljucka_dijelovi.py`. U OSM-u je ta ulica upisana kao "1. marta".
 Mjesta na pročelju zadaju se udjelom od lijevog do desnog kraja. Palazzo i ZiraatBank imaju svoje module.
+
+## Naselje Domet i zgrade iza Hotel Centra
+
+- `domet`: šest stambenih blokova iza trgovine Robot (Jezernice); pročelja se slažu iz uzorka polja.
+- `domet_dvoriste`: ograđeni betonski teren, dječije igralište, garaže, parkinzi i auti.
+- `iza_hotela`: stari sivi i crveni blok, šljunčani parking, drvene i zidane garaže, bijela kuća.
+- `parking_hotel`: ograđeni parking s naplatnom kućicom i rampom.
