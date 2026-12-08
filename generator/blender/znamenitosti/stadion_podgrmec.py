@@ -146,13 +146,15 @@ def mreza_za_lopte(od, do, visina=6.0, stub=STUB):
             greda(m, (r.x, r.y, zr + 0.3), (r.x, r.y, zr + visina - 0.1), 0.025, LIM)
 mreza_za_lopte(lok(-2.0, 12.0), lok(-2.0, LV - 12.0), 6.5)
 mreza_za_lopte(lok(LU + 1.5, 16.0), lok(LU + 1.5, LV - 16.0), 5.0, LIM)
-for s, t in ((-6.5, 9.0), (-6.5, LV - 9.0)):              # dvije male nadstrešnice s klupama
-    q = T(s, t); z = zt(q.x, q.y); a_ = math.atan2(vv.y, vv.x)
-    m.kutija(q.x, q.y, z + 2.1, 5.0, 2.0, 0.14, a_, BIJELO)
-    for du in (-2.35, 2.35):
-        for dv in (-0.85, 0.85):
-            r = q + vv * du + uu * dv; m.kutija(r.x, r.y, z, 0.1, 0.1, 2.1, a_, LIM)
-    m.kutija(q.x, q.y, z + 0.45, 4.4, 0.45, 0.1, a_, boja('#8a5a32'))
+ang_v = math.atan2(vv.y, vv.x); ang_u = math.atan2(uu.y, uu.x)
+for t in (8.0, LV - 10.0):                                # klupe za gledaoce iza sjevernog gola
+    for dt in (-2.6, 0.0, 2.6):                           # bijele ploče ispred klupa
+        q = T(-3.0, t + dt); m.kutija(q.x, q.y, zt(q.x, q.y), 2.4, 0.12, 1.1, ang_v, BIJELO)
+    for red, (ds, h) in enumerate(((-4.4, 0.45), (-5.3, 0.85))):
+        q = T(ds, t); z = zt(q.x, q.y)
+        m.kutija(q.x, q.y, z + h, 7.2, 0.4, 0.1, ang_v, boja('#8a5a32'))
+        for dv in (-3.4, -1.1, 1.1, 3.4):
+            r = q + vv * dv; m.kutija(r.x, r.y, z, 0.12, 0.12, h + 0.45, ang_v, STUB)
 
 # ------------------------------- istočni zid s reklamama i južni zid -------------------------------
 zid(m, [lok(-3.0, LV + 3.0), lok(LU + 3.0, LV + 3.0)], 2.0, 0.25, boja('#cfc9b6'), boja('#b8b2a0'))
