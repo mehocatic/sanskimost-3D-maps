@@ -67,5 +67,38 @@ for i in range(len(P)):
             ploha(s - 0.3, s + 0.3, 2.35, 2.75, STAKLO, 0.07)
 dvovodni(m, P, z0 + 4.0, 1.5, 0.6, LIM, BIJELA)
 
+# svijetli magacin zapadno od škole i drvena nadstrešnica sa zastavom EU
+P, z0 = zgrada([(-140.8, -85.4), (-129.6, -81.6), (-134.9, -65.8), (-146.0, -69.6)], 4.2, boja('#cfccc0'))
+jug = max(range(len(P)), key=lambda i: normala(P, i).dot(Vector((-0.3, -1)).normalized()))
+L, u, n, blok, ploha, tacka = lice(P, m, jug, z0)
+ploha(L * 0.62, L * 0.62 + 1.3, 0.05, 2.4, CELIK, 0.04)
+for s in (L * 0.18, L * 0.36):
+    ploha(s - 0.6, s + 0.6, 2.4, 3.3, STAKLO, 0.04)
+dvovodni(m, P, z0 + 4.2, 1.7, 0.35, boja('#d3d5d2'), boja('#cfccc0'))
+# poluotvoreni dio sa sjeverne strane (tamni ravni krov s opremom)
+P, z0 = zgrada([(-139.5, -92.5), (-129.0, -89.0), (-131.0, -83.0), (-141.5, -86.5)], 2.9, boja('#85878a'))
+ploha_krova(m, uvuci(P, -0.3), z0 + 2.95, boja('#4b4e52'))
+Q = tlocrt([(-137.6, -66.2), (-132.6, -64.4), (-134.0, -60.4), (-139.0, -62.2)])
+z0 = min(zt(p.x, p.y) for p in Q)
+ocisti_zelenilo(lambda t: unutra(Q, t))
+for p in Q:
+    greda(m, (p.x, p.y, z0), (p.x, p.y, z0 + 2.7), 0.2, DRVO)
+for i in range(4):
+    a, b = Q[i], Q[(i + 1) % 4]
+    for h in (1.0, 2.55):
+        greda(m, (a.x, a.y, z0 + h), (b.x, b.y, z0 + h), 0.12, DRVO)
+dvovodni(m, Q, z0 + 2.7, 1.1, 0.45, boja('#6a4635'), DRVO)
+# stub sa zastavom EU i tablom projekta
+p = B((-141.2, -61.5)); z = zt(p.x, p.y)
+greda(m, (p.x, p.y, z), (p.x, p.y, z + 4.6), 0.14, CELIK)
+obje_strane(m, [(p.x + 0.1, p.y, z + 2.4), (p.x + 2.2, p.y + 0.5, z + 2.4), (p.x + 2.2, p.y + 0.5, z + 3.7), (p.x + 0.1, p.y, z + 3.7)], boja('#1d3f94'))
+for k in range(12):
+    a = math.tau * k / 12
+    m.kutija(p.x + 1.15 + math.cos(a) * 0.42, p.y + 0.22 + math.cos(a) * 0.1, z + 3.0 + math.sin(a) * 0.42, 0.12, 0.1, 0.12, 0.23, boja('#f2d23a'))
+m.kutija(p.x + 2.75, p.y + 0.65, z + 2.3, 0.9, 0.12, 1.5, 0.23, boja('#e9e7de'))
+# metalna ograda s kapijom između radionica i škole
+ograda(m, [(-141.8, -58.5), (-137.0, -62.4)], 1.5, TAMNO, 0.5, (0.15, 0.95), 0.05)
+ograda(m, [(-132.6, -64.2), (-129.2, -63.6)], 1.5, TAMNO, 0.5, (0.15, 0.95), 0.05)
+
 m.objekat(col, kit.mat_atribut('ŠUP · boje', 0.75))
 log('ŠUP: škola, radionice i parking')
