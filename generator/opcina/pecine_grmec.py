@@ -36,3 +36,18 @@ U = ((o.X - CX) * F.r[0] + (o.Z - CZ) * F.r[1])
 D = -((o.X - CX) * F.f[0] + (o.Z - CZ) * F.f[1])
 POD = float(o.H[o.indeks(*F.xz(0, -6))]) - VRTACA
 
+# teren: ravno predvorje (kod Kerkezove dno vrtače), iza lica brijeg do vrha stijene
+predvorje = glatko((1.5 - D) / 3.0) * glatko((SIR * 0.6 - np.abs(U)) / 8.0)
+pad = np.clip(D + 16, 0, None)                               # prema van se dno blago diže na prirodni teren
+cilj = POD + np.clip(-D - 8, 0, None) * (0.55 if VRTACA else 0.0)
+tezina = predvorje * glatko((D + 28) / 14.0)
+o.H = o.H * (1 - tezina) + np.minimum(o.H, cilj) * tezina
+ploha = glatko((1.0 - D) / 2.0) * glatko((SIR / 2 - np.abs(U)) / 3.0) * glatko((D + 12) / 6.0)
+o.H = o.H * (1 - ploha) + POD * ploha
+iza = glatko((D - 1.0) / 4.0) * glatko((SIR * 0.75 - np.abs(U)) / 9.0) * glatko((34 - D) / 16.0)
+o.H = o.H * (1 - iza) + np.maximum(o.H, POD + VIS - 0.4) * iza
+# usjek tunela da teren ne zatvori otvor
+for u, pola, vis in OTVORI:
+    rupa = (np.abs(U - u) < pola + 1.2) & (D > -1.0) & (D < 13.0)
+    o.H[rupa] = np.minimum(o.H[rupa], POD - 0.3)
+
