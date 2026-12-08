@@ -15,6 +15,7 @@ MAPA = putanja(k['karta']['izlaz'])
 # okvir: (uvlačenje ruba, širina pretapanja) u metrima; pločice s pretopljenim rubom pravi rubovi.py
 PRETAPANJE = {'grad': (20.0, 110.0), 'blihe': (10.0, 70.0), 'bobijasko-oko': (10.0, 50.0), 'korcanica': (10.0, 60.0), 'kamengrad': (10.0, 60.0), 'stadion-rudara': (10.0, 50.0), 'dabarska': (10.0, 50.0), 'hrustovacka': (10.0, 45.0), 'stari-majdan': (10.0, 60.0)}
 PRETAPANJE.update({'mostisce': (10.0, 60.0), 'slapovi-sanice': (10.0, 50.0), 'mulez': (10.0, 60.0)})
+PRETAPANJE.update({'jama-zvecarka': (10.0, 45.0), 'hrastova-glavica': (10.0, 45.0)})
 SLOJEVI = list(PRETAPANJE)
 MJESTA = [('grad', 'Sanski Most', 44.76559, 16.66702, 225), ('blihe', 'Vodopad Blihe', 44.78899, 16.52476, 135),
           ('kamengrad', 'Kamengrad i musala', 44.78558, 16.57185, 225), ('stari-majdan', 'Stari Majdan', 44.82787, 16.60498, 135),
@@ -23,7 +24,9 @@ MJESTA = [('grad', 'Sanski Most', 44.76559, 16.66702, 225), ('blihe', 'Vodopad B
           ('stadion-rudara', 'Stadion Rudara', 44.78486, 16.59530, 45)]
 MJESTA += [('mostisce', 'Vodopad Mostišće', 44.66091, 16.72746, 45), ('slapovi-sanice', 'Slapovi Sanice', 44.67985, 16.73451, 315),
            ('mulez', 'Mulež', 44.64310, 16.81300, 225), ('kljevacko-vrelo', 'Kljevačko vrelo', 44.67484, 16.69988, 315)]
-NA_DRUGOM = {'kljevacko-vrelo'}                    # detaljno prikazano na tuđem sloju (ostrvo Hrustovačke pećine)
+MJESTA += [('tvrdjava-kamengrad', 'Stari grad Kamengrad', 44.77925, 16.56310, 135), ('jama-zvecarka', 'Jama Zvečarka', 44.77702, 16.34923, 225),
+           ('hrastova-glavica', 'Hrastova glavica', 44.84446, 16.48521, 45)]
+NA_DRUGOM = {'kljevacko-vrelo', 'tvrdjava-kamengrad'}   # detaljno prikazano na tuđem sloju (ostrva Hrustovačke pećine i Kamengrada)
 
 
 def teren(ime):
