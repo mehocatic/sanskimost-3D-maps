@@ -76,3 +76,87 @@ def dvovodni(d, u0, u1, cv, pola, h, uspon, rgb, rub=VIJENAC):
         d.poly([(u0, cv + s * pola, h), (u1, cv + s * pola, h), (u1, cv, h + uspon), (u0, cv, h + uspon)][::s * -1], rgb)
         d.kvadar((u0 + u1) / 2, cv + s * pola, h - 0.18, u1 - u0, 0.14, 0.2, rub)
     d.kvadar((u0 + u1) / 2, cv, h + uspon - 0.05, u1 - u0, 0.22, 0.14, rub)
+
+
+def crkva(d):
+    A, B, H = 8.0, 5.2, 7.0                                     # pola dužine, pola širine, visina zida
+    # lađa
+    d.tijelo(A, B, -1.4, 0.9, SOKL)
+    d.tijelo(A, B, 0.9, H, BIJELA)
+    for strana in ('lijevo', 'desno'):
+        f = d.lice(strana, A, B)
+        f.ploha(-A, A, 2.35, 2.55, VIJENAC, 0.04)
+        f.blok(0.0, H - 0.45, 2 * A, 0.18, 0.28, OKER)
+        for s in (-5.4, -1.8, 1.8, 5.4):
+            f.prozor(s, 2.9, 0.9, 2.5, OKVIR, STAKLO, rub=0.14)
+        for s in (-A + 0.2, A - 0.2):                           # tamni oluci na uglovima
+            f.blok(s, 0.0, 0.18, 0.16, H, VIJENAC)
+    dvovodni(d, -A + 0.35, A + 0.2, 0.0, B + 0.4, H, 2.9, KROV)
+    d.poly([(A, -B, H), (A, B, H), (A, 0, H + 2.75)], BIJELA)    # zadnji zabat
+    krst(d, A, 0.0, H + 2.8, 1.1)
+
+    # apsida: zaobljena, niža od lađe
+    R = 3.7; n = 7
+    luk = [(A + math.sin(math.pi * i / n) * R * 0.9, -math.cos(math.pi * i / n) * R) for i in range(n + 1)]
+    for i in range(n):
+        (au, av), (bu, bv) = luk[i], luk[i + 1]
+        d.poly([(au, av, -1.4), (bu, bv, -1.4), (bu, bv, 0.9), (au, av, 0.9)], SOKL)
+        d.poly([(au, av, 0.9), (bu, bv, 0.9), (bu, bv, 5.8), (au, av, 5.8)], BIJELA)
+        d.poly([(au * 1.0, av * 1.08, 5.7), (bu * 1.0, bv * 1.08, 5.7), (A, 0, 8.4)], KROV)
+        if i in (1, 5):                                          # dva lučna prozora oltara
+            mu, mv = (au + bu) / 2, (av + bv) / 2
+            nu, nv = bv - av, au - bu; L = math.hypot(nu, nv); nu, nv = nu / L, nv / L
+            for pola, h0, h1, rgb, van in ((0.55, 2.7, 4.7, OKVIR, 0.04), (0.4, 2.85, 4.6, STAKLO, 0.07)):
+                d.poly([(mu + nu * van + nv * s, mv + nv * van - nu * s, h) for s, h in
+                        ((-pola, h0), (pola, h0), (pola, h1), (pola * 0.7, h1 + pola * 0.7), (0, h1 + pola),
+                         (-pola * 0.7, h1 + pola * 0.7), (-pola, h1))], rgb)
+
+    # pročelje: zabat s kosim vijencima uz zvonik
+    f = d.lice('ulaz', A, B)
+    for s in (-1, 1):
+        d.poly([(-A - 0.02, s * B, H), (-A - 0.02, s * 1.9, H), (-A - 0.02, s * 1.9, 9.5), (-A - 0.02, s * B, 7.45)], BIJELA)
+        d.poly([(-A + 0.35, s * B, H), (-A + 0.35, s * 1.9, H), (-A + 0.35, s * 1.9, 9.5), (-A + 0.35, s * B, 7.45)], BIJELA)
+        d.poly([(-A - 0.2, s * (B + 0.15), 7.4), (-A - 0.2, s * 1.9, 9.5), (-A - 0.2, s * 1.9, 9.8), (-A - 0.2, s * (B + 0.15), 7.7)], OKER)
+        d.poly([(-A - 0.2, s * (B + 0.15), 7.7), (-A - 0.2, s * 1.9, 9.8), (-A + 0.4, s * 1.9, 9.8), (-A + 0.4, s * (B + 0.15), 7.7)], VIJENAC)
+        d.kvadar(-A + 0.1, s * (B - 0.25), 7.5, 0.55, 0.55, 0.45, BIJELA)
+        krst(d, -A + 0.1, s * (B - 0.25), 7.95, 0.85)
+        d.kvadar(-A - 0.05, s * (B - 0.7), 6.55, 0.3, 1.45, 0.28, OKER)
+    for s in (-3.55, 3.55):
+        f.prozor(s, 5.0, 0.85, 1.25, OKVIR, STAKLO, rub=0.16)
+        f.prozor(s, 2.75, 0.95, 1.35, OKVIR, STAKLO, rub=0.16)
+        f.blok(s, 2.2, 2.9, 0.14, 0.22, VIJENAC)
+
+    # zvonik: blago izbačen iz pročelja, tri vijenca, sat, prozori i šiljasta kapa
+    cu, p = -A + 1.35, 1.9
+    d.tijelo(p, p, -1.4, 0.9, SOKL, cu)
+    d.tijelo(p, p, 0.9, 18.0, BIJELA, cu)
+    for h in (11.2, 14.4):
+        d.vijenac(p, p, h, 0.18, VIJENAC, 0.22, cu)
+        d.vijenac(p, p, h - 0.2, 0.2, OKER, 0.1, cu)
+    d.vijenac(p, p, 17.85, 0.25, VIJENAC, 0.28, cu)
+    lica = [d.lice(s, p, p, cu) for s in ('ulaz', 'iza', 'lijevo', 'desno')]
+    for i, f in enumerate(lica):
+        for s in (-0.7, 0.7):
+            f.prozor(s, 15.2, 0.65, 1.55, OKVIR, STAKLO, rub=0.14)
+        f.prozor(0.0, 12.0, 0.7, 1.45, OKVIR, STAKLO, rub=0.14)
+        if i != 1:                                               # sat na tri strane koje se vide
+            for r, rgb, van in ((0.85, VIJENAC, 0.04), (0.72, BIJELA, 0.07)):
+                f.dz.poly([f.tacka(math.cos(j * math.tau / 16) * r, 9.9 + math.sin(j * math.tau / 16) * r, van) for j in range(16)], rgb)
+            f.ploha(-0.045, 0.045, 9.9, 10.45, VIJENAC, 0.1)
+            f.ploha(-0.36, 0.0, 9.86, 9.94, VIJENAC, 0.1)
+    kapa = [(cu - 2.15, -2.15), (cu + 2.15, -2.15), (cu + 2.15, 2.15), (cu - 2.15, 2.15)]
+    sred = [(cu - 1.5, -1.5), (cu + 1.5, -1.5), (cu + 1.5, 1.5), (cu - 1.5, 1.5)]
+    for i in range(4):
+        (au, av), (bu, bv) = kapa[i], kapa[(i + 1) % 4]
+        (eu, ev), (gu, gv) = sred[i], sred[(i + 1) % 4]
+        d.poly([(au, av, 18.1), (bu, bv, 18.1), (gu, gv, 19.0), (eu, ev, 19.0)], KAPA)
+        d.poly([(eu, ev, 19.0), (gu, gv, 19.0), (cu, 0, 23.6)], KAPA)
+    d.kvadar(cu, 0, 23.4, 0.3, 0.3, 0.4, KAPA)
+    krst(d, cu, 0.0, 23.7, 1.7, KAPA, 0.14)
+
+    # srednji lučni prozor iznad trijema i lučna vrata
+    f = d.lice('ulaz', p, p, cu)
+    f.prozor(0.0, 5.6, 1.6, 0.75, OKVIR, STAKLO, rub=0.18)
+    f.blok(0.0, 5.2, 3.9, 0.14, 0.2, VIJENAC)
+    f.prozor(0.0, 0.9, 1.7, 2.15, OKVIR, DRVO, rub=0.2)
+    d.lice('ulaz', A, B).blok(-3.55, 1.15, 1.9, 0.08, 0.95, KAMEN)    # spomen ploča desno od vrata
