@@ -57,3 +57,24 @@ for i in range(4):
         tekst(col, 'Natpis palazzo', 'palazzo', q, n_, 1.25, 8.2, tuple(BIJELO), 1.5)
 ploha_krova(m, K, z0 + KH - 0.02, boja('#6f6a66'))
 
+# ---------------------------------------- sala iza kuće ----------------------------------------------
+SA0, SA1, SB, SH, SU = KA1, DUZ, 4.9, 5.2, 2.3
+Sd = min(zt(*W(a, b)) for a in (SA0, (SA0 + SA1) / 2, SA1) for b in (-SB, SB))
+S = P4(SA0, SA1, -SB, SB)
+for i in range(4):
+    L, t, n, blok, ploha, tacka = lice(S, m, i, z0)
+    ploha(0, L, Sd - z0, 0.6, SOKL, 0.02); ploha(0, L, 0.6, SH, ZID)
+    if abs(n.dot(v)) > 0.9:
+        br = int(L // 5.5)
+        for j in range(br):
+            s = (L - br * 5.5) / 2 + 5.5 * (j + 0.5)
+            ploha(s - 0.75, s + 0.75, 1.5, 2.9, OKVIR, 0.05); ploha(s - 0.65, s + 0.65, 1.6, 2.8, STAKLO, 0.08)
+    elif n.dot(u) > 0.9:                                     # vrata sale na terasu
+        ploha(L / 2 - 2.6, L / 2 + 2.6, 2.5, 5.1, OKVIR, 0.05)
+        for j in range(4): ploha(L / 2 - 2.45 + j * 1.25, L / 2 - 1.3 + j * 1.25, 2.6, 4.95, STAKLO, 0.09)
+for s in (-1, 1):
+    obje_strane(m, [W(SA0, s * (SB + 0.4), z0 + SH - 0.1), W(SA1 + 0.3, s * (SB + 0.4), z0 + SH - 0.1),
+                    W(SA1 + 0.3, 0, z0 + SH + SU), W(SA0, 0, z0 + SH + SU)], KROV if s > 0 else KROV_T)
+for a in (SA0 + 0.02, SA1):
+    obje_strane(m, [W(a, -SB, z0 + SH), W(a, SB, z0 + SH), W(a, 0, z0 + SH + SU - 0.1)], ZID)
+
