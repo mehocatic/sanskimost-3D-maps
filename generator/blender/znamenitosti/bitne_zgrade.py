@@ -464,11 +464,6 @@ def hala(osm, zid, traka, rkrov, vis, red, prema, vrata=3):
     return P, i
 
 hala('w686399779', boja('#c9cdd1'), boja('#24457c'), boja('#aeb3b7'), 8.4, 'GAT d.o.o.', (-0.8, -0.5), 3)
-hala('w686399797', boja('#d8d8d3'), boja('#4a4e55'), boja('#c0c2c1'), 7.2, 'BOSNIA GRANIT', (0.9, -0.4), 2)
-q = B((432, 1806))                                        # naslagani blokovi granita
-for k_ in range(14):
-    c = q + Vector(((k_ % 5) * 2.4, -(k_ // 5) * 2.2))
-    m.kutija(c.x, c.y, zt(c.x, c.y), 1.8, 1.3, 0.7 + (k_ % 3) * 0.35, 0.15 * (k_ % 4), boja(('#6f6a68', '#9b9794', '#4c4a4b', '#a4796a')[k_ % 4]))
 trgovina('w686404065', 'EŠE', boja('#e9e5d8'), boja('#3f7f3a'), (-1, 0), vis=4.2, slovo=1.2)
 
 # ======================================= džemat Kruhari-Jezernice ===================================

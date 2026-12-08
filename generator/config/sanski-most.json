@@ -267,6 +267,7 @@
       "gimnazija",
       "zdena", "lovac", "korzo", "zelena", "prijedorska", "parking_konzum", "front", "vatrogasni", "vkb17_mansarde", "front_blokovi", "dvorana_bingo", "skola_kikic", "mala_venecija", "na_sani", "bitne_zgrade", "cat_deluxe", "skola_mahala", "hipodrom_bazen", "trgovina_seja", "remus", "bazeni_olimpija", "svjetla", "kruzni_tokovi",
       "tehnomobil",
+      "bosnia_granit",
       "asfalt"
     ],
     "preskoci_centar": ["Zelena stambeno-poslovna zgrada w510397159", "Zgrada UniCredit banke w1080919898", "Parking kod Konzuma", "Parking kod Konzuma.001"],
@@ -309,7 +310,7 @@
       "ms_-1824_-273": "remus",
       "ms_-1841_-262": "remus",
       "ms_-1866_-230": "remus",
-      "w686399797": "bitne_zgrade",
+      "w686399797": "bosnia_granit",
       "w447621145": "Front (modul front_blokovi)",
       "w447621146": "Front (modul front_blokovi)",
       "w447621147": "Front (modul front_blokovi)",
