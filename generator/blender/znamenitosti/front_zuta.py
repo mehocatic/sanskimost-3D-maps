@@ -199,3 +199,26 @@ for u, v in K['dimnjaci']:
     m.kutija(q.x, q.y, z0 + H + 0.6, 0.65, 0.65, 2.3, -ugao, DIM)
     m.kutija(q.x, q.y, z0 + H + 2.9, 0.85, 0.85, 0.14, -ugao, KAPA)
 
+# --- dvorište: popločani prilaz garažama, auto, drvarnice i složena drva ----------------------------
+def povrsina(pts, boja_, dz):
+    Q = smjer_ccw([xy(u, v) for u, v in pts])
+    ploha_po_terenu(m, Q, lambda t: zt(t.x, t.y) + dz, boja_, 2.2)
+
+for u0, v0, u1, v1 in K['popločano']:
+    povrsina([(u0, v0), (u1, v0), (u1, v1), (u0, v1)], boja('#9d9a93'), 0.05)
+for j, (u, v, ug) in enumerate(K['auta']):
+    q = xy(u, v); auto(m, q, math.radians(ug) - ugao, zt(q.x, q.y) + 0.04, AUTA[(j * 3) % len(AUTA)] if j else boja('#ecedee'))
+for u, v, sir, dub in K['drvarnice']:
+    q = xy(u, v); h = zt(q.x, q.y)
+    m.kutija(q.x, q.y, h, sir, dub, 1.9, -ugao, boja('#6e5038'))
+    m.kutija(q.x, q.y, h + 1.9, sir + 0.4, dub + 0.4, 0.14, -ugao, boja('#55565a'))
+for u, v, br in K['drva']:
+    for red in range(4):
+        for j in range(br - red // 2):
+            q = xy(u + j * 0.42 + red * 0.1, v); h = zt(q.x, q.y)
+            m.kutija(q.x, q.y, h + red * 0.3, 0.36, 0.9, 0.28, -ugao, boja(rnd.choice(('#a77c4f', '#8c6540', '#b98f60'))))
+
+ocisti_zelenilo(lambda t: -27.0 < uv(t)[0] < 24.0 and -21.0 < uv(t)[1] < 27.0
+                and (unutra(P, t) or uv(t)[1] < -2.0 or (uv(t)[0] < -6.0 and uv(t)[1] > 20.0)))
+m.objekat(col, kit.mat_atribut('Front · žuta zgrada', 0.8))
+log('Front: žuta stepenasta zgrada, %d spratova' % SPRATOVA)
