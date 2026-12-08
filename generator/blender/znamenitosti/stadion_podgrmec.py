@@ -27,6 +27,8 @@ def na_travi(pts, rgb, dz):
     Q = smjer_ccw([T(s, t) for s, t in pts]); ploha_po_terenu(m, Q, lambda p: zt(p.x, p.y) + dz, rgb, 3.0)
 
 ocisti_zelenilo(lambda t: unutra(smjer_ccw([T(-9, -13), T(LU + 5, -13), T(LU + 5, LV + 5), T(-9, LV + 5)]), t))
+for s0, s1, t0, t1 in ((LU + 4, LU + 12, -6, LV + 16), (64, LU + 5, LV + 4, LV + 16)):   # južni zid i svlačionice bez drveća
+    ocisti_zelenilo(lambda t, q=smjer_ccw([T(s0, t0), T(s1, t0), T(s1, t1), T(s0, t1)]): unutra(q, t))
 # sjeverno od stadiona do pomoćnog terena je pokošena livada, bez drveća
 podloga(m, [(257, 342), (282, 332), (300, 340), (343, 365), (352, 379), (298, 407), (264, 392)], boja('#6d944a'), 0.03)
 na_travi([(-8, -3), (LU + 3, -3), (LU + 3, LV + 3), (-8, LV + 3)], TRAVA[0], 0.035)
@@ -79,8 +81,11 @@ def gol(sredina_s, sm, sir=7.32, vis=2.44):
 gol(3, 1); gol(LU - 3, -1)
 
 # ------------------------------------------ ograda terena ------------------------------------------
-ograda(m, [lok(0.5, 0.2), lok(LU - 0.5, 0.2), lok(LU - 0.5, LV - 0.2), lok(0.5, LV - 0.2), lok(0.5, 0.2)],
-       1.1, OGRADA, 2.6, (0.55, 1.0))
+# po fotografijama nema ograde oko cijelog terena: zelena ograda je pred tribinom i iza sjevernog gola
+OGRADA_Z = boja('#2f6b45')
+ograda(m, [lok(0.5, 0.2), lok(LU - 0.5, 0.2)], 1.1, OGRADA_Z, 2.6, (0.55, 1.0))
+ograda(m, [lok(-0.8, 0.2), lok(-0.8, LV)], 1.0, OGRADA_Z, 3.0, (0.9,))
+na_travi([(0, LV + 0.3), (68, LV + 0.3), (68, LV + 1.5), (0, LV + 1.5)], boja('#cfccc0'), 0.07)   # staza uz istočnu liniju
 
 # ------------------------------------- zapadna natkrivena tribina ----------------------------------
 P = tlocrt('w1080917710')
@@ -143,26 +148,78 @@ def mreza_za_lopte(od, do, visina=6.0, stub=STUB):
             greda(m, (r.x, r.y, zr + 0.3), (r.x, r.y, zr + visina - 0.1), 0.025, LIM)
 mreza_za_lopte(lok(-2.0, 12.0), lok(-2.0, LV - 12.0), 6.5)
 mreza_za_lopte(lok(LU + 1.5, 16.0), lok(LU + 1.5, LV - 16.0), 5.0, LIM)
-for s, t in ((-6.5, 9.0), (-6.5, LV - 9.0)):              # dvije male nadstrešnice s klupama
-    q = T(s, t); z = zt(q.x, q.y); a_ = math.atan2(vv.y, vv.x)
-    m.kutija(q.x, q.y, z + 2.1, 5.0, 2.0, 0.14, a_, BIJELO)
-    for du in (-2.35, 2.35):
-        for dv in (-0.85, 0.85):
-            r = q + vv * du + uu * dv; m.kutija(r.x, r.y, z, 0.1, 0.1, 2.1, a_, LIM)
-    m.kutija(q.x, q.y, z + 0.45, 4.4, 0.45, 0.1, a_, boja('#8a5a32'))
+ang_v = math.atan2(vv.y, vv.x); ang_u = math.atan2(uu.y, uu.x)
+for t in (8.0, LV - 10.0):                                # klupe za gledaoce iza sjevernog gola
+    for dt in (-2.6, 0.0, 2.6):                           # bijele ploče ispred klupa
+        q = T(-3.0, t + dt); m.kutija(q.x, q.y, zt(q.x, q.y), 2.4, 0.12, 1.1, ang_v, BIJELO)
+    for red, (ds, h) in enumerate(((-4.4, 0.45), (-5.3, 0.85))):
+        q = T(ds, t); z = zt(q.x, q.y)
+        m.kutija(q.x, q.y, z + h, 7.2, 0.4, 0.1, ang_v, boja('#8a5a32'))
+        for dv in (-3.4, -1.1, 1.1, 3.4):
+            r = q + vv * dv; m.kutija(r.x, r.y, z, 0.12, 0.12, h + 0.45, ang_v, STUB)
 
 # ------------------------------- istočni zid s reklamama i južni zid -------------------------------
-zid(m, [lok(-3.0, LV + 3.0), lok(LU + 3.0, LV + 3.0)], 2.0, 0.25, boja('#cfc9b6'), boja('#b8b2a0'))
+zid(m, [lok(-3.0, LV + 4.0), lok(66.0, LV + 4.0)], 2.0, 0.25, boja('#cfc9b6'), boja('#b8b2a0'))
+zid(m, [lok(96.0, LV + 4.0), lok(LU + 4.0, LV + 4.0)], 2.0, 0.25, boja('#cfc9b6'), boja('#b8b2a0'))
+zid(m, [lok(LU + 4.0, -2.0), lok(LU + 4.0, LV + 4.0)], 2.2, 0.3, boja('#c4bfae'), boja('#b0ab9b'))
 # reklamne table bez natpisa (koje su stvarno firme, na fotografijama se ne čita)
-for k_, hx in enumerate(('#1f4a8c', '#b9332b', '#e9e7df', '#1e6b46', '#24365e', '#d9a51f', '#e9e7df', '#b9332b')):
-    q = T(8.0 + k_ * 12.5, LV + 2.8); z = zt(q.x, q.y); a_ = math.atan2(uu.y, uu.x)
-    m.kutija(q.x, q.y, z + 0.7, 8.0, 0.1, 1.1, a_, boja(hx))
-    r = q - vv * 0.08; m.kutija(r.x, r.y, z + 1.1, 5.0, 0.06, 0.3, a_, BIJELO if hx != '#e9e7df' else boja('#3a3d42'))
-zid(m, [lok(LU + 4.0, -2.0), lok(LU + 4.0, LV + 3.0)], 2.2, 0.3, boja('#4a4d50'), boja('#5a5d60'))
-# jedan visoki stub rasvjete uz istočnu stranu
-q = T(LU * 0.42, LV + 1.4); z = zt(q.x, q.y)
-m.kutija(q.x, q.y, z, 0.35, 0.35, 16.0, 0, LIM)
-m.kutija(q.x, q.y, z + 16.0, 2.2, 0.6, 0.8, math.atan2(uu.y, uu.x), TAMNO)
+BOJE = ('#1f4a8c', '#b9332b', '#e9e7df', '#1e6b46', '#24365e', '#d9a51f', '#e9e7df', '#b9332b')
+def reklama(s, t, ugao, pomak, hx):
+    q = T(s, t); z = zt(q.x, q.y)
+    m.kutija(q.x, q.y, z + 0.7, 5.6, 0.1, 1.1, ugao, boja(hx))
+    r = q + pomak * 0.08
+    m.kutija(r.x, r.y, z + 1.1, 3.6, 0.06, 0.3, ugao, BIJELO if hx != '#e9e7df' else boja('#3a3d42'))
+for k_ in range(10):
+    reklama(4.0 + k_ * 6.3, LV + 3.8, ang_u, -vv, BOJE[k_ % 8])
+for k_ in range(6):
+    reklama(LU + 3.8, 8.0 + k_ * 9.0, ang_v, -uu, BOJE[(k_ + 3) % 8])
+# stub rasvjete stoji uz terenski rub pred tribinom
+q = T(LU * 0.42, 1.2); z = zt(q.x, q.y)
+m.kutija(q.x, q.y, z, 0.25, 0.25, 14.0, 0, TAMNO)
+m.kutija(q.x, q.y, z + 14.0, 1.4, 0.5, 0.45, ang_u, TAMNO)
+
+# --------------------------------------- klupe za igrače -------------------------------------------
+ZUTA = boja('#e8c31f')
+for s, duz in ((16.0, 3.0), (40.0, 4.6), (57.0, 4.6)):   # žute natkrivene klupe uz istočnu liniju
+    q = T(s, LV + 2.3); z = zt(q.x, q.y)
+    zad = q + vv * 0.7
+    m.kutija(zad.x, zad.y, z, duz, 0.1, 1.9, ang_u, ZUTA)
+    for du in (-duz / 2, duz / 2):
+        r = q + uu * du; m.kutija(r.x, r.y, z, 0.1, 1.5, 1.7, ang_u, ZUTA)
+    m.kutija(q.x, q.y, z + 1.9, duz + 0.2, 1.7, 0.12, ang_u, ZUTA)
+    m.kutija(q.x, q.y, z + 0.42, duz - 0.3, 0.45, 0.1, ang_u, TAMNO)
+
+# ------------------------------------- žuta zgrada svlačionica --------------------------------------
+S_ = tlocrt('ms_400_445'); zs = min(zt(p.x, p.y) for p in S_)
+ZID_S = boja('#e9c53c'); VS = 3.2
+ocisti_zelenilo(lambda t: unutra(S_, t))
+teren = sum(SR, Vector((0, 0))) / 4
+for i in range(len(S_)):
+    L_, u_, n_, blok, ploha, tacka = lice(S_, m, i, zs)
+    ploha(0, L_, -0.6, VS, ZID_S)
+    blok(L_ / 2, -0.2, L_ + 0.04, 0.06, 0.6, boja('#8f8a7c'), 0.0)
+    if L_ < 12 or n_.dot(teren - S_[i]) < 0: continue       # vrata i prozori gledaju na teren
+    br = int(L_ // 3.2); w = L_ / br
+    for j in range(br):
+        s = w * (j + 0.5)
+        if j % 2: ploha(s - 0.5, s + 0.5, 0.05, 2.2, boja('#6d4a32'), 0.05)
+        else:
+            ploha(s - 0.65, s + 0.65, 1.1, 2.3, BIJELO, 0.04); ploha(s - 0.55, s + 0.55, 1.2, 2.2, TAMNO, 0.06)
+    blok(L_ / 2, 2.55, L_ * 0.5, 1.5, 0.1, BIJELO, 0.0)      # nadstrešnica nad ulazima
+# krov na dvije vode od lima, južni dio plavi
+i = max(range(len(S_)), key=lambda i: (S_[(i + 1) % len(S_)] - S_[i]).length)
+a_, b_ = S_[i], S_[(i + 1) % len(S_)]
+duzina = (b_ - a_).length; os_ = (b_ - a_) / duzina; nu = Vector((-os_.y, os_.x))
+sir = max((p - a_).dot(nu) for p in S_)
+if os_.y < 0:                                              # os ide od sjevera prema jugu
+    def kr(s, w, h): p = a_ + os_ * s + nu * w; return (p.x, p.y, zs + h)
+else:
+    def kr(s, w, h): p = a_ + os_ * (duzina - s) + nu * w; return (p.x, p.y, zs + h)
+for s0, s1, rgb in ((-0.3, duzina * 0.76, boja('#a9adb2')), (duzina * 0.76, duzina + 0.3, boja('#3d6fb0'))):
+    obje_strane(m, [kr(s0, -0.4, VS), kr(s1, -0.4, VS), kr(s1, sir / 2, VS + 1.0), kr(s0, sir / 2, VS + 1.0)], rgb)
+    obje_strane(m, [kr(s0, sir / 2, VS + 1.0), kr(s1, sir / 2, VS + 1.0), kr(s1, sir + 0.4, VS), kr(s0, sir + 0.4, VS)], rgb)
+for s in (0.0, duzina):
+    obje_strane(m, [kr(s, 0, VS), kr(s, sir, VS), kr(s, sir / 2, VS + 1.0)], ZID_S)
 
 # ------------------------------- pomoćni teren s umjetnom travom -----------------------------------
 A = [Vector((260.0, 342.5)), Vector((281.0, 333.8)), Vector((297.3, 370.0)), Vector((276.0, 378.8))]

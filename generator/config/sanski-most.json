@@ -348,6 +348,7 @@
       "bulevar_fis",
       "bulevar_blokovi",
       "stanicna",
+      "westal",
       "partizan",
       "stadion_podgrmec", "cat_deluxe", "skola_mahala", "hipodrom_bazen", "trgovina_seja", "remus", "bazeni_olimpija", "svjetla", "kruzni_tokovi",
       "tehnomobil",
@@ -358,12 +359,12 @@
       "stari_nisan",
       "zlatna_jesen",
       "lijeva_obala",
-      "ziraat", "palazzo",
+      "ziraat", "palazzo", "square", "banke",
       "kljucka_istok",
       "kljucka_zapad",
       "asfalt"
     ],
-    "preskoci_centar": ["Zelena stambeno-poslovna zgrada w510397159", "Zgrada UniCredit banke w1080919898", "Parking kod Konzuma", "Parking kod Konzuma.001"],
+    "preskoci_centar": ["Zgrada banke na Trgu oslobodilaca w959151441", "Zelena stambeno-poslovna zgrada w510397159", "Zgrada UniCredit banke w1080919898", "Parking kod Konzuma", "Parking kod Konzuma.001"],
     "zamjenjuju_osm": {
       "w1080811873": "kljucka_istok",
       "w1080811876": "kljucka_istok",
@@ -384,6 +385,9 @@
       "w813973199": "kljucka_zapad",
       "w1080917707": "kljucka_zapad",
       "w227926269": "palazzo",
+      "w1080811875": "square",
+      "w1080811882": "square",
+      "w959151441": "banke",
       "w295993730": "katolicka_crkva",
       "w295993751": "katolicka_crkva",
       "w1082021764": "zlatna_jesen",
@@ -428,6 +432,8 @@
       "w1080915305": "bulevar_blokovi",
       "w1080915298": "stanicna",
       "w1080915302": "stanicna",
+      "ms_400_445": "stadion_podgrmec",
+      "w225173530": "westal",
       "w1081180660": "bulevar_fis",
       "w731722141": "bitne_zgrade",
       "w509629132": "bitne_zgrade",
@@ -1051,7 +1057,7 @@
   },
   "uklonjene_ceste": {
     "opis": "OSM ceste kojih više nema (po satelitu)",
-    "ceste": {"w302498200": "servisni put preko parcele novog KORT-a"}
+    "ceste": {"w302498200": "servisni put preko parcele novog KORT-a", "w854226258": "petlja kojom je sada skladište Westala", "w854226259": "unutrašnji put preko Westalovog parkinga", "w1413990145": "unutrašnji put preko Westalovog parkinga"}
   },
   "dodane_zgrade": {
     "opis": "zgrade kojih u OSM-u nema ili su ondje jedan nepravilan tlocrt, a krov mora biti iz više krila (po satelitu i Street Viewu)",
