@@ -98,3 +98,27 @@ for i in range(len(P)):
         for f in range(3): prozor(ploha, L * 0.62, 0.9, 1.9 + f * 3.0, 3.2 + f * 3.0)
         blok(L * 0.15, 1.0, 0.16, 0.16, H - 1.0, boja('#6f6a66'), 0.05)
 krov_bloka(P, z0 + H + 0.2, boja('#c3c1bb'), duge[0], CRV_B)
+
+# ============================================ šljunčani parking među blokovima ===========================
+def red_auta(a, b, popuna=0.8, razmak=2.8):
+    a, b = B(a), B(b); L = (b - a).length; u = (b - a) / L; ang = math.atan2(u.y, u.x) + math.pi / 2
+    s = razmak / 2
+    while s < L:
+        if rnd.random() < popuna:
+            p = a + u * s; auto(m, p, ang, zt(p.x, p.y) + 0.1, AUTA[rnd.randrange(len(AUTA))])
+        s += razmak
+
+podloga(m, [(-263.0, 101.5), (-242.0, 84.5), (-228.5, 99.0), (-248.5, 116.0)], boja('#b6ae9d'), 0.08)
+red_auta((-259.5, 102.5), (-250.0, 113.0))
+red_auta((-240.5, 88.5), (-233.0, 97.5), 0.7)
+for p in ((-244.5, 112.0), (-239.5, 108.0), (-234.5, 104.0)):                 # stupići uz travnjak
+    q = B(p); z = zt(q.x, q.y)
+    greda(m, (q.x, q.y, z), (q.x, q.y, z + 0.85), 0.09, BIJELO)
+    greda(m, (q.x, q.y, z + 0.65), (q.x, q.y, z + 0.85), 0.11, boja('#c0392f'))
+
+# betonska kućica kraj zapadnog zabata i drveni stub s vodovima
+q = B((-250.5, 120.0)); z = zt(q.x, q.y); ang = math.radians(39)
+m.kutija(q.x, q.y, z, 3.6, 2.8, 2.6, ang, boja('#8f8577'))
+m.kutija(q.x, q.y, z + 2.6, 4.0, 3.2, 0.18, ang, boja('#6f685d'))
+q = B((-251.8, 122.8)); z = zt(q.x, q.y)
+greda(m, (q.x, q.y, z), (q.x, q.y, z + 8.5), 0.26, boja('#6b4a30'))
