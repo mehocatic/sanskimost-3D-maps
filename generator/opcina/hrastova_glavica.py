@@ -98,3 +98,28 @@ for (ap, aq), (bp, bq), va, vb in ZIDOVI:
             kut = math.atan2(-(E[1] * t[0] + N[1] * t[1]), E[0] * t[0] + N[0] * t[1])
             m.kutija(x, -z, H0 - o.ZR, 0.10, 0.05, va + (vb - va) * f_, kut, REBRO)
 
+# tri tamne ploče s unutrašnje strane; sitne svijetle crtice umjesto teksta
+PLOCA, CRTA = (0.018, 0.016, 0.015), (0.45, 0.44, 0.42)
+
+
+def ploca(a, b, s0, s1, h0, h1, stupaca):
+    """ploča na zidu od tačke a do b, dio s0..s1 dužine; normala prema unutrašnjosti"""
+    duz = math.hypot(b[0] - a[0], b[1] - a[1]); t = ((b[0] - a[0]) / duz, (b[1] - a[1]) / duz)
+    n_ = (-t[1], t[0])
+    sred = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+    if n_[0] * (-1.5 - sred[0]) + n_[1] * (0 - sred[1]) < 0: n_ = (t[1], -t[0])
+
+    def tk(s, h, van): return L(a[0] + t[0] * s + n_[0] * van, a[1] + t[1] * s + n_[1] * van, H0 + h)
+    dvostrano([tk(s0, h0, 0.15), tk(s1, h0, 0.15), tk(s1, h1, 0.15), tk(s0, h1, 0.15)], PLOCA)
+    sir = (s1 - s0 - 0.1) / stupaca
+    for k in range(stupaca):
+        for h in np.arange(h0 + 0.12, h1 - 0.2, 0.085):
+            c0_ = s0 + 0.08 + k * sir
+            c1_ = c0_ + sir * R.uniform(0.5, 0.82)
+            dvostrano([tk(c0_, h, 0.165), tk(c1_, h, 0.165), tk(c1_, h + 0.022, 0.165), tk(c0_, h + 0.022, 0.165)], CRTA)
+
+
+ploca((-4.0, -0.95), (-4.0, 0.95), 0.25, 1.65, 0.65, 1.88, 1)
+for kraj in ((0.8, -3.1), (0.8, 3.1)):
+    ploca((-4.0, -0.95 if kraj[1] < 0 else 0.95), kraj, 0.25, 2.1, 0.5, 1.92, 3)
+
