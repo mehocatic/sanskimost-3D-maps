@@ -105,10 +105,13 @@ siva = o.sum_polje(kamenolom, 0.07)
 col[kamenolom, :3] = (np.array((0.52, 0.45, 0.32)) + siva[..., None] * 0.30)[kamenolom]
 zarasli = kamenolom & (o.sum_polje(kamenolom, 0.028, 5.0) > 0.18)
 col[zarasli, :3] = (0.28, 0.40, 0.14)
-t_krug = udaljenost(X, Z, TVRDJAVA + TVRDJAVA[:1])
-u_tvrd = maska(TVRDJAVA)
-goli = u_tvrd | (t_krug < 7)
-col[goli, :3] = (np.array((0.55, 0.50, 0.30)) + o.sum_polje(goli, 0.11)[..., None] * 0.2)[goli]
+padina = (np.abs(ta) < 90) & (tb > -40) & (tb < 90) & (o.C != 50)
+col[padina, :3] = (np.array((0.22, 0.38, 0.13)) + o.sum_polje(padina, 0.06, 7.0)[..., None] * 0.08)[padina]
+zaravan = (np.abs(ta) < 52) & (tb > -17) & (tb < 11)
+col[zaravan, :3] = (np.array((0.32, 0.42, 0.16)) + o.sum_polje(zaravan, 0.13)[..., None] * 0.16)[zaravan]
+sipar = (np.abs(ta + 8) < 46) & (tb >= 11) & (tb < 24)
+kam_ = o.sum_polje(sipar, 0.09, 2.0)
+col[sipar & (kam_ > 0.02), :3] = (np.array((0.42, 0.40, 0.31)) + kam_[..., None] * 0.2)[sipar & (kam_ > 0.02)]
 col[d_voda < 4.0, :3] = (0.20, 0.22, 0.12)
 o.teren(col)
 
