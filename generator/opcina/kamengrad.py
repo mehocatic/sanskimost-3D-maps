@@ -347,6 +347,15 @@ for r_ in range(int(13.0 / RED)):
 zid([(-42, -8.5), (-22, -11.5), (2, -12.5), (24, -10.5), (40, -4.0)], 2.2, 1.5, rupe=-0.12, sjeme=4.0)
 zid([(3, -12.0), (4.5, 7.0)], 1.7, 1.2, rupe=-0.2, sjeme=5.0)
 zid([(40, -4.0), (37, 1.0), (30, 6.0)], 3.2, 1.6, rupe=-0.3, sjeme=6.0)
+# Donji grad (Palanka): niski bedemi s tri veće i nekoliko manjih prostorija
+zid([(-24, 27), (-22, 42), (28, 42), (31, 27)], 1.8, 1.3, rupe=-0.25, sjeme=7.0)
+zid([(-24, 27), (31, 27)], 1.2, 1.1, rupe=-0.15, sjeme=8.0)
+for n_, a_ in enumerate((-6, 12)): zid([(a_, 27), (a_, 42)], 1.2, 1.0, rupe=-0.2, sjeme=9.0 + n_)
+for n_, a_ in enumerate((-15, 2, 21)): zid([(a_, 34), (a_, 42)], 0.8, 0.9, sjeme=12.0 + n_)
+zid([(-24, 34), (-6, 34)], 0.8, 0.9, rupe=-0.2, sjeme=15.0)
+m.objekat(o.kolekcija('Kamengrad'), kit.mat_atribut('Kamengrad · stari grad', 0.95))
+m = glavni
+
 for _ in range(240):                                         # gromade u kamenolomu
     x = R.uniform(-7970, -7800); z = R.uniform(-2315, -2120)
     i, j = o.indeks(x, z)
