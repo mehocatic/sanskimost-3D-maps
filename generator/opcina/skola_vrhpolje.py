@@ -125,3 +125,15 @@ def nacrtaj(o):
         px, pz = a[0] + (b[0] - a[0]) * k / 8, a[1] + (b[1] - a[1]) * k / 8
         t.kutija(px, -pz, o.h_at(px, pz), 0.1, 0.1, 1.3, 0.0, METAL)
     t.kutija((a[0] + b[0]) / 2, -(a[1] + b[1]) / 2, o.h_at(*a) + 1.15, 0.08, b[1] - a[1], 0.1, 0.0, METAL)
+    (px, pz), = T((258, 342))                               # rasvjetni stub uz prilaz
+    t.kutija(px, -pz, o.h_at(px, pz), 0.18, 0.18, 8.5, 0.0, METAL)
+    t.kutija(px, -pz + 0.5, o.h_at(px, pz) + 8.4, 0.3, 1.0, 0.18, 0.0, METAL)
+    (px, pz), = T((498, 360))                               # mala šupa uz dvoranu
+    o.kuca(t, px, pz, 6.5, 5.5, -0.12, 2.9, (0.80, 0.80, 0.77), (0.55, 0.56, 0.56), 0.9)
+    (px, pz), = T((645, 270))                               # koš na asfaltu (procjena)
+    t.kutija(px, -pz, o.h_at(px, pz), 0.16, 0.16, 3.2, 0.0, METAL)
+    t.kutija(px - 0.5, -pz, o.h_at(px, pz) + 2.9, 0.08, 1.7, 1.1, 0.0, (0.80, 0.80, 0.80))
+    t.kutija(px - 0.85, -pz, o.h_at(px, pz) + 3.0, 0.55, 0.55, 0.06, 0.0, (0.60, 0.16, 0.03))
+    t.objekat(kol, kit.mat_atribut('Škola Vrhpolje · tlo', 0.9))
+
+
