@@ -201,5 +201,8 @@ ograda(m, [(399.0, 531.5), (435.5, 516.0)], 2.0, METAL, 1.2, (0.12, 0.55, 0.97),
 ograda(m, [(398.0, 531.5), (396.3, 482.5)], 2.0, METAL, 1.2, (0.12, 0.55, 0.97), 0.1)
 zid(m, [(333.0, 530.0), (334.0, 546.0), (345.0, 552.0), (383.0, 549.5)], 1.8, 0.2, boja('#b9b7ae'), OKVIR)
 
+# ograda između Binga i dvorišta Čavkunovića (po korisniku)
+ograda(m, [(397.0, 481.5), (404.6, 484.9), (426.2, 472.8), (462.5, 451.6), (474.0, 445.5)], 1.8, METAL, 1.2, (0.12, 0.55, 0.97), 0.1)
+
 m.objekat(col, kit.mat_atribut('Westal · boje', 0.75))
 log('Westal: hala, parking i skladište')
