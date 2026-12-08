@@ -80,3 +80,19 @@ def uz_put(pomak):
 for pomak in (-3.5, 3.5):
     kit.traka(m, [(x, -z, h - o.ZR + 0.03) for x, z, h in uz_put(pomak)], 0.18, 0.0, (0.85, 0.85, 0.82), pratiteren=False)
 kit.traka(m, [(x, -z, h - o.ZR + 0.03) for x, z, h in tacke], 0.14, 0.0, (0.85, 0.85, 0.82), pratiteren=False)
+HRDJA = (0.34, 0.13, 0.04)
+
+def na_mostu(p):
+    ex, ez = K_S[0] - K_J[0], K_S[1] - K_J[1]
+    return -0.02 <= ((p[0] - K_J[0]) * ex + (p[1] - K_J[1]) * ez) / (ex * ex + ez * ez) <= 1.02
+
+
+for strana in (-1, 1):
+    plocnik = [p for p in uz_put(strana * 4.9) if na_mostu(p)]
+    for a, b in zip(plocnik[:-1], plocnik[1:]):
+        pe.greda(m, (a[0], -a[1], a[2] - o.ZR - 0.55), (b[0], -b[1], b[2] - o.ZR - 0.55), 1.3, 0.75, (0.52, 0.50, 0.46))
+    ograda = [p for p in uz_put(strana * 5.45) if na_mostu(p)]
+    for a, b in zip(ograda[:-1], ograda[1:]):
+        m.kutija(a[0], -a[1], a[2] - o.ZR, 0.14, 0.14, 1.15, math.atan2(-(b[1] - a[1]), b[0] - a[0]), HRDJA)
+        for h in (0.6, 1.1):
+            pe.greda(m, (a[0], -a[1], a[2] - o.ZR + h), (b[0], -b[1], b[2] - o.ZR + h), 0.1, 0.12, HRDJA)
