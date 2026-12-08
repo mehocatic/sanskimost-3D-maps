@@ -139,3 +139,19 @@ for i in range(len(P)):
 ploha_krova(m, P, z0 + 2.55, boja('#7a6a5c'))
 for i in range(len(P)):
     L, u, n, blok, ploha, tacka = lice(P, m, i, z0); blok(L / 2, 2.5, L + 0.3, 0.2, 0.14, DASKA_T, 0.0)
+
+# ============================================ zidane garaže s crvenim vratima (ms_-202_106) ==============
+P = tlocrt('ms_-202_106'); z0 = min(zt(p.x, p.y) for p in P)
+prema = max(range(len(P)), key=lambda i: normala(P, i).dot(Vector((-0.35, -0.94))))
+for i in range(len(P)):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    ploha(0, L, -0.5, 2.9, CIGLA)
+    if i == prema:
+        for t in (0.27, 0.73):
+            s = t * L; ploha(s - 1.35, s + 1.35, 0.0, 2.35, boja('#d8d2c4'), 0.04); ploha(s - 1.22, s + 1.22, 0.0, 2.25, boja('#a8342c'), 0.06)
+            ploha(s - 0.03, s + 0.03, 0.0, 2.25, boja('#6e221d'), 0.08)
+c = sum(P, Vector((0.0, 0.0))) / len(P)
+u_ = (P[(prema + 1) % len(P)] - P[prema]).normalized()
+duz = (P[(prema + 1) % len(P)] - P[prema]).length
+sir = (P[(prema + 2) % len(P)] - P[(prema + 1) % len(P)]).length
+krov_nad(m, (c.x, -c.y), math.degrees(math.atan2(u_.y, u_.x)), duz, sir, z0 + 2.9, 1.2, boja('#8e4a3a'), pre=0.35)
