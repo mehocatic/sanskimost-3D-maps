@@ -34,7 +34,8 @@ MJESTA += [('kerkezova', 'Kerkezova pećina', 44.74844, 16.40885, 45), ('dvogrla
            ('pancic', 'Škola „Josif Pančić“', 44.69168, 16.82365, 315), ('hrustovo', 'Spomen-obilježje u Hrustovu', 44.67437, 16.71791, 225),
            ('vrhpolje', 'Spomenik u Vrhpolju', 44.66958, 16.74835, 225), ('vrhpolje-most', 'Spomenik na mostu u Vrhpolju', 44.68992, 16.73700, 225),
            ('vrhpolje-mezarje', 'Šehidsko mezarje Vrhpolje', 44.68545, 16.73365, 45)]
-NA_DRUGOM = {'kljevacko-vrelo', 'tvrdjava-kamengrad'}   # detaljno prikazano na tuđem sloju (ostrva Hrustovačke pećine i Kamengrada)
+MJESTA += [('skola-vrhpolje', 'Škola „Vrhpolje“', 44.68522, 16.73578, 225), ('skola-kamengrad', 'Škola „Skender Kulenović“', 44.78712, 16.57500, 45)]
+NA_DRUGOM = {'kljevacko-vrelo', 'tvrdjava-kamengrad', 'skola-vrhpolje', 'skola-kamengrad'}   # detaljno prikazano na tuđem sloju (ostrva Hrustovačke pećine, Kamengrada i mezarja u Vrhpolju)
 
 
 def teren(ime):
