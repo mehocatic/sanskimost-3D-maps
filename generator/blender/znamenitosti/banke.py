@@ -80,3 +80,27 @@ for i in range(len(P)):
         blok((BBI - 1.0 + L) / 2, -0.3, L - BBI + 1.4, 0.45, 0.45, BETON, 2.3)
         blok(BBI / 2 - 0.6, -0.3, BBI - 1.2, 0.22, 0.95, SOKL, 2.1)
         blok(BBI / 2 - 0.6, 0.65, BBI - 1.1, 0.32, 0.12, BETON, 2.05)
+    elif n.x < -0.7:                                          # zapadno začelje (lijevo sjever, desno jug)
+        ploha(0, L, -0.8, 0.9, SOKL, 0.03)
+        sr = L * 0.4
+        blok(sr, 0.0, 3.1, 0.55, H, BIJELA)                    # istureni dio s vratima
+        ploha(sr - 1.55, sr + 1.55, -0.2, 0.9, SOKL, 0.57)
+        ploha(sr - 0.75, sr + 0.75, 0.1, 2.6, OKVIR, 0.58)
+        for k_ in range(6): ploha(sr - 0.66 + k_ * 0.24, sr - 0.6 + k_ * 0.24, 0.2, 2.5, BIJELA, 0.61)
+        blok(sr, 2.85, 2.0, 0.7, 0.1, BETON, 0.55)
+        prozor(ploha, sr, 0.01, 4.2, 4.3); blok(sr, 4.2, 2.1, 0.05, 1.45, STAKLO, 0.55)
+        for s in (sr + 3.0, L - 2.2):
+            prozor(ploha, s, 2.0, 4.2, 5.65); prozor(ploha, s, 1.5, 1.5, 2.9)
+        for s in (sr + 4.6, sr + 5.6): klima(blok, s, 2.2)
+        klima(blok, 1.0, 4.4)
+        for z in (1.9, 2.4, 2.9, 4.6, 5.1, 5.6): blok(sr - 2.6, z, 0.22, 0.03, 0.22, OKVIR)   # ventilacija
+        for s in (1.4, sr + 3.0, L - 2.2): ploha(s - 0.45, s + 0.45, 0.2, 0.6, OKVIR, 0.06)
+    else:                                                     # sjeverna i južna strana
+        juzna = n.y < 0
+        if juzna: kamen(ploha, 0, L, -0.5, 3.1)
+        else: ploha(0, L, -0.8, 0.9, SOKL, 0.03)
+        for k_ in range(3):
+            s = L * (k_ + 0.5) / 3
+            prozor(ploha, s, 1.9, 4.25, 5.65)
+            if juzna: prozor(ploha, s, 2.1, 1.0, 2.8)
+
