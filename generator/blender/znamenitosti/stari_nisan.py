@@ -52,3 +52,9 @@ for i in range(br):
     if 1.2 < (a0 + a1) / 2 < 1.95: continue
     for h in (0.55, 0.9): greda(m, (a.x, a.y, za + h), (b.x, b.y, zb + h), 0.09, DRVO)
 
+# informativna tabla uz ulaz
+t = C + Vector((2.2, 4.8)); zz = zt(t.x, t.y)
+for dx in (-0.55, 0.55): greda(m, (t.x + dx, t.y, zz), (t.x + dx, t.y, zz + 1.5), 0.1, DRVO)
+m.kutija(t.x, t.y, zz + 0.9, 1.35, 0.1, 0.75, 0.0, boja('#2f5a3f'))
+tekst(col, 'Natpis nišan', 'DREVNI NIŠAN', (t.x, t.y + 0.12, zz + 1.27), Vector((0, 1)), 0.2, 1.2, tuple(boja('#f0eee4')))
+
