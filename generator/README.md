@@ -157,11 +157,18 @@ krovnu kućicu ili solarne panele.
 
 ## Kameni zidovi uz Sanu
 
-`zidovi_sane` su zidovi za odbranu od poplava: sjeverno od ušća Zdene, u centru od Gradskog mosta uzvodno i u
-Jezernicama od Mašinskog mosta (ukupno oko 1 km; trase po satelitskim snimcima, izgled po Street Viewu). Faza teren
+`zidovi_sane` su zidovi za odbranu od poplava: sjeverno od ušća Zdene, u centru od Gradskog mosta uzvodno uz stazu do blizine Štranda i u
+Jezernicama od Mašinskog mosta preko krivine na Ključkoj ( trase po satelitskim snimcima, izgled po Street Viewu). Faza teren
 (`faze/zidovi.py`) spušta pojas prema rijeci za `pad` metara i po potrebi odmakne zid od ceste, a modul `zidovi_sane`
 (mora biti prvi) gradi blokove i kapu i iza zida vraća ravno tlo u mrežu terena. Novi zid = novi zapis s tačkama
 [x, z] u `zidovi_sane.zidovi`; `stil` je `stari` ili `novi`.
+
+## Katolička crkva i Šušnjar
+
+`katolicka_crkva` je crkva Uznesenja Blažene Djevice Marije u Banjalučkoj (satelit i fotografije posjetilaca): žuta
+fasadna opeka, crveni krov, zvonik na pročelju, apsida, lođa i travnjak s ogradom. `susnjar` je Memorijalni kompleks
+Šušnjar sa spomenikom žrtvama fašizma (Petar Krstić, 1970.): plato po OSM ogradi, skulptura (visina oko 17 m je
+procjena) i prorijeđen park. Natpisi i bijeli kameni križevi iz parka nisu modelirani jer im položaj nije potvrđen.
 
 ## Bitni objekti
 

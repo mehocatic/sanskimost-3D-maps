@@ -80,7 +80,7 @@ def main():
     log('teren', H.shape, 'visine %.0f - %.0f m' % (H.min(), H.max()))
 
     # detaljna ostrva: ista dva izvora (reljef i pokrivač), samo gušća mreža
-    for ime in ('blihe', 'bobijasko-oko', 'korcanica', 'kamengrad', 'stadion-rudara', 'dabarska', 'hrustovacka', 'stari-majdan', 'mostisce', 'slapovi-sanice', 'mulez'):
+    for ime in ('blihe', 'bobijasko-oko', 'korcanica', 'kamengrad', 'stadion-rudara', 'dabarska', 'hrustovacka', 'stari-majdan', 'mostisce', 'slapovi-sanice', 'mulez', 'jama-zvecarka', 'hrastova-glavica'):
         oo = okvir(k, ime); s = float(oo['korak'])
         ox = np.arange(oo['x'][0], oo['x'][1] + s, s); oz = np.arange(oo['z'][0], oo['z'][1] + s, s)
         OX, OZ = np.meshgrid(ox, oz)

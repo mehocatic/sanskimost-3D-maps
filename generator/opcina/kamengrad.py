@@ -3,13 +3,18 @@ spomenik osmanskim šehidima, ostaci Starog grada i kamenolom.
 
 blender -b --python-exit-code 1 --python generator/opcina/kamengrad.py
 Musalla, mihrab, kameni zid i džamija prema Google Street View i fotografijama; položaji sa satelita; ceste i voda
-iz OSM-a; kuće iz Microsoftovih tlocrta. Ostaci tvrđave su procjena (nema fotografija, plan je trokutast).
+iz OSM-a; kuće iz Microsoftovih tlocrta.
+Stari grad: prema snimcima iz zraka i sa zemlje (YouTube 2017. i 2021., fotografija „Grad na devet rijeka“) i opisu na
+Wikipediji: Gornji grad oko 100 x 25 m na stijeni, polukružna kula na zapadnom kraju, poligonalna kula s malim lučnim
+otvorom na jugoistoku, ispod stijene Donji grad (Palanka) s tri veće i nekoliko manjih prostorija. Položaj stijene sa
+satelita i OSM-a. Procjene: tlocrt zidova, visine, oblik stijene i cijeli raspored Palanke (nema snimaka).
 """
 import math, os, sys
 import numpy as np
 from mathutils import Vector, noise
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ostrvo import Ostrvo, kit, glatko, mijesaj, u_poligonu, udaljenost, zgusni, citaj, OVDJE
+import pecina as pe
 
 o = Ostrvo('kamengrad', 23)
 R = o.R; X, Z = o.X, o.Z
@@ -26,7 +31,14 @@ SPOMENIK = (-7709.0, -1833.0)
 F = (0.73, 0.68)                                          # od obeliska prema ulazu
 FN = (-0.68, 0.73)                                        # jugozapadno: tribine
 PRILAZ = [(-7694, -1819), (-7680, -1822), (-7652, -1816), (-7628, -1802)]
-TVRDJAVA = [(-8219, -1342), (-8196, -1385), (-8131, -1412)]
+TC = (-8213.0, -1397.0)                                    # sredina Gornjeg grada
+TU = (0.78, -0.62)                                         # uz hrbat, prema sjeveroistoku
+TV = (0.62, 0.78)                                          # niz liticu, prema jugoistoku
+
+
+def tv(a, b):
+    """a uz hrbat (SI), b prema litici (JI)"""
+    return TC[0] + TU[0] * a + TV[0] * b, TC[1] + TU[1] * a + TV[1] * b
 KAMENOLOM = [(-7937, -2308), (-7869, -2316), (-7808, -2278), (-7800, -2210), (-7846, -2149), (-7891, -2119), (-7952, -2134), (-7972, -2202)]
 
 
@@ -63,6 +75,25 @@ d_voda = np.full(X.shape, 1e9)
 for v in vode: d_voda = np.minimum(d_voda, udaljenost(X, Z, v[::1]))
 o.H = o.H - 1.3 * glatko((6.0 - d_voda) / 3.5)
 
+# --- stijena Starog grada: zaravan na hrptu, odsjek prema jugoistoku i terasa Donjeg grada ------------
+def h0(a, b):
+    return float(o.H0[o.indeks(*tv(a, b))])
+
+
+A_ = np.arange(-70.0, 71.0, 5.0)
+PLAT = np.convolve(np.pad([h0(a, -4) + 2.0 for a in A_], 3, mode='edge'), np.ones(7) / 7, mode='valid')
+TERASA = np.convolve(np.pad([h0(a, 32) for a in A_], 3, mode='edge'), np.ones(7) / 7, mode='valid')
+ta = (X - TC[0]) * TU[0] + (Z - TC[1]) * TU[1]
+tb = (X - TC[0]) * TV[0] + (Z - TC[1]) * TV[1]
+kraj = glatko((64.0 - np.abs(ta)) / 14.0)
+plat, terasa = np.interp(ta, A_, PLAT), np.interp(ta, A_, TERASA)
+f = kraj * glatko((tb + 24.0) / 10.0) * (tb < 10.5)
+o.H = o.H * (1 - f) + plat * f
+pad = np.interp(tb, [10.5, 14.0, 24.0], [0.0, 0.7, 1.0])
+ispod = (plat - 20.0) * (1 - pad) + terasa * pad
+f = kraj * (tb >= 10.5) * glatko((52.0 - tb) / 12.0)
+o.H = o.H * (1 - f) + ispod * f
+
 # --- boje terena: njive u trakama, mezarje, stijene -------------------------------------------------
 col = o.osnovne_boje()
 traka_ = np.floor((X * 0.90 + Z * 0.44) / 19.0 + np.floor((X * -0.44 + Z * 0.90) / 130.0) * 7).astype(int)
@@ -74,10 +105,13 @@ siva = o.sum_polje(kamenolom, 0.07)
 col[kamenolom, :3] = (np.array((0.52, 0.45, 0.32)) + siva[..., None] * 0.30)[kamenolom]
 zarasli = kamenolom & (o.sum_polje(kamenolom, 0.028, 5.0) > 0.18)
 col[zarasli, :3] = (0.28, 0.40, 0.14)
-t_krug = udaljenost(X, Z, TVRDJAVA + TVRDJAVA[:1])
-u_tvrd = maska(TVRDJAVA)
-goli = u_tvrd | (t_krug < 7)
-col[goli, :3] = (np.array((0.55, 0.50, 0.30)) + o.sum_polje(goli, 0.11)[..., None] * 0.2)[goli]
+padina = (np.abs(ta) < 90) & (tb > -40) & (tb < 90) & (o.C != 50)
+col[padina, :3] = (np.array((0.22, 0.38, 0.13)) + o.sum_polje(padina, 0.06, 7.0)[..., None] * 0.08)[padina]
+zaravan = (np.abs(ta) < 52) & (tb > -17) & (tb < 11)
+col[zaravan, :3] = (np.array((0.32, 0.42, 0.16)) + o.sum_polje(zaravan, 0.13)[..., None] * 0.16)[zaravan]
+sipar = (np.abs(ta + 8) < 46) & (tb >= 11) & (tb < 24)
+kam_ = o.sum_polje(sipar, 0.09, 2.0)
+col[sipar & (kam_ > 0.02), :3] = (np.array((0.42, 0.40, 0.31)) + kam_[..., None] * 0.2)[sipar & (kam_ > 0.02)]
 col[d_voda < 4.0, :3] = (0.20, 0.22, 0.12)
 o.teren(col)
 
@@ -258,26 +292,98 @@ o.zauzmi([sl(9 + r_ * math.cos(u_ / 10), r_ * math.sin(u_ / 10)) for r_ in range
 for s_ in (-2.6, 2.6):
     kvad(PRILAZ[-1][0], PRILAZ[-1][1] + s_, o.h_at(PRILAZ[-1][0], PRILAZ[-1][1] + s_) + o.ZR - 0.2, 0.9, 0.9, 3.0, 0.4, SB)
 
-# --- Stari grad Kamengrad: ostaci zidina na hrptu --------------------------------------------------------
-ZIDINE = (0.78, 0.72, 0.55)
-for (ax, az), (bx, bz) in zip(TVRDJAVA, TVRDJAVA[1:] + TVRDJAVA[:1]):
-    g = zgusni([(ax, az), (bx, bz)], 2.4)
-    for (px, pz), (qx, qz) in zip(g[:-1], g[1:]):
-        n_ = noise.noise(Vector((px * 0.07, pz * 0.07, 3.0)))
-        if n_ < -0.18: continue                              # urušeni dijelovi
-        v = max(0.8, 3.2 + 5.0 * n_ + R.uniform(-0.6, 0.6))
+# --- Stari grad Kamengrad: ostaci na stijeni -----------------------------------------------------------
+ZIDINE = [(0.46, 0.44, 0.37), (0.55, 0.52, 0.43), (0.36, 0.35, 0.31), (0.50, 0.43, 0.30), (0.60, 0.58, 0.50)]
+glavni, m = m, kit.Mreza('Stari grad')
+RED = 0.55
+tragovi = []
+
+
+def zid(tacke, visina, deb=1.7, rupe=-1.0, sjeme=0.0):
+    """zid po tačkama (a, b): redovi kamena do nepravilnog, urušenog vrha; rupe = prag ispod kojeg zida nema"""
+    g = zgusni([tv(a, b) for a, b in tacke], 1.1)
+    tragovi.extend(g)
+    for n_, ((px, pz), (qx, qz)) in enumerate(zip(g[:-1], g[1:])):
+        sm = noise.noise(Vector((n_ * 0.11, sjeme, 0.5)))
+        if sm < rupe: continue
+        v = visina * (1.0 + 0.7 * sm) + 1.1 * noise.noise(Vector((n_ * 0.5, sjeme, 4.0)))
         cx, cz = (px + qx) / 2, (pz + qz) / 2
-        kvad(cx, cz, o.h_at(cx, cz) + o.ZR - 1.5, math.hypot(qx - px, qz - pz) + 0.3, 1.9, v + 1.5, ugao(qx - px, qz - pz), mijesaj(ZIDINE, TAMNI, R.random() * 0.2))
-for (cx, cz), r_, v in ((TVRDJAVA[0], 5.0, 7.5), (TVRDJAVA[1], 3.6, 5.0), (TVRDJAVA[2], 2.8, 3.4)):
-    h = o.h_at(cx, cz) + o.ZR
-    for i in range(18):
-        u = math.tau * i / 18
-        if 2 <= i <= 5: continue
-        kvad(cx + r_ * math.cos(u), cz + r_ * math.sin(u), h - 2.0, 1.4, math.tau * r_ / 18 + 0.2, v + 2.0 + R.uniform(-1.4, 0.8), -u, mijesaj(ZIDINE, TAMNI, R.random() * 0.15))
-for _ in range(260):
-    x = R.uniform(-8230, -8120); z = R.uniform(-1420, -1330)
-    i, j = o.indeks(x, z)
-    if goli[i, j]: o.grudva(o.P(x, z, o.h_at(x, z) + o.ZR), R.uniform(0.4, 1.4), kit.mat_boja('Kamengrad · kamen', (0.62, 0.58, 0.45), 0.95, 0, 0), 0.55, 0.4)
+        dno = o.h_at(cx, cz) + o.ZR - 1.2
+        L = math.hypot(qx - px, qz - pz) + 0.12
+        for r_ in range(int((max(v, 0.5) + 1.2) / RED)):
+            kvad(cx, cz, dno + r_ * RED, L, deb + R.uniform(-0.25, 0.15), RED - 0.04, ugao(qx - px, qz - pz), R.choice(ZIDINE))
+        if v > 2.5 and R.random() < 0.16: o.sadi('grm', cx, cz, R.uniform(0.35, 0.7), h=dno + int((v + 1.2) / RED) * RED)
+
+
+def kula(a, b, r, k0, k1, visina, n=0, sjeme=0.0):
+    """kula: luk od k0 do k1 (stepeni; 0 = prema SI, 90 = prema JI); n > 0 daje ravne stranice (poligon)"""
+    kk = np.linspace(math.radians(k0), math.radians(k1), (n or 14) + 1)
+    zid([(a + r * math.cos(k), b + r * math.sin(k)) for k in kk], visina, 1.5, sjeme=sjeme)
+
+
+# dug zakrivljen zid uz rub litice
+zid([(-34, 5.5), (-24, 8.0), (-14, 8.8), (-4, 8.6), (6, 7.6), (14, 5.5)], 4.6, 1.8, sjeme=1.0)
+# polukružna kula na zapadnom kraju
+kula(-43, -2, 6.5, 80, 280, 6.0, sjeme=2.0)
+# poligonalna kula na jugoistoku s malim lučnim otvorom (50 x 80 cm)
+kula(24, 4, 5.8, -30, 215, 8.5, n=6, sjeme=3.0)
+okno = math.radians(92)
+ox_, oz_ = tv(24 + 6.15 * math.cos(okno), 4 + 5.3 * math.sin(okno))
+kvad(ox_, oz_, o.h_at(ox_, oz_) + o.ZR + 3.2, 0.6, 0.35, 0.8, ugao(*TU), (0.015, 0.012, 0.01))
+kvad(ox_, oz_, o.h_at(ox_, oz_) + o.ZR + 4.0, 0.34, 0.35, 0.22, ugao(*TU), (0.015, 0.012, 0.01))
+# visok uzak ostatak kule (vidi se i na satelitu kao dugačka sjenka)
+sx_, sz_ = tv(-10, 3.5)
+tragovi.append((sx_, sz_))
+dno = o.h_at(sx_, sz_) + o.ZR - 1.0
+for r_ in range(int(13.0 / RED)):
+    t_ = r_ * RED / 13.0
+    sir = 4.4 * (1 - t_) ** 0.55 + 0.7
+    pom = 1.3 * t_ + 0.4 * noise.noise(Vector((r_ * 0.31, 7.0, 0.0)))
+    for k_ in range(int(sir / 0.7) + 1):
+        a_ = -10 - sir / 2 + k_ * 0.7 + pom
+        x_, z_ = tv(a_, 3.5 + 0.25 * noise.noise(Vector((k_ * 0.9, r_ * 0.4, 1.0))))
+        kvad(x_, z_, dno + r_ * RED, 0.72, 1.9 - 0.7 * t_, RED - 0.03, ugao(*TU), R.choice(ZIDINE))
+# sjeverozapadni zid, urušen na više mjesta, poprečni i krajnji zid
+zid([(-42, -8.5), (-22, -11.5), (2, -12.5), (24, -10.5), (40, -4.0)], 2.2, 1.5, rupe=-0.12, sjeme=4.0)
+zid([(3, -12.0), (4.5, 7.0)], 1.7, 1.2, rupe=-0.2, sjeme=5.0)
+zid([(40, -4.0), (37, 1.0), (30, 6.0)], 3.2, 1.6, rupe=-0.3, sjeme=6.0)
+# Donji grad (Palanka): niski bedemi s tri veće i nekoliko manjih prostorija
+zid([(-24, 27), (-22, 42), (28, 42), (31, 27)], 1.8, 1.3, rupe=-0.25, sjeme=7.0)
+zid([(-24, 27), (31, 27)], 1.2, 1.1, rupe=-0.15, sjeme=8.0)
+for n_, a_ in enumerate((-6, 12)): zid([(a_, 27), (a_, 42)], 1.2, 1.0, rupe=-0.2, sjeme=9.0 + n_)
+for n_, a_ in enumerate((-15, 2, 21)): zid([(a_, 34), (a_, 42)], 0.8, 0.9, sjeme=12.0 + n_)
+zid([(-24, 34), (-6, 34)], 0.8, 0.9, rupe=-0.2, sjeme=15.0)
+m.objekat(o.kolekcija('Kamengrad'), kit.mat_atribut('Kamengrad · stari grad', 0.95))
+m = glavni
+
+# litica od bijelog krečnjaka prema dolini
+okv = pe.Okvir(*tv(0, 14.0), *TV)
+POD_L = float(np.interp(0.0, A_, PLAT)) - 24.0
+
+
+def vrh_l(u):
+    w = float(glatko((62.0 - abs(u)) / 20.0))
+    p = float(np.interp(u, A_, PLAT))
+    return POD_L + 4.0 + (p + 0.2 - POD_L - 4.0) * w + 1.1 * noise.noise(Vector((u * 0.13, 5.0, 0.0))) * w
+
+
+def dubina_l(u, h):
+    v = min(max((h - POD_L) / 24.0, 0.0), 1.0)
+    return -3.0 + 5.4 * v + 2.6 * noise.noise(Vector((u * 0.055, h * 0.04, 3.0)))
+
+
+def boja_l(p, v):
+    return mijesaj(pe.boja_vapnenca(p, v), (0.62, 0.60, 0.53), 0.38 if noise.noise(Vector(p) * 0.11) > -0.15 else 0.1)
+
+
+police = pe.litica(o, okv, POD_L, -60.0, 62.0, vrh_l, dubina_l, boja=boja_l, kapa=4.5, hrapavo=1.5, ime='Litica Starog grada')
+for x_, z_, h_, v_ in police:
+    if R.random() < 0.34: o.sadi('grm', x_, z_, R.uniform(0.35, 0.9), h=h_ - 0.3)
+stijena_mat = kit.mat_boja('Kamengrad · krš', (0.56, 0.54, 0.46), 0.95, 0, 0)
+for _ in range(230):                                         # odlomljene gromade pod liticom i po zaravni
+    a_, b_ = R.uniform(-58, 60), R.uniform(13, 25) if R.random() < 0.8 else R.uniform(-15, 7)
+    x_, z_ = tv(a_, b_)
+    o.grudva(o.P(x_, z_, o.h_at(x_, z_) + o.ZR), R.uniform(0.4, 1.9 if b_ > 12 else 0.8), stijena_mat, 0.6, 0.45)
 for _ in range(240):                                         # gromade u kamenolomu
     x = R.uniform(-7970, -7800); z = R.uniform(-2315, -2120)
     i, j = o.indeks(x, z)
@@ -332,17 +438,40 @@ for c in o.pod['ceste']:
 glavna.objekat(o.kolekcija('Putevi'), kit.mat_atribut('Kamengrad · asfalt', 0.85))
 
 mezarje = maska(MEZARJE)
-o.zauzeto |= mezarje | kamenolom | goli | maska(DVORISTE) | maska(SKOLSKO)
+o.zauzeto |= mezarje | kamenolom | maska(DVORISTE) | maska(SKOLSKO)
+o.zauzeto |= (np.abs(ta) < 58) & (tb > 8) & (tb < 18)
+o.zauzmi(tragovi, 1.9)
 o.zauzmi([MUS], 12.0)
 
 
 def uslov(x, z, i, j):
+    a_, b_ = ta[i, j], tb[i, j]
+    if abs(a_) < 52 and -15 < b_ < 8:                         # zaravan na stijeni: rijetko nisko drveće
+        return 0.45 if R.random() < 0.25 else 0
+    if abs(a_) < 34 and 22 < b_ < 48: return 0.55 if R.random() < 0.3 else 0      # Palanka zarasla, ali vidljiva
+    if abs(a_) < 75 and -45 < b_ < 75: return 0.55
     if njive[i, j] and R.random() < 0.7: return 0             # otvorene njive u dolini
     if math.hypot(x - MUS[0], z - MUS[1]) < 55 and o.C[i, j] != 10: return 0
     return 1.0
 
 
 o.suma(4.9, uslov, cetinari=0.1)
+for _ in range(2100):                                         # šuma i šikara na strmini pod stijenom
+    a_, b_ = R.uniform(-80, 80), R.uniform(18, 80)
+    x_, z_ = tv(a_, b_)
+    i_, j_ = o.indeks(x_, z_)
+    if o.zauzeto[i_, j_]: continue
+    palanka = -30 < a_ < 37 and 24 < b_ < 47
+    if palanka or b_ < 24: o.sadi('grm', x_, z_, R.uniform(0.4, 1.1))
+    else: o.sadi('listopadno', x_, z_, R.uniform(0.55, 0.95))
+for a0_, a1_, n_ in ((34, 80, 340), (-80, -42, 200)):          # krajevi stijene urastaju u šumu
+    for _ in range(n_):
+        x_, z_ = tv(R.uniform(a0_, a1_), R.uniform(14, 30))
+        o.sadi('listopadno' if R.random() < 0.55 else 'grm', x_, z_, R.uniform(0.55, 1.0))
+for _ in range(380):                                          # grmlje po zaravni i oko zidina
+    x_, z_ = tv(R.uniform(-56, 54), R.uniform(-24, 9))
+    i_, j_ = o.indeks(x_, z_)
+    if not o.zauzeto[i_, j_]: o.sadi('grm', x_, z_, R.uniform(0.35, 1.0))
 for i, j in zip(*np.nonzero(zarasli)):
     if R.random() < 0.12: o.sadi('grm', float(X[i, j]), float(Z[i, j]), R.uniform(0.7, 1.8))
 for x, z in STABLA: o.sadi('listopadno', x, z, 2.1)

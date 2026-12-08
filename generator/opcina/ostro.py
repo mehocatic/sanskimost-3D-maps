@@ -129,7 +129,10 @@ class Piramida:
 
     def spremi(s, a, n, x, y):
         """a: RGBA niz; potpuno providne pločice se ne spremaju"""
-        if a[..., 3].max() == 0: return False
+        if a[..., 3].max() == 0:
+            if os.path.exists(s.put(n, x, y)): os.remove(s.put(n, x, y))     # ponovni render je ispraznio pločicu
+            s.ima[n].discard((x, y))
+            return False
         os.makedirs(os.path.join(s.dir, str(n)), exist_ok=True)
         im = Image.fromarray(a[..., :3] if a[..., 3].min() == 255 else a)
         im.save(s.put(n, x, y), quality=KVALITET, method=4)
@@ -145,7 +148,9 @@ class Piramida:
                 x, y = 2 * c + i, 2 * r + j
                 x0 = i * DZ + 1 - (OV if x else 0); y0 = j * DZ + 1 - (OV if y else 0)
                 x1 = (i + 1) * DZ + 1 + (OV if x < nx - 1 else 0); y1 = (j + 1) * DZ + 1 + (OV if y < ny - 1 else 0)
+                bila = (x, y) in s.ima[s.maxn]
                 if s.spremi(a[y0:y1, x0:x1], s.maxn, x, y): nove.append((x, y))
+                elif bila: s.prljave.add((x, y))
         return nove
 
     def jezgro(s, n, x, y, kes):

@@ -40,6 +40,11 @@ def h_at(x, z):
     return visina(H, x, z) - ZR
 
 
+def na_karti(x, z):
+    """preko ivice terena se ništa ne crta, inače lebdi u prazno"""
+    return X0 <= x <= ob['x1'] and Z0 <= z <= ob['z1']
+
+
 kit.h_at = h_at
 _materijali = {}
 _novi = kit.mat_atribut
@@ -250,6 +255,7 @@ def gradi_ceste(bb):
             most.append(visina(H0, x, z) - visina(H, x, z) > 0.7)
         for i in range(len(g) - 1):
             if not (unutar(*g[i], bb) or unutar(*g[i + 1], bb)): continue
+            if not (na_karti(*g[i]) and na_karti(*g[i + 1])): continue
             q = [R[i], R[i + 1], L[i + 1], L[i]]
             a, b, d_ = np.array(q[0]), np.array(q[1]), np.array(q[3])
             if np.cross(b - a, d_ - a)[2] < 0: q = q[::-1]
@@ -266,7 +272,11 @@ def gradi_ceste(bb):
                         mostovi.kutija(a[0], a[1], a[2], 0.2, 0.2, 1.0, ang, kit.boja('ograda'))
         if c['v'] in ('trunk', 'primary', 'secondary', 'tertiary') and not c['makadam']:
             pts = [((l[0] + r[0]) / 2, (l[1] + r[1]) / 2, l[2]) for l, r in zip(L, R)]
-            kit.isprekidana(oznake, pts, 0.02, sir=0.3)
+            niz = []
+            for q, tacka in zip(pts + [None], list(g) + [None]):
+                if q is not None and na_karti(*tacka): niz.append(q); continue
+                if len(niz) > 1: kit.isprekidana(oznake, niz, 0.02, sir=0.3)
+                niz = []
     C = kol('Ceste')
     for m in (kolo, oznake, mostovi): m.objekat(C, kit.mat_atribut('Oštro · ' + m.ime, 0.85))
 
@@ -281,6 +291,7 @@ def gradi_vode(bb):
         for (x, z, h), (nx, nz) in zip(t, N):
             verts.append((x + nx * w, -(z + nz * w), h - ZR + dig + w * 1e-4)); verts.append((x - nx * w, -(z - nz * w), h - ZR + dig + w * 1e-4))
         for i in range(len(t) - 1):
+            if not (na_karti(*t[i][:2]) and na_karti(*t[i + 1][:2])): continue
             if unutar(t[i][0], t[i][1], bb, w) or unutar(t[i + 1][0], t[i + 1][1], bb, w):
                 a = baza + 2 * i
                 f = (a, a + 1, a + 3, a + 2)
@@ -347,6 +358,7 @@ def gradi_zgrade(V, rect, bb):
     lista = []
     for n in dodiruje(OZ, bb):
         z_ = ob['zgrade'][n]; x, z = z_['points'][0]
+        if not all(na_karti(*q) for q in z_['points']): continue
         px, py = V.piksel(x, z, visina(H, x, z) - ZR)
         if rect[0] <= px <= rect[2] and rect[1] <= py <= rect[3]: lista.append(z_)
     C = kol('Zgrade')
