@@ -188,3 +188,10 @@ betonska terasa s crnim krovom prema Sani, podignuta iznad kamenog zida. Mjere t
 - `krovovi.py` nije modul nego zajednički dijelovi (kosi krov, prozori, lukovi, klupa).
 
 GAT i apoteka Eše crta samo modul `firme` (ranije ih je `bitne_zgrade` crtao drugi put preko toga).
+
+## Sparkasse, BBI i zgrade uz ZiraatBank
+
+`banke` je zgrada Sparkasse i Bosna Bank International na Trgu oslobodilaca s parkingom, platoom, kioskom i pločnikom
+(zamjenjuje stari model iz Centar.blend). `square` su dvije zgrade s mansardom istočno od ZiraatBanke. Sve po Street
+Viewu (avgust 2024.); mjere, začelja i strane koje se ne vide su procjena.
+
