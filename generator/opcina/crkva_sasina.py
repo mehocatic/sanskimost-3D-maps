@@ -62,3 +62,9 @@ def zatravi(rgb, TLO, x0, z0, P, kol0, red0):
 def tlo(d, h_at, u, v):
     p = d.p(u, v, 0)
     return h_at(p[0], -p[1])
+
+
+def krst(d, u, v, h, vis, rgb=KAPA, debljina=0.1):
+    """krst okrenut pročelju: poprečna prečka ide po širini crkve"""
+    d.kvadar(u, v, h, debljina, debljina, vis, rgb)
+    d.kvadar(u, v, h + vis * 0.62, debljina, vis * 0.6, debljina, rgb)
