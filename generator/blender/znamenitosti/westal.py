@@ -44,7 +44,6 @@ def red_auta(a, b, broj, popreko=True, popunjenost=0.75):
 
 red_auta((403.0, 513.0), (428.0, 508.0), 9)
 red_auta((412.0, 500.0), (427.0, 494.0), 6)
-red_auta((405.0, 533.0), (433.0, 526.0), 9, popunjenost=0.55)
 
 # ------------------------------------------- glavna hala -------------------------------------------
 H = tlocrt([(461.0, 492.0), (477.0, 489.0), (491.0, 538.0), (473.0, 543.0)])
@@ -194,7 +193,12 @@ for x, z, duz in ((356.0, 527.0, 7.0), (360.0, 530.5, 6.0), (386.0, 521.0, 5.0))
     p = B((x, z))
     for k_ in range(5):
         m.kutija(p.x, p.y + k_ * 0.28, zt(p.x, p.y) + 0.1, duz, 0.18, 0.18, 0.4, boja('#6f5a48'))
-vozilo(394.0, 512.0, 1.2); vozilo(377.0, 524.0, 0.4)
+vozilo(390.0, 512.0, 1.2); vozilo(377.0, 524.0, 0.4)
+polje_paleta((406.0, 535.0), (430.0, 530.0), 3, 1.5, 0.3)   # skladište iza druge ograde
+# dvije ograde odvajaju oba skladišta od parkinga (po korisniku)
+METAL = boja('#4a4f55')
+ograda(m, [(399.0, 531.5), (435.5, 516.0)], 2.0, METAL, 1.2, (0.12, 0.55, 0.97), 0.1)
+ograda(m, [(398.0, 531.5), (396.3, 482.5)], 2.0, METAL, 1.2, (0.12, 0.55, 0.97), 0.1)
 zid(m, [(333.0, 530.0), (334.0, 546.0), (345.0, 552.0), (383.0, 549.5)], 1.8, 0.2, boja('#b9b7ae'), OKVIR)
 
 m.objekat(col, kit.mat_atribut('Westal · boje', 0.75))
