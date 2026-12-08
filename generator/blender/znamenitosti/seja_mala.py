@@ -34,7 +34,7 @@ def prozor(ploha, blok, c, h, sir, vis, roletna=0.0):
 # --------------------------------------------- blok s trgovinom -----------------------------------------------
 P = tlocrt([(-1036.0, -253.0), (-1051.5, -255.0), (-1050.5, -267.0), (-1034.2, -268.2)])
 z0 = min(zt(p.x, p.y) for p in P)
-PRIZ, VIS = 3.8, 10.4
+PRIZ, VIS = 3.8, 11.2                  # visok parapet nad lođama nosi natpis
 for i in range(len(P)):
     L, u_, n, blok, ploha, tacka = lice(P, m, i, z0)
     ploha(0.0, L, -1.0, 0.25, SOKL)
@@ -70,20 +70,15 @@ for i in range(len(P)):
             s = (12.4 + (j % 3) * 0.85) * k
             blok(s, 0.15 + (j // 3) * 0.55, 0.75, 0.6, 0.45, DRVO, 0.1)
             blok(s, 0.58 + (j // 3) * 0.55, 0.6, 0.45, 0.08, rnd.choice((boja('#c9531f'), boja('#7aa032'), boja('#d8b52a'))), 0.18)
-        # veliki plavi natpis SEJA ispod lođa
-        mjesto = tacka(7.6 * k, 4.85, 0.12)
-        tekst(col, 'SEJA ulica', 'SEJA', mjesto, n, 2.55, 9.0, tuple(PLAVA), 0.25)
-        blok(7.6 * k, 3.98, 8.8, 0.06, 0.16, PLAVA)
+        # veliki plavi natpis SEJA na vrhu pročelja, iznad lođa
+        tekst(col, 'SEJA ulica', 'SEJA', tacka(7.65 * k, 10.1, 0.12), n, 2.55, 9.0, tuple(PLAVA), 0.25)
+        blok(7.65 * k, 8.86, 7.6, 0.06, 0.16, PLAVA)
         # tamna obloga na sjevernom i južnom kraju
         blok(L - 0.9, 0.0, 1.9, 0.75, 7.2, TAMNO)
         for j in range(6): blok(L - 1.7 + j * 0.3, 0.2, 0.05, 0.8, 6.9, LIM)
         blok(0.75, 8.6, 1.5, 0.3, 3.4, LIM)
         for j in range(5): blok(0.2 + j * 0.28, 8.6, 0.06, 0.34, 3.4, TAMNO)
         blok(0.9, 8.0, 1.0, 0.45, 0.7, OKVIR, 0.3)              # vanjska jedinica klime
-    elif n.y > 0.8:                                             # sjeverni zid: slijep, s velikim natpisom
-        mjesto = tacka(L / 2, 6.6, 0.12)
-        tekst(col, 'SEJA sjever', 'SEJA', mjesto, n, 3.9, L - 3.0, tuple(PLAVA), 0.25)
-        blok(L / 2, 4.55, L - 3.2, 0.06, 0.28, PLAVA)
     elif n.x < -0.8 or n.y < -0.8:
         br = max(1, int(L // 3.6))
         for j in range(br):
