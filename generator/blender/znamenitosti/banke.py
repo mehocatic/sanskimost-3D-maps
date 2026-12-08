@@ -42,3 +42,28 @@ def kamen(ploha, s0, s1, za, zb):
 def klima(blok, s, z):
     blok(s, z, 0.85, 0.3, 0.55, BIJELA); blok(s, z + 0.09, 0.4, 0.04, 0.37, OKVIR, 0.3)
 
+# ---------------------------------------- zidovi ------------------------------------------------------
+for i in range(len(P)):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    ploha(0, L, -0.8, H, BIJELA)
+    if n.x > 0.7:                                             # istočno pročelje (lijevo jug, desno sjever)
+        BBI = L * 0.6
+        kamen(ploha, 0, BBI, -0.5, 3.1)
+        for k_ in range(3): prozor(ploha, 1.7 + k_ * (BBI - 2.4) / 3 + 0.4, 2.3, 1.0, 2.8)
+        for s in (2.2, 5.9, 9.4, 12.6): prozor(ploha, s * L / 17.0, 2.3, 4.25, 5.65)
+        # plavi natpis s bijelim poljem za znak
+        ploha(1.0, BBI - 0.6, 3.2, 3.95, PLAVA, 0.12)
+        ploha(1.1, 2.2, 3.27, 3.88, BIJELA, 0.15)
+        for k_ in range(3): ploha(1.22 + k_ * 0.3, 1.42 + k_ * 0.3, 3.36, 3.79, PLAVA, 0.17)
+        tekst(col, 'Natpis BBI', 'Bosna Bank International', tacka((2.4 + BBI - 0.6) / 2, 3.57, 0.2), n, 0.55, BBI - 3.4, tuple(BIJELA), 1.5)
+        # uvučen ulaz u Sparkasse
+        ploha(BBI + 0.1, BBI + 2.9, 0.35, 3.0, OKVIR, 0.05)
+        for k_ in range(3): ploha(BBI + 0.25 + k_ * 0.9, BBI + 0.95 + k_ * 0.9, 0.45, 2.85, STAKLO, 0.08)
+        ploha(BBI + 3.2, BBI + 3.9, 0.35, 2.5, PLAVA, 0.07)    # bankomat
+        ploha(BBI + 3.3, BBI + 3.8, 1.3, 1.8, STAKLO, 0.1)
+        for s in (L - 3.0, L - 1.7): klima(blok, s, 4.55)
+        klima(blok, L - 2.6, 1.6)
+        # natpis SPARKASSE s crvenim znakom
+        tekst(col, 'Natpis Sparkasse', 'SPARKASSE', tacka(L - 2.5, 3.65, 0.12), n, 0.66, 3.4, tuple(PLAVA), 1.2)
+        ploha(L - 0.65, L - 0.15, 3.38, 3.92, CRVENA, 0.1)
+        tekst(col, 'Znak Sparkasse', 'S', tacka(L - 0.4, 3.65, 0.14), n, 0.5, 0.4, tuple(BIJELA), 1.2)
