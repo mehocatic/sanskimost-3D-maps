@@ -35,3 +35,8 @@ HM = OBALA + 0.9
 for kraj in (K_J, K_S, SP):
     f = glatko((20 - np.hypot(o.X - kraj[0], o.Z - kraj[1])) / 12) * (1 - korito)
     o.H = o.H * (1 - f) + HM * f
+col = o.osnovne_boje()
+col[d < 29, :3] = (0.46, 0.40, 0.28)
+col[d < 22, :3] = (0.14, 0.20, 0.12)
+o.teren(col)
+
