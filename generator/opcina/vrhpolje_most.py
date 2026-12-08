@@ -96,3 +96,10 @@ for strana in (-1, 1):
         m.kutija(a[0], -a[1], a[2] - o.ZR, 0.14, 0.14, 1.15, math.atan2(-(b[1] - a[1]), b[0] - a[0]), HRDJA)
         for h in (0.6, 1.1):
             pe.greda(m, (a[0], -a[1], a[2] - o.ZR + h), (b[0], -b[1], b[2] - o.ZR + h), 0.1, 0.12, HRDJA)
+smjer = (K_S[0] - K_J[0], K_S[1] - K_J[1]); L = math.hypot(*smjer)
+ang = math.atan2(-smjer[1], smjer[0])
+kit.traka(m, [(p[0], -p[1], HM + 0.3 - o.ZR - 0.9) for p in (K_J, K_S)], 8.8, 0.0, (0.30, 0.29, 0.27), pratiteren=False)
+for f in (0.2, 0.4, 0.6, 0.8):
+    x, z = K_J[0] + smjer[0] * f, K_J[1] + smjer[1] * f
+    m.kutija(x, -z, VODA - o.ZR - 2.5, 1.6, 7.0, HM - VODA + 2.0, ang, (0.46, 0.44, 0.40))
+
