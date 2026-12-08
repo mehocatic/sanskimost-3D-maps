@@ -59,3 +59,23 @@ for dx, dy in ((-0.45, -0.45), (0.45, -0.45), (0.45, 0.45), (-0.45, 0.45)):
     greda(m, (q.x + dx, q.y + dy, z), (q.x + dx, q.y + dy, z + 2.1), 0.1, boja('#2f6fb5'))
 obje_strane(m, [(q.x - 0.4, q.y - 0.55, z + 1.4), (q.x + 0.4, q.y - 0.55, z + 1.4),
                 (q.x + 0.4, q.y - 2.9, z + 0.25), (q.x - 0.4, q.y - 2.9, z + 0.25)], boja('#e8b52a'))
+
+# ============================================ garaže, spremišta i kontejneri ============================
+P = tlocrt('ms_669_707'); z0 = min(zt(p.x, p.y) for p in P)
+ZID_G = boja('#a69c8c'); VRATA_G = boja('#4f3328'); MREZA_G = boja('#3f6b4a')
+for i in range(len(P)):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    ploha(0, L, -0.5, 2.7, ZID_G)
+    blok(L / 2, 2.7, L + 0.3, 0.2, 0.22, boja('#7d766a'), 0.0)
+    if L > 10:
+        for j in range(5):
+            s = L * (j + 0.5) / 5
+            if j in (0, 3):                                                  # mrežasta zelena vrata
+                ploha(s - 1.1, s + 1.1, 0.05, 2.3, MREZA_G, 0.05); ploha(s - 0.98, s + 0.98, 0.15, 2.2, boja('#2c2e2c'), 0.07)
+                for k_ in range(1, 6): ploha(s - 1.1 + k_ * 0.37, s - 1.06 + k_ * 0.37, 0.15, 2.2, MREZA_G, 0.09)
+            else:
+                ploha(s - 1.2, s + 1.2, 0.05, 2.35, VRATA_G, 0.05); ploha(s - 0.03, s + 0.03, 0.05, 2.35, boja('#33211a'), 0.07)
+ploha_krova(m, P, z0 + 2.75, boja('#8d887d'))
+for p, rgb in (((657.4, 709.6), boja('#2f5fa8')), ((656.9, 708.0), boja('#2f5fa8')), ((681.2, 704.8), boja('#3c7a45'))):
+    q = B(p); z = zt(q.x, q.y)                                               # kontejneri
+    m.kutija(q.x, q.y, z + 0.15, 1.35, 1.05, 1.0, 0.35, rgb); m.kutija(q.x, q.y, z + 1.15, 1.45, 1.15, 0.16, 0.35, TAMNO if False else boja('#33383d'))
