@@ -152,3 +152,14 @@ plast(sest(1.45, 0.0), sest(1.45, 1.0), OKVIR); plast(sest(1.45, 1.0), sest(1.45
 plast(sest(2.1, 2.6), sest(0.8, 3.3), OKVIR); plast(sest(0.8, 3.3), sest(0.55, 3.65), CRNO); plast(sest(0.9, 3.65), sest(0.05, 4.2), OKVIR)
 obje_strane(m, [(K.x - 2.6, K.y + 0.2, zk + 2.35), (K.x - 1.2, K.y - 1.4, zk + 2.35), (K.x - 1.2, K.y + 1.4, zk + 2.35)], boja('#1f6b45'))
 
+# ---------------------------------------- pločnik ispred pročelja i uz južnu stranu ------------------
+for i in range(len(P)):
+    L, t, n, blok, ploha, tacka = lice(P, m, i, z0)
+    sirina = 4.2 if n.x > 0.7 else 2.4 if n.y < -0.7 else 0.0
+    if not sirina: continue
+    a, b = P[i] - t * 1.2, P[(i + 1) % len(P)] + t * 1.2
+    pts = smjer_ccw([a, b, b + n * sirina, a + n * sirina])
+    ocisti_zelenilo(lambda q: unutra(pts, q))
+    ploha_po_terenu(m, pts, lambda p: zt(p.x, p.y) + 0.065, PLOCE, 1.2)
+    greda(m, (a.x + n.x * sirina, a.y + n.y * sirina, zt(a.x, a.y) + 0.09), (b.x + n.x * sirina, b.y + n.y * sirina, zt(b.x, b.y) + 0.09), 0.18, BETON)
+
