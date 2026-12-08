@@ -113,3 +113,29 @@ else:
         o.zauzmi(staza, 1.5)
 o.putevi()
 
+# raslinje: gusta šuma, čist samo prostor pred otvorom
+o.zauzeto |= (np.abs(U) < SIR / 2 + 1) & (D > -13) & (D < 7)
+o.zauzmi([(x, z) for x, z in (potok if IME == 'japra-izvor' else []) if o.u_okviru(x, z, 1)], 4.0)
+
+
+def uslov(x, z, i, j):
+    d = D[i, j]; u = abs(U[i, j])
+    if d < 0 and d > -48 and u < 22: return 0.0 if d > -26 else 0.5     # pogled na ulaz
+    if o.C[i, j] != 10 and math.dist((x, z), (CX, CZ)) > 60: return 0.7
+    return 0.55 if math.dist((x, z), (CX, CZ)) < 30 else 1.0
+
+
+o.suma(3.9, uslov, cetinari=0.06)
+for x, z, h, v in police:
+    if R.random() < (0.75 if v >= 1 else 0.28): o.sadi('grm', x, z, R.uniform(0.45, 1.1), h - 0.4)
+for _ in range(700):
+    u = R.uniform(-30, 30); d = R.uniform(-45, 6)
+    if abs(u) < SIR / 2 - 1 and -9 < d < 4: continue
+    x, z = F.xz(u, d)
+    i, j = o.indeks(x, z)
+    if o.u_okviru(x, z, 4) and not (IME == 'japra-izvor' and d_p[i, j] < 4): o.sadi('grm', x, z, R.uniform(0.25, 0.8))
+for u, pola, vis in OTVORI:
+    pe.ocisti(o, F, u - pola - 1.0, u + pola + 1.0, -7.0, 9.0)
+o.zavrsi()
+log_az = math.degrees(math.atan2(SMJER[0], -SMJER[1])) % 360
+print('STIJENA GLEDA', IME, round(log_az))
