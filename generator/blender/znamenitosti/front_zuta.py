@@ -47,3 +47,20 @@ def garaza(ploha, s, sir=2.7, van=0.0):
     ploha(s - sir / 2, s + sir / 2, 0.05, 2.2, GARAZA, van + 0.07)
     for t in range(1, 5): ploha(s - sir / 2, s + sir / 2, 0.05 + t * 0.43, 0.08 + t * 0.43, FUGA, van + 0.09)
 
+def balkon(blok, ploha, s, z, sir, dub, zastakljen=False, van=0.0):
+    """ploča, vrata, željezna ograda od šipki; zastakljen: bijeli prozori iznad ograde"""
+    ploha(s - 0.55, s + 0.55, z + 0.1, z + 2.25, OKVIR_, van + 0.04)
+    ploha(s - 0.45, s + 0.45, z + 0.16, z + 2.18, STAKLO, van + 0.07)
+    blok(s, z - 0.04, sir, dub, 0.18, PLOCA, van)
+    blok(s, z + 1.08, sir, 0.09, 0.09, OGRADA, van + dub - 0.09)
+    blok(s, z + 0.3, sir, 0.05, 0.06, OGRADA, van + dub - 0.07)
+    for t in range(int(sir / 0.22) + 1):
+        blok(s - sir / 2 + 0.03 + t * (sir - 0.06) / max(1, int(sir / 0.22)), z + 0.14, 0.045, 0.045, 0.96, OGRADA, van + dub - 0.07)
+    for k_ in (-1, 1):
+        blok(s + k_ * (sir / 2 - 0.04), z + 1.08, 0.07, dub, 0.09, OGRADA, van)
+        blok(s + k_ * (sir / 2 - 0.04), z + 0.14, 0.05, 0.05, 0.96, OGRADA, van + dub - 0.07)
+    if zastakljen:
+        blok(s, z + 1.17, sir - 0.1, 0.06, 1.35, STAKLO, van + dub - 0.12)
+        for t in range(5): blok(s - sir / 2 + 0.08 + t * (sir - 0.16) / 4, z + 1.17, 0.09, 0.09, 1.35, OKVIR_, van + dub - 0.1)
+        for h_ in (1.17, 1.85, 2.5): blok(s, z + h_, sir - 0.06, 0.1, 0.08, OKVIR_, van + dub - 0.11)
+
