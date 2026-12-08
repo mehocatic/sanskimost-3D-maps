@@ -455,3 +455,50 @@ def fajtovci(d, h_at):
     d.alem(-10.4, -7.8, 35.2, 1.2)
     turbe(d, h_at)
     dvoriste_f(d, h_at)
+
+
+def turbe(d, h_at):
+    """turbe generala Mehmeda Alagića: četiri mermerna stuba koji se sužavaju, prošupljena rešetkasta kupola,
+    bijeli nišan, mezar pod cvijećem, hromirana ograda i table na zidu džamije"""
+    u0, v0, r = 11.6, 6.2, 2.0
+    d.kvadar(u0, v0, -1.2, 5.2, 5.2, 1.45, boja('#5d6064'))          # postolje
+    d.kvadar(u0, v0, 0.25, 3.9, 3.9, 0.06, TRAVA_F)
+    ugl = [(u0 - r, v0 - r), (u0 + r, v0 - r), (u0 + r, v0 + r), (u0 - r, v0 + r)]
+    for su, sv in ugl:
+        d.valjak(su, sv, 0.42, 0.24, 0.25, 4.4, MERMER, 4, vrh=MERMER)
+    def greda(p, q, deb=0.22):                                       # tanka greda kao niz kutijica
+        for i in range(13):
+            t = i / 12
+            d.kvadar(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t,
+                     deb, deb, deb, RESETKA)
+    vrh = (u0, v0, 5.6)
+    for i in range(4):                                               # lučni rubovi i rebra do vrha
+        a, b = ugl[i], ugl[(i + 1) % 4]
+        sred = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 5.0)
+        greda((a[0], a[1], 4.3), sred); greda(sred, (b[0], b[1], 4.3))
+        greda(sred, vrh)
+        pola = (u0 + (a[0] - u0) * 0.5, v0 + (a[1] - v0) * 0.5, 5.15)
+        greda((a[0], a[1], 4.3), pola); greda(pola, vrh)
+        for t in (0.33, 0.66):                                       # mreža u kupoli
+            p = (a[0] + (u0 - a[0]) * t, a[1] + (v0 - a[1]) * t, 4.3 + 1.3 * t)
+            q = (b[0] + (u0 - b[0]) * t, b[1] + (v0 - b[1]) * t, 4.3 + 1.3 * t)
+            greda(p, q, 0.15)
+    d.alem(u0, v0, 5.65, 0.7)
+    # bijeli nišan zaobljenog vrha s tamnim natpisom i mezar pod cvijećem
+    d.kvadar(u0 - 1.0, v0, 0.3, 0.3, 0.62, 1.75, MERMER)
+    d.valjak(u0 - 1.0, v0, 0.31, 0.1, 2.05, 2.4, MERMER, 8, vrh=MERMER)
+    for h in (1.55, 1.3, 1.1, 0.9): d.kvadar(u0 - 0.84, v0, h, 0.04, 0.4, 0.07, RESETKA)
+    for i in range(14):
+        boje = (boja('#e8e6e2'), boja('#c0392b'), boja('#e8b23a'), boja('#3f7a34'))
+        d.kvadar(u0 - 0.35 + (i % 5) * 0.34, v0 - 0.4 + (i // 5) * 0.38, 0.3, 0.28, 0.3, 0.22, boje[i % 4])
+    # hromirana ograda s tri strane; ulaz sa sjevera uz zid
+    for (au, av), (bu, bv) in (((u0 + 2.5, v0 - 2.5), (u0 + 2.5, v0 + 2.5)), ((u0 - 2.5, v0 + 2.5), (u0 + 2.5, v0 + 2.5)),
+                               ((u0 - 2.5, v0 - 2.5), (u0 + 2.5, v0 - 2.5))):
+        for i in range(9):
+            t = i / 8
+            d.kvadar(au + (bu - au) * t, av + (bv - av) * t, 0.25, 0.07, 0.07, 1.0, INOX)
+        d.kvadar((au + bu) / 2, (av + bv) / 2, 1.25, abs(bu - au) + 0.08, abs(bv - av) + 0.08, 0.08, INOX)
+    # bijele table na zidu iza turbeta
+    for sv in (4.6, 6.3):
+        d.kvadar(7.92, sv, 1.7, 0.1, 1.5, 2.0, boja('#f6f5f1'))
+        d.kvadar(7.99, sv, 2.0, 0.04, 1.1, 0.9, boja('#9aa7b0'))
