@@ -27,3 +27,22 @@ def pravougaonik(poli):
     return x, z, du, dv, -t
 
 
+def tlocrti(o):
+    ms = os.path.join(KORIJEN, 'data', 'opcina', 'ms-%s.json' % o.ime)
+    dodatni = [k['points'] for k in json.load(open(ms, encoding='utf-8'))] if os.path.exists(ms) else []
+    return [p[:-1] if p[0] == p[-1] else p for p in o.pod['zgrade'] if all(o.u_okviru(x, z, 6) for x, z in p)] + dodatni
+
+
+def kuce(o, preskoci=()):
+    """okolne kuće; preskoci = [(x, z, r)] krugovi u kojima se crta poseban objekat"""
+    m = kit.Mreza('Kuće')
+    for poli in tlocrti(o):
+        x, z, du, dv, ang = pravougaonik([tuple(p) for p in poli])
+        if du < 3 or any(math.hypot(x - a, z - b) < r for a, b, r in preskoci): continue
+        o.kuca(m, x, z, du, dv, ang, visina=o.R.uniform(3.2, 3.8) if du * dv < 70 else o.R.uniform(4.8, 5.8),
+               zid=o.R.choice(ZIDOVI), krov=o.R.choice(KROVOVI), sljeme=min(2.8, 0.22 * dv + 0.7))
+        o.zauzmi([(x + math.cos(ang) * a - math.sin(ang) * b, z - math.sin(ang) * a - math.cos(ang) * b)
+                  for a in np.arange(-du / 2, du / 2 + 1, 1.5) for b in np.arange(-dv / 2, dv / 2 + 1, 1.5)], 1.5)
+    m.objekat(o.kolekcija('Kuće'), kit.mat_atribut(o.ime + ' · kuće', 0.85))
+
+
