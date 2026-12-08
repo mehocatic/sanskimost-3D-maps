@@ -73,3 +73,19 @@ def krov(z, h_sjever, h_jug, h_sljeme, sljeme_v, boja, rub, zid, pre=0.6, zabati
             z.poly([(u, -hv, h_sjever), (u, sljeme_v, h_sljeme - 0.05), (u, hv, h_jug)], zid)
 
 
+def natpis(kolekcija, z, strana, t, h, redovi, visina, boja=(0.02, 0.02, 0.03)):
+    """natpis na pročelju; redovi = [(tekst, množilac veličine)]"""
+    L, _, _ = z.strana(strana)
+    hu, hv = z.du / 2, z.dv / 2
+    o_, d, n = {'jug': ((-hu, hv), (1, 0), (0, 1)), 'sjever': ((hu, -hv), (-1, 0), (0, -1)),
+                'istok': ((hu, hv), (0, -1), (1, 0)), 'zapad': ((-hu, -hv), (0, 1), (-1, 0))}[strana]
+    p = (o_[0] + d[0] * t + n[0] * 0.15, o_[1] + d[1] * t + n[1] * 0.15)
+    nx = z.u[0] * n[0] + z.v[0] * n[1]; nz = z.u[1] * n[0] + z.v[1] * n[1]
+    for tekst, mnozilac in redovi:
+        c = bpy.data.curves.new(tekst, 'FONT'); c.body = tekst; c.size = visina * mnozilac
+        c.align_x = 'CENTER'; c.align_y = 'CENTER'; c.extrude = 0.04; c.offset = visina * mnozilac * 0.025
+        ob = bpy.data.objects.new(tekst, c); kolekcija.objects.link(ob)
+        ob.location = z.tacka(p[0], p[1], h)
+        ob.rotation_euler = (math.pi / 2, 0, math.atan2(nx, nz))
+        c.materials.append(kit.mat_boja('Natpis škole', boja, 0.6, 0, 0))
+        h -= visina * mnozilac * 1.25
