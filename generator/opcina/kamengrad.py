@@ -14,6 +14,7 @@ import numpy as np
 from mathutils import Vector, noise
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ostrvo import Ostrvo, kit, glatko, mijesaj, u_poligonu, udaljenost, zgusni, citaj, OVDJE
+import pecina as pe
 
 o = Ostrvo('kamengrad', 23)
 R = o.R; X, Z = o.X, o.Z
@@ -30,7 +31,14 @@ SPOMENIK = (-7709.0, -1833.0)
 F = (0.73, 0.68)                                          # od obeliska prema ulazu
 FN = (-0.68, 0.73)                                        # jugozapadno: tribine
 PRILAZ = [(-7694, -1819), (-7680, -1822), (-7652, -1816), (-7628, -1802)]
-TVRDJAVA = [(-8219, -1342), (-8196, -1385), (-8131, -1412)]
+TC = (-8213.0, -1397.0)                                    # sredina Gornjeg grada
+TU = (0.78, -0.62)                                         # uz hrbat, prema sjeveroistoku
+TV = (0.62, 0.78)                                          # niz liticu, prema jugoistoku
+
+
+def tv(a, b):
+    """a uz hrbat (SI), b prema litici (JI)"""
+    return TC[0] + TU[0] * a + TV[0] * b, TC[1] + TU[1] * a + TV[1] * b
 KAMENOLOM = [(-7937, -2308), (-7869, -2316), (-7808, -2278), (-7800, -2210), (-7846, -2149), (-7891, -2119), (-7952, -2134), (-7972, -2202)]
 
 
