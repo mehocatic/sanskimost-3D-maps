@@ -70,3 +70,20 @@ def zid(ploha, s0, s1, boja_, sokl=True):
     ploha(s0, s1, -0.9, H, boja_)
     if sokl: ploha(s0, s1, -0.9, 0.35, SOKL, 0.03)
 
+def sekcija(L, blok, ploha, tacka, od_istoka):
+    """sjeverno pročelje jedne stepenice: bež dio s garažama, žuti dio s ulazom i balkoni na uglu"""
+    zid_b = L - 8.7                                            # širina bež dijela
+    def raspon(d0, d1): a, b = od_istoka(d0), od_istoka(d1); return min(a, b), max(a, b)
+    if zid_b > 0.4: zid(ploha, *raspon(0, zid_b), BEZ)
+    zid(ploha, *raspon(max(0, zid_b), L), ZUTA)
+    # garaže u prizemlju, oker stubovi između njih
+    ploha(*raspon(0, max(0.0, zid_b)), 0.0, G - 0.1, OKER, 0.04) if zid_b > 0.4 else None
+    broj = 2 if zid_b > 7 else (1 if zid_b > 2.2 else 0)
+    for j in range(broj):
+        d = zid_b * (j + 0.5) / broj
+        garaza(ploha, od_istoka(d), min(3.0, zid_b / broj - 0.5), 0.0)
+    stupci = max(1, int(zid_b / 3.6)) if zid_b > 1.5 else 0
+    for j in range(stupci):
+        d = zid_b * (j + 0.5) / stupci
+        for f in range(SPRATOVA):
+            prozor(ploha, od_istoka(d), G + f * KAT + 0.95, min(1.5, zid_b / stupci - 0.5))
