@@ -49,3 +49,10 @@ for visina, debljina in ((VRH * 0.68, 0.4), (VRH * 0.98, 0.25)):
         pe.greda(m, (CX + r * math.cos(a), -(CZ + r * math.sin(a)), H - o.ZR + visina),
                  (CX + r * math.cos(b), -(CZ + r * math.sin(b)), H - o.ZR + visina), 0.2, debljina, BIJELA)
 m.kutija(CX, -CZ, H - o.ZR + VRH, 0.25, 0.25, 1.1, 0.0, BIJELA)
+# tamne ploče u podnožju, bez teksta
+for i in range(4):
+    k = math.tau * i / 4 + 0.4
+    m.kutija(CX + 1.7 * math.cos(k), -(CZ + 1.7 * math.sin(k)), H - o.ZR + 0.25, 0.14, 1.3, 1.2, -k, (0.03, 0.03, 0.035))
+selo.zastava(o, m, CX - 4.6, CZ + 1.5, TLO + 0.25, 6.5)
+m.objekat(o.kolekcija('Spomen'), kit.mat_atribut('Hrustovo · spomen', 0.7))
+
