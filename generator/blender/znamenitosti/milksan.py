@@ -171,5 +171,13 @@ for i in range(len(P)):
         ploha(L / 2 - 1.8, L / 2 + 1.8, 0.0, 3.6, boja('#5c636b'), 0.04)
 dvovodni(m, P, z0 + 5.6, 2.6, 0.45, boja('#a9acae'), boja('#5c636b'))
 
+# asfalt iza duge hale i uz sjeverni kraj škole, zemljani prilaz sjevernom dvorištu sa zapada
+am2 = kit.Mreza('Milk-San asfalt iza')
+podloga(am2, [(-149.0, -155.5), (-145.5, -153.4), (-107.9, -132.2), (-104.0, -139.0), (-109.0, -148.5),
+              (-125.0, -158.0), (-140.0, -166.0), (-151.0, -170.0), (-143.0, -158.0)], kit.boja('asfalt'), 0.06)
+am2.objekat(col, kit.mat_boja('Asfalt · Milk-San iza', kit.boja('asfalt'), 0.85))
+podloga(m, [(-188.0, -147.0), (-179.0, -142.0), (-177.0, -126.0), (-178.5, -116.0), (-184.0, -111.0),
+            (-184.0, -128.0)], boja('#9d9484'), 0.065)
+
 m.objekat(col, kit.mat_atribut('Milk-San · boje', 0.7))
 log('Milk-San: mljekara')
