@@ -69,3 +69,21 @@ k.vrata(0.7, 2.2, 2.8, BIJELO, boja('#3d3a38'))
 k.dvovodni(1.7, CRIJEP)
 k.plocnik()
 
+# ============================================ narandžasta kuća (w1080811879) ===========================
+NAR = boja('#d38a55'); SMEDJA = boja('#5a3a2c'); ZAVJESA = boja('#e0a63c'); ZELENKASTA = boja('#9fb5a4')
+k = Kuca(m, col, 'w1080811879', 6.4, NAR, sokl=boja('#b57148'))
+for t in (0.2, 0.82):
+    k.pojas(3.75, 5.75, BIJELO, 0.04, t - 0.12, t + 0.12)
+    k.prozor(t, 2.8, 3.95, 5.55, SMEDJA, STAKLO, roleta=(0.8, ZAVJESA), precke=3)
+k.pojas(3.5, 5.95, BIJELO, 0.04, 0.35, 0.68)
+k.prozor(0.54, 2.6, 3.55, 5.45, SMEDJA, STAKLO, roleta=(0.7, ZAVJESA), precke=2)
+k.balkon(0.47, k.L * 0.57, 3.45, 1.15, boja('#c98250'), SMEDJA, stubici=0.28)
+for od, do, polja in ((0.01, 0.12, 2), (0.19, 0.45, 4), (0.52, 0.66, 2), (0.72, 0.97, 4)):
+    k.izlog(od, do, 0.2, 2.8, SMEDJA, ZELENKASTA, polja=polja, gore=0.55)
+for t in (0.155, 0.62, 0.69): k.blok(t * k.L, 1.5, 0.3, 0.08, 0.55, BIJELO, 0.05)
+for t in (0.33, 0.58, 0.84): k.blok(t * k.L, 2.95, 0.55, 0.12, 0.28, BIJELO, 0.05)
+k.oluk(0.99)
+k.dvovodni(1.9, CRIJEP)
+k.dimnjak(0.6, 4.5, 2.3, boja('#b8b2a8')); k.dimnjak(0.68, 4.5, 2.3, boja('#b8b2a8'))
+k.plocnik()
+
