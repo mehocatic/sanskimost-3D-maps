@@ -20,3 +20,25 @@ def na_osi(p):
         if naj is None or (p - q).length < (p - naj).length: naj = q
     return naj
 
+class Kuca:
+    def __init__(self, m, col, tlo, H, zid, bok=None, sokl=SOKL, etaze=2, bocni=True):
+        self.m, self.col, self.H, self.zid = m, col, H, zid
+        self.bok = bok or zid
+        P = self.P = tlocrt(tlo)
+        self.z0 = min(zt(p.x, p.y) for p in P)
+        def ulicnost(i):
+            a, b = P[i], P[(i + 1) % len(P)]; s = (a + b) / 2
+            k = na_osi(s) - s
+            return (normala(P, i).dot(k.normalized()) * min((b - a).length, 30.0)) - k.length * 0.3
+        self.pr = max(range(len(P)), key=ulicnost)
+        for i in range(len(P)):
+            L, u, n, blok, ploha, tacka = lice(P, m, i, self.z0)
+            ploha(0, L, -0.8, 0.45, sokl)
+            ploha(0, L, 0.45, H, zid if i == self.pr else self.bok)
+            if bocni and i != self.pr and L > 4.0:
+                for f in range(etaze):
+                    z = f * H / etaze
+                    prozori(ploha, 0.8, L - 0.8, 3.4, 1.0, z + 1.1, z + min(2.4, H / etaze - 0.5), BIJELO, STAKLO)
+        self.L, self.u, self.n, self.blok, self.ploha, self.tacka = lice(P, m, self.pr, self.z0)
+
+    # ------------------------------------------------------------------ otvori na pročelju
