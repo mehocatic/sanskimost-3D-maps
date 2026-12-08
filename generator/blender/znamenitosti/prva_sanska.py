@@ -193,3 +193,32 @@ for i in range(len(dugo)):
             for za in (1.2, 4.3): red_prozora(blok, ploha, L, za, 1.6, 1.8, 3.6, od=1.5, do=L - 1.5)
 dvovodni(-9.3, 7.8, -56.2, -8.1, H, 2.7, 'd', BIJELO)
 
+# --- sjeveroistočni blok sa sljemenom uz pročelje ----------------------------------------------------
+H2 = 5.8
+blok_si = pravougaonik(27.2, 40.0, -20.4, -6.2)
+for i in range(len(blok_si)):
+    L, u_, n, blok, ploha, tacka = lice(blok_si, m, i, Z0)
+    ploha(0.0, L, -1.2, 0.5, SOKL)
+    ploha(0.0, L, 0.5, H2, BIJELO)
+    ploha(0.0, L, 0.5, 1.1, ZELENA, 0.02)
+    if n.dot(-UB) > 0.9:
+        red_prozora(blok, ploha, L, 4.5, 0.9, 1.5, 2.8)
+    else:
+        for za in (1.5, 3.9): red_prozora(blok, ploha, L, za, 1.4, 1.7, 3.0)
+dvovodni(27.2, 40.0, -20.4, -6.2, H2, 2.0, 's', BIJELO, lijevo=KROV_S, desno=KROV)
+
+# --- kotlovnica, dimnjak i bijela nadstrešnica pozadi ------------------------------------------------
+kot = pravougaonik(15.5, 22.2, -29.9, -20.2)
+for i in range(len(kot)):
+    L, u_, n, blok, ploha, tacka = lice(kot, m, i, Z0)
+    ploha(0.0, L, -1.2, 3.6, BIJELO)
+    if L > 7: red_prozora(blok, ploha, L, 1.5, 1.0, 1.3, 2.8)
+    blok(L / 2, 3.55, L + 0.2, 0.2, 0.15, RUB)
+ploha_krova(m, kot, Z0 + 3.62, RAVNI)
+kutija(16.2, -26.3, 0.0, 1.5, 1.5, 17.5, DIMNJAK)
+kutija(16.2, -26.3, 17.5, 1.8, 1.8, 0.35, SOKL)
+for z in (6.0, 11.5): kutija(16.2, -26.3, z, 1.6, 1.6, 0.18, SOKL)
+for s, d in ((22.6, -20.6), (26.8, -20.6), (22.6, -24.2), (26.8, -24.2)):
+    kutija(s, d, 0.0, 0.16, 0.16, 2.9, SOKL)
+kutija(24.7, -22.4, 2.9, 4.8, 4.2, 0.16, BIJELO)
+
