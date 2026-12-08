@@ -37,3 +37,5 @@ for i in range(len(P)):
             ploha(s - 0.48, s + 0.48, 2.28, 2.36, BIJELO, 0.11)
         for t in (0.15, 0.75):                               # mali otvori za zrak pod krovom
             ploha(L * t - 0.18, L * t + 0.18, 5.2, 5.5, BIJELO, 0.05)
+    elif i not in zaobljene and L > 3.0:
+        prozori(ploha, 0.5, L - 0.5, 2.2, 1.1, 1.3, 3.5, BIJELO, STAKLO)
