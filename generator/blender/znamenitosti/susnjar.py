@@ -89,3 +89,12 @@ plast(p0, p1, (METAL_T, SJENA, METAL_S, METAL_T)); plast(p1, p2, (METAL_S, METAL
 p3, p4, p5 = prsten(3.1, 4.4, faza=0.35), prsten(2.7, 7.0, faza=0.1), prsten(1.7, 9.2, faza=0.4)
 p2b = prsten(1.7, 2.7, faza=0.2)
 plast(p2b, p3, (METAL_S, METAL, METAL_T)); plast(p3, p4, (METAL, METAL_T, METAL_S, METAL)); plast(p4, p5, (METAL_S, METAL, METAL_T))
+# srednji vrh: visok, s dvije kose plohe i zaobljenim tjemenom
+vrh_pr = [(-1.25, 9.0), (1.25, 9.0), (1.0, 11.4), (0.55, 12.9), (0.0, 13.4), (-0.7, 12.7), (-1.15, 11.0)]
+for s in (-0.7, 0.7):
+    obje_strane(m, [W(a, s, z) for a, z in vrh_pr], METAL if s > 0 else METAL_S)
+for i in range(len(vrh_pr)):
+    (a0, z0_), (a1, z1_) = vrh_pr[i], vrh_pr[(i + 1) % len(vrh_pr)]
+    obje_strane(m, [W(a0, -0.7, z0_), W(a1, -0.7, z1_), W(a1, 0.7, z1_), W(a0, 0.7, z0_)], METAL_T)
+for s in (-0.72, 0.72):                                    # tamni prorez na vrhu
+    obje_strane(m, [W(-0.45, s, 9.6), W(0.2, s, 9.8), W(0.05, s, 11.7), W(-0.3, s, 11.5)], SJENA)
