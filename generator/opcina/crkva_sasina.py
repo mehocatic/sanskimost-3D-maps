@@ -160,3 +160,20 @@ def crkva(d):
     f.blok(0.0, 5.2, 3.9, 0.14, 0.2, VIJENAC)
     f.prozor(0.0, 0.9, 1.7, 2.15, OKVIR, DRVO, rub=0.2)
     d.lice('ulaz', A, B).blok(-3.55, 1.15, 1.9, 0.08, 0.95, KAMEN)    # spomen ploča desno od vrata
+
+
+def trijem(d):
+    """drveni trijem pred ulazom: stubovi, grede, dvovodni krov od crijepa, natpis i stepenice"""
+    zid = -8.55; kraj = -12.4; pola = 2.7
+    for i in range(5):
+        d.kvadar(zid - 0.5 - i * 0.34 - (1.9 if i else 0) / 2, 0.0, -0.3, (1.9 if i == 0 else 0.36), 4.2 + i * 0.1, 1.2 - i * 0.18, STEPENICE)
+    for v in (-pola + 0.25, pola - 0.25):
+        for u in (kraj + 0.35, -10.5, zid - 0.1):
+            d.kvadar(u, v, -0.2, 0.22, 0.22, 3.7, DRVO)
+        d.kvadar((zid + kraj) / 2, v, 3.45, zid - kraj, 0.2, 0.22, DRVO)
+    d.kvadar(kraj + 0.35, 0.0, 3.45, 0.2, 2 * pola - 0.3, 0.22, DRVO)
+    d.kvadar(kraj + 0.35, 0.0, 3.65, 0.16, 0.16, 1.35, DRVO)
+    dvovodni(d, kraj - 0.3, zid + 0.1, 0.0, pola + 0.3, 3.55, 1.65, CRIJEP, DRVO)
+    d.kvadar(kraj + 0.15, 0.0, 3.0, 0.08, 3.9, 0.62, BIJELA)          # "Otvorite vrata Kristu"
+    for h, sir in ((3.38, 3.1), (3.13, 2.5)):
+        d.kvadar(kraj + 0.1, 0.0, h, 0.02, sir, 0.1, VIJENAC)
