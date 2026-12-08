@@ -137,3 +137,25 @@ k.blok(0.04 * k.L, 3.35, 0.12, 0.7, 0.75, boja('#e8e6e0'), 0.0)                 
 k.ravni(boja('#5d5752'), 0.8, boja('#352f2d'))
 k.plocnik()
 
+# ============================================ ornamentirana ugaona kuća (26) ============================
+KREM = boja('#c9bb99'); UKRAS = boja('#ddd2b6'); SJENA = boja('#a0937a')
+k = Kuca(m, col, 'w1564244789', 7.6, KREM, bok=boja('#c2b391'), sokl=KAMEN)
+for j in range(9):                                                              # grubo kamenje u podnožju
+    k.pojas(0.45, 0.95, KAMEN if j % 2 else boja('#b0a999'), 0.08, j / 9, (j + 0.93) / 9)
+for t in (0.02, 0.30, 0.62, 0.98):                                               # pilastri
+    k.blok(t * k.L, 0.9, 0.38, 0.14, 6.2, UKRAS, 0.0)
+for t in (0.16, 0.46, 0.80):
+    k.pojas(4.15, 6.35, UKRAS, 0.06, t - 0.075, t + 0.075)
+    k.prozor(t, 1.05, 4.35, 6.1, SJENA, boja('#47423c'), precke=1)
+    k.blok(t * k.L, 6.35, k.L * 0.17, 0.2, 0.22, UKRAS, 0.0)
+    k.blok(t * k.L, 3.95, k.L * 0.16, 0.18, 0.12, UKRAS, 0.0)
+k.vrata(0.16, 1.1, 2.8, BIJELO, boja('#8d8f8a'))
+k.vrata(0.46, 1.5, 2.9, SJENA, boja('#8a6a45'))
+k.izlog(0.72, 0.9, 1.0, 2.85, SJENA, boja('#554a40'), polja=2, gore=0.5)
+k.natpis(0.81, 3.2, 'MUZIKA', 0.34, 2.6, boja('#7a2d22'), BIJELO)
+k.blok(0.56 * k.L, 1.5, 0.45, 0.12, 0.45, boja('#c9972c'), 0.08)                  # poštanski sandučić
+k.vijenac(3.45, 0.25, UKRAS, 0.2)
+k.vijenac(7.2, 0.4, UKRAS, 0.35)
+k.cetverovodni(1.6, CRIJEP_T, pre=0.3)
+k.plocnik()
+
