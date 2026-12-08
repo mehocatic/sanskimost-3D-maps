@@ -83,3 +83,15 @@ for j in range(5):                                         # velike bijele vreć
 for j in range(12):                                        # složeni blokovi uz bočni rub placa
     q = uv(sirina + 1.5 - (j % 3) * 2.2, 2.0 + (j // 3) * 2.0)
     m.kutija(q.x, q.y, zt(q.x, q.y), 1.7, 1.3, 0.7 + (j % 3) * 0.3, ang + 0.1 * (j % 4), KAMEN[j % 5])
+
+# ograda uz prednji rub, s otvorom za ulaz
+s = -4.0
+while s < sirina + 3.9:
+    if not sirina * 0.44 < s < sirina * 0.56:
+        a, b = uv(s, 17.4), uv(min(s + 2.5, sirina + 4), 17.4); za, zb = zt(a.x, a.y), zt(b.x, b.y)
+        greda(m, (a.x, a.y, za), (a.x, a.y, za + 1.5), 0.12, METAL)
+        for h in (0.35, 1.3): greda(m, (a.x, a.y, za + h), (b.x, b.y, zb + h), 0.06, METAL)
+        for k_ in range(1, 8):
+            q = a.lerp(b, k_ / 8); zq = za + (zb - za) * k_ / 8
+            greda(m, (q.x, q.y, zq + 0.3), (q.x, q.y, zq + 1.4), 0.04, METAL)
+    s += 2.5
