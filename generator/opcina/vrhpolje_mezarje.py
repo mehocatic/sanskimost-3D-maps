@@ -232,3 +232,15 @@ o.putevi(preskoci=('footway',))
 o.zauzmi([(x, z) for x, z in zgusni(MEZARJE + [MEZARJE[0]], 2.0)], 2.0)
 selo.kuce(o, preskoci=[(*CESMA, 9.0), (*PAV, 8.0)])
 selo.zelenilo(o, slobodno=[tuple(MEZARJE), tuple(PARK)], korak=4.6)
+for a, b in ((410, 190), (398, 215), (386, 238), (372, 268), (352, 300), (338, 328), (322, 356), (305, 384), (288, 410),
+             (270, 438), (252, 466), (232, 496), (214, 524), (212, 556)):       # red smreka na zapadu
+    x, z = t(a - 12, b)
+    o.sadi('cetinar', x + R.uniform(-1, 1), z + R.uniform(-1, 1), R.uniform(0.85, 1.15))
+for a, b in ((188, 598), (206, 634), (176, 560), (240, 668)):                   # krošnje iza paviljona
+    o.sadi('listopadno', *t(a, b), R.uniform(0.85, 1.1))
+for a, b in ((428, 150), (446, 130), (590, 168), (505, 160)):
+    o.sadi('listopadno', *t(a, b), R.uniform(0.6, 0.85))
+for x, z in zgusni(T((486, 480), (462, 530), (420, 580), (352, 640), (300, 690)), 1.8):   # šiblje uz cestu na jugu
+    o.sadi('grm', x + R.uniform(-1, 1), z + R.uniform(-0.8, 0.8), R.uniform(0.7, 1.1))
+o.zavrsi()
+print('nišana (mezara):', broj)
