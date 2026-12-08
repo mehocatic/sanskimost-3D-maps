@@ -248,3 +248,5 @@ for p in TUJE:                                              # uzane tamne tuje m
         m.poly([sred[i], sred[j], (q.x, q.y, z + h)], rgb)
         m.poly([(q.x, q.y, z), dno[j], dno[i]], rgb)
 
+m.objekat(col, kit.mat_atribut('Mezarje Greda', 0.85))
+log('mezarje greda: mezara', broj)
