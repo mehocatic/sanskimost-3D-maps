@@ -1056,6 +1056,11 @@
       {"osm": "w1080915305", "etaza": 3, "zid": "#d89368", "naglasak": "#c4764c", "prizemlje": "#c98258", "balkon": "#d89368", "ritam": "pbbp", "lokali": true, "tenda": "#e3b83a", "streha": "#4f3b33", "krov": "#5b463c", "linija": "#e6c6a4", "natpisi": [{"red": "PEKARA NORA 2", "prema": [0, 1], "mjesto": 0.5, "sirina": 6.0, "podloga": "#f4f3ee", "slova": "#1e7a3c"}]}
     ]
   },
+  "povrsine_vrste": {
+    "povrsine": {
+      "w1081739708": {"vrsta": "residential", "zasto": "parcela mljekare i ŠUP-a nije jedna asfaltna ploha; dvorišta crtaju moduli milksan i sup"}
+    }
+  },
   "uklonjene_ceste": {
     "opis": "OSM ceste kojih više nema (po satelitu)",
     "ceste": {"w302498200": "servisni put preko parcele novog KORT-a", "w854226258": "petlja kojom je sada skladište Westala", "w854226259": "unutrašnji put preko Westalovog parkinga", "w1413990145": "unutrašnji put preko Westalovog parkinga"}
