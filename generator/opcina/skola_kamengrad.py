@@ -135,3 +135,9 @@ def dvoriste(o, kol):
         t.kutija(x, -z, h, 0.14, 0.14, 8.0, 0.0, METAL)
         for i, c in enumerate(boje):
             t.kutija(x + 0.75, -z, h + 7.4 - 0.45 * i, 1.35, 0.05, 0.45, 0.0, c)
+    zivica = zgusni(T((348, 90), (440, 137), (522, 182), (540, 205)), 1.2)
+    for (x, z), (a, b) in zip(zivica, zivica[1:]):
+        t.kutija(x, -z, o.h_at(x, z) - 0.1, 1.35, 0.8, 1.05, math.atan2(-(b - z), a - x), (0.10, 0.17, 0.03))
+    t.objekat(kol, kit.mat_atribut('Škola SK · tlo', 0.9))
+
+
