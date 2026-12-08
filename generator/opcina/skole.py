@@ -82,3 +82,6 @@ for e in (-1.8, 1.8):
     m.kutija(*tacka(e, lice * (dv / 2 + 2.0), 0)[:2], H - o.ZR, 0.18, 0.18, 3.0, ang, STOLARIJA)
 for k in range(3):
     m.kutija(*tacka(0, lice * (dv / 2 + 0.7 + 0.4 * k), 0)[:2], H - o.ZR - 0.1, 3.4, 0.8, 0.42 - 0.13 * k, ang, (0.55, 0.54, 0.50))
+jx, jy, _ = tacka(du / 2 - 2, lice * (dv / 2 + 6), 0)
+selo.zastava(o, m, jx, -jy, o.h_at(jx, -jy) + o.ZR)
+
