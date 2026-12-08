@@ -274,3 +274,17 @@ def groblje(m, h_at):
     d = Dzamija(m, a[0], -a[1], 0.0, 90.0)
     tacke = [(x, -z, h_at(x, z)) for x, z in (a, b, c, dd, a)]
     d.ograda(tacke, 'mreza', 2.8, [(a[0], -a[1] - 0.0, 3.0)])
+
+
+def gradi(m, h_at):
+    x, z = CENTAR
+    ca, sa = math.cos(math.radians(90 - OSA)), math.sin(math.radians(90 - OSA))
+    # pod crkve: srednja visina tla pod lađom, sokl ide dublje
+    uzorci = [h_at(x + u * ca - v * sa, z - (u * sa + v * ca)) for u in (-9, 0, 9) for v in (-5, 0, 5)]
+    d = Dzamija(m, x, -z, sorted(uzorci)[4], OSA)
+    crkva(d)
+    trijem(d)
+    sjenica(d, h_at, -12.5, 8.5)
+    zupni_dom(d, h_at)
+    dvoriste(d, h_at)
+    groblje(m, h_at)
