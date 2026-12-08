@@ -227,3 +227,8 @@ for x, z in zgusni(ZIVICA, 0.9):
     m.kutija(x - 1.0, -z, o.h_at(x - 1.0, z) - 0.2, 1.1, 1.05, 1.35, math.radians(-12), (0.07, 0.19, 0.04))
 m.objekat(o.kolekcija('Mezarje'), kit.mat_atribut('Vrhpolje · šehidsko mezarje', 0.8))
 
+# ---------------------------------------------------------------- putevi, kuće, zelenilo --------------------------------
+o.putevi(preskoci=('footway',))
+o.zauzmi([(x, z) for x, z in zgusni(MEZARJE + [MEZARJE[0]], 2.0)], 2.0)
+selo.kuce(o, preskoci=[(*CESMA, 9.0), (*PAV, 8.0)])
+selo.zelenilo(o, slobodno=[tuple(MEZARJE), tuple(PARK)], korak=4.6)
