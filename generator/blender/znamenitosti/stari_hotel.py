@@ -37,3 +37,11 @@ br = max(1, int(L // 3.2)); s = L * (br // 2 + 0.5) / br
 luk(m, tacka, s, 2.7, 0.0, 2.55, VIJENAC, 0.12); luk(m, tacka, s, 2.3, 0.0, 2.55, OKVIR, 0.15)
 luk(m, tacka, s, 2.1, 0.05, 2.55, STAKLO, 0.18)
 for ds in (-0.55, 0.0, 0.55): ploha(s + ds - 0.03, s + ds + 0.03, 0.05, 2.55, BIJELO, 0.2)
+blok(s - 2.5, 0.5, 1.9, 0.14, 2.7, ZELENO, 0.12)
+tekst(col, 'Natpis Hotel', 'HOTEL', tacka(s - 2.5, 2.55, 0.36), n, 0.36, 1.6, tuple(ZLATO), 1.5)
+tekst(col, 'Natpis Asi', 'ASI', tacka(s - 2.5, 1.9, 0.36), n, 0.8, 1.6, tuple(ZLATO), 1.5)
+blok(s, 3.85, 5.6, 0.14, 0.7, OKVIR, 0.14)
+tekst(col, 'Natpis hotel veliki', 'HOTEL ASI', tacka(s, 4.2, 0.45), n, 0.5, 5.2, tuple(ZLATO), 2.0)
+for ds in (-3.8, -1.4, 1.5):
+    blok(s + ds, 0.05, 0.5, 0.5, 0.45, SOKL, 0.35); blok(s + ds, 0.5, 0.75, 0.75, 0.5, boja('#8a4a33'), 0.23)
+
