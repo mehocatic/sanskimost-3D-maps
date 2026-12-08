@@ -172,3 +172,4 @@ Jezernicama od Mašinskog mosta (ukupno oko 1 km; trase po satelitskim snimcima,
 - `zlatna_jesen`: starački dom "Zlatna jesen" (Prvomajska 51A, Centar Fenix). OSM "Starački Dom Sana" je na Google
   Mapama trajno zatvoren i nije posebno modeliran.
 - `lijeva_obala`: ugao oko Šehidskog spomen-obilježja i asfalt na spoju cesta iz Centar.blend i generatora.
+- `krovovi.py` nije modul nego zajednički dijelovi (kosi krov, prozori, lukovi, klupa).
