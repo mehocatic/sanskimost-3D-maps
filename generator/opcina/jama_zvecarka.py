@@ -142,3 +142,19 @@ polu = [(math.cos(a) * 0.24, math.sin(a) * 0.24) for a in np.linspace(math.radia
 unut = [(0.07 + math.cos(a) * 0.19, 0.03 + math.sin(a) * 0.19) for a in np.linspace(math.radians(400), math.radians(110), 14)]
 dvostrano([o.P(P0[0] + BO[0] * u, P0[1] + BO[1] * u, H0 + VIS + 2.98 + h) for u, h in polu + unut], SREBRO)
 
+# siva ograda s tamnim ljiljanima; ulaz je prema proširenju uz cestu (zapad-sjeverozapad)
+ULAZ = KW + math.pi
+n_ = 22
+for i in range(n_):
+    a = math.tau * i / n_; b = math.tau * (i + 1) / n_
+    if abs(math.remainder((a + b) / 2 - ULAZ, math.tau)) < 0.45: continue
+    if abs(math.remainder((a + b) / 2 - KJ, math.tau)) < 0.2: continue
+    luk_zid(P0, 4.1, 0.05, H0 + 0.18, H0 + 1.0, a + 0.012, b - 0.012, SIVA, 2)
+    for k in (a, b): kvad(*od(P0, 4.1, k), H0, 0.08, 0.08, 1.12, k, (0.55, 0.56, 0.58))
+    luk_zid(P0, 4.1, 0.09, H0 + 1.02, H0 + 1.09, a, b, (0.55, 0.56, 0.58), 2)
+    for dk, h, v in ((0.35, 0.58, 0.18), (0.5, 0.5, 0.34), (0.65, 0.58, 0.18)):
+        k = a + (b - a) * dk
+        for rr in (4.14, 4.06):
+            c = od(P0, rr, k); t_ = (-math.sin(k), math.cos(k))
+            dvostrano([o.P(c[0] + t_[0] * u, c[1] + t_[1] * u, H0 + h + w) for u, w in ((0, v / 2), (0.06, 0), (0, -v / 2), (-0.06, 0))], (0.03, 0.035, 0.04))
+
