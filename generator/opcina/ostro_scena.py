@@ -13,10 +13,15 @@ sys.path.insert(0, os.path.join(OVDJE, '..', 'blender'))
 from zajedno import konfig, izlaz, citaj, log
 import kit
 import zgrade as ZG
+sys.path.insert(0, OVDJE)
+import dzamije_sela as DS
 
 POSAO = citaj(sys.argv[sys.argv.index('--') + 1])
 k = konfig(); ZR = k['z_ref']; D = bpy.data
 ob = citaj(izlaz('ostro', 'objekti.json'))
+# džamije s vlastitim modelima: njihova mjesta, bez generičkih kuća pod njima
+ob['bogomolje'] = DS.sredi(ob['bogomolje'])
+ob['zgrade'] = [z for z in ob['zgrade'] if not DS.zauzeto(sum(p[0] for p in z['points']) / len(z['points']), sum(p[1] for p in z['points']) / len(z['points']))]
 X0, Z0, T, P = ob['x0'], ob['z0'], ob['korak'], ob['piksel']
 H = np.load(izlaz('ostro', 'H.npy'), mmap_mode='r'); H0 = np.load(izlaz('ostro', 'H0.npy'), mmap_mode='r')
 TLO = np.load(izlaz('ostro', 'tlo.npy'), mmap_mode='r')
@@ -372,7 +377,7 @@ def gradi_zgrade(V, rect, bb):
         ZG.izgradi(lista, C, h_at, glavne, {'centar': [0, 0], 'radijus': 1}, set(), {})
     m = kit.Mreza('Posebno')
     for b in ob['bogomolje']:
-        if unutar(b['x'], b['z'], bb): gradi_bogomolju(m, b)
+        if unutar(b['x'], b['z'], bb) and not DS.gradi(m, b, h_at): gradi_bogomolju(m, b)
     for n in dodiruje(OG, bb):                          # mezarja i groblja: sitni bijeli nišani
         p = ob['groblja'][n]; r = random.Random(int(abs(p[0][0]) * 17 + abs(p[0][1])))
         xs = [a for a, _ in p]; zs = [b for _, b in p]
@@ -407,6 +412,7 @@ def gradi_stabla(V, rect, bb):
     h = visine(H, x, z) - ZR
     px, py = V.piksel(x, z, h + 5)
     m = (px >= rect[0]) & (px <= rect[2]) & (py >= rect[1]) & (py <= rect[3])
+    for zx, zz, zr in DS.ZONE: m &= (x - zx) ** 2 + (z - zz) ** 2 > zr * zr          # bez drveća kroz džamije
     n, x, z, h = n[m], x[m], z[m], h[m]
     if not len(n): return 0
     vel = SVEL[n] / 100.0; vrsta = SVRSTA[n]; rot = np.mod(x * 12.9898 + z * 78.233, math.tau)
