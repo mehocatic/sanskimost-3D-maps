@@ -51,3 +51,9 @@ blok(0, 0, 13.5, 14.0, -0.5, 0.30, (0.48, 0.47, 0.44))
 for k in range(5):                                        # stepenice sprijeda
     blok(0, 6.9 - 0.42 * k, 9.0 - 0.1 * k, 0.5, 0.3, 0.42 + 0.17 * k, KAMEN)
 blok(0, -0.9, 11.0, 7.8, 0.3, 1.15, KAMEN)
+# niz tamnih ploča sa svijetlim razmacima (imena se ne ispisuju)
+for u in (-4.6, -3.1, -1.6, 1.6, 3.1, 4.6):
+    blok(u, 0.5, 1.32, 0.35, 1.15, 2.55, PLOCA)
+    blok(u, 0.5, 1.46, 0.45, 2.55, 2.68, KAMEN)
+    for h in np.arange(1.32, 2.4, 0.13):
+        blok(u - 0.1, 0.69, 0.9, 0.02, h, h + 0.03, (0.34, 0.34, 0.36))
