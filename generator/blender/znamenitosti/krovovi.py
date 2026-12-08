@@ -32,3 +32,10 @@ def prozori(ploha, od, do, razmak, sir, za, zb, okvir, staklo, van=0.0):
         ploha(s - sir / 2, s + sir / 2, za, zb, staklo, van + 0.08)
         ploha(s - 0.035, s + 0.035, za, zb, okvir, van + 0.1)
 
+def luk(m, tacka, s, sir, za, zp, rgb, van):
+    """lučni otvor na pročelju: prav do visine zp, iznad polukrug (tacka je iz lice())"""
+    r = sir / 2
+    pts = [tacka(s - r, za, van), tacka(s + r, za, van)]
+    pts += [tacka(s + r * math.cos(i * math.pi / 8), zp + r * math.sin(i * math.pi / 8), van) for i in range(9)]
+    m.poly(pts, rgb)
+
