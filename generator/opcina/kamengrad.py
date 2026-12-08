@@ -321,6 +321,8 @@ def kula(a, b, r, k0, k1, visina, n=0, sjeme=0.0):
     zid([(a + r * math.cos(k), b + r * math.sin(k)) for k in kk], visina, 1.5, sjeme=sjeme)
 
 
+# dug zakrivljen zid uz rub litice
+zid([(-34, 5.5), (-24, 8.0), (-14, 8.8), (-4, 8.6), (6, 7.6), (14, 5.5)], 4.6, 1.8, sjeme=1.0)
 for _ in range(240):                                         # gromade u kamenolomu
     x = R.uniform(-7970, -7800); z = R.uniform(-2315, -2120)
     i, j = o.indeks(x, z)
