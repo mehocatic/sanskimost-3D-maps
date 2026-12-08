@@ -63,3 +63,25 @@ f_ = q + k.n * 1.22
 m.kutija(f_.x, f_.y, k.z0 + 7.7, 0.7, 0.06, 1.0, ang, STAKLO)
 k.plocnik()
 
+# ============================================ stambeni blok s haustorom (14) ============================
+BLOK = boja('#c9a875')
+k = Kuca(m, col, 'w1080811908', 12.4, BLOK, sokl=GRANIT, etaze=4)
+k.pojas(0.45, 3.35, GRANIT, 0.03)
+k.izlog(0.02, 0.66, 0.75, 3.0, boja('#d9d6cf'), polja=8)
+k.vrata(0.22, 1.2, 2.7, boja('#d9d6cf'))
+k.pojas(0.05, 3.0, boja('#262320'), 0.09, 0.74, 0.97)                          # haustor
+for t in (0.74, 0.97): k.blok(t * k.L, 0.0, 0.18, 0.12, 3.05, GRANIT, 0.06)
+for j in range(7): k.blok((0.745 + j * 0.011) * k.L, 0.1, 0.04, 0.05, 2.5, ZELJEZO, 0.14)
+k.natpis(0.855, 2.78, '14', 0.3, 1.0, BIJELO, boja('#6e675c'))
+k.vijenac(3.3, 0.22, GRANIT, 0.3)
+for f in range(3):
+    z = 3.55 + f * 2.95
+    k.pojas(z + 0.15, z + 2.6, boja('#e3dccc'), 0.04, 0.06, 0.40)              # uvučena lođa
+    k.prozor(0.30, 1.2, z + 0.3, z + 2.25, precke=1)
+    k.balkon(0.23, k.L * 0.36, z + 0.1, 0.95, boja('#c19f6c'), BLOK, puna=True)
+    k.prozor(0.62, 2.7, z + 0.85, z + 2.35, roleta=(0.65, ROLETNA), precke=2)
+    k.prozor(0.9, 1.5, z + 0.85, z + 2.35, roleta=(0.5, ROLETNA), precke=1)
+k.oluk(0.99)
+k.ravni(boja('#716b64'), 0.7, boja('#4c4440'))
+k.plocnik()
+
