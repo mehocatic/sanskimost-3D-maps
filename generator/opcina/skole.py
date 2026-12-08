@@ -62,3 +62,23 @@ for e in (-s * 0.6, s * 0.6):
     m.kutija(*tacka(e, 0, 0)[:2], H - o.ZR + VIS + SLJEME - 0.9, 0.6, 0.6, 1.6, ang, (0.55, 0.22, 0.14))
 
 
+def prozor(u, v, duzina_u, debljina_v, h):
+    m.kutija(*tacka(u, v, 0)[:2], H - o.ZR + h - 0.1, duzina_u + 0.2, debljina_v, 1.9, ang, STOLARIJA)
+    m.kutija(*tacka(u, v, 0)[:2], H - o.ZR + h, duzina_u, debljina_v + 0.04, 1.7, ang, STAKLO)
+    m.kutija(*tacka(u, v, 0)[:2], H - o.ZR + h, 0.08, debljina_v + 0.08, 1.7, ang, STOLARIJA)
+
+
+for strana in (-1, 1):
+    for u in np.arange(-du / 2 + 2.0, du / 2 - 1.2, 2.7):
+        if strana == lice and abs(u) < 2.4: continue
+        prozor(u, strana * dv / 2, 1.7, 0.12, 1.5)
+for kraj in (-du / 2, du / 2):
+    for v in (-dv / 4, dv / 4):
+        m.kutija(*tacka(kraj, v, 0)[:2], H - o.ZR + 1.5, 0.12, 1.5, 1.7, ang, STAKLO)
+# ulaz s nadstrešnicom i stepenicom
+m.kutija(*tacka(0, lice * dv / 2, 0)[:2], H - o.ZR + 0.3, 2.2, 0.2, 2.6, ang, (0.24, 0.12, 0.07))
+m.kutija(*tacka(0, lice * (dv / 2 + 1.1), 0)[:2], H - o.ZR + 3.0, 4.0, 2.2, 0.18, ang, STOLARIJA)
+for e in (-1.8, 1.8):
+    m.kutija(*tacka(e, lice * (dv / 2 + 2.0), 0)[:2], H - o.ZR, 0.18, 0.18, 3.0, ang, STOLARIJA)
+for k in range(3):
+    m.kutija(*tacka(0, lice * (dv / 2 + 0.7 + 0.4 * k), 0)[:2], H - o.ZR - 0.1, 3.4, 0.8, 0.42 - 0.13 * k, ang, (0.55, 0.54, 0.50))
