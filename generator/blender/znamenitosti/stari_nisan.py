@@ -42,3 +42,13 @@ for _ in range(9):                                          # kamenje oko mezara
     q = C + Vector((rnd.uniform(-1.8, 2.4), rnd.choice((-1, 1)) * rnd.uniform(0.7, 1.0)))
     m.kutija(q.x, q.y, zt(q.x, q.y), rnd.uniform(0.35, 0.8), rnd.uniform(0.3, 0.5), rnd.uniform(0.15, 0.3), rnd.uniform(-0.5, 0.5), SJENA)
 
+# drvena ograda s otvorom prema sjeveru, gdje dolazi staza
+br = 22
+for i in range(br):
+    a0, a1 = i * math.tau / br, (i + 1) * math.tau / br
+    a = C + Vector((math.cos(a0), math.sin(a0))) * 4.5; b = C + Vector((math.cos(a1), math.sin(a1))) * 4.5
+    za, zb = zt(a.x, a.y), zt(b.x, b.y)
+    greda(m, (a.x, a.y, za), (a.x, a.y, za + 1.05), 0.16, DRVO)
+    if 1.2 < (a0 + a1) / 2 < 1.95: continue
+    for h in (0.55, 0.9): greda(m, (a.x, a.y, za + h), (b.x, b.y, zb + h), 0.09, DRVO)
+
