@@ -202,3 +202,11 @@ def prizemnica(tlo, zid, krov, H=3.4, ograda=True, vrata=0.7):
 
 prizemnica('w813973198', boja('#e6d3a2'), CRIJEP)
 prizemnica('w813973199', boja('#dcdad2'), boja('#93503f'))
+k = Kuca(m, col, 'w1080917707', 5.8, boja('#dfd8c8'))
+for t in (0.2, 0.5, 0.8): k.prozor(t, 1.2, 3.6, 4.9, boja('#6a4332'))
+k.izlog(0.1, 0.55, 0.6, 2.6, boja('#6a4332'), polja=4, gore=0.5)
+k.vrata(0.75, 1.1, 2.4, boja('#6a4332'))
+k.natpis(0.35, 3.0, 'DANICOM NAMJEŠTAJ PO MJERI', 0.28, 5.5, BIJELO, boja('#2d4f86'), ime='Danicom')
+k.dvovodni(2.4, CRIJEP_T)
+k.plocnik()
+
