@@ -116,3 +116,9 @@ def sekcija(L, blok, ploha, tacka, od_istoka):
     for f in range(SPRATOVA):
         balkon(blok, ploha, s, G + f * KAT, 3.0, 1.05, f in (2, 3), 0.45)
 
+def slijepo(L, blok, ploha, tacka, sjever_s):
+    """istočni zabat: gotovo prazan bež zid, uski prozori uz sjeverni ugao i oluk"""
+    zid(ploha, 0, L, BEZ)
+    for f in range(SPRATOVA): prozor(ploha, sjever_s(1.1), G + f * KAT + 1.1, 0.65, 0.9)
+    oluk(blok, sjever_s(0.2)); oluk(blok, sjever_s(L - 0.2))
+
