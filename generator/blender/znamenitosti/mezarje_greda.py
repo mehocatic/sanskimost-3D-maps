@@ -187,3 +187,25 @@ VRH = 4.3
 zidano(-VEL - 0.85, -VEL, -0.3, VRH - 0.35)               # desni stub
 zidano(VEL, VEL + 0.8, -0.3, VRH - 0.35)                  # srednji stub
 zidano(SM + MAL, SM + MAL + 0.7, -0.3, VRH - 0.35)        # lijevi stub
+for sred, pola, peta, uzdig in ((0.0, VEL, 2.55, 0.95), (SM, MAL, 2.35, 0.7)):
+    s = sred - pola
+    while s < sred + pola - 0.01:                          # popuna iznad luka
+        s1 = min(sred + pola, s + 0.18)
+        t = ((s + s1) / 2 - sred) / pola
+        zidano(s, s1, peta + uzdig * math.sqrt(max(0.0, 1 - t * t)), VRH - 0.35)
+        s = s1
+    for k in range(15):                                    # klinasti kamenovi luka
+        a0, a1 = math.pi * k / 15, math.pi * (k + 1) / 15
+        c0 = gt(sred + math.cos(a0) * (pola + 0.12), 0.36); c1 = gt(sred + math.cos(a1) * (pola + 0.12), 0.36)
+        greda(m, (c0.x, c0.y, z0 + peta + math.sin(a0) * (uzdig + 0.12)), (c1.x, c1.y, z0 + peta + math.sin(a1) * (uzdig + 0.12)),
+              0.22, KAMEN[k % 2 * 2])
+    for dio in (-1, 1):                                    # željezna krila: šipke do luka
+        s = sred + dio * 0.07
+        while abs(s - sred) < pola - 0.05:
+            t = (s - sred) / pola
+            h = peta - 0.35 + uzdig * math.sqrt(max(0.0, 1 - t * t))
+            c = gt(s); greda(m, (c.x, c.y, z0 + 0.08), (c.x, c.y, z0 + h), 0.045, GVOZDE)
+            s += dio * 0.19
+    for h in (0.25, 1.0, 2.1):
+        a_, b_ = gt(sred - pola + 0.05), gt(sred + pola - 0.05)
+        greda(m, (a_.x, a_.y, z0 + h), (b_.x, b_.y, z0 + h), 0.07, GVOZDE)
