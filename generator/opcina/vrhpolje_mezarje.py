@@ -168,3 +168,10 @@ for i in range(8):
         d1 = hpv + 2.45 + 0.7 * math.sqrt(max(0.0, 1 - (2 * f1 - 1) ** 2))
         p = [(*q0, d0), (*q1, d1), (*q1, hpv + 3.35), (*q0, hpv + 3.35)]
         m.poly(p, BIJ); m.poly(p[::-1], BIJ)
+prsten(3.15, hpv + 3.35, 3.15, hpv + 3.6, BIJ); poklopac(3.15, hpv + 3.35, BIJ2, True)
+prsten(3.7, hpv + 3.6, 3.7, hpv + 3.72, KROV); poklopac(3.7, hpv + 3.6, KROV, True)
+prsten(3.7, hpv + 3.72, 2.5, hpv + 4.5, KROV)
+prsten(2.5, hpv + 4.5, 1.2, hpv + 5.05, KROV)
+prsten(1.2, hpv + 5.05, 0.1, hpv + 5.35, KROV)
+m.kutija(px, -pz, hpv + 5.25, 0.08, 0.08, 0.7, 0.0, (0.55, 0.45, 0.10))
+
