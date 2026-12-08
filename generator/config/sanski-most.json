@@ -274,11 +274,12 @@
       "partizan",
       "stadion_podgrmec", "cat_deluxe", "skola_mahala", "hipodrom_bazen", "trgovina_seja", "remus", "bazeni_olimpija", "svjetla", "kruzni_tokovi",
       "tehnomobil",
-      "katolicka_crkva", "susnjar",
+      "katolicka_crkva", "susnjar", "ziraat", "palazzo",
       "asfalt"
     ],
     "preskoci_centar": ["Zelena stambeno-poslovna zgrada w510397159", "Zgrada UniCredit banke w1080919898", "Parking kod Konzuma", "Parking kod Konzuma.001"],
     "zamjenjuju_osm": {
+      "w227926269": "palazzo",
       "w295993730": "katolicka_crkva",
       "w295993751": "katolicka_crkva",
       "w978252646": "tehnomobil",
