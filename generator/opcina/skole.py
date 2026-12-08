@@ -29,3 +29,10 @@ PODACI = {
                    ulaz=(-0.3, -1.0)),
 }[IME]
 
+zx, zz, du, dv, ang = selo.pravougaonik(PODACI['zgrada'])
+TLO = selo.ravnaj(o, zx, zz, du * 0.8, du * 0.8 + 14)
+igr = PODACI['igraliste']
+ix, iz = sum(p[0] for p in igr) / 4, sum(p[1] for p in igr) / 4
+HI = selo.ravnaj(o, ix, iz, 24, 38)
+o.teren(o.osnovne_boje())
+
