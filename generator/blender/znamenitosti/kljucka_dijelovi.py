@@ -98,3 +98,32 @@ class Kuca:
     def vijenac(self, z, vis, rgb, van=0.18):
         self.blok(self.L / 2, z, self.L + 0.1, van, vis, rgb, 0.0)
 
+    # ------------------------------------------------------------------ krovovi
+    def okvir_krova(self):
+        u, n = self.u, self.n
+        uu = [p.dot(u) for p in self.P]; nn = [p.dot(n) for p in self.P]
+        c = u * (min(uu) + max(uu)) / 2 + n * (min(nn) + max(nn)) / 2
+        return c, max(uu) - min(uu), max(nn) - min(nn), math.degrees(math.atan2(u.y, u.x))
+
+    def dvovodni(self, vis, rgb=CRIJEP, pre=0.4):
+        """sljeme uz ulicu, zabati na bokovima"""
+        c, duz, sir, kut = self.okvir_krova()
+        krov_nad(self.m, (c.x, -c.y), kut, duz, sir, self.z0 + self.H, vis, rgb, zabat=self.bok, pre=pre)
+
+    def cetverovodni(self, vis, rgb=CRIJEP, pre=0.5):
+        c, duz, sir, kut = self.okvir_krova()
+        krov_nad(self.m, (c.x, -c.y), kut, duz, sir, self.z0 + self.H, vis, rgb, pre=pre)
+
+    def ravni(self, rgb=LIM, streha=0.5, boja_strehe=TAMNO):
+        ploha_krova(self.m, self.P, self.z0 + self.H + 0.28, rgb)
+        for i in range(len(self.P)):
+            L, u, n, blok, ploha, tacka = lice(self.P, self.m, i, self.z0)
+            van = streha if i == self.pr else 0.15
+            blok(L / 2, self.H, L + 0.2, van, 0.3, boja_strehe, 0.0)
+
+    def dimnjak(self, t, dubina, z, rgb=CIGLA):
+        p = Vector(self.tacka(t * self.L, 0, -dubina)[:2])
+        ang = math.atan2(self.u.y, self.u.x)
+        self.m.kutija(p.x, p.y, self.z0 + self.H, 0.55, 0.5, z, ang, rgb)
+        self.m.kutija(p.x, p.y, self.z0 + self.H + z, 0.7, 0.65, 0.12, ang, SOKL)
+
