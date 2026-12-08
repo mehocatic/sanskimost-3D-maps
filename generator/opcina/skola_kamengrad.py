@@ -90,3 +90,22 @@ def dvoriste(o, kol):
     o.ploha(t, PARKING, SLJUNAK, 0.18, 0.8)
     o.ploha(t, T((503, 245), (548, 222), (596, 250), (562, 284), (506, 280)), (0.30, 0.30, 0.30), 0.22, 0.7)
 
+    def crta(a, b, sir=0.18):
+        kit.traka(t, [(x, -z, o.h_at(x, z)) for x, z in zgusni([a, b], 1.0)], sir, 0.27, LINIJA, pratiteren=True)
+
+    def teren(px, py, du, dv, ugao, krug):
+        """linije igrališta: obrub, sredina, krug i prostori pred golovima ili koševima"""
+        (cx, cz), = T((px, py))
+        a = math.radians(ugao); u = (math.cos(a), math.sin(a)); v = (-u[1], u[0])
+        def p(i, j): return (cx + u[0] * i + v[0] * j, cz + u[1] * i + v[1] * j)
+        r = [p(-du / 2, -dv / 2), p(du / 2, -dv / 2), p(du / 2, dv / 2), p(-du / 2, dv / 2)]
+        for i in range(4): crta(r[i], r[(i + 1) % 4])
+        crta(p(0, -dv / 2), p(0, dv / 2))
+        luk = [p(krug * math.cos(k * math.pi / 12), krug * math.sin(k * math.pi / 12)) for k in range(25)]
+        for q, w in zip(luk, luk[1:]): crta(q, w)
+        for s in (-1, 1):
+            pol = [p(s * du / 2 - s * dv * 0.28 * math.cos(k * math.pi / 12 - math.pi / 2), dv * 0.28 * math.sin(k * math.pi / 12 - math.pi / 2))
+                   for k in range(13)]
+            for q, w in zip(pol, pol[1:]): crta(q, w)
+        return p
+
