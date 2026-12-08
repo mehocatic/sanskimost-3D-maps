@@ -64,3 +64,9 @@ def balkon(blok, ploha, s, z, sir, dub, zastakljen=False, van=0.0):
         for t in range(5): blok(s - sir / 2 + 0.08 + t * (sir - 0.16) / 4, z + 1.17, 0.09, 0.09, 1.35, OKVIR_, van + dub - 0.1)
         for h_ in (1.17, 1.85, 2.5): blok(s, z + h_, sir - 0.06, 0.1, 0.08, OKVIR_, van + dub - 0.11)
 
+def oluk(blok, s, van=0.0): blok(s, 0.1, 0.12, 0.12, H - 0.2, LIM, van + 0.03)
+
+def zid(ploha, s0, s1, boja_, sokl=True):
+    ploha(s0, s1, -0.9, H, boja_)
+    if sokl: ploha(s0, s1, -0.9, 0.35, SOKL, 0.03)
+
