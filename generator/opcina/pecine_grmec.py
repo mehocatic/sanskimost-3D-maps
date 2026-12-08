@@ -83,3 +83,22 @@ for k, (u, pola, vis) in enumerate(OTVORI):
     police += pe.litica(o, F, POD, granice[k], granice[k + 1], vrh, dubina,
                         otvor=(sirina_otvora, lambda h, u=u: u + 0.12 * (h - POD), vis), tunel=11.0, kapa=15.0, ime='Stijena %d' % k)
 
+pe.kamenje(o, [(*F.xz(R.uniform(-SIR / 2, SIR / 2), -R.uniform(0.3, 5.0)), POD) for _ in range(90)], 0.18, 0.9)
+pe.kamenje(o, [(*F.xz(u + R.uniform(-pola, pola), R.uniform(-1.5, 1.0)), POD) for u, pola, _ in OTVORI for _ in range(10)], 0.12, 0.35)
+
+if IME == 'japra-izvor':
+    w = kit.Mreza('Vrelo')
+    niz = [(x, z, o.h_at(x, z) + o.ZR + 0.55) for x, z in potok if o.u_okviru(x, z, 2)]
+    for k in range(1, len(niz)):                             # voda samo teče nizvodno
+        niz[k] = (niz[k][0], niz[k][1], min(niz[k][2], niz[k - 1][2]))
+    kit.traka(w, [(x, -z, h - o.ZR) for x, z, h in niz], 4.6, 0.0, (0.04, 0.24, 0.22), pratiteren=False)
+    jezerce = [F.xz(5.0 * math.cos(math.tau * i / 28), -3.5 + 4.2 * math.sin(math.tau * i / 28)) for i in range(28)]
+    h_j = niz[0][2] + 0.03
+    w.poly([(x, -z, h_j - o.ZR) for x, z in jezerce], (0.05, 0.28, 0.25))
+    w.poly([(x, -z, h_j - o.ZR) for x, z in jezerce][::-1], (0.05, 0.28, 0.25))
+    for x, z, h in niz[3::2]:
+        for _ in range(3):
+            w.kutija(x + R.uniform(-1.6, 1.6), -(z + R.uniform(-1.6, 1.6)), h - o.ZR + 0.02, R.uniform(0.3, 0.9), 0.12, 0.03, R.uniform(0, 3), (0.62, 0.74, 0.72))
+    w.objekat(o.kolekcija('Voda'), pe.mat_vode(o, 'vrelo', 0.14))
+    pe.kamenje(o, [(x + R.choice((-1, 1)) * R.uniform(2.0, 3.4), z + R.uniform(-2, 2), h - 0.3) for x, z, h in niz[::2]], 0.25, 0.8)
+else:
