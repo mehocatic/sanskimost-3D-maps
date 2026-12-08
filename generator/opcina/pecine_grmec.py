@@ -65,3 +65,21 @@ if IME == 'japra-izvor':
     col[d_p < 4.0, :3] = (0.12, 0.17, 0.10)
 o.teren(col)
 
+# stijena s otvorima
+police = []
+granice = [-SIR / 2] + [(a[0] + b[0]) / 2 for a, b in zip(OTVORI[:-1], OTVORI[1:])] + [SIR / 2]
+for k, (u, pola, vis) in enumerate(OTVORI):
+    def vrh(w, u=u):
+        rub = max(0.0, 1 - (abs(w) / (SIR / 2)) ** 3)
+        return POD + 2.0 + (VIS - 2.0) * rub + 1.2 * noise.noise(Vector((w * 0.16, 5.0, 1.0)))
+
+    def dubina(w, h):
+        return 0.12 * (h - POD) + 0.02 * w * w * 0.2
+
+    def sirina_otvora(h, pola=pola, vis=vis):
+        t = min(max((h - POD) / vis, 0.0), 1.0)
+        return pola * math.sqrt(max(0.0, 1 - t ** 2.2)) * (1 + 0.18 * noise.noise(Vector((h * 0.9, pola, 3.0))))
+
+    police += pe.litica(o, F, POD, granice[k], granice[k + 1], vrh, dubina,
+                        otvor=(sirina_otvora, lambda h, u=u: u + 0.12 * (h - POD), vis), tunel=11.0, kapa=15.0, ime='Stijena %d' % k)
+
