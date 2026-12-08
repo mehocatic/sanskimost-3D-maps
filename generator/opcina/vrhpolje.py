@@ -117,3 +117,7 @@ for red in range(4):
     pe.greda(g, (p[0], -p[1], TLO - o.ZR), (q[0], -q[1], TLO - o.ZR), 0.8, 0.4 + 0.4 * red, (0.70, 0.69, 0.66) if red % 2 else (0.60, 0.59, 0.56))
 g.objekat(o.kolekcija('Sport'), kit.mat_atribut('Vrhpolje · sport', 0.85))
 
+o.zauzmi([(CX + a_, CZ + b_) for a_ in range(-10, 11, 2) for b_ in range(-10, 11, 2)], 1.5)
+selo.kuce(o, [(CX, CZ, 14), (CX + 22, CZ + 20, 22)])
+selo.zelenilo(o, [PLATO, IGRALISTE, DJECIJE, rel((-12, 12), (0, 8), (22, 48), (12, 52))])
+o.zavrsi()
