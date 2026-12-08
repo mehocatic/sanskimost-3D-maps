@@ -31,7 +31,6 @@ SELA = {
     'Došci':            ((44.80096, 16.538057), dict(tip='kupola', a=6.5, b=6.0, H=6.2, m=(23.0, 1), male=3, trijem=True)),
     'Gornje Hrustovo':  ((44.665078, 16.7157331), dict(tip='krov', zid=KREM, krov=SIVI, a=6.5, b=5.8, H=7.2, m=(21.0, 1), erker=True)),
     'Okreč':            ((44.8143783, 16.5272311), dict(tip='krov', krov=SIVI, a=7.0, b=5.5, H=6.0, m=(22.0, 1), ograda='mreza')),
-    'Fajtovci':         ((44.7899516, 16.5132352), dict(tip='kupola', a=7.5, b=7.0, H=7.5, m=(24.0, 1), k=BAKAR, trijem=True)),
     'Šljivari':         ((44.6359261, 16.7059196), dict(tip='krov', krov=CRIJEP, a=6.5, b=5.5, H=6.4, m=(20.0, 1), aneks=True)),
     'Donji Kamičak':    ((44.6629533, 16.7743799), dict(tip='krov', krov=PLAVI, a=5.0, b=4.2, H=4.6, m=(19.0, 1))),
     'Gornji Kamičak':   ((44.6564395, 16.7672054), dict(tip='krov', krov=CRIJEP_T, a=5.5, b=4.8, H=5.5, m=(18.0, 1))),
@@ -57,8 +56,9 @@ POSEBNE = {
     'Tomina':  (44.7028177, 16.7338595),
     'Sanica':  (44.61951, 16.64855),
     'Vrhpolje': (44.672886, 16.746825),
+    'Fajtovci': (44.789977, 16.513267),                        # središte kupole
 }
-KIBLE = {'Vrhpolje': 148.0}                                     # po satelitu; ostale gledaju na 137°
+KIBLE = {'Vrhpolje': 148.0, 'Fajtovci': 162.0}                                     # po satelitu; ostale gledaju na 137°
 # OSM oznaka na šumovitoj obali Sane: na satelitu tu nema nikakvog objekta, pa se ništa ne crta
 BEZ_OBJEKTA = [(44.71937, 16.66965)]
 
@@ -68,7 +68,7 @@ MJESTA.update({ime: lok(*p) for ime, p in POSEBNE.items()})
 MJESTA = {ime: (x, z) for ime, (x, z) in MJESTA.items() if -26000 < x < 13000 and -10500 < z < 14000}
 # krug bez generičkih kuća i drveća oko svakog modela
 KRUG = {ime: 14.0 for ime in MJESTA}
-KRUG.update({'Trnova': 22.0, 'Čaplje': 21.0, 'Tomina': 18.0, 'Sanica': 18.0, 'Donji Kamengrad': 17.0, 'Vrhpolje': 18.0})
+KRUG.update({'Trnova': 22.0, 'Čaplje': 21.0, 'Tomina': 18.0, 'Sanica': 18.0, 'Donji Kamengrad': 17.0, 'Vrhpolje': 18.0, 'Fajtovci': 27.0})
 ZONE = [(MJESTA[i][0], MJESTA[i][1], KRUG[i]) for i in MJESTA]
 
 
@@ -93,7 +93,7 @@ def gradi(m, b, h_at):
     x, z = b['x'], b['z']
     h = min(h_at(x + dx, z + dz) for dx in (-5, 0, 5) for dz in (-5, 0, 5))
     d = Dzamija(m, x, -z, h, KIBLE[ime]) if ime in KIBLE else Dzamija(m, x, -z, h)
-    posebna = {'Trnova': trnova, 'Čaplje': caplje, 'Tomina': tomina, 'Sanica': sanica, 'Vrhpolje': vrhpolje}.get(ime)
+    posebna = {'Trnova': trnova, 'Čaplje': caplje, 'Tomina': tomina, 'Sanica': sanica, 'Vrhpolje': vrhpolje, 'Fajtovci': fajtovci}.get(ime)
     if posebna: posebna(d, h_at)
     else: obicna(d, h_at, **SELA[ime][1])
     return True
@@ -375,3 +375,173 @@ def vrhpolje(d, h_at):
     ploce(d, h_at, -a - 18.0, -a - 3.4, -5.0, 3.0)
     ograda(d, h_at, [(-a - 18.0, 3.4), (-a - 18.0, 8.0), (a + 4.0, b + 4.0)], 'bijela')
     ograda(d, h_at, [(-a - 18.0, -5.4), (-a - 14.0, -b - 13.0), (a + 4.0, -b - 13.0), (a + 4.0, b + 4.0)], 'bijela')
+
+
+SMEDJA = boja('#7a4a36'); SOKL_F = boja('#8a5f50'); KUPOLA_F = boja('#6c726e'); REBRA_F = boja('#555b58')
+RAVNI_F = boja('#9d988d'); KRILO_F = boja('#50545b'); MERMER = boja('#e4e3df'); RESETKA = boja('#454a4e')
+TRAVA_F = boja('#4f8a3a'); INOX = boja('#c3c7c9')
+
+
+def krilo_f(d, u0, u1, v0, v1, H, krov=KRILO_F):
+    """niže bijelo krilo sa smeđim soklom, bijelim vijencem i ravnim krovom; vraća (a, b, cu, cv)"""
+    a, b, cu, cv = (u1 - u0) / 2, (v1 - v0) / 2, (u0 + u1) / 2, (v0 + v1) / 2
+    d.tijelo(a, b, -2.2, 0.7, SOKL_F, cu, cv)
+    d.tijelo(a, b, 0.7, H, KREC, cu, cv)
+    d.vijenac(a, b, H, 0.4, KREC, 0.3, cu, cv)
+    d.tijelo(a - 0.15, b - 0.15, H + 0.4, H + 0.52, KREC, cu, cv, vrh=krov)
+    return a, b, cu, cv
+
+
+def fajtovci(d, h_at):
+    """džamija generala Mehmeda Alagića (Google satelit, Street View i fotografije): bijelo stepenasto tijelo
+    sa sivozelenom rebrastom kupolom na osmougaonom tamburu, niža krila s lučnim prozorima, visoka munara s
+    dvije šerefe na sjeverozapadu i istočni ulaz; na jugoistoku turbe generala, otvorena rešetkasta kupola na
+    četiri mermerna stuba. Procjena su visine i prozori na sjevernoj strani."""
+    # središnje tijelo u dvije etaže
+    d.tijelo(11.0, 9.4, -2.2, 0.7, SOKL_F, -3.2, -1.4)
+    d.tijelo(11.0, 9.4, 0.7, 8.4, KREC, -3.2, -1.4)
+    d.vijenac(11.0, 9.4, 8.4, 0.45, KREC, 0.35, -3.2, -1.4)
+    d.tijelo(10.8, 9.2, 8.85, 9.0, KREC, -3.2, -1.4, vrh=RAVNI_F)
+    d.tijelo(8.0, 8.0, 9.0, 10.5, KREC, -0.8, 0.0)
+    d.vijenac(8.0, 8.0, 10.5, 0.35, KREC, 0.3, -0.8)
+    d.tijelo(7.8, 7.8, 10.85, 10.95, KREC, -0.8, vrh=RAVNI_F)
+    for strana, br in (('desno', 4), ('iza', 3), ('ulaz', 3)):       # dva reda lučnih prozora
+        f = d.lice(strana, 11.0, 9.4, -3.2, -1.4)
+        for i in range(br):
+            sj = (i - (br - 1) / 2) * 3.6
+            f.prozor(sj, 1.5, 1.5, 1.7, SMEDJA, rub=0.12)
+            f.prozor(sj, 5.6, 1.3, 1.1, SMEDJA, rub=0.12)
+    # tambur s prozorima, velika kupola i alem
+    d.valjak(0, 0, 6.9, 6.9, 10.9, 12.4, KREC, 8, vrh=KRILO_F, faza=math.pi / 8)
+    for i in range(8):
+        an = i * math.tau / 8
+        for pomak in (-1.1, 0.0, 1.1):
+            d.kvadar(math.cos(an) * 6.38 - math.sin(an) * pomak, math.sin(an) * 6.38 + math.cos(an) * pomak,
+                     11.25, 0.34, 0.34, 0.75, STAKLO)
+    d.valjak(0, 0, 6.7, 6.5, 12.4, 12.75, KRILO_F, 24)
+    d.kupola(0, 0, 6.35, 12.75, KUPOLA_F, 0.78, 28, REBRA_F)
+    # južno krilo prema cesti: tri velika lučna prozora i tri male kupole
+    a, b, cu, cv = krilo_f(d, 7.8, 15.4, -11.0, 3.0, 5.0)
+    f = d.lice('iza', a, b, cu, cv)
+    for sj in (-4.2, 0.0, 4.2): f.prozor(sj, 1.3, 2.7, 1.6, SMEDJA, rub=0.18)
+    f = d.lice('desno', a, b, cu, cv)
+    for sj in (-1.6, 1.6): f.prozor(sj, 1.3, 1.4, 1.6, SMEDJA, rub=0.14)
+    f = d.lice('lijevo', a, b, cu, cv)
+    f.vrata(0.0, 1.4, 2.0, SMEDJA, KREC, False)
+    for sv in (-6.5, -4.0, -1.5):
+        d.valjak(11.6, sv, 0.75, 0.75, 5.5, 5.8, KREC, 8, vrh=KRILO_F)
+        d.kupola(11.6, sv, 0.7, 5.8, KUPOLA_F, 0.8, 10, alem=False)
+    # istočno krilo s četiri male kupole i ulazom
+    a, b, cu, cv = krilo_f(d, -14.4, 7.4, 8.0, 13.8, 4.6)
+    f = d.lice('lijevo', a, b, cu, cv)                              # s raste prema sjeveru (-u)
+    for sj in (-1.0, 3.0, 7.0): f.prozor(sj, 1.2, 1.7, 1.5, SMEDJA, rub=0.14)
+    d.lice('iza', a, b, cu, cv).prozor(0.0, 1.2, 2.0, 1.6, SMEDJA, rub=0.14)
+    for su in (-10.0, -6.0, -2.0, 2.0):
+        d.valjak(su, 11.2, 0.75, 0.75, 5.1, 5.4, KREC, 8, vrh=KRILO_F)
+        d.kupola(su, 11.2, 0.7, 5.4, KUPOLA_F, 0.8, 10, alem=False)
+    # ulaz: nadstrešnica na stubu, dvokrilna drvena vrata i ploča s natpisom iznad njih
+    f = d.lice('lijevo', a, b, cu, cv)
+    f.vrata(-7.2, 2.4, 2.5, DRVO, KREC, False)
+    f.blok(-7.2, 3.0, 3.4, 0.1, 0.55, boja('#8e9296'))
+    d.tijelo(3.2, 1.3, 3.8, 4.4, KREC, 3.7, 15.1, vrh=KRILO_F)
+    for su in (0.8, 6.6): d.kvadar(su, 16.0, -0.4, 0.4, 0.4, 4.3, KREC)
+    # sjeverno krilo (mekteb) s dva reda prozora
+    a, b, cu, cv = krilo_f(d, -20.2, -14.2, -11.0, 13.6, 5.2)
+    prozori(d, a, b, [(1.3, 1.4, False)], SMEDJA, 2.8, cu, cv, ('ulaz', 'desno', 'lijevo'))
+    prozori(d, a, b, [(3.4, 1.0, False)], SMEDJA, 2.8, cu, cv, ('ulaz',))
+    # munara s dvije šerefe, na sjeverozapadnom uglu tijela
+    d.munara(-10.4, -7.8, 29.0, 1.15, [19.0, 24.0], 6.2, KREC, ograda=boja('#e2e2de'), siljak=boja('#7d848b'), baza_h=9.5)
+    d.alem(-10.4, -7.8, 35.2, 1.2)
+    turbe(d, h_at)
+    dvoriste_f(d, h_at)
+
+
+def turbe(d, h_at):
+    """turbe generala Mehmeda Alagića: četiri mermerna stuba koji se sužavaju, prošupljena rešetkasta kupola,
+    bijeli nišan, mezar pod cvijećem, hromirana ograda i table na zidu džamije"""
+    u0, v0, r = 11.6, 6.2, 2.0
+    d.kvadar(u0, v0, -1.2, 5.2, 5.2, 1.45, boja('#5d6064'))          # postolje
+    d.kvadar(u0, v0, 0.25, 3.9, 3.9, 0.06, TRAVA_F)
+    ugl = [(u0 - r, v0 - r), (u0 + r, v0 - r), (u0 + r, v0 + r), (u0 - r, v0 + r)]
+    for su, sv in ugl:
+        d.valjak(su, sv, 0.42, 0.24, 0.25, 4.4, MERMER, 4, vrh=MERMER)
+    def greda(p, q, deb=0.22):                                       # tanka greda kao niz kutijica
+        for i in range(13):
+            t = i / 12
+            d.kvadar(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t,
+                     deb, deb, deb, RESETKA)
+    vrh = (u0, v0, 5.6)
+    for i in range(4):                                               # lučni rubovi i rebra do vrha
+        a, b = ugl[i], ugl[(i + 1) % 4]
+        sred = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 5.0)
+        greda((a[0], a[1], 4.3), sred); greda(sred, (b[0], b[1], 4.3))
+        greda(sred, vrh)
+        pola = (u0 + (a[0] - u0) * 0.5, v0 + (a[1] - v0) * 0.5, 5.15)
+        greda((a[0], a[1], 4.3), pola); greda(pola, vrh)
+        for t in (0.33, 0.66):                                       # mreža u kupoli
+            p = (a[0] + (u0 - a[0]) * t, a[1] + (v0 - a[1]) * t, 4.3 + 1.3 * t)
+            q = (b[0] + (u0 - b[0]) * t, b[1] + (v0 - b[1]) * t, 4.3 + 1.3 * t)
+            greda(p, q, 0.15)
+    d.alem(u0, v0, 5.65, 0.7)
+    # bijeli nišan zaobljenog vrha s tamnim natpisom i mezar pod cvijećem
+    d.kvadar(u0 - 1.0, v0, 0.3, 0.3, 0.62, 1.75, MERMER)
+    d.valjak(u0 - 1.0, v0, 0.31, 0.1, 2.05, 2.4, MERMER, 8, vrh=MERMER)
+    for h in (1.55, 1.3, 1.1, 0.9): d.kvadar(u0 - 0.84, v0, h, 0.04, 0.4, 0.07, RESETKA)
+    for i in range(14):
+        boje = (boja('#e8e6e2'), boja('#c0392b'), boja('#e8b23a'), boja('#3f7a34'))
+        d.kvadar(u0 - 0.35 + (i % 5) * 0.34, v0 - 0.4 + (i // 5) * 0.38, 0.3, 0.28, 0.3, 0.22, boje[i % 4])
+    # hromirana ograda s tri strane; ulaz sa sjevera uz zid
+    for (au, av), (bu, bv) in (((u0 + 2.5, v0 - 2.5), (u0 + 2.5, v0 + 2.5)), ((u0 - 2.5, v0 + 2.5), (u0 + 2.5, v0 + 2.5)),
+                               ((u0 - 2.5, v0 - 2.5), (u0 + 2.5, v0 - 2.5))):
+        for i in range(9):
+            t = i / 8
+            d.kvadar(au + (bu - au) * t, av + (bv - av) * t, 0.25, 0.07, 0.07, 1.0, INOX)
+        d.kvadar((au + bu) / 2, (av + bv) / 2, 1.25, abs(bu - au) + 0.08, abs(bv - av) + 0.08, 0.08, INOX)
+    # bijele table na zidu iza turbeta
+    for sv in (4.6, 6.3):
+        d.kvadar(7.92, sv, 1.7, 0.1, 1.5, 2.0, boja('#f6f5f1'))
+        d.kvadar(7.99, sv, 2.0, 0.04, 1.1, 0.9, boja('#9aa7b0'))
+
+
+def dvoriste_f(d, h_at):
+    """popločan plato, bijela metalna ograda prema cesti, stepenice do trotoara, jarbol i drveće u žardinjerama"""
+    ploce(d, h_at, -23.0, 19.0, -13.5, 17.5)
+    ploce(d, h_at, 19.0, 24.5, 1.0, 4.4)
+    bijela = boja('#e9e7e0')
+
+    def tlo(u, v):
+        p = d.p(u, v, 0); return h_at(p[0], -p[1]) - d.z0
+
+    def ograda_mreza(p, q):
+        L = math.hypot(q[0] - p[0], q[1] - p[1]); n = max(1, int(L / 0.45))
+        for i in range(n + 1):
+            u, v = p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n
+            h = tlo(u, v)
+            stub = i % 5 == 0
+            d.kvadar(u, v, h - 0.2, 0.22 if stub else 0.07, 0.22 if stub else 0.07, 1.9 if stub else 1.65, bijela)
+            if i < n:
+                mu, mv = u + (q[0] - p[0]) / n / 2, v + (q[1] - p[1]) / n / 2
+                du, dv = abs(q[0] - p[0]) / n + 0.04, abs(q[1] - p[1]) / n + 0.04
+                for z in (0.6, 1.2): d.kvadar(mu, mv, h + z, max(du, 0.06), max(dv, 0.06), 0.07, bijela)
+    ograda_mreza((19.0, -13.5), (19.0, 1.0))
+    ograda_mreza((19.0, 4.4), (19.0, 17.5))
+    ograda_mreza((19.0, 17.5), (-2.0, 17.5))
+    h0, h1 = tlo(19.0, 2.7), tlo(24.5, 2.7)
+    for i in range(10):                                              # stepenice s rukohvatom
+        t = (i + 0.5) / 10
+        d.kvadar(19.0 + 5.5 * t, 2.7, h0 + (h1 - h0) * t - 0.5, 0.56, 3.2, 0.78, boja('#6a6d70'))
+    for sv in (1.1, 4.3):
+        for i in range(6):
+            t = i / 5
+            d.kvadar(19.0 + 5.5 * t, sv, h0 + (h1 - h0) * t, 0.09, 0.09, 1.2, INOX)
+        for i in range(20):
+            t = i / 19
+            d.kvadar(19.0 + 5.5 * t, sv, h0 + (h1 - h0) * t + 1.15, 0.32, 0.07, 0.07, INOX)
+    # jarbol sa zastavom: bijela s plavim grbom
+    d.kvadar(17.4, 10.2, 0.0, 0.13, 0.13, 7.5, INOX)
+    d.kvadar(17.4, 11.1, 5.9, 0.05, 1.7, 1.45, bijela)
+    d.kvadar(17.4, 11.1, 6.15, 0.08, 0.7, 0.95, boja('#1f4a9c'))
+    for u, v, r in ((17.0, 14.8, 1.5), (17.2, -10.5, 1.2), (17.2, -6.0, 1.0)):
+        h = tlo(u, v)
+        d.kvadar(u, v, h, 0.3, 0.3, 1.2, DRVO)
+        d.kupola(u, v, r, h + 1.0, boja('#4f8a3a'), 1.3, 10, alem=False)
