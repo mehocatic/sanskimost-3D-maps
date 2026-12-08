@@ -268,6 +268,7 @@
       "zdena", "lovac", "korzo", "zelena", "prijedorska", "parking_konzum", "front", "vatrogasni", "vkb17_mansarde", "front_blokovi", "dvorana_bingo", "skola_kikic", "mala_venecija", "na_sani", "bitne_zgrade", "kort",
       "bulevar_fis",
       "bulevar_blokovi",
+      "stanicna",
       "partizan",
       "stadion_podgrmec", "cat_deluxe", "skola_mahala", "hipodrom_bazen", "trgovina_seja", "remus", "bazeni_olimpija", "svjetla", "kruzni_tokovi",
       "tehnomobil",
@@ -307,6 +308,9 @@
       "w1080954984": "bulevar_blokovi",
       "w225592145": "bulevar_blokovi",
       "w1080917701": "bulevar_blokovi",
+      "w1080915305": "bulevar_blokovi",
+      "w1080915298": "stanicna",
+      "w1080915302": "stanicna",
       "w1081180660": "bulevar_fis",
       "w731722141": "bitne_zgrade",
       "w509629132": "bitne_zgrade",
@@ -922,7 +926,8 @@
       {"osm": "w225592145", "etaza": 6, "zid": "#e7e6e2", "naglasak": "#d0342c", "naglasak2": "#a9abad", "prizemlje": "#d9d7d0", "balkon": "#d0342c", "ritam": "ptbpulb", "lokali": true, "tenda": "#a7aaab", "krov": "#c4c6c5", "linija": "#c4c5c3",
        "natpisi": [{"red": "Raiffeisen BANK", "prema": [0.7, -0.7], "mjesto": 0.35, "sirina": 5.0, "podloga": "#f2d21a", "slova": "#17181a"},
                    {"red": "GRAWE", "prema": [0.7, -0.7], "mjesto": 0.68, "sirina": 3.6, "podloga": "#14683c", "slova": "#f2f3f0"}]},
-      {"osm": "w1080954984", "etaza": 5, "zid": "#e9ebe4", "naglasak": "#8cbf3f", "naglasak2": "#e8cc3a", "prizemlje": "#b9b9b3", "balkon": "#e8cc3a", "ritam": "tpbtuptb", "krov": "#bfc2c0", "linija": "#d4d7cf"}
+      {"osm": "w1080954984", "etaza": 5, "zid": "#e9ebe4", "naglasak": "#8cbf3f", "naglasak2": "#e8cc3a", "prizemlje": "#b9b9b3", "balkon": "#e8cc3a", "ritam": "tpbtuptb", "krov": "#bfc2c0", "linija": "#d4d7cf"},
+      {"osm": "w1080915305", "etaza": 3, "zid": "#d89368", "naglasak": "#c4764c", "prizemlje": "#c98258", "balkon": "#d89368", "ritam": "pbbp", "lokali": true, "tenda": "#e3b83a", "streha": "#4f3b33", "krov": "#5b463c", "linija": "#e6c6a4", "natpisi": [{"red": "PEKARA NORA 2", "prema": [0, 1], "mjesto": 0.5, "sirina": 6.0, "podloga": "#f4f3ee", "slova": "#1e7a3c"}]}
     ]
   },
   "uklonjene_ceste": {
