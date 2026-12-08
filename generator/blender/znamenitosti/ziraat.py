@@ -51,3 +51,9 @@ for (r0, h0), (r1, h1) in zip(prsteni, prsteni[1:]):
     for i in range(N): greda(m, krug(r0, z0 + h0 + 0.04, i), krug(r0, z0 + h0 + 0.04, i + 1), 0.08, REBRO)
 obje_strane(m, [krug(0.35, z0 + VRH + 2.12, i) for i in range(N)], REBRO)
 
+# natpisi na crvenom pojasu: prema kružnom toku, prema Ključkoj i prema istoku
+for kut in (125.0, 185.0, 65.0):
+    a = math.radians(kut); n = Vector((math.cos(a), math.sin(a)))
+    q = C + n * (R + 0.26)
+    tekst(col, 'Natpis ZiraatBank %d' % int(kut), 'ZiraatBank', (q.x, q.y, z0 + 3.3), n, 0.72, 4.2, tuple(BIJELO), 1.5)
+
