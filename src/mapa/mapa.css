@@ -56,6 +56,24 @@ body.kt-nocna #kt-karta{background:#0f1830}
 #kt-igla{transform-origin:16px 16px;transition:transform .32s ease-out}
 .kt-sjever{fill:#d9483b}.kt-jug{fill:var(--tiho)}
 
+/* obris odabranog objekta, natpis pod mišem i kartica */
+.kt-obris{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.kt-obris .kt-ispuna{fill:#ffb21c;fill-opacity:.2}
+.kt-obris .kt-sjenka{fill:none;stroke:#4a2a00;stroke-opacity:.55;stroke-width:9;stroke-linejoin:round}
+.kt-obris .kt-rub{fill:none;stroke:#ffc22e;stroke-width:6;stroke-linejoin:round}
+#kt-karta.kt-ruka,#kt-karta.kt-ruka *{cursor:pointer}
+.kt-natpis{position:fixed;left:0;top:0;z-index:7;display:flex;flex-direction:column;max-width:240px;padding:6px 10px;border-radius:9px;background:var(--papir);box-shadow:var(--sjena);font-size:13px;pointer-events:none}
+.kt-natpis small{color:var(--tiho);font-size:11px}
+.kt-kartica{position:fixed;left:14px;bottom:14px;z-index:6;width:300px;max-height:56vh;overflow:auto;padding:14px 16px 16px;border-radius:14px;border-top:4px solid #ffc22e;background:var(--papir);box-shadow:var(--sjena)}
+.kt-kartica h2{margin:2px 32px 0 0;font-size:18px;line-height:1.25}
+.kt-kartica p{margin:8px 0 0;font-size:13.5px;line-height:1.5}
+.kt-kartica .kt-vrsta{margin:0;color:var(--sana);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.kt-kartica img{display:block;width:100%;margin-top:10px;border-radius:9px}
+.kt-kartica .kt-autor{margin-top:3px;color:var(--tiho);font-size:10.5px}
+.kt-kartica .kt-veza{display:inline-block;margin-top:10px;color:var(--sana);font-size:13px;font-weight:600}
+.kt-zatvori{position:absolute;right:8px;top:8px;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}
+.kt-zatvori:hover{background:var(--lebdi)}.kt-zatvori svg{width:17px;height:17px}
+
 /* izvori podataka */
 .kt-izvori{position:fixed;right:0;bottom:0;z-index:5;max-width:min(560px,100%);padding:2px 8px;border-radius:8px 0 0 0;background:var(--papir);font-size:10.5px;color:var(--tiho)}
 .kt-izvori summary{cursor:pointer;text-align:right;list-style:none}.kt-izvori summary::-webkit-details-marker{display:none}
@@ -70,5 +88,6 @@ body.kt-nocna #kt-karta{background:#0f1830}
 @media (max-width:700px){
   .kt-ploca{right:8px;width:auto;max-height:72%}
   .kt-ploca h1{font-size:16px}
+  .kt-kartica{left:8px;right:68px;bottom:26px;width:auto;max-height:44vh}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
