@@ -1,7 +1,7 @@
 # Noćno osvjetljenje izgrađene scene (samo u memoriji, scena.blend se ne mijenja): mjesečina i tamno
 # nebo, upaljeni prozori i izlozi (dio njih, uvijek isti), svijetle svjetiljke i natpisi, topli krugovi
 # svjetla na tlu ispod svjetiljki i reflektori na važnim zgradama.
-# Poziva ga plocice.py kad je postavljena varijabla okruženja NOC=1.
+# Poziva ga plocice.py kad je postavljena varijabla okruženja NOC=1, i oštri sloj općine.
 import bpy, math, hashlib
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -55,7 +55,8 @@ def materijali():
     for m in D.materials:
         if not m.use_nodes: continue
         nt = m.node_tree; b = nt.nodes.get('Principled BSDF')
-        if not b: continue
+        if not b or m.get('noc'): continue
+        m['noc'] = 1                                   # oštri sloj ovo zove za svaki komad
         if any(n.type == 'ATTRIBUTE' and n.attribute_name == 'Boja' for n in nt.nodes):
             at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'Svjetlo'
             nt.links.new(at.outputs['Color'], b.inputs['Emission Color'])
@@ -79,7 +80,10 @@ def ulicne(sc, k):
     import os, sys
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'faze'))
     from zajedno import okvir, izlaz, citaj
-    ime = okvir(k)['ime']; razmak = k['noc']['razmak_ulica']
+    o = okvir(k); ime = o['ime']; razmak = k['noc']['razmak_ulica']
+    if ime != 'grad':                                  # detaljna ostrva: ceste i kuće iz podataka općine
+        (xa, xb), (za, zb) = o['x'], o['z']
+        return [(x, -z) for x, z in uz_ceste(citaj(izlaz('opcina', 'podaci.json')), razmak) if xa < x < xb and za < z < zb]
     kuce = {}
     for b in citaj(izlaz(ime, 'podaci.json'))['buildings']:
         x, z = b['points'][0][:2]; kuce.setdefault((int(x // 40), int(z // 40)), 1)
@@ -97,6 +101,28 @@ def ulicne(sc, k):
                 c = (int(x // 18), int(z // 18))
                 if c in zauzeto: continue
                 zauzeto.add(c); mjesta.append((x, -z))
+            ostatak -= d
+    return mjesta
+
+SVIJETLE = ('trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential')
+
+def uz_ceste(pod, razmak):
+    """(x, z) svjetiljki uz ceste općine, samo gdje ima kuća"""
+    kuce = {(int(p[0][0] // 40), int(p[0][1] // 40)) for p in pod['zgrade']}
+    zauzeto = set(); mjesta = []
+    for c in pod['ceste']:
+        if c['v'] not in SVIJETLE: continue
+        ostatak = razmak / 2
+        for a, b in zip(c['t'], c['t'][1:]):
+            d = math.hypot(b[0] - a[0], b[1] - a[1])
+            while ostatak < d:
+                x = a[0] + (b[0] - a[0]) * ostatak / d; z = a[1] + (b[1] - a[1]) * ostatak / d
+                ostatak += razmak
+                i, j = int(x // 40), int(z // 40)
+                if not any((i + u, j + v) in kuce for u in (-1, 0, 1) for v in (-1, 0, 1)): continue
+                g = (int(x // 18), int(z // 18))
+                if g in zauzeto: continue
+                zauzeto.add(g); mjesta.append((x, z))
             ostatak -= d
     return mjesta
 
@@ -260,17 +286,40 @@ def reflektori(sc, tacke):
         h = sc.ray_cast(bpy.context.evaluated_depsgraph_get(), Vector((x, -z, 900)), Vector((0, 0, -1)))
         o.location = (x, -z, (h[1].z if h[0] else 0.0) + visina)
 
-def pripremi(sc, k):
+def pregled(sc, k):
+    """karta cijele općine iz daljine: kuće nemaju prozore, pa svaka druga dobije svjetlo"""
+    from zajedno import izlaz, citaj
+    ter = D.objects['Teren']
+    TB = BVHTree.FromPolygons([ter.matrix_world @ v.co for v in ter.data.vertices], [list(p.vertices) for p in ter.data.polygons])
+    mjesta = []
+    for p in citaj(izlaz('opcina', 'podaci.json'))['zgrade']:
+        x, z = p[0][:2]
+        if slucaj(x, z, 0.0)[0] > 0.55: continue
+        h = TB.ray_cast(Vector((x, -z, 900)), Vector((0, 0, -1)))[0]
+        if h: mjesta.append((x, -z, h.z + 14.0))
+    kuglice(sc, 'Noć · naselja', mjesta, (1.0, 0.66, 0.28), 4.0, 4.5)
+    return len(mjesta)
+
+def mjesecina(sc):
     s = D.objects['Sunce'].data
     s.energy = 0.55; s.color = (0.42, 0.55, 1.0)                       # mjesečina
     bg = sc.world.node_tree.nodes.get('Background')
     bg.inputs['Color'].default_value = (0.07, 0.11, 0.25, 1); bg.inputs['Strength'].default_value = 0.75
     sc.view_settings.exposure = 0.0
-    reflektori(sc, k['noc']['reflektori'])
+
+def pripremi(sc, k):
+    import os, sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'faze'))
+    from zajedno import okvir
+    ime = okvir(k)['ime']
+    mjesecina(sc)
+    if ime == 'opcina':
+        print('[noc] naselja %d' % pregled(sc, k), flush=True); return
+    if ime == 'grad': reflektori(sc, k['noc']['reflektori'])
     n = upali_prozore(); materijali(); m = krugovi(sc, k)
     for mat in D.materials:                      # prozori Gradske džamije: svjetlo iznutra
         if mat.name.split('.')[0] in ('Material_46', 'Material_49') and mat.use_nodes:
             b = mat.node_tree.nodes.get('Principled BSDF')
             b.inputs['Emission Color'].default_value = (1.0, 0.66, 0.26, 1); b.inputs['Emission Strength'].default_value = 2.2
     print('[noc] rotacija %d | kandilja %d | lampi mosta %d' % posebna(sc), flush=True)
-    print('[noc] prozora %d | svjetiljki %d | reflektora %d' % (n, m, len(k['noc']['reflektori'])), flush=True)
+    print('[noc] prozora %d | svjetiljki %d' % (n, m), flush=True)
