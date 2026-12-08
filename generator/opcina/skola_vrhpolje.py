@@ -91,3 +91,15 @@ def nacrtaj(o):
         t = L * (j + 0.5) / 12
         prozor(ploha, t, 3.9, 2.4, 1.6, 3, DRVO); prozor(ploha, t, 0.9, 2.4, 1.6, 3, DRVO)
 
+    # --- dvorana: bijeli limeni dvovodni krov, sljeme sjever–jug ------------------------------------
+    (x, z), = T((500, 263))
+    d = Zgrada(o, m, x, z, 22.5, 17.0, 97.5, g.tlo)
+    for ime in ('sjever', 'jug', 'istok', 'zapad'):
+        L, ploha, blok = d.strana(ime)
+        ploha(0, L, -1.0, 6.4, ZID); ploha(0, L, -1.0, 0.45, SOKL, 0.04)
+        if ime in ('sjever', 'istok'):
+            for j in range(4):
+                prozor(ploha, L * (j + 0.5) / 4, 3.6, 2.6, 1.5, 3)
+    krov(d, 6.4, 6.4, 8.3, 0.0, LIM, SOKL, ZID, 0.45)
+    m.objekat(kol, kit.mat_atribut('Škola Vrhpolje · zidovi', 0.85))
+
