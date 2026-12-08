@@ -36,3 +36,6 @@ for x0_, x1_ in ((-1107.8, -1094.5), (-1081.0, -1069.8)):        # svjetlija str
 krov_nad(m, (-1058.9, 157.9), -91.6, 43.4, 12.9, z0i + 9.6, 3.0, CRIJEP)
 krov_nad(m, (-1074.5, 175.9), 1.8, 20.0, 10.4, z0i + 9.6, 2.5, CRIJEP)
 krov_nad(m, (-1068.6, 167.1), 1.8, 9.0, 7.8, z0i + 9.6, 1.9, CRIJEP)
+q = B((-1058.8, 139.0)); m.kutija(q.x, q.y, z0i + 9.6, 9.0, 4.0, 2.2, -0.04, BIJELO)      # glava stubišta i lifta
+m.kutija(q.x, q.y, z0i + 11.8, 9.3, 4.3, 0.2, -0.04, SIVA)
+
