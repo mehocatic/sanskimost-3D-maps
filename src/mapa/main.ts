@@ -6,6 +6,7 @@ import { crtajSvjetla, pripremiPut, type Svjetla } from './svjetla';
 import { ZUM_DETALJ, ZUM_PREGLED, citajSlojeve, dodajSlojeve, imaDetalja, type Mjesto } from './slojevi';
 import { IKONE, postaviIkone } from './ikone';
 import { postaviPretragu, type Cilj } from './pretraga';
+import { sDruge, uz } from './izvor';
 
 type Vektor = [number, number, number];
 type Pogled = { azimut: number; dzi: string; sirina: number; visina: number; m_po_pikselu: number; centar: Vektor; desno: Vektor; gore: Vektor; u0: number; v1: number };
@@ -32,7 +33,7 @@ async function pokreni() {
   // cijela općina je glavni prikaz kad postoje njene pločice; ?okvir=grad je sam grad (s noćnim prikazom)
   const imaOpcine = await citajSlojeve();
   const op = new URLSearchParams(location.search).get('okvir') ? null : imaOpcine;
-  const odgovor = await fetch(`./${op ? 'opcina' : OKVIR}.json`);
+  const odgovor = await fetch(uz(`${op ? 'opcina' : OKVIR}.json`));
   if (!odgovor.ok) throw new Error('nema podataka karte');
   const karta: Karta = await odgovor.json();
   el('kt-atribucija').textContent = op ? op.atribucija : karta.atribucija;
@@ -46,7 +47,7 @@ async function pokreni() {
   const izUrl = new URLSearchParams(location.search).get('noc');
   let noc = !op && !!karta.noc && (izUrl ? izUrl === '1' : localStorage.getItem('kt-noc') === '1');
   let trajanje = 320;
-  const izvorPlocica = (p: Pogled) => `./${noc ? p.dzi.replace(`${OKVIR}-`, `${OKVIR}-noc-`) : p.dzi}`;
+  const izvorPlocica = (p: Pogled) => uz(noc ? p.dzi.replace(`${OKVIR}-`, `${OKVIR}-noc-`) : p.dzi);
   const oznaciDoba = () => {
     document.body.classList.toggle('kt-nocna', noc);
     const dugme = el('kt-doba'), opis = noc ? 'Uključi dan' : 'Uključi noć';
@@ -61,6 +62,7 @@ async function pokreni() {
     element: el('kt-karta'),
     tileSources: izvorPlocica(karta.pogledi[i]),
     showNavigationControl: false,
+    crossOriginPolicy: sDruge ? 'Anonymous' : false,
     drawer: 'canvas',   // za animaciju okretanja treba slika trenutnog pogleda
     maxZoomPixelRatio: op ? 100 : najvise(karta.pogledi[i]),
     visibilityRatio: 0.6,
@@ -206,7 +208,7 @@ async function pokreni() {
   }
 
   // živa svjetla (rotacije i policijski auto): posebno platno preko karte, crta se u svakoj slici
-  const sv: Svjetla | null = await fetch('./svjetla.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const sv: Svjetla | null = await fetch(uz('svjetla.json')).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   if (sv && OKVIR === 'grad') {
     const put = pripremiPut(sv.voznja.put), mirno = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const platno = document.createElement('canvas'), ctx = platno.getContext('2d')!;
@@ -293,7 +295,7 @@ async function pokreni() {
     pin.style.transform = `translate(${e.x}px, ${e.y}px) translate(-50%, -100%) translateY(5px)`;
   };
   requestAnimationFrame(pratiPin);
-  const gradska: Cilj[] = await fetch('./mjesta.json').then((r) => (r.ok ? r.json() : [])).catch(() => []);
+  const gradska: Cilj[] = await fetch(uz('mjesta.json')).then((r) => (r.ok ? r.json() : [])).catch(() => []);
   postaviPretragu(gradska, imaOpcine?.mjesta ?? [], izaberi);
   // došlo se pretragom iz grada: i to mjesto dobije oznaku
   const izAdrese = op?.mjesta.find((m) => m.id === upit.get('mjesto') && m.id !== 'grad');
