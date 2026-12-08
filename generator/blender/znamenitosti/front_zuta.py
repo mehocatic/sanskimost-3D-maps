@@ -25,3 +25,12 @@ z0 = min(zt(p.x, p.y) for p in P)
 x0, z_0 = K['ishodiste']; ugao = math.radians(K['ugao'])
 CA, SA = math.cos(ugao), math.sin(ugao)
 
+def uv(p):
+    """Blender tačka -> (u prema istoku, v prema jugu) u osama zgrade"""
+    dx, dz = p.x - x0, -p.y - z_0
+    return dx * CA + dz * SA, -dx * SA + dz * CA
+
+def xy(u, v):
+    """(u, v) -> Blender tačka"""
+    return B((x0 + u * CA - v * SA, z_0 + u * SA + v * CA))
+
