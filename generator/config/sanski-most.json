@@ -269,6 +269,7 @@
       "tehnomobil",
       "bosnia_granit",
       "stari_hotel",
+      "biblioteka",
       "asfalt"
     ],
     "preskoci_centar": ["Zelena stambeno-poslovna zgrada w510397159", "Zgrada UniCredit banke w1080919898", "Parking kod Konzuma", "Parking kod Konzuma.001"],
@@ -459,7 +460,7 @@
           0.33
         ]
       },
-      "w226968683": {
+      "w226968683": "biblioteka",
         "fasada": [
           0.92,
           0.6,
