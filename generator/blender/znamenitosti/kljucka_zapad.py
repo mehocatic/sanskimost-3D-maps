@@ -34,3 +34,32 @@ for t, z in ((0.56, 9.0), (0.19, 6.1)): k.klima(t, z)
 k.ravni(boja('#6f6a64'), 0.7, boja('#4c4440'))
 k.plocnik()
 
+# ============================================ stara kuća na broju 12 ====================================
+ZUCKASTA = boja('#d9bd7e'); BJELKASTA = boja('#d8d2c0'); KAMEN = boja('#9c9486')
+k = Kuca(m, col, 'w1080811907', 6.8, ZUCKASTA, bok=boja('#c9b184'), sokl=KAMEN)
+k.pojas(0.45, 3.35, BJELKASTA, 0.03)
+for j in range(7): k.pojas(3.95 + j * 0.36, 3.99 + j * 0.36, boja('#bfa365'), 0.05)
+for t in (0.19, 0.79):
+    k.pojas(3.75, 6.05, BJELKASTA, 0.06, t - 0.12, t + 0.12)
+    k.prozor(t, 1.35, 3.95, 5.85, BIJELO, precke=1)
+k.pojas(4.6, 5.95, BJELKASTA, 0.06, 0.45, 0.58)
+k.klima(0.47, 5.0)
+for t in (0.2, 0.8):
+    k.izlog(t - 0.1, t + 0.1, 0.8, 2.75, BIJELO, boja('#3b362f'), polja=1, gore=0.4)
+    k.pojas(1.0, 1.9, boja('#d9c27a'), 0.13, t - 0.085, t + 0.085)
+k.blok(0.2 * k.L, 1.9, 0.75, 0.06, 0.95, BIJELO, 0.2); k.blok(0.2 * k.L, 2.15, 0.42, 0.04, 0.5, boja('#2346a0'), 0.27)
+k.blok(0.8 * k.L, 1.95, 0.7, 0.06, 0.85, boja('#173a8c'), 0.2); k.blok(0.8 * k.L, 2.15, 0.28, 0.04, 0.45, boja('#e8c32a'), 0.27)
+k.vrata(0.52, 1.6, 2.75, BIJELO)
+k.natpis(0.52, 3.05, 'FITNES FORMA', 0.28, 2.2, boja('#b52a2a'), boja('#2b2826'))
+k.vijenac(3.35, 0.18, boja('#c9ad70'), 0.16)
+k.vijenac(6.55, 0.28, BJELKASTA, 0.24)
+k.dvovodni(1.8, CRIJEP_T)
+k.oluk(0.99)
+q = Vector(k.tacka(k.L * 0.5, 0, -6.0)[:2])                                  # uski sivi dograđeni dio iza
+ang = math.atan2(k.u.y, k.u.x)
+m.kutija(q.x, q.y, k.z0 + 6.0, 2.6, 2.4, 3.2, ang, boja('#8f8c86'))
+krov_nad(m, (q.x, -q.y), math.degrees(ang), 2.6, 2.4, k.z0 + 9.2, 0.7, CRIJEP_T, zabat=boja('#8f8c86'), pre=0.2)
+f_ = q + k.n * 1.22
+m.kutija(f_.x, f_.y, k.z0 + 7.7, 0.7, 0.06, 1.0, ang, STAKLO)
+k.plocnik()
+
