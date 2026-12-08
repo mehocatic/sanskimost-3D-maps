@@ -72,3 +72,18 @@ for i in range(len(Pp)):
     prozori(ploha, 0.4, L - 0.4, 3.2, 1.3, 1.0, 2.4, SIVA, STAKLO)
 krov_nad(m, (-1121.7, 159.2), 55.2, 21.9, 6.5, zp + 3.6, 1.8, CRIJEP, zabat=BIJELO)
 
+# dvorište: plato pred ulazom, travnato ostrvo prilaza sa stablom, parking istočno, staze i klupe
+def pod(pts, rgb, dz=0.08):
+    Q = smjer_ccw([B(p) for p in pts]); ocisti_zelenilo(lambda t: unutra(Q, t))
+    ploha_po_terenu(m, Q, lambda p: zt(p.x, p.y) + dz, rgb, 2.0)
+    return Q
+pod([(-1092, 133.5), (-1067, 133.5), (-1067, 139.6), (-1092, 139.6)], PLOCE)
+pod([(-1071, 118), (-1046, 112), (-1043, 133), (-1066, 134)], ASFALT, 0.07)
+for x in range(7):
+    p = B((-1066.0 + x * 3.0, 122.0 - x * 0.45)); z = zt(p.x, p.y)
+    m.kutija(p.x - 1.5, p.y, z + 0.1, 0.12, 4.8, 0.02, 0.15, CRTA)
+    if x < 6 and rnd.random() < 0.8: auto(m, p, math.pi / 2 + 0.15, z + 0.1, rnd.choice(AUTA))
+pod([(-1048, 140), (-1044, 140), (-1044, 176), (-1048, 176)], PLOCE)
+pod([(-1103, 160), (-1099, 158), (-1086, 170), (-1087, 176), (-1091, 174)], PLOCE)
+pod([(-1088, 158.5), (-1085, 158.5), (-1085, 170), (-1088, 170)], PLOCE)
+
