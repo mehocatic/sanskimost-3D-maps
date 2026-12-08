@@ -291,6 +291,19 @@ def gradi_ceste(bb):
     for m in (kolo, oznake, mostovi): m.objekat(C, kit.mat_atribut('Oštro · ' + m.ime, 0.85))
 
 
+def odsijeci(p):
+    """poligon (x, z, h) sveden na okvir karte"""
+    for os_, granica, znak in ((0, X0, 1), (0, ob['x1'], -1), (1, Z0, 1), (1, ob['z1'], -1)):
+        out = []
+        for a, b in zip(p[-1:] + p[:-1], p):
+            da, db = znak * (a[os_] - granica), znak * (b[os_] - granica)
+            if (da >= 0) != (db >= 0): out.append([a[i] + (b[i] - a[i]) * da / (da - db) for i in range(3)])
+            if db >= 0: out.append(b)
+        p = out
+        if not p: break
+    return p
+
+
 def gradi_vode(bb):
     m = D.meshes.new('Vode'); verts, faces = [], []
     for n in dodiruje(OV, bb):
@@ -308,7 +321,8 @@ def gradi_vode(bb):
                 p0, p1, p3 = np.array(verts[f[0]]), np.array(verts[f[1]]), np.array(verts[f[3]])
                 faces.append(f if np.cross(p1 - p0, p3 - p0)[2] > 0 else f[::-1])
     for n in dodiruje(OJ, bb):
-        p = ob['jezera'][n]
+        p = odsijeci(ob['jezera'][n])
+        if len(p) < 3: continue
         baza = len(verts); verts += [(x, -z, h - ZR) for x, z, h in p]
         pov = sum(p[i - 1][0] * -p[i][1] - p[i][0] * -p[i - 1][1] for i in range(len(p)))
         f = tuple(range(baza, baza + len(p)))
