@@ -325,6 +325,12 @@ def kula(a, b, r, k0, k1, visina, n=0, sjeme=0.0):
 zid([(-34, 5.5), (-24, 8.0), (-14, 8.8), (-4, 8.6), (6, 7.6), (14, 5.5)], 4.6, 1.8, sjeme=1.0)
 # polukružna kula na zapadnom kraju
 kula(-43, -2, 6.5, 80, 280, 6.0, sjeme=2.0)
+# poligonalna kula na jugoistoku s malim lučnim otvorom (50 x 80 cm)
+kula(24, 4, 5.8, -30, 215, 8.5, n=6, sjeme=3.0)
+okno = math.radians(92)
+ox_, oz_ = tv(24 + 6.15 * math.cos(okno), 4 + 5.3 * math.sin(okno))
+kvad(ox_, oz_, o.h_at(ox_, oz_) + o.ZR + 3.2, 0.6, 0.35, 0.8, ugao(*TU), (0.015, 0.012, 0.01))
+kvad(ox_, oz_, o.h_at(ox_, oz_) + o.ZR + 4.0, 0.34, 0.35, 0.22, ugao(*TU), (0.015, 0.012, 0.01))
 for _ in range(240):                                         # gromade u kamenolomu
     x = R.uniform(-7970, -7800); z = R.uniform(-2315, -2120)
     i, j = o.indeks(x, z)
