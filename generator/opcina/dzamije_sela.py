@@ -31,7 +31,6 @@ SELA = {
     'Došci':            ((44.80096, 16.538057), dict(tip='kupola', a=6.5, b=6.0, H=6.2, m=(23.0, 1), male=3, trijem=True)),
     'Gornje Hrustovo':  ((44.665078, 16.7157331), dict(tip='krov', zid=KREM, krov=SIVI, a=6.5, b=5.8, H=7.2, m=(21.0, 1), erker=True)),
     'Okreč':            ((44.8143783, 16.5272311), dict(tip='krov', krov=SIVI, a=7.0, b=5.5, H=6.0, m=(22.0, 1), ograda='mreza')),
-    'Fajtovci':         ((44.7899516, 16.5132352), dict(tip='kupola', a=7.5, b=7.0, H=7.5, m=(24.0, 1), k=BAKAR, trijem=True)),
     'Šljivari':         ((44.6359261, 16.7059196), dict(tip='krov', krov=CRIJEP, a=6.5, b=5.5, H=6.4, m=(20.0, 1), aneks=True)),
     'Donji Kamičak':    ((44.6629533, 16.7743799), dict(tip='krov', krov=PLAVI, a=5.0, b=4.2, H=4.6, m=(19.0, 1))),
     'Gornji Kamičak':   ((44.6564395, 16.7672054), dict(tip='krov', krov=CRIJEP_T, a=5.5, b=4.8, H=5.5, m=(18.0, 1))),
@@ -57,8 +56,9 @@ POSEBNE = {
     'Tomina':  (44.7028177, 16.7338595),
     'Sanica':  (44.61951, 16.64855),
     'Vrhpolje': (44.672886, 16.746825),
+    'Fajtovci': (44.789977, 16.513267),                        # središte kupole
 }
-KIBLE = {'Vrhpolje': 148.0}                                     # po satelitu; ostale gledaju na 137°
+KIBLE = {'Vrhpolje': 148.0, 'Fajtovci': 162.0}                                     # po satelitu; ostale gledaju na 137°
 # OSM oznaka na šumovitoj obali Sane: na satelitu tu nema nikakvog objekta, pa se ništa ne crta
 BEZ_OBJEKTA = [(44.71937, 16.66965)]
 
@@ -68,7 +68,7 @@ MJESTA.update({ime: lok(*p) for ime, p in POSEBNE.items()})
 MJESTA = {ime: (x, z) for ime, (x, z) in MJESTA.items() if -26000 < x < 13000 and -10500 < z < 14000}
 # krug bez generičkih kuća i drveća oko svakog modela
 KRUG = {ime: 14.0 for ime in MJESTA}
-KRUG.update({'Trnova': 22.0, 'Čaplje': 21.0, 'Tomina': 18.0, 'Sanica': 18.0, 'Donji Kamengrad': 17.0, 'Vrhpolje': 18.0})
+KRUG.update({'Trnova': 22.0, 'Čaplje': 21.0, 'Tomina': 18.0, 'Sanica': 18.0, 'Donji Kamengrad': 17.0, 'Vrhpolje': 18.0, 'Fajtovci': 27.0})
 ZONE = [(MJESTA[i][0], MJESTA[i][1], KRUG[i]) for i in MJESTA]
 
 
@@ -93,7 +93,7 @@ def gradi(m, b, h_at):
     x, z = b['x'], b['z']
     h = min(h_at(x + dx, z + dz) for dx in (-5, 0, 5) for dz in (-5, 0, 5))
     d = Dzamija(m, x, -z, h, KIBLE[ime]) if ime in KIBLE else Dzamija(m, x, -z, h)
-    posebna = {'Trnova': trnova, 'Čaplje': caplje, 'Tomina': tomina, 'Sanica': sanica, 'Vrhpolje': vrhpolje}.get(ime)
+    posebna = {'Trnova': trnova, 'Čaplje': caplje, 'Tomina': tomina, 'Sanica': sanica, 'Vrhpolje': vrhpolje, 'Fajtovci': fajtovci}.get(ime)
     if posebna: posebna(d, h_at)
     else: obicna(d, h_at, **SELA[ime][1])
     return True
@@ -375,3 +375,19 @@ def vrhpolje(d, h_at):
     ploce(d, h_at, -a - 18.0, -a - 3.4, -5.0, 3.0)
     ograda(d, h_at, [(-a - 18.0, 3.4), (-a - 18.0, 8.0), (a + 4.0, b + 4.0)], 'bijela')
     ograda(d, h_at, [(-a - 18.0, -5.4), (-a - 14.0, -b - 13.0), (a + 4.0, -b - 13.0), (a + 4.0, b + 4.0)], 'bijela')
+
+
+
+SMEDJA = boja('#7a4a36'); SOKL_F = boja('#8a5f50'); KUPOLA_F = boja('#6c726e'); REBRA_F = boja('#555b58')
+RAVNI_F = boja('#9d988d'); KRILO_F = boja('#50545b'); MERMER = boja('#e4e3df'); RESETKA = boja('#454a4e')
+TRAVA_F = boja('#4f8a3a'); INOX = boja('#c3c7c9')
+
+
+def krilo_f(d, u0, u1, v0, v1, H, krov=KRILO_F):
+    """niže bijelo krilo sa smeđim soklom, bijelim vijencem i ravnim krovom; vraća (a, b, cu, cv)"""
+    a, b, cu, cv = (u1 - u0) / 2, (v1 - v0) / 2, (u0 + u1) / 2, (v0 + v1) / 2
+    d.tijelo(a, b, -2.2, 0.7, SOKL_F, cu, cv)
+    d.tijelo(a, b, 0.7, H, KREC, cu, cv)
+    d.vijenac(a, b, H, 0.4, KREC, 0.3, cu, cv)
+    d.tijelo(a - 0.15, b - 0.15, H + 0.4, H + 0.52, KREC, cu, cv, vrh=krov)
+    return a, b, cu, cv
