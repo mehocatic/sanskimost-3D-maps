@@ -87,3 +87,24 @@ for u, boje in ((-6.2, ((0.03, 0.08, 0.35), (0.80, 0.62, 0.05))), (0.0, ((0.85, 
     selo.zastava(o, m, x, -y, TLO + 0.3, 8.0, boje)
 m.objekat(o.kolekcija('Spomen'), kit.mat_atribut('Vrhpolje · spomenik', 0.55))
 
+# --- igralište s ogradom i tribinama, dječije igralište --------------------------------------------------
+g = kit.Mreza('Sportski centar')
+pe.plato(o, g, IGRALISTE, (0.10, 0.26, 0.16), 0.12, 26)
+pe.plato(o, g, DJECIJE, (0.42, 0.10, 0.07), 0.12, 12)
+a, b, c, d = IGRALISTE
+
+
+def uv(u, v):
+    p = [a[i] + (b[i] - a[i]) * u for i in (0, 1)]; q = [d[i] + (c[i] - d[i]) * u for i in (0, 1)]
+    return tuple(p[i] + (q[i] - p[i]) * v for i in (0, 1))
+
+
+for p, q in (((0.05, 0.05), (0.95, 0.05)), ((0.95, 0.05), (0.95, 0.95)), ((0.95, 0.95), (0.05, 0.95)), ((0.05, 0.95), (0.05, 0.05)), ((0.5, 0.05), (0.5, 0.95))):
+    kit.traka(g, [(x, -z, o.h_at(x, z)) for x, z in (uv(*p), uv(*q))], 0.14, 0.17, (0.85, 0.85, 0.82), pratiteren=False)
+for p, q in zip(IGRALISTE, IGRALISTE[1:] + IGRALISTE[:1]):
+    n = max(2, int(math.hypot(q[0] - p[0], q[1] - p[1]) / 2.5))
+    for i in range(n + 1):
+        x, z = p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n
+        g.kutija(x, -z, o.h_at(x, z), 0.1, 0.1, 3.6, 0.0, (0.30, 0.32, 0.30))
+    for h in (1.2, 2.4, 3.55):
+        pe.greda(g, (p[0], -p[1], o.h_at(*p) + h), (q[0], -q[1], o.h_at(*q) + h), 0.05, 0.05, (0.30, 0.32, 0.30))
