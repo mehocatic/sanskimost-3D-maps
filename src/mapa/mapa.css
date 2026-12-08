@@ -1,21 +1,74 @@
-:root{font-family:'DM Sans Variable','Segoe UI',sans-serif;color:#21372e;background:#c9d3bd}
-*{box-sizing:border-box}body{margin:0;overflow:hidden}button{font:inherit}
-#kt-karta{position:fixed;inset:0}
-.kt-dugmad{position:fixed;right:16px;bottom:34px;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;box-shadow:0 2px 9px #16362430;background:#fbfcf3f5;z-index:5}
-.kt-dugmad button{width:42px;height:42px;border:0;background:none;font-size:19px;cursor:pointer;color:#30483a}.kt-dugmad button+button{border-top:1px solid #dce1d6}
-.kt-dugmad button:hover{background:#eef3e5}
-#kt-atribucija{position:fixed;right:0;bottom:0;padding:2px 8px;font-size:10px;color:#4c5a48;background:#fbfcf3b3;border-radius:6px 0 0 0;z-index:5}
-.kt-okret{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-#kt-karta.kt-vrti{cursor:ew-resize}
-.kt-dugmad button[hidden]{display:none}
-#kt-karta{background:#c9d3bd;transition:background-color 1.1s}
+:root{font-family:'DM Sans Variable','Segoe UI',sans-serif;color:#17302b;background:#c9d3bd;
+  --papir:#fcfbf6;--tinta:#17302b;--tiho:#5d6f68;--crta:#e2e4da;--lebdi:#eef2e8;--sana:#0f6f70;--na-sani:#fff;--sjena:0 6px 24px #1230262e}
+body.kt-nocna{--papir:#131d33;--tinta:#eef1fb;--tiho:#9aa7c6;--crta:#2a3656;--lebdi:#223050;--sana:#f0c565;--na-sani:#1a1608;--sjena:0 6px 24px #0007}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;color:var(--tinta)}button,input{font:inherit;color:inherit}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--sana);outline-offset:1px}
+[hidden]{display:none!important}
+
+#kt-karta{position:fixed;inset:0;background:#c9d3bd;transition:background-color 1.1s}
 body.kt-nocna #kt-karta{background:#0f1830}
-.kt-nocna .kt-dugmad{background:#1b2644f0;box-shadow:0 2px 12px #0008}
-.kt-nocna .kt-dugmad button{color:#f2e3b8}.kt-nocna .kt-dugmad button+button{border-top-color:#33406a}
-.kt-nocna .kt-dugmad button:hover{background:#2a3760}
-.kt-nocna #kt-atribucija{color:#c3cbe4;background:#1b2644c0}
+#kt-karta.kt-vrti{cursor:ew-resize}
 .kt-svjetla{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.kt-okret{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+
+/* oznake mjesta na karti općine i oznaka nađenog mjesta */
 .kt-oznake{position:fixed;inset:0;pointer-events:none;z-index:3}
-.kt-oznake[hidden]{display:none}
 .kt-oznaka{position:absolute;left:0;top:0;pointer-events:auto;border:0;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;color:#fff;background:#2f4a28;box-shadow:0 1px 4px #0004}
 .kt-blizu .kt-oznaka{opacity:.7}.kt-blizu .kt-oznaka:hover{opacity:1}
+.kt-pin{position:fixed;left:0;top:0;z-index:4;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.kt-pin div{display:flex;align-items:center;gap:6px;max-width:260px;padding:6px 6px 6px 12px;border-radius:10px;background:var(--papir);box-shadow:var(--sjena);font-size:13px;font-weight:600;pointer-events:auto;width:max-content}
+.kt-pin button{display:grid;place-items:center;width:24px;height:24px;flex:none;border:0;border-radius:6px;background:none;cursor:pointer;padding:0}
+.kt-pin button:hover{background:var(--lebdi)}.kt-pin button svg{width:15px;height:15px}
+.kt-pin i{width:2px;height:22px;background:var(--sana)}
+.kt-pin b{width:10px;height:10px;margin-top:-2px;border:2px solid var(--papir);border-radius:50%;background:var(--sana)}
+
+/* ploča za pretragu */
+.kt-ploca{position:fixed;left:14px;top:14px;z-index:6;display:flex;flex-direction:column;width:300px;max-height:calc(100% - 28px);padding:12px;border-radius:14px;background:var(--papir);box-shadow:var(--sjena)}
+.kt-ploca header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kt-ploca h1{margin:0;font-size:19px;letter-spacing:-.01em}
+.kt-ploca header button{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:8px;background:none;cursor:pointer}
+.kt-ploca header button:hover{background:var(--lebdi)}.kt-ploca header svg{width:18px;height:18px;transform:rotate(180deg);transition:transform .2s}
+.kt-ploca.kt-sazeta header svg{transform:none}
+.kt-trazi{display:flex;align-items:center;gap:8px;margin-top:8px;padding:0 10px;border:1px solid var(--crta);border-radius:10px;flex:none}
+.kt-trazi:focus-within{border-color:var(--sana)}
+.kt-trazi span{display:flex;color:var(--tiho)}.kt-trazi svg{width:16px;height:16px}
+.kt-trazi input{flex:1;min-width:0;height:36px;border:0;background:none;outline:0;font-size:16px}
+#kt-sadrzaj{display:flex;flex-direction:column;min-height:0}
+.kt-sazeta #kt-sadrzaj{display:none}
+.kt-kategorije{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.kt-kategorije button{padding:4px 9px;border:1px solid var(--crta);border-radius:999px;background:none;font-size:12px;cursor:pointer}
+.kt-kategorije button:hover{background:var(--lebdi)}
+.kt-kategorije button[aria-pressed=true]{border-color:var(--sana);background:var(--sana);color:var(--na-sani)}
+#kt-rezultati{overflow:auto;margin:8px -4px 0;padding:0;list-style:none;min-height:0;max-height:46vh}
+#kt-rezultati button{display:flex;flex-direction:column;width:100%;padding:6px 8px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer;font-size:13.5px}
+#kt-rezultati button:hover,#kt-rezultati button.kt-izbor{background:var(--lebdi)}
+#kt-rezultati small{color:var(--tiho);font-size:11px}
+#kt-nema{margin:10px 4px 0;color:var(--tiho);font-size:13px}
+
+/* alati desno: okretanje, zum, pogledi */
+.kt-alati{position:fixed;right:14px;bottom:34px;z-index:5;display:flex;flex-direction:column;gap:10px}
+.kt-grupa{display:flex;flex-direction:column;padding:4px;border-radius:14px;background:var(--papir);box-shadow:var(--sjena)}
+.kt-grupa button{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:10px;background:none;cursor:pointer;padding:0}
+.kt-grupa button:hover{background:var(--lebdi)}
+.kt-grupa button[aria-pressed=true]{background:var(--sana);color:var(--na-sani)}
+.kt-grupa svg{width:19px;height:19px}
+#kt-kompas svg{width:30px;height:30px}
+#kt-igla{transform-origin:16px 16px;transition:transform .32s ease-out}
+.kt-sjever{fill:#d9483b}.kt-jug{fill:var(--tiho)}
+
+/* izvori podataka */
+.kt-izvori{position:fixed;right:0;bottom:0;z-index:5;max-width:min(560px,100%);padding:2px 8px;border-radius:8px 0 0 0;background:var(--papir);font-size:10.5px;color:var(--tiho)}
+.kt-izvori summary{cursor:pointer;text-align:right;list-style:none}.kt-izvori summary::-webkit-details-marker{display:none}
+.kt-izvori span{display:block;padding:4px 0}
+
+@media (max-width:700px),(max-height:520px){
+  .kt-ploca{left:8px;top:max(8px,env(safe-area-inset-top));padding:10px}
+  .kt-alati{right:8px;bottom:26px;gap:8px}
+  /* na dodir se okreće s dva prsta i zumira stiskom; dovoljan je kompas */
+  .kt-zum,#kt-lijevo,#kt-desno{display:none}
+}
+@media (max-width:700px){
+  .kt-ploca{right:8px;width:auto;max-height:72%}
+  .kt-ploca h1{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
