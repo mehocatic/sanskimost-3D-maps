@@ -56,3 +56,9 @@ for i in range(4):
 selo.zastava(o, m, CX - 4.6, CZ + 1.5, TLO + 0.25, 6.5)
 m.objekat(o.kolekcija('Spomen'), kit.mat_atribut('Hrustovo · spomen', 0.7))
 
+for i in range(9):                                       # čempresi po rubu ostrva
+    k = math.tau * i / 9 + 0.2
+    o.sadi('cetinar', CX + 5.0 * math.cos(k), CZ + 5.0 * math.sin(k), o.R.uniform(0.32, 0.45), TLO + 0.2)
+for i in range(26):
+    k = math.tau * i / 26
+    o.sadi('grm', CX + 3.9 * math.cos(k), CZ + 3.9 * math.sin(k), 0.28, TLO + 0.2)
