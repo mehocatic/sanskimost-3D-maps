@@ -31,3 +31,16 @@ def od(c, r, kut):
 KW = math.atan2(W[1], W[0])
 KJ = math.atan2(J[1], J[0])
 
+# --- reljef: plato u visini ceste, iza paviljona ulegnuće do otvora ----------------------------------
+i0, j0 = o.indeks(P0[0] + 0.625 * 8, P0[1] - 0.78 * 8)
+cesta = [(x, z) for c in o.pod['ceste'] if c['v'] == 'secondary' for x, z in c['t'] if o.u_okviru(x, z, -40)]
+cesta = zgusni(sorted(cesta), 3.0)
+TLO = float(o.H[o.indeks(P0[0], P0[1])])
+d_pl = np.hypot(X - P0[0], Z - P0[1])
+f = glatko((14.0 - d_pl) / 7.0)
+o.H = o.H * (1 - f) + TLO * f
+d_ot = np.hypot(X - OTVOR[0], Z - OTVOR[1])
+f = glatko((9.0 - d_ot) / 5.0)
+o.H = o.H * (1 - f) + (TLO - 2.8) * f
+d_c = udaljenost(X, Z, cesta)
+
