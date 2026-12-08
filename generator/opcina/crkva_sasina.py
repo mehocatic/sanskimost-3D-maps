@@ -188,3 +188,25 @@ def sjenica(d, h_at, u, v):
         d.poly([(au, av, z + 2.4), (bu, bv, z + 2.4), (u, v, z + 3.9)], CRIJEP if i % 2 else CRIJEP_T)
     d.kvadar(u, v, z + 3.7, 0.9, 0.9, 0.35, CRIJEP_T)
     d.kvadar(u, v, z - 0.2, 1.2, 1.2, 1.0, DRVO)
+
+
+def zupni_dom(d, h_at):
+    """velika kuća zapadno od crkve: dva sprata, crveni crijep, dogradnja s limenim krovom"""
+    cu, cv, a, b = -30.0, 19.0, 11.5, 5.8
+    z = min(tlo(d, h_at, cu + s * a, cv + t * b) for s in (-1, 1) for t in (-1, 1)) - d.z0
+    d.tijelo(a, b, z - 1.0, z + 0.7, SOKL, cu, cv)
+    d.tijelo(a, b, z + 0.7, z + 6.0, boja('#e8e2d4'), cu, cv)
+    for strana in ('ulaz', 'iza', 'lijevo', 'desno'):
+        f = d.lice(strana, a, b, cu, cv); n = max(2, int(f.sirina // 3.2))
+        for i in range(n):
+            s = (i - (n - 1) / 2) * (f.sirina - 2.0) / n
+            f.prozor(s, z + 1.5, 1.0, 1.35, DRVO, boja('#46596b'), luk=False)
+            f.prozor(s, z + 3.9, 1.0, 1.25, DRVO, boja('#46596b'), luk=False)
+    d.lice('desno', a, b, cu, cv).vrata(1.2, 1.3, 2.4, DRVO, BIJELA, False)
+    dvovodni(d, cu - a - 0.5, cu + a + 0.5, cv, b + 0.6, z + 6.0, 3.1, CRIJEP)
+    for s in (-1, 1):
+        d.poly([(cu + s * a, cv - b, z + 6.0), (cu + s * a, cv + b, z + 6.0), (cu + s * a, cv, z + 8.9)][::s], boja('#e8e2d4'))
+    for u, v in ((cu - 5.0, cv + 1.8), (cu + 4.0, cv - 1.8)):
+        d.kvadar(u, v, z + 7.4, 0.6, 0.6, 2.0, boja('#a4533c'))
+    d.tijelo(2.2, 4.2, z - 0.8, z + 3.1, boja('#e8e2d4'), cu + a + 2.2, cv - 0.8, vrh=LIM)
+    d.kvadar(cu + a + 2.2, cv - 0.8, z + 3.1, 4.9, 8.9, 0.25, LIM)
