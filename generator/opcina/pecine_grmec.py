@@ -23,3 +23,16 @@ PODACI = {
     'celic': ((44.66088, 16.59271), None, 9.5, 24.0, ((0.0, 1.9, 3.4),), 3.0),
     'japra-izvor': ((44.77738, 16.40246), (-0.74, 0.67), 8.0, 28.0, ((0.0, 2.8, 2.2),), 0.0),
 }
+(LAT, LON), SMJER, VIS, SIR, OTVORI, VRTACA = PODACI[IME]
+CX, CZ = u_lokalno(o.k, LAT, LON)
+if SMJER is None:                                          # stijena gleda niz padinu
+    i, j = o.indeks(CX, CZ)
+    n = int(20 / o.S)
+    gz = (o.H[i + n, j] - o.H[i - n, j]); gx = (o.H[i, j + n] - o.H[i, j - n])
+    L_ = math.hypot(gx, gz) or 1.0
+    SMJER = (-gx / L_, -gz / L_)
+F = pe.Okvir(CX, CZ, *SMJER)
+U = ((o.X - CX) * F.r[0] + (o.Z - CZ) * F.r[1])
+D = -((o.X - CX) * F.f[0] + (o.Z - CZ) * F.f[1])
+POD = float(o.H[o.indeks(*F.xz(0, -6))]) - VRTACA
+
