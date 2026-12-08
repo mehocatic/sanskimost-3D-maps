@@ -59,3 +59,17 @@ for i in range(4):
             lucni(tacka(s, 0), t, n, 1.15, 2.9, z0 + 2.1)
     else:
         for s in (0.2, L - 0.2): blok(s, 0.0, 0.42, 0.16, STREHA, SVIJETLO)
+# krov na dvije vode sa zabatima
+for s in (-1, 1):
+    obje_strane(m, [W(-0.35, s * (POLA + 0.45), z0 + STREHA - 0.15), W(DUZ + 0.35, s * (POLA + 0.45), z0 + STREHA - 0.15),
+                    W(DUZ + 0.35, 0, z0 + STREHA + USPON), W(-0.35, 0, z0 + STREHA + USPON)], CRIJEP if s > 0 else CRIJEP_T)
+for a in (0.0, DUZ):
+    obje_strane(m, [W(a, -POLA, z0 + STREHA), W(a, POLA, z0 + STREHA), W(a, 0, z0 + STREHA + USPON - 0.12)], OPEKA)
+    for s in (-1, 1): greda(m, W(a, s * (POLA + 0.2), z0 + STREHA), W(a, 0, z0 + STREHA + USPON + 0.05), 0.24, SVIJETLO)
+greda(m, W(-0.35, 0, z0 + STREHA + USPON), W(DUZ + 0.35, 0, z0 + STREHA + USPON), 0.2, CRIJEP_T)
+kriz(W(DUZ, 0), z0 + STREHA + USPON, 1.1, v, 0.1)
+# bočni prozori na pročelju, lijevo i desno od zvonika, i mali križevi iznad njih
+for s in (-4.2, 4.2):
+    lucni(W(0, s), v, -u, 0.95, 2.3, z0 + 1.9)
+    p = W(-0.14, s); kriz(p, z0 + 5.0, 1.0, v, 0.12, BIJELO)
+
