@@ -82,3 +82,18 @@ pas(ULAZNI, 4.2, ASFALT, 0.16)
 pas(GLAVNI, 3.6, ASFALT, 0.17)
 for st in STAZE: pas(st, 1.9, SLJUNAK, 0.13)
 
+# ---------------------------------------------------------------- mezari ----------------------------------------
+# duža osa mezara je približno SI–JZ (smjer 62° od sjevera), uzglavlje na jugozapadu; redovi su okomiti na nju
+KURS = math.radians(62.0)
+DUZ = Vector((math.sin(KURS), math.cos(KURS)))            # Blender XY: x istok, y sjever
+POPR = Vector((-DUZ.y, DUZ.x))
+ANG = math.atan2(DUZ.y, DUZ.x)
+
+
+def nisan(q, z, h, rgb, sa_turbanom):
+    """uzani kameni nišan s kapom ili šiljatim vrhom"""
+    m.kutija(q.x, q.y, z - 0.1, 0.2, 0.24, h, ANG, rgb, False)
+    if sa_turbanom: m.kutija(q.x, q.y, z + h - 0.12, 0.3, 0.34, 0.2, ANG, rgb)
+    else: m.kutija(q.x, q.y, z + h - 0.1, 0.14, 0.14, 0.14, ANG + 0.785, rgb)
+
+
