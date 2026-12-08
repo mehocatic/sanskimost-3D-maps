@@ -125,3 +125,20 @@ for strana in (-1, 1):
             k0 = math.tau * (i + 0.5 * (red % 2)) / 7
             luk_zid(c, 0.20, 0.20, H0 + red * RED, H0 + (red + 1) * RED - 0.025, k0, k0 + math.tau / 7 - 0.05, R.choice(KAMEN), 2)
 
+# prsten, kupola od srebrnih polja i alem
+disk(P0, 2.45, H0 + VIS, (0.75, 0.74, 0.70))
+luk_zid(P0, 2.52, 0.14, H0 + VIS, H0 + VIS + 0.48, 0.0, math.tau, (0.40, 0.44, 0.47), 48)
+disk(P0, 2.56, H0 + VIS + 0.50, (0.68, 0.70, 0.72))
+N, SL = 24, 6
+prsteni = [[o.P(*od(P0, 1.95 * math.cos(math.pi / 2 * s / SL), math.tau * i / N), H0 + VIS + 0.5 + 1.75 * math.sin(math.pi / 2 * s / SL)) for i in range(N)] for s in range(SL)]
+vrh = o.P(P0[0], P0[1], H0 + VIS + 2.25)
+for i in range(N):
+    n_ = (i + 1) % N
+    for s, (a, b) in enumerate(zip(prsteni[:-1], prsteni[1:])): m.poly([a[i], a[n_], b[n_], b[i]], SREBRO if (i + s) % 2 else SREBRO2)
+    m.poly([prsteni[-1][i], prsteni[-1][n_], vrh], SREBRO)
+kvad(*P0, H0 + VIS + 2.2, 0.07, 0.07, 0.55, 0.0, SIVA)
+kvad(*P0, H0 + VIS + 2.45, 0.2, 0.2, 0.14, 0.0, SREBRO)
+polu = [(math.cos(a) * 0.24, math.sin(a) * 0.24) for a in np.linspace(math.radians(110), math.radians(400), 14)]
+unut = [(0.07 + math.cos(a) * 0.19, 0.03 + math.sin(a) * 0.19) for a in np.linspace(math.radians(400), math.radians(110), 14)]
+dvostrano([o.P(P0[0] + BO[0] * u, P0[1] + BO[1] * u, H0 + VIS + 2.98 + h) for u, h in polu + unut], SREBRO)
+
