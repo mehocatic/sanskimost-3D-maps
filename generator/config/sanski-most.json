@@ -362,10 +362,17 @@
       "ziraat", "palazzo", "square", "banke",
       "kljucka_istok",
       "kljucka_zapad",
+      "domet",
       "asfalt"
     ],
     "preskoci_centar": ["Zgrada banke na Trgu oslobodilaca w959151441", "Zelena stambeno-poslovna zgrada w510397159", "Zgrada UniCredit banke w1080919898", "Parking kod Konzuma", "Parking kod Konzuma.001"],
     "zamjenjuju_osm": {
+      "w237036599": "domet",
+      "w1081183644": "domet",
+      "w1081183645": "domet",
+      "w1081183643": "domet",
+      "w237036603": "domet",
+      "w1081183642": "domet",
       "w1080915310": "partizan",
       "w1080811873": "kljucka_istok",
       "w1080811876": "kljucka_istok",
