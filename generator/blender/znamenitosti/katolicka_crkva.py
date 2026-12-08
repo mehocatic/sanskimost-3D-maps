@@ -93,3 +93,9 @@ ugl = [(p.x + (p.x - vrh[0]) * 0.08, p.y + (p.y - vrh[1]) * 0.08, z0 + TV + 0.35
 for i in range(4): obje_strane(m, [ugl[i], ugl[(i + 1) % 4], (*vrh, z0 + TV + 6.8)], LIM if i % 2 else LIM_T)
 ploha_krova(m, T, z0 + TV, LIM_T)
 kriz(vrh, z0 + TV + 6.6, 1.7, v, 0.14)
+# veliki lučni prozor s bijelim križem na pročelju zvonika
+pp = W(TA0, 0)
+lucni(pp, v, -u, 2.1, 3.2, z0 + 6.9)
+q = W(TA0 - 0.16, 0)
+greda(m, (q[0], q[1], z0 + 7.5), (q[0], q[1], z0 + 9.6), 0.34, BIJELO)
+greda(m, (q[0] - v.x * 0.8, q[1] - v.y * 0.8, z0 + 8.7), (q[0] + v.x * 0.8, q[1] + v.y * 0.8, z0 + 8.7), 0.34, BIJELO)
