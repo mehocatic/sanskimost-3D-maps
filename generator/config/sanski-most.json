@@ -271,6 +271,7 @@
       "stari_hotel",
       "biblioteka",
       "stari_nisan",
+      "zlatna_jesen",
       "asfalt"
     ],
     "preskoci_centar": ["Zelena stambeno-poslovna zgrada w510397159", "Zgrada UniCredit banke w1080919898", "Parking kod Konzuma", "Parking kod Konzuma.001"],
@@ -278,6 +279,9 @@
       "w1080814805": "stari_hotel",
       "w1080814804": "stari_hotel",
       "w1080814803": "stari_hotel",
+      "w1082021762": "zlatna_jesen",
+      "w1082021763": "zlatna_jesen",
+      "w1082021764": "zlatna_jesen",
       "w978252646": "tehnomobil",
       "w1081741349": "tehnomobil",
       "w1081741350": "tehnomobil",
