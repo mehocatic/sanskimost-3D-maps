@@ -31,3 +31,9 @@ for i in range(len(P)):
         ploha(s - 0.035, s + 0.035, 0.9, 3.05, OKVIR, 0.1); ploha(s - 0.7, s + 0.7, 2.36, 2.44, OKVIR, 0.1)
     prozori(ploha, 0.5, L - 0.5, 2.6, 1.1, 4.55, 6.35, VIJENAC, STAKLO)
 
+# ulaz: veliki luk s dvokrilnim staklenim vratima, zeleni zid s natpisom i saksije
+L, u, n, blok, ploha, tacka = lice(P, m, pr, z0)
+br = max(1, int(L // 3.2)); s = L * (br // 2 + 0.5) / br
+luk(m, tacka, s, 2.7, 0.0, 2.55, VIJENAC, 0.12); luk(m, tacka, s, 2.3, 0.0, 2.55, OKVIR, 0.15)
+luk(m, tacka, s, 2.1, 0.05, 2.55, STAKLO, 0.18)
+for ds in (-0.55, 0.0, 0.55): ploha(s + ds - 0.03, s + ds + 0.03, 0.05, 2.55, BIJELO, 0.2)
