@@ -35,3 +35,10 @@ for kraj_, unutra_ in ((0.05, 1), (0.95, -1)):                              # go
         greda(m, tl(u_terenu(a, kraj_)), tl(u_terenu(a, kraj_), 2.1), 0.12, boja('#eeece6'))
         greda(m, tl(u_terenu(a, kraj_), 2.1), tl(u_terenu(a, kraj_ - unutra_ * 0.025), 0.1), 0.07, boja('#8f9294'))
     greda(m, tl(u_terenu(0.36, kraj_), 2.1), tl(u_terenu(0.64, kraj_), 2.1), 0.12, boja('#eeece6'))
+
+# visoka ograda: stubovi sa žicom okolo, ulaz sa zapadne strane gore
+STUB = boja('#5d6266')
+rub = [u_terenu(*q) for q in ((-0.04, 0.1), (-0.04, -0.03), (1.04, -0.03), (1.04, 1.03), (-0.04, 1.03), (-0.04, 0.17))]
+ograda(m, rub, 4.4, STUB, 3.2, (0.22, 0.62, 1.0), 0.06)
+for a, b in zip(rub, rub[1:]):                                              # donji dio gušće mreže
+    ograda(m, [a, b], 1.2, boja('#7d8488'), 0.8, (0.5, 1.0), 0.035)
