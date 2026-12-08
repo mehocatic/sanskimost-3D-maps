@@ -61,3 +61,24 @@ def nacrtaj(o):
         N.kutija(u, v, 8.4, 0.9, 0.9, 2.8, ZID)
         N.kutija(u, v, 11.2, 1.15, 1.15, 0.2, SOKL)
 
+    # istočni zabat: tri stupca prozora na dva sprata, vrata i bijeli trijem s natpisom
+    L, ploha, blok = N.strana('istok')                     # t = 0 na južnom uglu
+    for t in (2.2, 5.4, 8.8):
+        prozor(ploha, t, 4.45, 1.7, 1.9, 2)
+    for t in (2.2, 9.4):
+        prozor(ploha, t, 1.1, 1.5, 1.9, 2)
+    ploha(4.6, 6.8, 0.1, 2.7, (0.10, 0.12, 0.15), 0.08)
+    ploha(5.67, 5.73, 0.1, 2.7, BIJELO, 0.1)
+    for t in (3.5, 7.9):
+        for van in (0.4, 2.5): blok(t, 0.0, 0.36, 0.36, 3.2, BIJELO, van)
+    blok(5.7, 3.2, 5.2, 3.0, 0.85, BIJELO)
+    blok(5.7, -0.3, 5.6, 3.4, 0.45, (0.50, 0.49, 0.46))
+    ploha(3.4, 8.0, 3.28, 3.98, BIJELO, 3.02)
+    (x, z), = T((420, 207.4))
+    P = Zgrada(o, m, x, z, 52.8 + 6.04, 11.2, 26.3, tlo)   # prednja ploha trijema za natpis
+    natpis(kol, P, 'istok', 5.7, 3.8, [('OSNOVNA ŠKOLA', 0.75), ('„SKENDER KULENOVIĆ“', 0.75)], 0.42)
+    m.objekat(kol, kit.mat_atribut('Škola SK · zidovi', 0.85))
+
+    dvoriste(o, kol)
+
+
