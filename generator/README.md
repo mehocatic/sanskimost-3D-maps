@@ -176,3 +176,15 @@ procjena) i prorijeđen park. Natpisi i bijeli kameni križevi iz parka nisu mod
 žutoj rešetki i plitka siva kupola. `palazzo` je Club Palazzo: crvena fasada s natpisom na Ključkoj, sala iza nje i
 betonska terasa s crnim krovom prema Sani, podignuta iznad kamenog zida. Mjere terase i bočne strane su procjena.
 
+## Bitni objekti
+
+- `bosnia_granit`: hala sa staklenom stijenom, solarnim panelima, zastavama i placem s kamenom (Street View, fotografija).
+- `stari_hotel`: stari hotel na Banjalučkoj 11, danas Hotel Asi (zgrada uz ulicu, sala za svadbe i dogradnja).
+- `biblioteka`: Narodna biblioteka, niska narandžasta zgrada sa zaobljenim zidom prema parku (Street View).
+- `stari_nisan`: drevni kameni nišan uz Sanu; položaj iz OSM-a, izgled je procjena.
+- `zlatna_jesen`: starački dom "Zlatna jesen" (Prvomajska 51A, Centar Fenix). OSM "Starački Dom Sana" je na Google
+  Mapama trajno zatvoren i nije posebno modeliran.
+- `lijeva_obala`: ugao oko Šehidskog spomen-obilježja i asfalt na spoju cesta iz Centar.blend i generatora.
+- `krovovi.py` nije modul nego zajednički dijelovi (kosi krov, prozori, lukovi, klupa).
+
+GAT i apoteka Eše crta samo modul `firme` (ranije ih je `bitne_zgrade` crtao drugi put preko toga).
