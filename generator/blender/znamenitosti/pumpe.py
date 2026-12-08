@@ -85,7 +85,7 @@ def pumpa(P):
                 p = C + u * (-pu / 2 + pu * (i + di) / nu) + n * (pv0 + (pv1 - pv0) * (j + dj) / nv)
                 q.append((p.x, p.y, zt(p.x, p.y) + 0.09))
             if (Vector(q[1]) - Vector(q[0])).cross(Vector(q[2]) - Vector(q[0])).z < 0: q.reverse()
-            m.poly(q, BETON)
+            m.poly(q, kit.boja('asfalt') if P.get('plato_asfalt') else BETON)
     if osnova:
         o = D.objects.new('Pumpa · ' + P['ime'], nadstresnica(P, tuple(P['aparati']), tuple(stub))); col.objects.link(o)
         o.location = (C.x, C.y, zt(C.x, C.y)); o.rotation_euler = (0, 0, ang - math.pi / 2)

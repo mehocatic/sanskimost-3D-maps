@@ -15,17 +15,21 @@ m = kit.Mreza('Westal')
 
 LIM = boja('#9fb0bf'); LIM_T = boja('#8798a8'); KROV = boja('#c3c8cc'); BIJELO = boja('#ecebe6')
 STAKLO = boja('#46586b'); OKVIR = boja('#d9dcdd'); CRVENA = boja('#c4252b'); PLAVA = boja('#2b4f8f')
-ASFALT = boja('#77787a'); BETON = boja('#b3aea3'); TAMNO = boja('#34363b')
+BETON = boja('#b3aea3'); TAMNO = boja('#34363b')
 
 def teren_z(P): return min(zt(p.x, p.y) for p in P)
 
 # ------------------------------------------- dvorište i parking ------------------------------------
-podloga(m, [(342, 516), (396, 489), (401, 500), (401, 529), (383, 531), (383, 549), (345, 551), (334, 545), (333, 530)],
+podloga(m, [(335, 521), (340, 512), (348, 508), (396, 482.5), (401, 500), (401, 529), (383, 531), (383, 549), (345, 551), (334, 545), (333, 530)],
         BETON, 0.06)                                         # plac sa skladištem materijala
-PARKING = [(396, 489), (414, 480), (428, 476), (445, 484), (448, 490), (457, 508), (434, 515), (441, 541),
-           (401, 543), (401, 500)]
-podloga(m, PARKING, ASFALT, 0.08)
-podloga(m, [(414, 480), (466, 446), (474, 449), (445, 478), (428, 484)], ASFALT, 0.09)   # prilaz od kružnog toka
+# jedan asfalt, isti kao na cestama (materijal 'Asfalt ·' na kraju izjednači modul asfalt)
+am = kit.Mreza('Westal asfalt')
+podloga(am, [(396, 491), (397, 481.5), (404.6, 484.9), (426.2, 472.8), (462.5, 451.6), (478, 444), (488, 446), (493, 460),
+             (500, 489), (512, 542), (491, 545), (473, 545), (441, 544), (401, 543), (398, 531)],
+        kit.boja('asfalt'), 0.055)                       # Westal i Čavkunović
+podloga(am, [(404.6, 484.9), (426.2, 472.8), (462.5, 451.6), (487, 444), (481, 437), (470, 422), (458, 416),
+             (443, 417), (424, 401), (414, 398), (403, 398), (401, 407), (385, 420), (397.5, 433), (411, 455), (416, 472), (397, 481.8)],
+        kit.boja('asfalt'), 0.057)                       # oko Binga je sve parking, bez trave
 
 def vozilo(x, z, ugao):
     p = B((x, z)); auto(m, p, ugao, zt(p.x, p.y) + 0.1, rnd.choice(AUTA))
@@ -43,8 +47,9 @@ def red_auta(a, b, broj, popreko=True, popunjenost=0.75):
             p = a + d * (i / broj); vozilo(p.x, p.y, ugao)
 
 red_auta((403.0, 513.0), (428.0, 508.0), 9)
+red_auta((430.0, 455.0), (448.0, 437.0), 9, popunjenost=0.7)    # parking pred Bingom
+red_auta((417.0, 473.5), (455.0, 451.5), 15, popunjenost=0.55)
 red_auta((412.0, 500.0), (427.0, 494.0), 6)
-red_auta((405.0, 533.0), (433.0, 526.0), 9, popunjenost=0.55)
 
 # ------------------------------------------- glavna hala -------------------------------------------
 H = tlocrt([(461.0, 492.0), (477.0, 489.0), (491.0, 538.0), (473.0, 543.0)])
@@ -194,8 +199,17 @@ for x, z, duz in ((356.0, 527.0, 7.0), (360.0, 530.5, 6.0), (386.0, 521.0, 5.0))
     p = B((x, z))
     for k_ in range(5):
         m.kutija(p.x, p.y + k_ * 0.28, zt(p.x, p.y) + 0.1, duz, 0.18, 0.18, 0.4, boja('#6f5a48'))
-vozilo(394.0, 512.0, 1.2); vozilo(377.0, 524.0, 0.4)
+vozilo(390.0, 512.0, 1.2); vozilo(377.0, 524.0, 0.4)
+polje_paleta((406.0, 535.0), (430.0, 530.0), 3, 1.5, 0.3)   # skladište iza druge ograde
+# dvije ograde odvajaju oba skladišta od parkinga (po korisniku)
+METAL = boja('#4a4f55')
+ograda(m, [(399.0, 531.5), (435.5, 516.0)], 2.0, METAL, 1.2, (0.12, 0.55, 0.97), 0.1)
+ograda(m, [(398.0, 531.5), (396.3, 482.5)], 2.0, METAL, 1.2, (0.12, 0.55, 0.97), 0.1)
 zid(m, [(333.0, 530.0), (334.0, 546.0), (345.0, 552.0), (383.0, 549.5)], 1.8, 0.2, boja('#b9b7ae'), OKVIR)
 
+# ograda između Binga i dvorišta Čavkunovića (po korisniku)
+ograda(m, [(397.0, 481.5), (404.6, 484.9), (426.2, 472.8), (462.5, 451.6), (474.0, 445.5)], 1.8, METAL, 1.2, (0.12, 0.55, 0.97), 0.1)
+
+am.objekat(col, kit.mat_boja('Asfalt · Westal', kit.boja('asfalt'), 0.85))
 m.objekat(col, kit.mat_atribut('Westal · boje', 0.75))
 log('Westal: hala, parking i skladište')
