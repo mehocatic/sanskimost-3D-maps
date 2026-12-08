@@ -18,5 +18,5 @@ if ($Probno) { $zajedno += '--dry-run' }
 
 rclone copy $Grad $Odrediste @zajedno
 if ($LASTEXITCODE) { throw 'Slanje gradskih plocica nije uspjelo' }
-rclone copy $Opcina $Odrediste --exclude '/grad*' --exclude '/grad*/**' --exclude '/svjetla.json' --exclude '/mjesta.json' @zajedno
+rclone copy $Opcina $Odrediste --exclude '/grad*' --exclude '/grad*/**' --exclude '/svjetla.json' @zajedno
 if ($LASTEXITCODE) { throw 'Slanje plocica opcine nije uspjelo' }
