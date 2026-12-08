@@ -1,0 +1,84 @@
+# Faza znamenitosti (generator): Gradsko mezarje Greda.
+# Obris, staze, kućica i stabla precrtani su sa satelitskog snimka (Google, centar 44.76429, 16.67937,
+# 0,5417 m po tački) i OSM-a (w69021706, w41073079, w42037345). Kapija je prema fotografiji: kameni zid s
+# malim lukom za pješake i velikim za vozila, željezna krila, ploča na stubu i tabla lijevo.
+# PROCJENA: mjesto i mjere kapije, ograda oko mezarja, kućica pod krošnjama, vrste i veličine nadgrobnika.
+# Natpisi se ne ispisuju.
+import os, sys, math, random
+import bpy
+from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dijelovi import *
+from zajedno import log
+
+col = kolekcija('Mezarje Greda')
+m = kit.Mreza('Mezarje Greda')
+rnd = random.Random(1453)
+
+KAMEN = [boja(h) for h in ('#b8b3a8', '#a9a49a', '#c4bfb3', '#9d988e')]
+FUGA = boja('#8d887e'); GVOZDE = boja('#4a3d36'); PLOCA = boja('#a8705a'); KAPA = boja('#c9c5ba')
+BIJELI = [boja(h) for h in ('#f4f3ee', '#e9e8e1', '#dcdad2')]
+SIVI = [boja(h) for h in ('#b9b9b4', '#9fa09b', '#8b8d89')]
+HUMKA = [boja(h) for h in ('#5d7a3c', '#6b8a45', '#7a6c4c', '#547035')]
+ASFALT = boja('#8b8a86'); SLJUNAK = boja('#b7ae9a'); OGRADA = boja('#55585a')
+
+
+def S(px, py):
+    """tačka satelitskog snimka -> lokalno (x, z)"""
+    return (977.9 + (px - 400) * 0.5417, 267.7 + (py - 300) * 0.5417)
+
+
+OBRIS = [S(*p) for p in ((195, 131), (216, 128), (246, 136), (266, 118), (292, 97), (303, 89), (336, 100), (380, 131), (421, 170),
+                         (470, 214), (521, 232), (560, 245), (624, 262), (641, 291), (660, 330), (668, 373), (600, 400),
+                         (520, 431), (430, 468), (341, 501), (256, 528), (259, 480), (262, 434), (225, 421), (186, 409),
+                         (196, 390), (209, 352), (198, 336), (194, 290), (190, 205))]
+P = smjer_ccw([B(p) for p in OBRIS])
+
+# putevi: asfaltirani kolski (ulaz od kapije pa uzbrdo) i travnate staze između polja
+GLAVNI = [(844.6, 319.7), (853.5, 320.7), (871.6, 325.9), (904.7, 332.4), (927.0, 335.0), (933.5, 331.0), (935.3, 322.0),
+          (936.1, 300.6), (936.8, 270.0), (937.2, 235.0), (936.0, 210.0), (929.6, 196.0), (926.0, 190.0)]
+ULAZNI = [(834.8, 346.4), (835.0, 333.0), (838.9, 321.9), (844.6, 319.7)]
+STAZE = [[(937.1, 257.2), (951.6, 252.7), (970.3, 244.9), (991.5, 236.4), (997.2, 250.2), (1003.6, 277.4)],
+         [(936.6, 283.6), (966.9, 280.5), (1003.6, 277.4), (1054.4, 274.1), (1082.0, 266.7), (1102.0, 262.0)],
+         [(936.1, 300.6), (983.4, 297.0), (1028.6, 292.7), (1088.8, 285.7), (1110.2, 288.5), (1111.0, 308.8), (1098.5, 315.8),
+          (1021.1, 322.4), (946.5, 330.0), (935.3, 331.5)],
+         [(937.1, 257.2), (951.6, 252.7), (970.3, 244.9), (991.5, 236.4)],
+         [(1082.0, 266.7), (1081.4, 257.8), (1072.9, 248.9), (1051.9, 239.6), (1036.2, 230.7), (1009.9, 228.6), (992.3, 229.4),
+          (991.5, 236.4)]]
+# kućica pod krošnjama uz prilaz i proširenje pred njom
+KUCA = S(193, 307)
+PROSIRENJE = [(857.5, 262.0), (866.0, 258.0), (870.8, 285.0), (870.0, 300.0), (864.5, 317.5), (852.0, 314.0), (850.0, 300.0)]
+# krošnje sa snimka: (tačka snimka, veličina)
+KROSNJE = [(S(*p), v) for p, v in (((237, 103), 1.0), ((258, 95), 1.15), ((278, 106), 0.9), ((243, 128), 0.8), ((282, 150), 0.7),
+                                   ((205, 270), 1.1), ((212, 303), 0.9), ((207, 340), 1.2), ((196, 360), 0.9),
+                                   ((264, 270), 1.15), ((272, 300), 0.95), ((268, 245), 0.8), ((283, 372), 0.7), ((333, 362), 0.55))]
+TUJE = [S(*p) for p in ((347, 368), (352, 366), (357, 369), (371, 361), (376, 364), (390, 355), (396, 357), (401, 354),
+                        (344, 398), (350, 399), (366, 396), (371, 394), (384, 393), (390, 391), (398, 389), (520, 380), (524, 378))]
+
+
+def udaljenost(q, linija):
+    d = 1e9
+    for a, b in zip(linija, linija[1:]):
+        a, b = B(a), B(b); u = b - a
+        t = max(0.0, min(1.0, (q - a).dot(u) / max(1e-6, u.length_squared)))
+        d = min(d, (q - a - u * t).length)
+    return d
+
+
+def pas(linija, sirina, rgb, dz):
+    """traka po terenu kroz lokalne tačke"""
+    for a, b in zip(linija, linija[1:]):
+        a, b = B(a), B(b); n = max(1, round((b - a).length / 3.0))
+        u = (b - a).normalized(); s = Vector((-u.y, u.x)) * sirina / 2
+        for i in range(n):
+            p, q = a.lerp(b, i / n) - u * 0.15, a.lerp(b, (i + 1) / n) + u * 0.15
+            c = [p - s, q - s, q + s, p + s]
+            m.poly([(t.x, t.y, zt(t.x, t.y) + dz) for t in c], rgb)
+
+
+ocisti_zelenilo(lambda t: unutra(P, t))
+podloga(m, PROSIRENJE, SLJUNAK, 0.09)
+pas(ULAZNI, 4.2, ASFALT, 0.16)
+pas(GLAVNI, 3.6, ASFALT, 0.17)
+for st in STAZE: pas(st, 1.9, SLJUNAK, 0.13)
+
