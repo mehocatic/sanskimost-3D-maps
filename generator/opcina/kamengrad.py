@@ -356,6 +356,29 @@ zid([(-24, 34), (-6, 34)], 0.8, 0.9, rupe=-0.2, sjeme=15.0)
 m.objekat(o.kolekcija('Kamengrad'), kit.mat_atribut('Kamengrad · stari grad', 0.95))
 m = glavni
 
+# litica od bijelog krečnjaka prema dolini
+okv = pe.Okvir(*tv(0, 14.0), *TV)
+POD_L = float(np.interp(0.0, A_, PLAT)) - 24.0
+
+
+def vrh_l(u):
+    w = float(glatko((62.0 - abs(u)) / 20.0))
+    p = float(np.interp(u, A_, PLAT))
+    return POD_L + 4.0 + (p + 0.2 - POD_L - 4.0) * w + 1.1 * noise.noise(Vector((u * 0.13, 5.0, 0.0))) * w
+
+
+def dubina_l(u, h):
+    v = min(max((h - POD_L) / 24.0, 0.0), 1.0)
+    return -3.0 + 5.4 * v + 2.6 * noise.noise(Vector((u * 0.055, h * 0.04, 3.0)))
+
+
+def boja_l(p, v):
+    return mijesaj(pe.boja_vapnenca(p, v), (0.62, 0.60, 0.53), 0.38 if noise.noise(Vector(p) * 0.11) > -0.15 else 0.1)
+
+
+police = pe.litica(o, okv, POD_L, -60.0, 62.0, vrh_l, dubina_l, boja=boja_l, kapa=4.5, hrapavo=1.5, ime='Litica Starog grada')
+for x_, z_, h_, v_ in police:
+    if R.random() < 0.34: o.sadi('grm', x_, z_, R.uniform(0.35, 0.9), h=h_ - 0.3)
 for _ in range(240):                                         # gromade u kamenolomu
     x = R.uniform(-7970, -7800); z = R.uniform(-2315, -2120)
     i, j = o.indeks(x, z)
