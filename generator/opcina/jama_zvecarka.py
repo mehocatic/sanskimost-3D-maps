@@ -204,3 +204,17 @@ o.zauzmi(cesta, 5.0)
 o.zauzeto |= prosirenje | (d_pl < 11) | (d_ot < 4.5)
 
 
+def uslov(x, z, i, j):
+    d = math.hypot(x - P0[0], z - P0[1])
+    p = (x - P0[0]) * 0.625 + (z - P0[1]) * -0.78
+    if d < 18 and p < 3: return 0                           # otvoreno prema cesti
+    return 0.45 if d < 22 else (0.7 if d < 40 else 0.85)
+
+
+o.suma(4.2, uslov, cetinari=0.04)
+for _ in range(2600):                                        # niska šikara i grmlje oko spomenika
+    x = P0[0] + R.uniform(-90, 90); z = P0[1] + R.uniform(-90, 90)
+    i, j = o.indeks(x, z)
+    if not o.zauzeto[i, j] and math.hypot(x - P0[0], z - P0[1]) > 12 and noise.noise(Vector((x * 0.05, z * 0.05, 8.0))) > -0.05:
+        o.sadi('grm', x, z, R.uniform(0.5, 1.4))
+o.zavrsi()
