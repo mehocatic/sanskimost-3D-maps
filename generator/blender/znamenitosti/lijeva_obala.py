@@ -51,3 +51,27 @@ UGAO = smjer_ccw([B(p) for p in ((-111.6, 541.0), (-103.6, 557.0), (-111.5, 562.
 ocisti_zelenilo(lambda t: unutra(UGAO, t) or (t - SPOMENIK).length < 7.0)
 ploha_po_terenu(m, UGAO, lambda p: zt(p.x, p.y) + 0.06, PLOCE, 1.2)
 
+# --- crna ograda i grmlje iza spomenika --------------------------------------------------------------
+def ograda(a, b, vis=1.3):
+    d = b - a; br = max(1, int(d.length / 0.35))
+    for i in range(br + 1):
+        p = a + d * (i / br); z = zt(p.x, p.y)
+        greda(m, (p.x, p.y, z), (p.x, p.y, z + (vis + 0.15 if i % 7 == 0 else vis)), 0.09 if i % 7 == 0 else 0.045, TAMNO)
+    for h in (0.2, vis - 0.15):
+        greda(m, (a.x, a.y, zt(a.x, a.y) + h), (b.x, b.y, zt(b.x, b.y) + h), 0.06, TAMNO)
+
+rub = [B(p) for p in ((-118.6, 553.0), (-118.6, 557.6), (-111.5, 561.4), (-105.2, 557.4))]
+for a, b in zip(rub[:-1], rub[1:]):
+    ograda(a, b)
+    d = b - a; n = Vector((-d.y, d.x)).normalized()
+    if (a + n - SPOMENIK).length < (a - n - SPOMENIK).length: n = -n      # grmlje je s vanjske strane
+    for i in range(int(d.length / 1.1)):
+        p = a + d * ((i + 0.5) * 1.1 / d.length) + n * rnd.uniform(0.7, 1.2)
+        if na_kolovozu(p, 0.6): continue
+        z = zt(p.x, p.y); s = rnd.uniform(0.8, 1.4)
+        m.kutija(p.x, p.y, z, s, s, s * 0.8, rnd.random(), rnd.choice((GRM, GRM_S)))
+        m.kutija(p.x, p.y, z + s * 0.7, s * 0.65, s * 0.65, s * 0.45, rnd.random(), GRM_S)
+
+asf.objekat(col, kit.mat_boja('Asfalt · lijeva obala', ASFALT, 0.85))
+m.objekat(col, kit.mat_atribut('Lijeva obala · boje', 0.8))
+log('lijeva obala: kolovoz na spoju i ugao oko spomenika, ulica %d' % len(ose))
