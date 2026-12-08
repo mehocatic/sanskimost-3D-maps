@@ -147,3 +147,10 @@ def krov(pravougaonik, z, st, zabatici=(), vis=2.7, strana=1):
         q = c + u * s + v * rnd.uniform(-0.8, 0.8)
         m.kutija(q.x, q.y, z + vis - 0.8, 0.55, 0.45, 1.4, t, boja('#b7aba0'))
         m.kutija(q.x, q.y, z + vis + 0.6, 0.7, 0.6, 0.12, t, TAMNO)
+
+# ============================================ sjeverni blok uz ulicu (w237036599) =======================
+# bijeli zid, roza zabati, crvene lođe s bijelom metalnom ogradom, prizemlje + 4
+st = dict(zid=boja('#ecebe5'), zabat=boja('#e8bbb2'), akcent=boja('#d4604a'), krov=boja('#7d4036'),
+          balkoni=[boja('#d9d9d5')], puna=False, prema=(0.42, -0.91), duzina=49)
+P, z0, H = zgrada('w237036599', 5, st, 'LWSWLLWSWL', 'WLSWWLWSLW')
+krov(osa(tlocrti['w237036599'], (664.7, 645.7), (709.1, 625.0)), z0 + H, st, (0.2, 0.5, 0.8), strana=-1)
