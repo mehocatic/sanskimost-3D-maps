@@ -377,7 +377,6 @@ def vrhpolje(d, h_at):
     ograda(d, h_at, [(-a - 18.0, -5.4), (-a - 14.0, -b - 13.0), (a + 4.0, -b - 13.0), (a + 4.0, b + 4.0)], 'bijela')
 
 
-
 SMEDJA = boja('#7a4a36'); SOKL_F = boja('#8a5f50'); KUPOLA_F = boja('#6c726e'); REBRA_F = boja('#555b58')
 RAVNI_F = boja('#9d988d'); KRILO_F = boja('#50545b'); MERMER = boja('#e4e3df'); RESETKA = boja('#454a4e')
 TRAVA_F = boja('#4f8a3a'); INOX = boja('#c3c7c9')
@@ -502,3 +501,47 @@ def turbe(d, h_at):
     for sv in (4.6, 6.3):
         d.kvadar(7.92, sv, 1.7, 0.1, 1.5, 2.0, boja('#f6f5f1'))
         d.kvadar(7.99, sv, 2.0, 0.04, 1.1, 0.9, boja('#9aa7b0'))
+
+
+def dvoriste_f(d, h_at):
+    """popločan plato, bijela metalna ograda prema cesti, stepenice do trotoara, jarbol i drveće u žardinjerama"""
+    ploce(d, h_at, -23.0, 19.0, -13.5, 17.5)
+    ploce(d, h_at, 19.0, 24.5, 1.0, 4.4)
+    bijela = boja('#e9e7e0')
+
+    def tlo(u, v):
+        p = d.p(u, v, 0); return h_at(p[0], -p[1]) - d.z0
+
+    def ograda_mreza(p, q):
+        L = math.hypot(q[0] - p[0], q[1] - p[1]); n = max(1, int(L / 0.45))
+        for i in range(n + 1):
+            u, v = p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n
+            h = tlo(u, v)
+            stub = i % 5 == 0
+            d.kvadar(u, v, h - 0.2, 0.22 if stub else 0.07, 0.22 if stub else 0.07, 1.9 if stub else 1.65, bijela)
+            if i < n:
+                mu, mv = u + (q[0] - p[0]) / n / 2, v + (q[1] - p[1]) / n / 2
+                du, dv = abs(q[0] - p[0]) / n + 0.04, abs(q[1] - p[1]) / n + 0.04
+                for z in (0.6, 1.2): d.kvadar(mu, mv, h + z, max(du, 0.06), max(dv, 0.06), 0.07, bijela)
+    ograda_mreza((19.0, -13.5), (19.0, 1.0))
+    ograda_mreza((19.0, 4.4), (19.0, 17.5))
+    ograda_mreza((19.0, 17.5), (-2.0, 17.5))
+    h0, h1 = tlo(19.0, 2.7), tlo(24.5, 2.7)
+    for i in range(10):                                              # stepenice s rukohvatom
+        t = (i + 0.5) / 10
+        d.kvadar(19.0 + 5.5 * t, 2.7, h0 + (h1 - h0) * t - 0.5, 0.56, 3.2, 0.78, boja('#6a6d70'))
+    for sv in (1.1, 4.3):
+        for i in range(6):
+            t = i / 5
+            d.kvadar(19.0 + 5.5 * t, sv, h0 + (h1 - h0) * t, 0.09, 0.09, 1.2, INOX)
+        for i in range(20):
+            t = i / 19
+            d.kvadar(19.0 + 5.5 * t, sv, h0 + (h1 - h0) * t + 1.15, 0.32, 0.07, 0.07, INOX)
+    # jarbol sa zastavom: bijela s plavim grbom
+    d.kvadar(17.4, 10.2, 0.0, 0.13, 0.13, 7.5, INOX)
+    d.kvadar(17.4, 11.1, 5.9, 0.05, 1.7, 1.45, bijela)
+    d.kvadar(17.4, 11.1, 6.15, 0.08, 0.7, 0.95, boja('#1f4a9c'))
+    for u, v, r in ((17.0, 14.8, 1.5), (17.2, -10.5, 1.2), (17.2, -6.0, 1.0)):
+        h = tlo(u, v)
+        d.kvadar(u, v, h, 0.3, 0.3, 1.2, DRVO)
+        d.kupola(u, v, r, h + 1.0, boja('#4f8a3a'), 1.3, 10, alem=False)
