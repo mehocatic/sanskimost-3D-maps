@@ -35,3 +35,25 @@ for t in (0.25, 0.72):                                                       # p
     k.ploha(t * k.L - 0.68, t * k.L + 0.68, 10.35, 11.1, STAKLO, 0.3)
 k.plocnik()
 
+# ============================================ plava stara kuća (w1080811876 + 877) =====================
+PLAVA = boja('#b4c3cc'); OBLOGA = boja('#d9dcd8'); STARO = boja('#d3cfc2')
+k = Kuca(m, col, [(24.4, 246.4), (29.7, 259.9), (41.4, 255.4), (36.1, 241.8)], 6.3, PLAVA, sokl=boja('#a7a8a4'))
+for t in (0.14, 0.37, 0.61, 0.85):
+    k.prozor(t, 1.25, 3.9, 5.4, boja('#6f6258'), boja('#3a3a3c'), precke=1)
+    k.pojas(4.62, 4.7, boja('#6f6258'), 0.14, t - 0.04, t + 0.04)
+for od, do in ((0.19, 0.32), (0.66, 0.80)):                                  # daske između prozora
+    k.pojas(3.8, 5.55, OBLOGA, 0.05, od, do)
+    for j in range(6): k.pojas(3.95 + j * 0.28, 3.98 + j * 0.28, boja('#a9aca8'), 0.07, od, do)
+k.vijenac(3.05, 0.14, STARO, 0.1)
+k.vrata(0.07, 0.8, 2.4, STARO, boja('#cfd0ca'))
+k.izlog(0.14, 0.27, 0.5, 2.75, STARO, boja('#4a5052'), polja=3)
+k.vrata(0.35, 1.2, 2.55, BIJELO, boja('#5a5f60'))
+k.izlog(0.43, 0.52, 0.7, 2.75, STARO, polja=4, gore=0.6)
+for t in (0.62, 0.76): k.vrata(t, 1.4, 2.55, boja('#b6b3aa'), boja('#515a60'))
+k.izlog(0.84, 0.95, 0.7, 2.7, boja('#b6b3aa'), boja('#6c6f6c'), polja=2)
+k.vijenac(6.1, 0.2, boja('#8d8478'), 0.3)
+k.oluk(0.985)
+k.dvovodni(2.0, CRIJEP_T)
+k.dimnjak(0.45, 4.0, 2.4); k.dimnjak(0.75, 6.0, 2.2)
+k.plocnik()
+
