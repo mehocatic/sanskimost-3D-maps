@@ -450,3 +450,8 @@ def fajtovci(d, h_at):
     a, b, cu, cv = krilo_f(d, -20.2, -14.2, -11.0, 13.6, 5.2)
     prozori(d, a, b, [(1.3, 1.4, False)], SMEDJA, 2.8, cu, cv, ('ulaz', 'desno', 'lijevo'))
     prozori(d, a, b, [(3.4, 1.0, False)], SMEDJA, 2.8, cu, cv, ('ulaz',))
+    # munara s dvije šerefe, na sjeverozapadnom uglu tijela
+    d.munara(-10.4, -7.8, 29.0, 1.15, [19.0, 24.0], 6.2, KREC, ograda=boja('#e2e2de'), siljak=boja('#7d848b'), baza_h=9.5)
+    d.alem(-10.4, -7.8, 35.2, 1.2)
+    turbe(d, h_at)
+    dvoriste_f(d, h_at)
