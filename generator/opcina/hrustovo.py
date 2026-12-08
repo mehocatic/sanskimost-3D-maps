@@ -62,3 +62,7 @@ for i in range(9):                                       # čempresi po rubu ost
 for i in range(26):
     k = math.tau * i / 26
     o.sadi('grm', CX + 3.9 * math.cos(k), CZ + 3.9 * math.sin(k), 0.28, TLO + 0.2)
+o.zauzmi([(CX + a, CZ + b) for a in range(-9, 10, 2) for b in range(-9, 10, 2)], 1.5)
+selo.kuce(o)
+selo.zelenilo(o)
+o.zavrsi()
