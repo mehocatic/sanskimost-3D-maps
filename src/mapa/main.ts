@@ -7,6 +7,7 @@ import { ZUM_DETALJ, ZUM_PREGLED, citajSlojeve, dodajSlojeve, imaDetalja, type M
 import { IKONE, postaviIkone } from './ikone';
 import { postaviPretragu, type Cilj } from './pretraga';
 import { sDruge, uz } from './izvor';
+import { postaviOdabir, type Objekat } from './odabir';
 
 type Vektor = [number, number, number];
 type Pogled = { azimut: number; dzi: string; sirina: number; visina: number; m_po_pikselu: number; centar: Vektor; desno: Vektor; gore: Vektor; u0: number; v1: number };
@@ -277,10 +278,32 @@ async function pokreni() {
   document.body.appendChild(pin);
   pin.querySelector('button')!.onclick = () => { trazeno = null; };
   const naKarti = (c: Cilj): [number, number] | null => (c.p ? naSliku(karta.pogledi[i], c.p) : op ? sloj(i).oznake[c.id!] ?? null : null);
+  // objekti koji se mogu zaokružiti i otvoriti (samo grad)
+  const objekti: Objekat[] = await fetch(uz('objekti.json')).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+  const prikaz = () => {
+    if (ucitava || !viewer.world.getItemAt(0)) return null;
+    const p = karta.pogledi[i];
+    const a = viewer.viewport.pixelFromPoint(uVidu(p, 0, 0), true), b = viewer.viewport.pixelFromPoint(uVidu(p, 1000, 0), true);
+    const k = (b.x - a.x) / 1000;
+    return {
+      desno: p.desno, gore: p.gore, mpp: mppSada(),
+      naEkran: (t: Vektor): [number, number] => { const [x, y] = naSliku(p, t); return [a.x + x * k, a.y + y * k]; },
+    };
+  };
+  // kartica i popis pretrage ne stoje otvoreni istovremeno
+  const odabir = postaviOdabir(el('kt-karta'), objekti, prikaz, () => {
+    trazeno = null;
+    document.getElementById('kt-ploca')!.classList.add('kt-sazeta');
+  });
+  viewer.addHandler('canvas-click', (e: { quick: boolean; position: { x: number; y: number } }) => {
+    if (e.quick) odabir.klik(e.position.x, e.position.y);
+  });
   function izaberi(c: Cilj) {
     if (ucitava) return;
     if (c.id && !op) { location.search = `?mjesto=${c.id}`; return; }   // izvan grada: na kartu općine
-    trazeno = c;
+    const objekat = c.p ? odabir.po(c.n) : null;
+    odabir.otvori(objekat);
+    trazeno = objekat ? null : c;
     pin.querySelector('span')!.textContent = c.n;
     if (c.id) { doMjesta(op!.mjesta.find((m) => m.id === c.id)!); return; }
     const [px, py] = naKarti(c)!;
