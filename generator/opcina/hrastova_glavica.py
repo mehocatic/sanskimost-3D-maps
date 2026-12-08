@@ -149,3 +149,20 @@ o.zauzmi(put, 4.0)
 o.zauzeto |= cist
 
 
+def uslov(x, z, i, j):
+    d = math.hypot(x - C0[0], z - C0[1])
+    if o.C[i, j] != 10 and d < 120: return 0.8
+    return 0.45 if d < 20 else (0.7 if d < 32 else 1.0)
+
+
+o.suma(3.9, uslov, cetinari=0.03)
+for _ in range(900):                                         # grmlje po rubu čistine
+    x = C0[0] + R.uniform(-18, 62); z = C0[1] + R.uniform(-28, 18)
+    i, j = o.indeks(x, z)
+    ruba = udaljenost(np.array(x), np.array(z), CISTINA + CISTINA[:1])
+    if ruba < 3.5 and math.hypot(x - C0[0], z - C0[1]) > 9.5: o.sadi('grm', x, z, R.uniform(0.5, 1.3))
+for i, j in zip(*np.nonzero(cist)):                           # busenje trave i niskog raslinja
+    x, z = float(X[i, j]), float(Z[i, j])
+    if not zemlja[i, j] and math.hypot(x - C0[0], z - C0[1]) > 5.5 and R.random() < 0.16:
+        o.sadi('grm', x + R.uniform(-0.5, 0.5), z + R.uniform(-0.5, 0.5), R.uniform(0.12, 0.3))
+o.zavrsi()
