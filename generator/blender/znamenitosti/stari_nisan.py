@@ -34,3 +34,11 @@ tijelo(g, [(0.3, 0.40), (2.15, 0.34), (2.3, 0.24), (2.5, 0.24)], KAMEN, 0.07)
 tijelo(g, [(2.5, 0.30), (2.62, 0.52), (2.8, 0.46), (2.9, 0.57), (3.1, 0.50), (3.22, 0.55), (3.45, 0.36), (3.62, 0.14)], KAMEN, 0.07, 10)
 tijelo(g, [(0.3, 0.41), (0.9, 0.40)], LISAJ, 0.07)
 # čeonik uz noge: niži, nagnut na drugu stranu
+f = C + Vector((1.7, 0.15))
+m.kutija(f.x, f.y, z - 0.1, 0.8, 0.8, 0.35, -0.1, SJENA)
+tijelo(f, [(0.2, 0.30), (1.35, 0.26), (1.6, 0.05)], KAMEN, -0.12, 4)
+tijelo(f, [(0.2, 0.31), (0.55, 0.30)], LISAJ, -0.12, 4)
+for _ in range(9):                                          # kamenje oko mezara
+    q = C + Vector((rnd.uniform(-1.8, 2.4), rnd.choice((-1, 1)) * rnd.uniform(0.7, 1.0)))
+    m.kutija(q.x, q.y, zt(q.x, q.y), rnd.uniform(0.35, 0.8), rnd.uniform(0.3, 0.5), rnd.uniform(0.15, 0.3), rnd.uniform(-0.5, 0.5), SJENA)
+
