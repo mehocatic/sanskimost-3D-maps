@@ -55,3 +55,11 @@ for osm in ('w1080811875', 'w1080811882'):
             blok(s, H + 0.55, 1.35, 0.75, 1.55, KREM, -0.75)
             ploha(s - 0.45, s + 0.45, H + 0.75, H + 1.85, STAKLO, 0.02)
             blok(s, H + 2.1, 1.65, 1.15, 0.18, MANSARDA_T, -0.95)
+    if osm == 'w1080811875':                                  # zabat iznad dijela prema banci
+        for i in range(len(P)):
+            L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+            if n.y > 0.6 and L > 8:
+                obje_strane(m, [tacka(1.0, H, 0.2), tacka(5.6, H, 0.2), tacka(5.6, H + 2.2, 0.2), tacka(3.3, H + 3.5, 0.2), tacka(1.0, H + 2.2, 0.2)], KREM)
+                for a, b_ in (((1.0, H + 2.2), (3.3, H + 3.5)), ((3.3, H + 3.5), (5.6, H + 2.2))):
+                    greda(m, tacka(a[0], a[1], 0.3), tacka(b_[0], b_[1], 0.3), 0.25, MANSARDA)
+                for s in (2.2, 4.4): ploha(s - 0.6, s + 0.6, H + 0.5, H + 1.9, STAKLO, 0.25)
