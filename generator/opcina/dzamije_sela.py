@@ -421,3 +421,32 @@ def fajtovci(d, h_at):
                      11.25, 0.34, 0.34, 0.75, STAKLO)
     d.valjak(0, 0, 6.7, 6.5, 12.4, 12.75, KRILO_F, 24)
     d.kupola(0, 0, 6.35, 12.75, KUPOLA_F, 0.78, 28, REBRA_F)
+    # južno krilo prema cesti: tri velika lučna prozora i tri male kupole
+    a, b, cu, cv = krilo_f(d, 7.8, 15.4, -11.0, 3.0, 5.0)
+    f = d.lice('iza', a, b, cu, cv)
+    for sj in (-4.2, 0.0, 4.2): f.prozor(sj, 1.3, 2.7, 1.6, SMEDJA, rub=0.18)
+    f = d.lice('desno', a, b, cu, cv)
+    for sj in (-1.6, 1.6): f.prozor(sj, 1.3, 1.4, 1.6, SMEDJA, rub=0.14)
+    f = d.lice('lijevo', a, b, cu, cv)
+    f.vrata(0.0, 1.4, 2.0, SMEDJA, KREC, False)
+    for sv in (-6.5, -4.0, -1.5):
+        d.valjak(11.6, sv, 0.75, 0.75, 5.5, 5.8, KREC, 8, vrh=KRILO_F)
+        d.kupola(11.6, sv, 0.7, 5.8, KUPOLA_F, 0.8, 10, alem=False)
+    # istočno krilo s četiri male kupole i ulazom
+    a, b, cu, cv = krilo_f(d, -14.4, 7.4, 8.0, 13.8, 4.6)
+    f = d.lice('lijevo', a, b, cu, cv)                              # s raste prema sjeveru (-u)
+    for sj in (-1.0, 3.0, 7.0): f.prozor(sj, 1.2, 1.7, 1.5, SMEDJA, rub=0.14)
+    d.lice('iza', a, b, cu, cv).prozor(0.0, 1.2, 2.0, 1.6, SMEDJA, rub=0.14)
+    for su in (-10.0, -6.0, -2.0, 2.0):
+        d.valjak(su, 11.2, 0.75, 0.75, 5.1, 5.4, KREC, 8, vrh=KRILO_F)
+        d.kupola(su, 11.2, 0.7, 5.4, KUPOLA_F, 0.8, 10, alem=False)
+    # ulaz: nadstrešnica na stubu, dvokrilna drvena vrata i ploča s natpisom iznad njih
+    f = d.lice('lijevo', a, b, cu, cv)
+    f.vrata(-7.2, 2.4, 2.5, DRVO, KREC, False)
+    f.blok(-7.2, 3.0, 3.4, 0.1, 0.55, boja('#8e9296'))
+    d.tijelo(3.2, 1.3, 3.8, 4.4, KREC, 3.7, 15.1, vrh=KRILO_F)
+    for su in (0.8, 6.6): d.kvadar(su, 16.0, -0.4, 0.4, 0.4, 4.3, KREC)
+    # sjeverno krilo (mekteb) s dva reda prozora
+    a, b, cu, cv = krilo_f(d, -20.2, -14.2, -11.0, 13.6, 5.2)
+    prozori(d, a, b, [(1.3, 1.4, False)], SMEDJA, 2.8, cu, cv, ('ulaz', 'desno', 'lijevo'))
+    prozori(d, a, b, [(3.4, 1.0, False)], SMEDJA, 2.8, cu, cv, ('ulaz',))
