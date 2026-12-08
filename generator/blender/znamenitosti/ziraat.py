@@ -41,3 +41,13 @@ for oblik in (DRUM, STRAGA):
             blok(L * j / br, P1, 0.16 if j in (0, br) else 0.09, 0.1, VRH - P1, ZUTA_T if j in (0, br) else ZUTA)
 ploha_krova(m, STRAGA, z0 + VRH + 0.2, boja('#787c80'))
 
+# plitka kupola: prstenovi od vijenca prema vrhu, rebra po meridijanima
+prsteni = [(R + 0.15, VRH + 0.25), (R * 0.8, VRH + 1.05), (R * 0.52, VRH + 1.65), (R * 0.24, VRH + 2.0), (0.35, VRH + 2.12)]
+for (r0, h0), (r1, h1) in zip(prsteni, prsteni[1:]):
+    for i in range(N):
+        obje_strane(m, [krug(r0, z0 + h0, i), krug(r0, z0 + h0, i + 1), krug(r1, z0 + h1, i + 1), krug(r1, z0 + h1, i)],
+                    KUPOLA if i % 2 else KUPOLA_T)
+    for i in range(0, N, 2): greda(m, krug(r0, z0 + h0 + 0.04, i), krug(r1, z0 + h1 + 0.04, i), 0.1, REBRO)
+    for i in range(N): greda(m, krug(r0, z0 + h0 + 0.04, i), krug(r0, z0 + h0 + 0.04, i + 1), 0.08, REBRO)
+obje_strane(m, [krug(0.35, z0 + VRH + 2.12, i) for i in range(N)], REBRO)
+
