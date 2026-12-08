@@ -47,3 +47,14 @@ for ds in (-3.8, -1.4, 1.5):
 
 # strmi četverovodni krov i zabatni prozori potkrovlja
 mansarda(m, P, z0 + H, 3.4, 4.6, 0.5, SKRILJ, vrh=boja('#7c7d81'))
+for i in range(len(P)):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    mjesta = (0.22, 0.5, 0.78) if i == pr or L > 16 else (0.5,)
+    for t in mjesta:
+        s = L * t
+        blok(s, H + 0.35, 1.7, 1.9, 1.5, KREM, -1.9)
+        ploha(s - 0.55, s + 0.55, H + 0.6, H + 1.6, BIJELO, 0.05); ploha(s - 0.45, s + 0.45, H + 0.68, H + 1.52, STAKLO, 0.08)
+        sred = tacka(s, 0, -0.95)
+        krov_nad(m, (sred[0], -sred[1]), math.degrees(math.atan2(n.y, n.x)), 2.2, 1.7, z0 + H + 1.85, 0.8,
+                 SKRILJ, zabat=KREM, pre=0.2)
+
