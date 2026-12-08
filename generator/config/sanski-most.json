@@ -19,6 +19,8 @@
     "mostisce": {"opis": "detaljno ostrvo: vodopad Mostišće na Sanici (slapovi, vodenice, plaža)", "x": [4490, 5090], "z": [11400, 12000], "korak": 1.25, "m_po_pikselu": 0.2},
     "slapovi-sanice": {"opis": "detaljno ostrvo: slapovi Sanice kod Vrhpolja", "x": [5110, 5560], "z": [9440, 9890], "korak": 1.25, "m_po_pikselu": 0.22},
     "mulez": {"opis": "detaljno ostrvo: Mulež, stijena s via ferratom i visećim mostom", "x": [11100, 11950], "z": [13250, 14000], "korak": 1.5, "m_po_pikselu": 0.25},
+    "jama-zvecarka": {"opis": "detaljno ostrvo: spomen-obilježje Jama Zvečarka uz cestu Lušci Palanka - Bosanska Krupa", "x": [-25240, -24940], "z": [-1300, -1000], "korak": 1.0, "m_po_pikselu": 0.12},
+    "hrastova-glavica": {"opis": "detaljno ostrvo: spomen-obilježje na jami Hrastova glavica", "x": [-14490, -14190], "z": [-8795, -8495], "korak": 1.0, "m_po_pikselu": 0.12},
     "proba-trg-ljiljana": {
       "opis": "Probni okvir 700 x 700 m oko Trga Ljiljana (uključuje most, Mahalu i džamiju)",
       "x": [
