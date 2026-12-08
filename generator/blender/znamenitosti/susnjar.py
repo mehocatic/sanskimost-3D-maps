@@ -82,3 +82,10 @@ def sjecivo(smjer, r0, r1, z0, z1, vrh_r, vrh_z, sir):
                      ([L0, L1, I], METAL_T), ([D1, D0, I], METAL_T)):
         obje_strane(m, pts, rgb)
 
+# suženo postolje s tamnim usjecima
+p0, p1, p2 = prsten(1.9, 0.0), prsten(1.35, 1.4), prsten(1.7, 2.7)
+plast(p0, p1, (METAL_T, SJENA, METAL_S, METAL_T)); plast(p1, p2, (METAL_S, METAL_T, SJENA, METAL))
+# trup
+p3, p4, p5 = prsten(3.1, 4.4, faza=0.35), prsten(2.7, 7.0, faza=0.1), prsten(1.7, 9.2, faza=0.4)
+p2b = prsten(1.7, 2.7, faza=0.2)
+plast(p2b, p3, (METAL_S, METAL, METAL_T)); plast(p3, p4, (METAL, METAL_T, METAL_S, METAL)); plast(p4, p5, (METAL_S, METAL, METAL_T))
