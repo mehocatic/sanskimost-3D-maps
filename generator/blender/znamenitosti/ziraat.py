@@ -24,3 +24,20 @@ DRUM = [Vector(krug(R, 0, i)[:2]) for i in range(N)]
 STRAGA = smjer_ccw([B(p) for p in ((28.3, 228.0), (18.7, 231.8), (16.8, 227.0), (28.0, 217.0), (30.8, 216.8))])
 P1, P2, VRH = 3.9, 6.8, 9.7                                  # podovi spratova i vijenac
 
+for oblik in (DRUM, STRAGA):
+    for i in range(len(oblik)):
+        L, u, n, blok, ploha, tacka = lice(oblik, m, i, z0)
+        ploha(0, L, 0, 0.45, SOKL, 0.02)
+        ploha(0, L, 0.45, 2.75, STAKLO)
+        ploha(0, L, 2.75, P1, CRVENA, 0.14)
+        blok(0.06, 0.45, 0.14, 0.1, 2.3, BIJELO)              # okvir izloga
+        ploha(0, L, P1, VRH, STAKLO, 0.02)
+        for z, h in ((P1, 0.28), (P2 - 0.35, 0.8), (VRH - 0.3, 0.55)):
+            blok(L / 2, z, L + 0.06, 0.16, h, ZUTA)
+        for z in (P1 + 1.55, P2 + 1.55):
+            blok(L / 2, z, L, 0.09, 0.1, ZUTA)
+        br = max(1, round(L / 0.9))
+        for j in range(br + 1):
+            blok(L * j / br, P1, 0.16 if j in (0, br) else 0.09, 0.1, VRH - P1, ZUTA_T if j in (0, br) else ZUTA)
+ploha_krova(m, STRAGA, z0 + VRH + 0.2, boja('#787c80'))
+
