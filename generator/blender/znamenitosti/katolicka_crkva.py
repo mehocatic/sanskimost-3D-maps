@@ -110,3 +110,14 @@ obje_strane(m, [W(TA0 - 2.05, -2.1, z0 + 3.9), W(TA0 - 2.05, 2.1, z0 + 3.9), W(T
 for i in range(3):
     p = W(TA0 - 2.1 - i * 0.35, 0); m.kutija(p[0], p[1], z0, 0.4, 4.4 + i * 0.5, 0.36 - i * 0.12, ang, SOKL)
 
+# ---------------------------------------- apsida ---------------------------------------------------
+AR, AH = 4.4, 5.4
+tacke = [(DUZ + 3.4 * math.sin(i * math.pi / 5), -AR * math.cos(i * math.pi / 5)) for i in range(6)]
+AP = smjer_ccw([Vector(W(a, b)) for a, b in tacke])
+for i in range(len(AP)):
+    L, t, n, blok, ploha, tacka = lice(AP, m, i, z0)
+    if n.dot(u) < -0.5: continue                        # stranica unutar broda
+    ploha(0, L, 0, 0.7, SOKL, 0.02); ploha(0, L, 0.7, AH, OPEKA); ploha(0, L, AH - 0.28, AH, SVIJETLO, 0.06)
+    if L > 1.6: lucni(tacka(L / 2, 0), t, n, 0.9, 2.2, z0 + 2.0)
+    obje_strane(m, [tacka(-0.15, AH - 0.1, 0.35), tacka(L + 0.15, AH - 0.1, 0.35), W(DUZ, 0, z0 + AH + 2.6)], CRIJEP if i % 2 else CRIJEP_T)
+
