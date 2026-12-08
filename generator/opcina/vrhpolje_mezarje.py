@@ -56,3 +56,20 @@ pe.oboji(col, pe.meko(o.X, o.Z, PARK, 1.5), (0.19, 0.38, 0.08))
 pe.oboji(col, pe.meko(o.X, o.Z, ASFALT_P, 0.8), (0.30, 0.30, 0.29))
 o.teren(col)
 
+m = kit.Mreza('Mezarje')
+BIJ = (0.80, 0.80, 0.76); BIJ2 = (0.70, 0.71, 0.68); PLOCE = (0.50, 0.48, 0.42); KAMEN = (0.52, 0.48, 0.38)
+KAMEN_T = (0.36, 0.33, 0.27); GVOZDE = (0.30, 0.32, 0.33); KROV = (0.09, 0.10, 0.11); TAMNO = (0.03, 0.03, 0.035)
+
+
+def pas(linija, sirina, boja, iznad):
+    kit.traka(m, [(x, -z, o.h_at(x, z)) for x, z in zgusni(linija, 1.5)], sirina, iznad, boja, pratiteren=True)
+
+
+pas(STAZA, 2.4, PLOCE, 0.22); pas(POPRECNA, 2.0, PLOCE, 0.21); pas(KA_PAVILJONU, 1.6, PLOCE, 0.2)
+pas(ZAPADNA, 1.6, PLOCE, 0.2); pas(PRSTEN, 1.3, PLOCE, 0.19)
+
+
+def segment_d(x, z, linija):
+    return float(udaljenost(np.array(x), np.array(z), linija))
+
+
