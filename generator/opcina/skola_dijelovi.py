@@ -49,3 +49,12 @@ class Zgrada:
         return L, ploha, blok
 
 
+def prozor(ploha, t, h, sir, vis, polja=2, okvir=BIJELO_OKVIR, van=0.0):
+    ploha(t - sir / 2 - 0.12, t + sir / 2 + 0.12, h - 0.12, h + vis + 0.12, okvir, van + 0.05)
+    ploha(t - sir / 2, t + sir / 2, h, h + vis, STAKLO, van + 0.1)
+    for i in range(1, polja):
+        a = t - sir / 2 + sir * i / polja
+        ploha(a - 0.05, a + 0.05, h, h + vis, okvir, van + 0.13)
+    ploha(t - sir / 2, t + sir / 2, h + vis * 0.7, h + vis * 0.7 + 0.07, okvir, van + 0.13)
+
+
