@@ -102,3 +102,15 @@ for a in (TA0 + 2.6, TA0 + 6.0, TA0 + 9.4):                    # stolovi i stoli
         for da in (-0.75, 0.75):
             r = W(a + da, b); m.kutija(r[0], r[1], POD, 0.4, 0.45, 0.45, ang, CRNA)
             r = W(a + da * 1.25, b); m.kutija(r[0], r[1], POD + 0.45, 0.08, 0.45, 0.45, ang, CRNA)
+for a in (TA0 + 0.3, (TA0 + TA1) / 2, TA1 - 0.25):             # crni krov na stubovima, blago nagnut
+    for s in (-1, 1):
+        q = W(a, s * (TB - 0.25)); m.kutija(q[0], q[1], POD, 0.16, 0.16, 3.15 - 0.4 * (a - TA0) / (TA1 - TA0), ang, CRNA)
+r0, r1 = POD + 3.3, POD + 2.88
+gore = [W(TA0, -TB - 0.35, r0), W(TA1 + 0.45, -TB - 0.35, r1), W(TA1 + 0.45, TB + 0.35, r1), W(TA0, TB + 0.35, r0)]
+dolje = [(x, y, z - 0.22) for x, y, z in gore]
+obje_strane(m, gore, CRNA); obje_strane(m, dolje, boja('#2c2e31'))
+for i in range(4):
+    j = (i + 1) % 4; obje_strane(m, [dolje[i], dolje[j], gore[j], gore[i]], CRNA)
+
+m.objekat(col, kit.mat_atribut('Club Palazzo · boje', 0.8))
+log('Club Palazzo: kuća, sala i terasa, tlo %.2f' % z0)
