@@ -35,3 +35,17 @@ def valjak(r, h0, h1, boja, n=40):
 valjak(6.4, TLO - 0.4, TLO + 0.22, (0.62, 0.61, 0.57))
 valjak(6.0, TLO, TLO + 0.28, (0.16, 0.30, 0.08))
 valjak(3.2, TLO, TLO + 0.55, (0.66, 0.65, 0.60))
+BIJELA = (0.85, 0.84, 0.80)
+VRH = 9.0
+for i in range(8):
+    k = math.tau * (i + 0.5) / 8
+    a = (CX + 2.8 * math.cos(k), -(CZ + 2.8 * math.sin(k)), H - o.ZR + 0.2)
+    b = (CX + 0.45 * math.cos(k), -(CZ + 0.45 * math.sin(k)), H - o.ZR + VRH)
+    pe.greda(m, a, b, 0.24, 0.28, BIJELA)
+for visina, debljina in ((VRH * 0.68, 0.4), (VRH * 0.98, 0.25)):
+    r = 2.8 + (0.45 - 2.8) * visina / VRH + 0.25
+    for i in range(24):
+        a = math.tau * i / 24; b = math.tau * (i + 1) / 24
+        pe.greda(m, (CX + r * math.cos(a), -(CZ + r * math.sin(a)), H - o.ZR + visina),
+                 (CX + r * math.cos(b), -(CZ + r * math.sin(b)), H - o.ZR + visina), 0.2, debljina, BIJELA)
+m.kutija(CX, -CZ, H - o.ZR + VRH, 0.25, 0.25, 1.1, 0.0, BIJELA)
