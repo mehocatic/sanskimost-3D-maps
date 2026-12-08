@@ -26,3 +26,14 @@ sjever = strana((96, 192))                                   # duga strana prema
 ulazna = strana((87, 203))                                   # zaobljeni zid prema parku
 zaobljene = {strana(t) for t in ((87, 197), (87.7, 203), (87, 209), (85, 215))}
 
+for i in range(len(P)):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    ploha(0, L, -0.8, 0.55, SOKL); ploha(0, L, 0.55, H, ZID)
+    blok(L / 2, H - 0.12, L + 0.12, 0.2, 0.34, VIJENAC, -0.06)
+    if i == sjever:
+        prozori(ploha, 0.7, L - 0.7, 1.75, 0.95, 1.3, 3.85, BIJELO, STAKLO)
+        for j in range(int((L - 1.4) // 1.75)):              # donja prečka na visokim prozorima
+            s = 0.7 + (L - 1.4) * (j + 0.5) / int((L - 1.4) // 1.75)
+            ploha(s - 0.48, s + 0.48, 2.28, 2.36, BIJELO, 0.11)
+        for t in (0.15, 0.75):                               # mali otvori za zrak pod krovom
+            ploha(L * t - 0.18, L * t + 0.18, 5.2, 5.5, BIJELO, 0.05)
