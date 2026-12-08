@@ -33,3 +33,8 @@ ZELENILO = boja('#2f5a2e')
 
 def zauzeto(x, z):
     return any(math.hypot(x - a, z - b) < r for a, b, r in ZONE)
+
+
+def sredi(bogomolje):
+    """OSM oznaka crkve bi nacrtala generičku crkvu preko naše"""
+    return [b for b in bogomolje if math.hypot(b['x'] - CENTAR[0], b['z'] - CENTAR[1]) > 60]
