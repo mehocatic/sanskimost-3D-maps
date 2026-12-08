@@ -63,3 +63,24 @@ for osm in ('w1080811875', 'w1080811882'):
                 for a, b_ in (((1.0, H + 2.2), (3.3, H + 3.5)), ((3.3, H + 3.5), (5.6, H + 2.2))):
                     greda(m, tacka(a[0], a[1], 0.3), tacka(b_[0], b_[1], 0.3), 0.25, MANSARDA)
                 for s in (2.2, 4.4): ploha(s - 0.6, s + 0.6, H + 0.5, H + 1.9, STAKLO, 0.25)
+        # tenda i bašta kafića
+    for i in range(len(P)):
+        L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+        if n.y <= 0.6 or L < 8: continue
+        if osm == 'w1080811882':
+            obje_strane(m, [tacka(1.0, 2.75, 0.1), tacka(13.0, 2.75, 0.1), tacka(13.0, 2.35, 2.4), tacka(1.0, 2.35, 2.4)], ZELENA)
+            for s in (1.1, 4.1, 7.1, 10.1, 12.9): greda(m, tacka(s, 0.0, 2.35), tacka(s, 2.35, 2.35), 0.1, BIJELO)
+        s = 2.2
+        while s < min(L - 1.5, 14.0):
+            q = tacka(s, 0.0, 3.1); zq = zt(q[0], q[1])
+            m.kutija(q[0], q[1], zq, 0.08, 0.08, 0.72, 0.0, CRNO); m.kutija(q[0], q[1], zq + 0.72, 0.75, 0.75, 0.06, 0.0, BIJELO)
+            for d in (-0.7, 0.7): m.kutija(q[0] + u.x * d, q[1] + u.y * d, zq, 0.4, 0.4, 0.45, math.atan2(u.y, u.x), CRNO)
+            if int(s) % 2 == 0:                               # bijeli suncobran
+                m.kutija(q[0], q[1], zq, 0.07, 0.07, 2.4, 0.0, CRNO)
+                vrh = (q[0], q[1], zq + 2.85)
+                rub = [(q[0] + 1.25 * math.cos(k_ * math.tau / 8), q[1] + 1.25 * math.sin(k_ * math.tau / 8), zq + 2.35) for k_ in range(8)]
+                for k_ in range(8): obje_strane(m, [rub[k_], rub[(k_ + 1) % 8], vrh], BIJELO)
+            s += 2.4
+
+m.objekat(col, kit.mat_atribut('Square · boje', 0.65))
+log('Square: dvije zgrade s mansardom')
