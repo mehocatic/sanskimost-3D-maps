@@ -70,3 +70,8 @@ def ravnaj(o, cx, cz, r0, r1):
     return h
 
 
+def zastava(o, m, x, z, h, visina=7.0, boje=((0.03, 0.08, 0.35), (0.80, 0.62, 0.05))):
+    """jarbol sa zastavom (bez grba i natpisa); h = nadmorska visina podnožja"""
+    m.kutija(x, -z, h - o.ZR, 0.12, 0.12, visina, 0.0, (0.65, 0.66, 0.68))
+    for i, c in enumerate(boje):
+        m.kutija(x + 0.75, -z, h - o.ZR + visina - 0.5 - 0.45 * i, 1.35, 0.05, 0.45, 0.0, c)
