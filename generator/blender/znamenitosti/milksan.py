@@ -73,5 +73,27 @@ blok(L * 0.5, 3.1, 4.6, 1.4, 0.18, TAMNA, 0.0)                       # nadstreš
 paneli(DUGA, z0 + H, 0.02, 0.47, 0.08, 0.92, 12, 5)
 paneli(DUGA, z0 + H, 0.50, 0.92, 0.08, 0.92, 11, 5)
 
+# četvrtasta hala: bijeli okvir krova, dva polja panela i dva tamna
+KVADRAT = [(-164.9, -146.3), (-148.8, -137.2), (-160.8, -115.5), (-177.6, -124.3)]
+H2 = 7.0
+P, z0 = hala(KVADRAT, H2, SIVA)
+for i in range(len(P)):
+    L = lice(P, m, i, z0)[0]
+    prozori(P, z0, i, 1.6, L - 1.0, 4.4, 1.1, 1.3, 3.2)
+i = max(range(len(P)), key=lambda i: normala(P, i).dot(Vector((1, -0.5)).normalized()))
+L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+for s in (L * 0.3, L * 0.68):
+    ploha(s - 1.7, s + 1.7, 0.0, 3.4, TAMNA, 0.04)                   # velika vrata prema dvorištu
+A, Bb, C, Dd = [B(p) for p in KVADRAT]
+for s0, s1, t0, t1 in ((0.0, 1.0, 0.485, 0.515), (0.485, 0.515, 0.0, 1.0)):
+    q = smjer_ccw([tacka_krova(A, Bb, C, Dd, s, t) for s, t in ((s0, t0), (s1, t0), (s1, t1), (s0, t1))])
+    m.poly([(p.x, p.y, z0 + H2 + 0.3) for p in q], BIJELA)
+paneli(KVADRAT, z0 + H2, 0.04, 0.47, 0.04, 0.47, 6, 5)
+paneli(KVADRAT, z0 + H2, 0.04, 0.47, 0.53, 0.96, 6, 5)
+# niska tamna dogradnja sa sjevera i bijela pomoćna zgrada s jugozapada
+hala([(-165.8, -152.2), (-159.0, -161.7), (-150.2, -156.2), (-156.3, -146.5)], 4.6, boja('#8d9096'))
+P, z0 = hala([(-177.5, -111.5), (-171.0, -116.5), (-165.5, -109.5), (-172.0, -104.5)], 3.4, BIJELA)
+ploha_krova(m, uvuci(P, 0.2), z0 + 3.42, boja('#d4d6d6'))
+
 m.objekat(col, kit.mat_atribut('Milk-San · boje', 0.7))
 log('Milk-San: mljekara')
