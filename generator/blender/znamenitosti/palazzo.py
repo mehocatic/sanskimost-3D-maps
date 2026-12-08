@@ -28,3 +28,32 @@ def P4(a0, a1, b0, b1):
     return smjer_ccw([Vector(W(a, b)) for a, b in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))])
 z0 = min(zt(*W(a, b)) for a in (1.5, 11.0) for b in (-5.5, 5.5))
 
+# ---------------------------------------- crvena kuća na Ključkoj ------------------------------------
+KA0, KA1, KB, KH = 1.5, 11.0, 5.4, 7.8
+K = P4(KA0, KA1, -KB, KB)
+for i in range(4):
+    L, t, n, blok, ploha, tacka = lice(K, m, i, z0)
+    celo = n.dot(u) < -0.9
+    ploha(0, L, 0, KH, CRVENA if celo else CRVENA_T)
+    blok(L / 2, KH - 0.35, L + 0.3, 0.25, 0.35, KREM)
+    if celo:
+        # zastakljeni ulaz u četiri polja i smeđa vrata sa strane (desno gledano s ulice)
+        desno = 1.0                                          # smjer stranice t je desno za posmatrača
+        s = lambda d: L / 2 + desno * d
+        ploha(*sorted((s(-4.4), s(1.9))), 0.15, 3.25, OKVIR, 0.05)
+        for j in range(4):
+            a0 = -4.25 + j * 1.52
+            ploha(*sorted((s(a0), s(a0 + 1.36))), 0.3, 2.65, STAKLO, 0.09)
+            ploha(*sorted((s(a0), s(a0 + 1.36))), 2.75, 3.12, STAKLO, 0.09)
+        ploha(*sorted((s(3.0), s(4.4))), 0.15, 2.95, OKVIR, 0.07)
+        ploha(*sorted((s(3.2), s(4.2))), 1.5, 2.6, STAKLO, 0.1)
+        blok(s(-1.25), 0.0, 6.6, 0.7, 0.18, BETON)
+        for d in (-2.2, 2.4):                                # prozori na spratu sa smeđim roletama
+            ploha(*sorted((s(d - 1.05), s(d + 1.05))), 5.45, 7.05, KREM, 0.05)
+            ploha(*sorted((s(d - 0.92), s(d + 0.92))), 5.55, 6.95, STAKLO, 0.08)
+            ploha(*sorted((s(d - 0.92), s(d))), 5.9, 6.95, ROLETA, 0.1)
+        n_ = n.copy(); q = tacka(L / 2, 4.35, 0.14)
+        tekst(col, 'Natpis club', 'club', (q[0] - t.x * desno * 2.9, q[1] - t.y * desno * 2.9, z0 + 4.92), n_, 0.62, 2.0, tuple(BIJELO), 1.5)
+        tekst(col, 'Natpis palazzo', 'palazzo', q, n_, 1.25, 8.2, tuple(BIJELO), 1.5)
+ploha_krova(m, K, z0 + KH - 0.02, boja('#6f6a66'))
+
