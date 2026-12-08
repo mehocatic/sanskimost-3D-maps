@@ -175,3 +175,28 @@ prsten(2.5, hpv + 4.5, 1.2, hpv + 5.05, KROV)
 prsten(1.2, hpv + 5.05, 0.1, hpv + 5.35, KROV)
 m.kutija(px, -pz, hpv + 5.25, 0.08, 0.08, 0.7, 0.0, (0.55, 0.45, 0.10))
 
+# ---------------------------------------------------------------- spomen-česma ---------------------------------------
+sx, sz = CESMA
+hc = o.h_at(sx, sz)
+AC = math.radians(-18)                                       # lice gleda na jug-jugoistok
+
+
+def cv(u, v):
+    c, s = math.cos(-AC), math.sin(-AC)
+    return sx + u * c - v * s, sz + u * s + v * c            # u udesno, v prema posmatraču (jug)
+
+
+def blok(u, v, h, su, sv, visina, boja):
+    x, z = cv(u, v); m.kutija(x, -z, hc + h, su, sv, visina, AC, boja)
+
+
+blok(0, 0.2, -0.3, 5.2, 2.4, 0.45, PLOCE)
+blok(0, 0, 0.15, 2.0, 0.9, 2.9, (0.66, 0.62, 0.50))
+for strana in (-1, 1):
+    blok(strana * 1.45, 0, 0.15, 0.9, 0.8, 2.0, (0.66, 0.62, 0.50))
+    blok(strana * 1.45, 0, 2.15, 1.05, 0.95, 0.15, KAMEN)
+    for lice in (0.41, -0.41):
+        blok(strana * 1.45, lice, 0.8, 0.4, 0.04, 0.9, TAMNO)
+blok(0, 0, 3.05, 2.25, 1.1, 0.18, KAMEN)
+blok(0, 0, 3.23, 1.7, 0.7, 0.75, (0.66, 0.62, 0.50))
+blok(0, 0, 3.98, 1.9, 0.85, 0.12, KAMEN)
