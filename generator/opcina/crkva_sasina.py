@@ -44,3 +44,16 @@ def bez_groblja(groblja):
     """katoličko groblje crta ovaj modul, s krstovima umjesto nišana"""
     return [p for p in groblja if math.hypot(sum(a for a, _ in p) / len(p) - GROBLJE_OKO[0],
                                              sum(b for _, b in p) / len(p) - GROBLJE_OKO[1]) > 30]
+
+
+def zatravi(rgb, TLO, x0, z0, P, kol0, red0):
+    """u isječku slike tla (od kolone kol0 i reda red0) prepiše svijetli krug travom s livade"""
+    cx, cz, r = KRUG_TLA
+    visina, sirina = rgb.shape[:2]
+    j = np.arange(kol0, kol0 + sirina); i = np.arange(red0, red0 + visina)
+    d2 = (x0 + (j + 0.5) * P - cx) ** 2 + (z0 + (i[:, None] + 0.5) * P - cz) ** 2
+    ii, jj = np.nonzero(d2 < r * r)
+    if not len(ii): return rgb
+    rgb = np.array(rgb)
+    rgb[ii, jj] = TLO[i[ii] + int(round(UZORAK[1] / P)), j[jj] + int(round(UZORAK[0] / P))]
+    return rgb
