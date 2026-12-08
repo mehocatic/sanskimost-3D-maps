@@ -209,3 +209,8 @@ for sred, pola, peta, uzdig in ((0.0, VEL, 2.55, 0.95), (SM, MAL, 2.35, 0.7)):
     for h in (0.25, 1.0, 2.1):
         a_, b_ = gt(sred - pola + 0.05), gt(sred + pola - 0.05)
         greda(m, (a_.x, a_.y, z0 + h), (b_.x, b_.y, z0 + h), 0.07, GVOZDE)
+blok(-VEL - 0.95, SM + MAL + 0.8, VRH - 0.35, VRH - 0.1, KAPA, 0.78)
+blok(-VEL - 0.85, SM + MAL + 0.7, VRH - 0.1, VRH + 0.05, KAMEN[1], 0.62)
+blok(VEL + 0.1, VEL + 0.7, 2.75, 3.65, PLOCA, 0.08, 0.37)  # ploča na srednjem stubu (bez natpisa)
+# kratki krilni zidovi do ograde
+zidano(-VEL - 2.6, -VEL - 0.85, -0.3, 1.5); zidano(SM + MAL + 0.7, SM + MAL + 2.2, -0.3, 1.5)
