@@ -366,6 +366,8 @@
       "domet_dvoriste",
       "iza_hotela",
       "parking_hotel",
+      "milksan",
+      "sup",
       "asfalt"
     ],
     "preskoci_centar": ["Zgrada banke na Trgu oslobodilaca w959151441", "Zelena stambeno-poslovna zgrada w510397159", "Zgrada UniCredit banke w1080919898", "Parking kod Konzuma", "Parking kod Konzuma.001"],
@@ -382,6 +384,13 @@
       "w1081183643": "domet",
       "w237036603": "domet",
       "w1081183642": "domet",
+      "w977819773": "milksan",
+      "w977819774": "milksan",
+      "w977819775": "milksan",
+      "w1081739698": "milksan",
+      "w959149508": "sup",
+      "w959149509": "sup",
+      "w1081739695": "sup",
       "w1080915310": "partizan",
       "w1080811873": "kljucka_istok",
       "w1080811876": "kljucka_istok",
@@ -1071,6 +1080,11 @@
       {"osm": "w1080954984", "etaza": 5, "zid": "#e9ebe4", "naglasak": "#8cbf3f", "naglasak2": "#e8cc3a", "prizemlje": "#b9b9b3", "balkon": "#e8cc3a", "ritam": "tpbtuptb", "krov": "#bfc2c0", "linija": "#d4d7cf"},
       {"osm": "w1080915305", "etaza": 3, "zid": "#d89368", "naglasak": "#c4764c", "prizemlje": "#c98258", "balkon": "#d89368", "ritam": "pbbp", "lokali": true, "tenda": "#e3b83a", "streha": "#4f3b33", "krov": "#5b463c", "linija": "#e6c6a4", "natpisi": [{"red": "PEKARA NORA 2", "prema": [0, 1], "mjesto": 0.5, "sirina": 6.0, "podloga": "#f4f3ee", "slova": "#1e7a3c"}]}
     ]
+  },
+  "povrsine_vrste": {
+    "povrsine": {
+      "w1081739708": {"vrsta": "residential", "zasto": "parcela mljekare i ŠUP-a nije jedna asfaltna ploha; dvorišta crtaju moduli milksan i sup"}
+    }
   },
   "uklonjene_ceste": {
     "opis": "OSM ceste kojih više nema (po satelitu)",
