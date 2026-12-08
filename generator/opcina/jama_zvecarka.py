@@ -86,3 +86,17 @@ H0 = TLO + 0.35
 luk_zid(P0, 4.25, 0.35, TLO - 1.2, H0, 0.0, math.tau, BETON, 48)
 disk(P0, 4.35, H0, BETON)
 
+# kameni zid paviljona: redovi kamena, izrez se prema vrhu sužava (zid pri vrhu prelazi u luk)
+VIS = 2.9
+RED = 0.22
+for red in range(int(VIS / RED)):
+    v = (red + 0.5) * RED / VIS
+    pola = math.radians(62 + 38 * max(0.0, (v - 0.45) / 0.55) ** 2)
+    k = KW - pola + (0.04 if red % 2 else 0.0)
+    while k < KW + pola - 0.02:
+        s = R.uniform(0.13, 0.24); k1 = min(k + s, KW + pola)
+        luk_zid(P0, 2.22, 0.36, H0 + red * RED, H0 + (red + 1) * RED - 0.025, k, k1 - 0.012, R.choice(KAMEN), 2)
+        k = k1
+    for strana in (-1, 1):                                   # svijetla ivica izreza
+        kr = KW + strana * pola
+        luk_zid(P0, 2.22, 0.42, H0 + red * RED, H0 + (red + 1) * RED, kr - 0.035, kr + 0.035, (0.78, 0.77, 0.72), 1)
