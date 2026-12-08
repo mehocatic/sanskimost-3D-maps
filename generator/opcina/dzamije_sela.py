@@ -56,15 +56,19 @@ POSEBNE = {
     'Čaplje':  (44.72853, 16.69147),
     'Tomina':  (44.7028177, 16.7338595),
     'Sanica':  (44.61951, 16.64855),
+    'Vrhpolje': (44.672886, 16.746825),
 }
+KIBLE = {'Vrhpolje': 148.0}                                     # po satelitu; ostale gledaju na 137°
 # OSM oznaka na šumovitoj obali Sane: na satelitu tu nema nikakvog objekta, pa se ništa ne crta
 BEZ_OBJEKTA = [(44.71937, 16.66965)]
 
 MJESTA = {ime: lok(*p) for ime, (p, _) in SELA.items()}
 MJESTA.update({ime: lok(*p) for ime, p in POSEBNE.items()})
+# oštri sloj staje na rubu karte općine: ono dalje (Sanica, Korjenovo, Šljivari, Budimlić Japra, Ališići) se ne gradi
+MJESTA = {ime: (x, z) for ime, (x, z) in MJESTA.items() if -26000 < x < 13000 and -10500 < z < 14000}
 # krug bez generičkih kuća i drveća oko svakog modela
 KRUG = {ime: 14.0 for ime in MJESTA}
-KRUG.update({'Trnova': 22.0, 'Čaplje': 21.0, 'Tomina': 18.0, 'Sanica': 18.0, 'Donji Kamengrad': 17.0})
+KRUG.update({'Trnova': 22.0, 'Čaplje': 21.0, 'Tomina': 18.0, 'Sanica': 18.0, 'Donji Kamengrad': 17.0, 'Vrhpolje': 18.0})
 ZONE = [(MJESTA[i][0], MJESTA[i][1], KRUG[i]) for i in MJESTA]
 
 
@@ -88,8 +92,8 @@ def gradi(m, b, h_at):
     if not ime: return False
     x, z = b['x'], b['z']
     h = min(h_at(x + dx, z + dz) for dx in (-5, 0, 5) for dz in (-5, 0, 5))
-    d = Dzamija(m, x, -z, h)
-    posebna = {'Trnova': trnova, 'Čaplje': caplje, 'Tomina': tomina, 'Sanica': sanica}.get(ime)
+    d = Dzamija(m, x, -z, h, KIBLE[ime]) if ime in KIBLE else Dzamija(m, x, -z, h)
+    posebna = {'Trnova': trnova, 'Čaplje': caplje, 'Tomina': tomina, 'Sanica': sanica, 'Vrhpolje': vrhpolje}.get(ime)
     if posebna: posebna(d, h_at)
     else: obicna(d, h_at, **SELA[ime][1])
     return True
@@ -334,3 +338,40 @@ def sanica(d, h_at):
     d.valjak(pu, pv, 3.2, 0.1, 4.7, 7.0, SILJAK, 8); d.alem(pu, pv, 7.0, 1.0)
     ploce(d, h_at, -a - 5.0, -a, -3.0, 3.0)
     ograda(d, h_at, [(-a - 11.0, -b - 4.0), (-a - 11.0, b + 4.0)], 'zid')
+
+
+def vrhpolje(d, h_at):
+    """bijela džamija s velikom tamnom rebrastom kupolom, tri male nad ulazom, visoka munara s tri šerefe,
+    zastakljen osmougaoni paviljon sa smeđim krovom i bijela ograda s balusterima uz put"""
+    a, b, H = 7.5, 6.2, 8.4
+    d.tijelo(a, b, -1.2, 0.5, SOKL)
+    d.tijelo(a, b, 0.5, H, KREC)
+    d.vijenac(a, b, H, 0.35, boja('#5a5f66'), 0.15)
+    d.tijelo(a - 0.2, b - 0.2, H + 0.35, H + 0.55, KREC, vrh=boja('#b9b4a8'))
+    prozori(d, a, b, [(1.3, 1.5, False), (5.0, 1.6, True)], boja('#b9b6ac'), 2.6)
+    d.valjak(1.2, 0, 4.8, 4.8, H + 0.4, H + 1.7, KREC, 12, vrh=boja('#5a5f66'))
+    d.kupola(1.2, 0, 4.5, H + 1.7, OLOVO_T, 0.8, 24, boja('#2f343b'))
+    for cv in (-4.2, 0.0, 4.2):
+        d.valjak(-5.8, cv, 1.3, 1.3, H + 0.4, H + 1.0, KREC, 8, vrh=boja('#5a5f66'))
+        d.kupola(-5.8, cv, 1.25, H + 1.0, OLOVO_T, 0.9, 12)
+    # niski ulazni trijem s lučnim vratima
+    tu = -a - 1.7
+    d.tijelo(1.7, 3.4, -0.6, 4.0, KREC, tu, 1.6, vrh=boja('#8d9298'))
+    d.vijenac(1.7, 3.4, 4.0, 0.25, KREC, 0.15, tu, 1.6)
+    f = d.lice('ulaz', 1.7, 3.4, tu, 1.6)
+    f.vrata(0.0, 1.7, 2.1, BIJELO, boja('#9fa3a6'))
+    for sj in (-2.2, 2.2): f.prozor(sj, 0.9, 1.0, 1.4, boja('#b9b6ac'))
+    d.munara(-a * 0.8, -b - 1.0, 33.0, 1.15, [20.5, 25.0, 29.2], 5.4, KREC, ograda=boja('#e2e2de'),
+             siljak=boja('#8f979e'), baza_h=9.0)
+    # paviljon jugozapadno od munare
+    pu, pv = -7.0, -13.2
+    d.valjak(pu, pv, 2.8, 2.8, -0.6, 0.9, KREC, 8, vrh=PLOCE)
+    d.valjak(pu, pv, 2.65, 2.65, 0.9, 2.5, STAKLO, 8)
+    for i in range(8):
+        an = i * math.tau / 8 + math.pi / 8
+        d.valjak(pu + math.cos(an) * 2.65, pv + math.sin(an) * 2.65, 0.16, 0.16, 0.9, 2.6, KREC, 6)
+    d.valjak(pu, pv, 2.85, 2.85, 2.5, 3.0, KREC, 8)
+    d.valjak(pu, pv, 3.4, 0.1, 3.0, 4.8, SMEDI, 8); d.alem(pu, pv, 4.8, 0.7)
+    ploce(d, h_at, -a - 18.0, -a - 3.4, -5.0, 3.0)
+    ograda(d, h_at, [(-a - 18.0, 3.4), (-a - 18.0, 8.0), (a + 4.0, b + 4.0)], 'bijela')
+    ograda(d, h_at, [(-a - 18.0, -5.4), (-a - 14.0, -b - 13.0), (a + 4.0, -b - 13.0), (a + 4.0, b + 4.0)], 'bijela')
