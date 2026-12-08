@@ -95,3 +95,36 @@ def dvovodni(s0, s1, d0, d1, z, uspon, sljeme, zabat, prep=0.55, lijevo=None, de
     greda(m, t(u0 - prep, sm, z + uspon), t(u1 + prep, sm, z + uspon), 0.28, RUB)
 
 
+_OKOLO = [pravougaonik(-11, 42, -58, 19.5)]
+ocisti_zelenilo(lambda t: unutra(_OKOLO[0], t))
+
+# --- dvorište ----------------------------------------------------------------------------------------
+podloga(m, [F(-7, -0.2), F(36, -0.2), F(36, 18.6), F(-7, 18.6)], ASFALT, 0.06, ocisti=False)
+
+# --- prizemno zeleno krilo s ulazom ------------------------------------------------------------------
+ULAZ0, ULAZ1, UVUCEN = 9.0, 16.2, 2.2
+VIS = 4.1
+krilo = tlocrt([F(-0.4, 0), F(33.6, 0), F(33.6, -6.2), F(27.2, -6.2), F(27.2, -20.2), F(7.8, -20.2),
+                F(7.8, -8.1), F(-0.4, -8.1)])
+for i in range(len(krilo)):
+    L, u_, n, blok, ploha, tacka = lice(krilo, m, i, Z0)
+    if n.dot(NB) > 0.9:                                      # pročelje: s udubljenjem za ulaz
+        p0 = (krilo[i] - FB(0, 0)).dot(UB)                    # s na početku stranice
+        smjer = 1.0 if u_.dot(UB) > 0 else -1.0
+        a, b = sorted(((ULAZ0 - p0) * smjer, (ULAZ1 - p0) * smjer))
+        for s0, s1 in ((0.0, a), (b, L)):
+            ploha(s0, s1, -1.2, 0.45, SOKL)
+            ploha(s0, s1, 0.45, 3.25, ZELENA)
+            ploha(s0 + 0.3, s1 - 0.3, 2.45, 3.05, OKVIR, 0.03)   # traka visokih prozora
+            x = s0 + 0.45
+            while x + 1.15 < s1 - 0.3:
+                ploha(x, x + 1.15, 2.53, 2.97, STAKLO, 0.05); x += 1.35
+            blok(s0 + 0.2, 0.4, 0.14, 0.14, 3.0, RUB)            # oluk
+    else:
+        ploha(0.0, L, -1.2, 0.45, SOKL)
+        ploha(0.0, L, 0.45, 3.25, ZELENA)
+        if L > 4: red_prozora(blok, ploha, L, 1.0, 1.7, 1.8, 2.7)
+    ploha(0.0, L, 3.25, VIS, VIJENAC, 0.12)                   # bijeli vijenac ravnog krova
+    blok(L / 2, VIS - 0.08, L + 0.3, 0.28, 0.14, RUB)
+ploha_krova(m, krilo, Z0 + VIS - 0.12, RAVNI)
+
