@@ -23,3 +23,11 @@ for i in range(len(P)):
     for z in (0.95, 1.55, 2.15, 2.75): ploha(0, L, z - 0.03, z + 0.03, SOKL, 0.02)      # rustika u prizemlju
     blok(L / 2, 3.65, L + 0.2, 0.18, 0.22, VIJENAC)
     blok(L / 2, H - 0.25, L + 0.5, 0.3, 0.3, VIJENAC)
+    br = max(1, int(L // 3.2))
+    for j in range(br):                                     # lučni prozori u prizemlju, prozori na spratu
+        s = L * (j + 0.5) / br
+        if i == pr and j == br // 2: continue
+        luk(m, tacka, s, 1.75, 0.75, 2.4, VIJENAC, 0.05); luk(m, tacka, s, 1.4, 0.9, 2.4, STAKLO, 0.08)
+        ploha(s - 0.035, s + 0.035, 0.9, 3.05, OKVIR, 0.1); ploha(s - 0.7, s + 0.7, 2.36, 2.44, OKVIR, 0.1)
+    prozori(ploha, 0.5, L - 0.5, 2.6, 1.1, 4.55, 6.35, VIJENAC, STAKLO)
+
