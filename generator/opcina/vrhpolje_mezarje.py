@@ -218,3 +218,12 @@ for a, b in ((516, 184), (540, 188), (556, 200), (536, 212), (554, 218)):
         u, v = R.uniform(-1.2, 1.2), R.uniform(-0.65, 0.65)
         m.kutija(x + u, -z + v, h + 0.3, 0.22, 0.22, R.uniform(0.18, 0.38), R.random(),
                  R.choice(((0.10, 0.28, 0.05), (0.10, 0.28, 0.05), (0.55, 0.05, 0.06), (0.75, 0.74, 0.70))))
+for k, (a, b) in enumerate(((534, 170), (545, 173), (556, 177))):
+    x, z = t(a, b)
+    boje = ((0.03, 0.08, 0.35), (0.80, 0.62, 0.05)) if k != 1 else ((0.78, 0.78, 0.76), (0.05, 0.30, 0.10))
+    selo.zastava(o, m, x, z, o.h_at(x, z) + o.ZR, 8.0, boje)
+ZIVICA = T((578, 182), (573, 210), (567, 240))
+for x, z in zgusni(ZIVICA, 0.9):
+    m.kutija(x - 1.0, -z, o.h_at(x - 1.0, z) - 0.2, 1.1, 1.05, 1.35, math.radians(-12), (0.07, 0.19, 0.04))
+m.objekat(o.kolekcija('Mezarje'), kit.mat_atribut('Vrhpolje · šehidsko mezarje', 0.8))
+
