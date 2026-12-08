@@ -1,7 +1,7 @@
 :root{font-family:'DM Sans Variable','Segoe UI',sans-serif;color:#17302b;background:#c9d3bd;
   --papir:#fcfbf6;--tinta:#17302b;--tiho:#5d6f68;--crta:#e2e4da;--lebdi:#eef2e8;--sana:#0f6f70;--na-sani:#fff;--sjena:0 6px 24px #1230262e}
 body.kt-nocna{--papir:#131d33;--tinta:#eef1fb;--tiho:#9aa7c6;--crta:#2a3656;--lebdi:#223050;--sana:#f0c565;--na-sani:#1a1608;--sjena:0 6px 24px #0007}
-*{box-sizing:border-box}body{margin:0;overflow:hidden;color:var(--tinta)}button,input{font:inherit;color:inherit}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;color:var(--tinta)}button{font:inherit;color:inherit}
 button:focus-visible,summary:focus-visible{outline:2px solid var(--sana);outline-offset:1px}
 [hidden]{display:none!important}
 
@@ -11,10 +11,7 @@ body.kt-nocna #kt-karta{background:#0f1830}
 .kt-svjetla{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .kt-okret{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 
-/* oznake mjesta na karti općine i oznaka nađenog mjesta */
-.kt-oznake{position:fixed;inset:0;pointer-events:none;z-index:3}
-.kt-oznaka{position:absolute;left:0;top:0;pointer-events:auto;border:0;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;color:#fff;background:#2f4a28;box-shadow:0 1px 4px #0004}
-.kt-blizu .kt-oznaka{opacity:.7}.kt-blizu .kt-oznaka:hover{opacity:1}
+/* oznaka izabranog mjesta */
 .kt-pin{position:fixed;left:0;top:0;z-index:4;display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .kt-pin div{display:flex;align-items:center;gap:6px;max-width:260px;padding:6px 6px 6px 12px;border-radius:10px;background:var(--papir);box-shadow:var(--sjena);font-size:13px;font-weight:600;pointer-events:auto;width:max-content}
 .kt-pin button{display:grid;place-items:center;width:24px;height:24px;flex:none;border:0;border-radius:6px;background:none;cursor:pointer;padding:0}
@@ -22,28 +19,25 @@ body.kt-nocna #kt-karta{background:#0f1830}
 .kt-pin i{width:2px;height:22px;background:var(--sana)}
 .kt-pin b{width:10px;height:10px;margin-top:-2px;border:2px solid var(--papir);border-radius:50%;background:var(--sana)}
 
-/* ploča za pretragu */
+/* ploča s mjestima */
 .kt-ploca{position:fixed;left:14px;top:14px;z-index:6;display:flex;flex-direction:column;width:300px;max-height:calc(100% - 28px);padding:12px;border-radius:14px;background:var(--papir);box-shadow:var(--sjena)}
 .kt-ploca header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .kt-ploca h1{margin:0;font-size:19px;letter-spacing:-.01em}
 .kt-ploca header button{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:8px;background:none;cursor:pointer}
 .kt-ploca header button:hover{background:var(--lebdi)}.kt-ploca header svg{width:18px;height:18px;transform:rotate(180deg);transition:transform .2s}
 .kt-ploca.kt-sazeta header svg{transform:none}
-.kt-trazi{display:flex;align-items:center;gap:8px;margin-top:8px;padding:0 10px;border:1px solid var(--crta);border-radius:10px;flex:none}
-.kt-trazi:focus-within{border-color:var(--sana)}
-.kt-trazi span{display:flex;color:var(--tiho)}.kt-trazi svg{width:16px;height:16px}
-.kt-trazi input{flex:1;min-width:0;height:36px;border:0;background:none;outline:0;font-size:16px}
 #kt-sadrzaj{display:flex;flex-direction:column;min-height:0}
 .kt-sazeta #kt-sadrzaj{display:none}
-.kt-kategorije{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
-.kt-kategorije button{padding:4px 9px;border:1px solid var(--crta);border-radius:999px;background:none;font-size:12px;cursor:pointer}
-.kt-kategorije button:hover{background:var(--lebdi)}
-.kt-kategorije button[aria-pressed=true]{border-color:var(--sana);background:var(--sana);color:var(--na-sani)}
-#kt-rezultati{overflow:auto;margin:8px -4px 0;padding:0;list-style:none;min-height:0;max-height:46vh}
-#kt-rezultati button{display:flex;flex-direction:column;width:100%;padding:6px 8px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer;font-size:13.5px}
-#kt-rezultati button:hover,#kt-rezultati button.kt-izbor{background:var(--lebdi)}
-#kt-rezultati small{color:var(--tiho);font-size:11px}
-#kt-nema{margin:10px 4px 0;color:var(--tiho);font-size:13px}
+.kt-otkrij{margin:10px 0 5px;color:var(--tiho);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.kt-teme{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.kt-teme button{padding:6px 4px;border:1px solid var(--crta);border-radius:999px;background:none;font-size:12.5px;font-weight:600;cursor:pointer}
+.kt-teme button:hover{background:var(--lebdi)}
+.kt-teme button[aria-pressed=true]{border-color:var(--sana);background:var(--sana);color:var(--na-sani)}
+#kt-mjesta{display:flex;flex-wrap:wrap;gap:5px;overflow:auto;min-height:0;margin:10px 0 0;padding:10px 0 1px;border-top:1px solid var(--crta);list-style:none}
+#kt-mjesta li{flex:1 1 auto}
+#kt-mjesta button{width:100%;padding:7px 11px;border:0;border-radius:9px;background:var(--lebdi);font-size:13px;cursor:pointer}
+#kt-mjesta button:hover{box-shadow:inset 0 0 0 1px var(--sana)}
+#kt-mjesta button[aria-current=true]{background:var(--sana);color:var(--na-sani)}
 
 /* alati desno: okretanje, zum, pogledi */
 .kt-alati{position:fixed;right:14px;bottom:34px;z-index:5;display:flex;flex-direction:column;gap:10px}

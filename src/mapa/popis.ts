@@ -1,0 +1,94 @@
+// Ploča s mjestima: samo dugmad. Prvo glavna mjesta, a "Otkrij" teme pokazuju svoja.
+
+// p = tačka u koordinatama projekcije; id = mjesto općine (položaj daje slojevi.json)
+export type Cilj = {
+  n: string; p?: [number, number, number]; id?: string;
+  kartica?: string;   // naziv objekta čija se kartica otvara
+  ugao?: number; m?: number;   // ugao pogleda i metri po pikselu
+};
+
+const M: Record<string, Cilj> = {
+  centar: { n: 'Centar', p: [-173.2, -208.1, 1.6], m: 0.9 },
+  most: { n: 'Gradski most', p: [-95.5, -190.8, -4.9], kartica: 'Gradski most' },
+  hamzibegova: { n: 'Hamza-begova džamija', p: [-168.8, -319.7, 3.7], kartica: 'Hamza-begova džamija' },
+  stanica: { n: 'Željeznička stanica', p: [387.7, -111.2, 1.5], kartica: 'Stara željeznička stanica' },
+  korzo: { n: 'Korzo', p: [-397, -74, 2.1], m: 0.5 },
+  venecija: { n: 'Mala Venecija', p: [-440, -314, 2.5] },
+  pravoslavna: { n: 'Hram sv. Petra i Pavla', p: [72.4, -318.2, -2.4], kartica: 'Hram Svetih apostola Petra i Pavla' },
+  katolicka: { n: 'Crkva Uznesenja BDM', p: [468.6, 244.3, 0.3], kartica: 'Crkva Uznesenja Blažene Djevice Marije' },
+  muhadzirska: { n: 'Džamija muhadžira', p: [1049.5, -810.5, 3.3], kartica: 'Džamija bosanskih muhadžira' },
+  sasina: { n: 'Crkva u Sasini', p: [5642.2, 3573.5, 92.9] },
+  rimski: { n: 'Rimski most', p: [-4896.4, 6800, 37.1], ugao: 135 },
+  susnjar: { n: 'Šušnjar', p: [1316.6, -498.9, 16.9], kartica: 'Memorijalni kompleks Šušnjar' },
+  kamengrad: { n: 'Stari grad Kamengrad', id: 'tvrdjava-kamengrad' },
+  musala: { n: 'Kamengrad i musala', id: 'kamengrad' },
+  blihe: { n: 'Vodopad Blihe', id: 'blihe' },
+  mostisce: { n: 'Vodopad Mostišće', id: 'mostisce' },
+  sanica: { n: 'Slapovi Sanice', id: 'slapovi-sanice' },
+  dabarska: { n: 'Dabarska pećina', id: 'dabarska' },
+  hrustovacka: { n: 'Hrustovačka pećina', id: 'hrustovacka' },
+  kerkezova: { n: 'Kerkezova pećina', id: 'kerkezova' },
+  dvogrla: { n: 'Pećina Dvogrla', id: 'dvogrla' },
+  celic: { n: 'Čelić pećina', id: 'celic' },
+  oko: { n: 'Bobijaško oko', id: 'bobijasko-oko' },
+  japra: { n: 'Izvor Japre', id: 'japra-izvor' },
+  kljevac: { n: 'Kljevačko vrelo', id: 'kljevacko-vrelo' },
+  mulez: { n: 'Mulež', id: 'mulez' },
+  korcanica: { n: 'Korčanica', id: 'korcanica' },
+  zvecarka: { n: 'Jama Zvečarka', id: 'jama-zvecarka' },
+  glavica: { n: 'Hrastova glavica', id: 'hrastova-glavica' },
+  hrustovo: { n: 'Spomen-obilježje u Hrustovu', id: 'hrustovo' },
+  vrhpolje: { n: 'Spomenik u Vrhpolju', id: 'vrhpolje' },
+  vrhpoljeMost: { n: 'Spomenik na mostu u Vrhpolju', id: 'vrhpolje-most' },
+  mezarje: { n: 'Šehidsko mezarje Vrhpolje', id: 'vrhpolje-mezarje' },
+};
+
+const GLAVNA = ['centar', 'most', 'hamzibegova', 'stanica', 'korzo', 'venecija', 'susnjar', 'kamengrad',
+  'rimski', 'blihe', 'dabarska', 'hrustovacka', 'oko', 'zvecarka'];
+const TEME: [string, string[]][] = [
+  ['Priroda', ['blihe', 'mostisce', 'sanica', 'oko', 'dabarska', 'hrustovacka', 'kerkezova', 'dvogrla', 'celic', 'japra', 'kljevac', 'mulez', 'korcanica']],
+  ['Baština', ['kamengrad', 'rimski', 'hamzibegova', 'muhadzirska', 'pravoslavna', 'katolicka', 'sasina', 'musala', 'stanica']],
+  ['Sjećanje', ['susnjar', 'zvecarka', 'glavica', 'hrustovo', 'vrhpolje', 'vrhpoljeMost', 'mezarje']],
+];
+
+// imaOpcine: bez pločica općine nude se samo mjesta u gradu
+export function postaviPopis(imaOpcine: string[], izaberi: (c: Cilj) => void) {
+  const el = (id: string) => document.getElementById(id)!;
+  const ploca = el('kt-ploca'), popis = el('kt-mjesta'), teme = el('kt-teme');
+  const ima = (c: Cilj) => (c.id ? imaOpcine.includes(c.id) : true);
+  let tema = '';
+
+  const sazmi = (da: boolean) => {
+    ploca.classList.toggle('kt-sazeta', da);
+    el('kt-sazmi').setAttribute('aria-expanded', String(!da));
+  };
+  function crtaj() {
+    const kljucevi = TEME.find(([naziv]) => naziv === tema)?.[1] ?? GLAVNA;
+    popis.replaceChildren(...kljucevi.map((k) => M[k]).filter(ima).map((c) => {
+      const li = document.createElement('li'), b = document.createElement('button');
+      b.textContent = c.n;
+      b.onclick = () => {
+        if (matchMedia('(max-width: 700px)').matches) sazmi(true);
+        popis.querySelectorAll('button').forEach((x) => x.setAttribute('aria-current', String(x === b)));
+        izaberi(c);
+      };
+      li.append(b);
+      return li;
+    }));
+    popis.scrollTop = 0;
+  }
+  for (const [naziv] of TEME) {
+    const b = document.createElement('button');
+    b.textContent = naziv; b.setAttribute('aria-pressed', 'false');
+    // drugi klik na istu temu vraća glavna mjesta
+    b.onclick = () => {
+      tema = tema === naziv ? '' : naziv;
+      teme.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b && !!tema)));
+      crtaj();
+    };
+    teme.append(b);
+  }
+  el('kt-sazmi').onclick = () => sazmi(!ploca.classList.contains('kt-sazeta'));
+  sazmi(matchMedia('(max-width: 700px)').matches);
+  crtaj();
+}

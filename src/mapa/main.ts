@@ -5,7 +5,7 @@ import './mapa.css';
 import { crtajSvjetla, pripremiPut, type Svjetla } from './svjetla';
 import { ZUM_DETALJ, ZUM_PREGLED, citajSlojeve, dodajSlojeve, imaDetalja, type Mjesto } from './slojevi';
 import { IKONE, postaviIkone } from './ikone';
-import { postaviPretragu, type Cilj } from './pretraga';
+import { postaviPopis, type Cilj } from './popis';
 import { sDruge, uz } from './izvor';
 import { postaviOdabir, type Objekat } from './odabir';
 
@@ -236,32 +236,7 @@ async function pokreni() {
     requestAnimationFrame(crtaj);
   }
 
-  let trazeno: Cilj | null = null;   // mjesto nađeno pretragom
-  // karta općine: oznake mjesta koje prate kartu; klik leti do mjesta, po potrebi u njegov ugao
-  if (op) {
-    const omot = document.createElement('div');
-    omot.className = 'kt-oznake';
-    document.body.appendChild(omot);
-    const dugmad = op.mjesta.map((m) => {
-      const b = document.createElement('button');
-      b.className = 'kt-oznaka'; b.textContent = m.naziv; b.onclick = () => { if (!ucitava) doMjesta(m); };
-      omot.appendChild(b);
-      return b;
-    });
-    const prati = () => {
-      requestAnimationFrame(prati);
-      omot.hidden = ucitava;
-      if (ucitava || !viewer.world.getItemAt(0)) return;
-      const p = karta.pogledi[i], blizu = mppSada() < 0.7;
-      omot.classList.toggle('kt-blizu', blizu);   // izbliza su oznake blijede, da ne prekrivaju objekte
-      op.mjesta.forEach((m, n) => {
-        const [x, y] = sloj(i).oznake[m.id], e = viewer.viewport.pixelFromPoint(uVidu(p, x, y), true);
-        dugmad[n].style.visibility = trazeno?.id === m.id ? 'hidden' : '';   // tu je već oznaka pretrage
-        dugmad[n].style.transform = `translate(${e.x}px, ${e.y}px) translate(-50%, -100%)${blizu ? ' translateY(-60px)' : ''}`;
-      });
-    };
-    requestAnimationFrame(prati);
-  }
+  let trazeno: Cilj | null = null;   // mjesto izabrano s ploče
   el('kt-sve').hidden = !imaOpcine;
   el('kt-sve').onclick = () => { if (op) viewer.viewport.goHome(); else location.search = ''; };
   el('kt-pocetak').onclick = () => {
@@ -271,7 +246,7 @@ async function pokreni() {
     namjesti(px, py, 1.0);
   };
 
-  // pretraga: nađeno mjesto dobije oznaku koja prati kartu i kroz okretanje
+  // izabrano mjesto dobije oznaku koja prati kartu i kroz okretanje
   const pin = document.createElement('div');
   pin.className = 'kt-pin'; pin.hidden = true;
   pin.innerHTML = `<div><span></span><button aria-label="Ukloni oznaku">${IKONE.zatvori}</button></div><i></i><b></b>`;
@@ -290,10 +265,11 @@ async function pokreni() {
       naEkran: (t: Vektor): [number, number] => { const [x, y] = naSliku(p, t); return [a.x + x * k, a.y + y * k]; },
     };
   };
-  // kartica i popis pretrage ne stoje otvoreni istovremeno
+  // kartica objekta ispod popisa mjesta
   const odabir = postaviOdabir(el('kt-karta'), objekti, prikaz, () => {
     trazeno = null;
-    document.getElementById('kt-ploca')!.classList.add('kt-sazeta');
+    // na malom ekranu popis se skloni da kartica stane
+    if (matchMedia('(max-width: 700px), (max-height: 720px)').matches) document.getElementById('kt-ploca')!.classList.add('kt-sazeta');
   });
   viewer.addHandler('canvas-click', (e: { quick: boolean; position: { x: number; y: number } }) => {
     if (e.quick) odabir.klik(e.position.x, e.position.y);
@@ -301,13 +277,17 @@ async function pokreni() {
   function izaberi(c: Cilj) {
     if (ucitava) return;
     if (c.id && !op) { location.search = `?mjesto=${c.id}`; return; }   // izvan grada: na kartu općine
-    const objekat = c.p ? odabir.po(c.n) : null;
+    const [x, y, z] = c.p ?? [0, 0, 0], mpp = c.m ?? 0.35;
+    // izvan grada, a gleda se samo grad: na kartu općine
+    if (c.p && !op && !(x > -2500 && x < 2300 && y > -2000 && y < 2200)) { location.search = `?x=${x}&y=${y}&z=${z}&m=${mpp}`; return; }
+    const objekat = c.kartica ? odabir.po(c.kartica) : null;
     odabir.otvori(objekat);
     trazeno = objekat ? null : c;
     pin.querySelector('span')!.textContent = c.n;
     if (c.id) { doMjesta(op!.mjesta.find((m) => m.id === c.id)!); return; }
-    const [px, py] = naKarti(c)!;
-    namjesti(px, py, 0.35);
+    const novi = c.ugao === undefined ? i : karta.pogledi.findIndex((q) => q.azimut === c.ugao);
+    const [px, py] = naSliku(karta.pogledi[novi], c.p!);
+    if (novi !== i) prikazi(novi, 320, { px, py, mpp }); else namjesti(px, py, mpp);
   }
   const pratiPin = () => {
     requestAnimationFrame(pratiPin);
@@ -318,11 +298,10 @@ async function pokreni() {
     pin.style.transform = `translate(${e.x}px, ${e.y}px) translate(-50%, -100%) translateY(5px)`;
   };
   requestAnimationFrame(pratiPin);
-  const gradska: Cilj[] = await fetch(uz('mjesta.json')).then((r) => (r.ok ? r.json() : [])).catch(() => []);
-  postaviPretragu(gradska, imaOpcine?.mjesta ?? [], izaberi);
-  // došlo se pretragom iz grada: i to mjesto dobije oznaku
+  postaviPopis(imaOpcine?.mjesta.map((m) => m.id) ?? [], izaberi);
+  // došlo se s ploče iz prikaza grada: i to mjesto dobije oznaku
   const izAdrese = op?.mjesta.find((m) => m.id === upit.get('mjesto') && m.id !== 'grad');
-  if (izAdrese) { trazeno = { n: izAdrese.naziv, k: '', id: izAdrese.id }; pin.querySelector('span')!.textContent = izAdrese.naziv; }
+  if (izAdrese) { trazeno = { n: izAdrese.naziv, id: izAdrese.id }; pin.querySelector('span')!.textContent = izAdrese.naziv; }
 
   // desni klik i povlačenje (ili Ctrl + povlačenje): svakih POTEZ piksela jedan korak okretanja
   const karte = el('kt-karta'), POTEZ = 70;
