@@ -25,3 +25,8 @@ def zidovi(osm, H, etaza):
     ploha_krova(m, P, z0 + H, BIJELO)
     return P, z0
 
+# zapadno krilo (uprava i ulaz) i istočno dugo krilo sa sobama
+Pz, z0z = zidovi('w1082021763', 6.9, 2)
+Pi, z0i = zidovi('w1082021764', 9.6, 3)
+krov_nad(m, (-1088.5, 146.8), 0.7, 38.0, 14.0, z0z + 6.9, 3.0, CRIJEP)
+krov_nad(m, (-1087.7, 154.6), 90.0, 8.0, 12.8, z0z + 6.9, 2.4, CRIJEP, zabat=BIJELO, pre=0.3)
