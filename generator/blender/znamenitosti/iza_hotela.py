@@ -122,3 +122,20 @@ m.kutija(q.x, q.y, z, 3.6, 2.8, 2.6, ang, boja('#8f8577'))
 m.kutija(q.x, q.y, z + 2.6, 4.0, 3.2, 0.18, ang, boja('#6f685d'))
 q = B((-251.8, 122.8)); z = zt(q.x, q.y)
 greda(m, (q.x, q.y, z), (q.x, q.y, z + 8.5), 0.26, boja('#6b4a30'))
+
+# ============================================ drvene garaže na kraju parkinga (ms_-235_83) ===============
+DASKA = boja('#6e4a33'); DASKA_T = boja('#55382a')
+P = tlocrt([(-241.8, 85.0), (-231.6, 96.0), (-227.4, 92.2), (-237.6, 81.2)])
+z0 = min(zt(p.x, p.y) for p in P)
+for i in range(len(P)):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    ploha(0, L, -0.4, 2.5, DASKA)
+    s = 0.25
+    while s < L: ploha(s - 0.025, s + 0.025, 0.0, 2.5, DASKA_T, 0.03); s += 0.45
+    if L > 8:
+        for j in range(4):
+            s = L * (j + 0.5) / 4; ploha(s - 1.35, s + 1.35, 0.0, 0.07, DASKA_T, 0.05)
+            for d in (-1.35, 0.0, 1.35): ploha(s + d - 0.05, s + d + 0.05, 0.0, 2.15, DASKA_T, 0.05)
+ploha_krova(m, P, z0 + 2.55, boja('#7a6a5c'))
+for i in range(len(P)):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0); blok(L / 2, 2.5, L + 0.3, 0.2, 0.14, DASKA_T, 0.0)
