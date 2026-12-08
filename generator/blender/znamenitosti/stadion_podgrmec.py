@@ -160,8 +160,9 @@ for t in (8.0, LV - 10.0):                                # klupe za gledaoce iz
 
 # ------------------------------- istočni zid s reklamama i južni zid -------------------------------
 zid(m, [lok(-3.0, LV + 4.0), lok(66.0, LV + 4.0)], 2.0, 0.25, boja('#cfc9b6'), boja('#b8b2a0'))
-zid(m, [lok(96.0, LV + 4.0), lok(LU + 4.0, LV + 4.0)], 2.0, 0.25, boja('#cfc9b6'), boja('#b8b2a0'))
-zid(m, [lok(LU + 4.0, -12.0), lok(LU + 4.0, LV + 4.0)], 3.8, 0.5, boja('#a9a69d'), boja('#bdbab1'))   # veliki betonski zid prema Westalu
+# veliki betonski zid: južna strana prema Westalu, pa iza svlačionica do zgrade iza stadiona (po korisniku)
+zid(m, [lok(LU + 4.0, -12.0), (416.0, 472.0), (411.0, 454.5), (397.5, 432.5), (385.0, 419.0)], 3.8, 0.5,
+    boja('#a9a69d'), boja('#bdbab1'))
 # reklamne table bez natpisa (koje su stvarno firme, na fotografijama se ne čita)
 BOJE = ('#1f4a8c', '#b9332b', '#e9e7df', '#1e6b46', '#24365e', '#d9a51f', '#e9e7df', '#b9332b')
 def reklama(s, t, ugao, pomak, hx):
