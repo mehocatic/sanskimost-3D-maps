@@ -23,3 +23,12 @@ def krov_nad(m, sredina, kut, duz, sir, z, vis, rgb, zabat=None, pre=0.5):
         m.poly([T(-e, sir / 2, 0), T(-e, -sir / 2, 0), T(-e, 0, vis - 0.12)], zabat)
     m.poly([T(-a, b, -0.02), T(a, b, -0.02), T(a, -b, -0.02), T(-a, -b, -0.02)], rgb)
 
+def prozori(ploha, od, do, razmak, sir, za, zb, okvir, staklo, van=0.0):
+    """niz prozora s okvirom i srednjom prečkom između od i do (metri duž stranice)"""
+    br = int((do - od) // razmak)
+    for j in range(br):
+        s = od + (do - od) * (j + 0.5) / br
+        ploha(s - sir / 2 - 0.1, s + sir / 2 + 0.1, za - 0.1, zb + 0.1, okvir, van + 0.05)
+        ploha(s - sir / 2, s + sir / 2, za, zb, staklo, van + 0.08)
+        ploha(s - 0.035, s + 0.035, za, zb, okvir, van + 0.1)
+
