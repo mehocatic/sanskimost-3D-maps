@@ -57,3 +57,16 @@ for kut in (125.0, 185.0, 65.0):
     q = C + n * (R + 0.26)
     tekst(col, 'Natpis ZiraatBank %d' % int(kut), 'ZiraatBank', (q.x, q.y, z0 + 3.3), n, 0.72, 4.2, tuple(BIJELO), 1.5)
 
+# popločan plato prema kružnom toku i dvije žardinjere s grmljem (kao na Street Viewu)
+PLATO = smjer_ccw([B(p) for p in ((13.0, 224.5), (12.4, 216.0), (17.0, 211.0), (24.0, 209.8), (31.5, 214.5), (31.0, 220.0), (22.0, 221.0))])
+ocisti_zelenilo(lambda p: (p - C).length < R + 1.5 or unutra(PLATO, p))
+ploha_po_terenu(m, PLATO, lambda p: zt(p.x, p.y) + 0.07, boja('#a98474'), 1.2)
+GRM = (boja('#3f6e32'), boja('#4f8a3c'))
+for (x0_, z0_), (x1_, z1_) in (((14.0, 214.5), (18.0, 211.8)), ((26.5, 211.8), (30.0, 214.6))):
+    a, b = B((x0_, z0_)), B((x1_, z1_)); d = b - a; t = math.atan2(d.y, d.x); c = (a + b) / 2; zc = zt(c.x, c.y)
+    m.kutija(c.x, c.y, zc, d.length, 1.5, 0.45, t, boja('#c3c0b8'))
+    for j in range(int(d.length / 0.8) + 1):
+        q = a + d * (j / (int(d.length / 0.8) + 1) + 0.06)
+        m.kutija(q.x, q.y, zc + 0.4, 0.95, 1.2, 0.75 + 0.35 * (j % 2), t + 0.5 * j, GRM[j % 2])
+m.objekat(col, kit.mat_atribut('ZiraatBank · boje', 0.55))
+log('ZiraatBank: okrugla žuta zgrada, tlo %.2f' % z0)
