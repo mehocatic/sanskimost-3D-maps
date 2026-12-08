@@ -36,3 +36,29 @@ ix, iz = sum(p[0] for p in igr) / 4, sum(p[1] for p in igr) / 4
 HI = selo.ravnaj(o, ix, iz, 24, 38)
 o.teren(o.osnovne_boje())
 
+# --- zgrada škole -------------------------------------------------------------------------------------
+m = kit.Mreza('Škola')
+ca, sa = math.cos(ang), math.sin(ang)
+fx, fz = PODACI['ulaz']
+# strana prema ulazu: +v ili -v u koordinatama zgrade
+lice = 1 if (-sa * fx - ca * fz) > 0 else -1
+
+
+def tacka(u, v, h):
+    return (zx + u * ca - v * sa, -zz + u * sa + v * ca, h - o.ZR)
+
+
+ZID, SOKL, STOLARIJA, STAKLO, KROV = (0.86, 0.80, 0.62), (0.42, 0.36, 0.30), (0.88, 0.88, 0.86), (0.05, 0.09, 0.13), (0.40, 0.11, 0.06)
+H, VIS, SLJEME = TLO + 0.1, 4.4, 3.0
+m.kutija(zx, -zz, H - o.ZR - 0.4, du + 0.2, dv + 0.2, 1.0, ang, SOKL)
+m.kutija(zx, -zz, H - o.ZR + 0.6, du, dv, VIS - 0.6, ang, ZID, dno=False)
+# četverovodni krov
+pu, pv, s = du / 2 + 0.6, dv / 2 + 0.6, max(du / 2 - dv / 2, 1.0)
+a, b, c, d = tacka(-pu, -pv, H + VIS), tacka(pu, -pv, H + VIS), tacka(pu, pv, H + VIS), tacka(-pu, pv, H + VIS)
+l, r = tacka(-s, 0, H + VIS + SLJEME), tacka(s, 0, H + VIS + SLJEME)
+m.poly([a, b, r, l], KROV); m.poly([c, d, l, r], mijesaj(KROV, (0, 0, 0), 0.12))
+m.poly([b, c, r], mijesaj(KROV, (0, 0, 0), 0.06)); m.poly([d, a, l], mijesaj(KROV, (0, 0, 0), 0.06))
+for e in (-s * 0.6, s * 0.6):
+    m.kutija(*tacka(e, 0, 0)[:2], H - o.ZR + VIS + SLJEME - 0.9, 0.6, 0.6, 1.6, ang, (0.55, 0.22, 0.14))
+
+
