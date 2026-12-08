@@ -54,3 +54,19 @@ class Kuca:
             self.ploha(x - 0.035, x + 0.035, za, zb, okvir, 0.12)
         if roleta: self.ploha(s - sir / 2, s + sir / 2, zb - (zb - za) * roleta[0], zb, roleta[1], 0.13)
 
+    def vrata(self, t, sir, vis, okvir=BIJELO, krilo=STAKLO):
+        s = t * self.L
+        self.ploha(s - sir / 2 - 0.1, s + sir / 2 + 0.1, 0.0, vis + 0.1, okvir, 0.07)
+        self.ploha(s - sir / 2, s + sir / 2, 0.1, vis, krilo, 0.1)
+        self.ploha(s - 0.03, s + 0.03, 0.1, vis, okvir, 0.12)
+        self.blok(s, 0.0, sir + 0.4, 0.45, 0.14, SOKL, 0.0)
+
+    def izlog(self, od, do, za, zb, okvir=BIJELO, staklo=STAKLO, polja=3, gore=0.7):
+        a, b = od * self.L, do * self.L
+        self.ploha(a - 0.1, b + 0.1, za - 0.1, zb + 0.1, okvir, 0.07)
+        self.ploha(a, b, za, zb, staklo, 0.1)
+        for j in range(1, polja):
+            x = a + (b - a) * j / polja
+            self.ploha(x - 0.04, x + 0.04, za, zb, okvir, 0.12)
+        if gore: self.ploha(a, b, zb - gore - 0.04, zb - gore + 0.04, okvir, 0.12)
+
