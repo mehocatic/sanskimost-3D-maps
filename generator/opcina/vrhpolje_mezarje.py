@@ -106,3 +106,30 @@ for i in range(-45, 46):
         m.kutija(x, -z, o.h_at(x, z) - 0.1, 0.6, 1.7, 0.2, -ANG, (0.12, 0.26, 0.05), False)
         broj += 1
 
+# ---------------------------------------------------------------- ograda uz mezarje --------------------------------
+def ograda(linija, stubovi=7.5):
+    """niski betonski zid, željezne šipke i kameni stubovi"""
+    g = zgusni(linija, 1.5)
+    s = 0.0; zadnji = -99.0
+    for a, b in zip(g[:-1], g[1:]):
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        ang = math.atan2(-(b[1] - a[1]), b[0] - a[0])
+        cx, cz = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+        h = o.h_at(cx, cz)
+        m.kutija(cx, -cz, h - 0.35, L + 0.03, 0.28, 0.75, ang, PLOCE)
+        for k in range(int(L / 0.28) + 1):
+            f = k * 0.28 / L
+            x, z = a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f
+            m.kutija(x, -z, h + 0.4, 0.05, 0.05, 0.75, ang, GVOZDE, False)
+        pe.greda(m, (a[0], -a[1], o.h_at(*a) + 1.12), (b[0], -b[1], o.h_at(*b) + 1.12), 0.08, 0.06, GVOZDE)
+        if s - zadnji >= stubovi:
+            m.kutija(a[0], -a[1], o.h_at(*a) - 0.3, 0.55, 0.55, 1.75, ang, KAMEN)
+            m.kutija(a[0], -a[1], o.h_at(*a) + 1.45, 0.68, 0.68, 0.12, ang, KAMEN_T)
+            zadnji = s
+        s += L
+
+
+ograda(T((576, 176), (570, 236), (533, 334), (493, 442), (458, 508), (380, 574), (262, 652)))   # uz magistralu i jug
+ograda(T((262, 652), (212, 608), (200, 520), (234, 466), (290, 406), (337, 348), (386, 262), (430, 207)))   # zapad
+ograda(T((430, 207), (480, 224)), 4.0)
+
