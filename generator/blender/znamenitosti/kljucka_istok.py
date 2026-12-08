@@ -87,3 +87,19 @@ k.dvovodni(1.9, CRIJEP)
 k.dimnjak(0.6, 4.5, 2.3, boja('#b8b2a8')); k.dimnjak(0.68, 4.5, 2.3, boja('#b8b2a8'))
 k.plocnik()
 
+# ============================================ crvena kuća iz 1910. (w1080811880) =======================
+CRV = boja('#c4435a'); CRV_T = boja('#a93349')
+k = Kuca(m, col, 'w1080811880', 6.7, CRV, bok=boja('#bd5560'))
+for t in (0.17, 0.39, 0.61, 0.82):
+    k.pojas(3.95, 5.65, CRV_T, 0.04, t - 0.07, t + 0.07)
+    k.prozor(t, 0.78, 4.1, 5.5, BIJELO, precke=1)
+k.natpis(0.5, 6.0, '1910', 0.4, 1.4, boja('#f0d9d4'))
+k.izlog(0.17, 0.40, 0.45, 2.85, BIJELO, boja('#e2ddcc'), polja=2, gore=0.5)
+k.vrata(0.57, 1.35, 2.85, BIJELO, boja('#d9d5c8'))
+k.izlog(0.72, 0.90, 0.75, 2.85, BIJELO, boja('#e2ddcc'), polja=1, gore=0)
+for j in range(14): k.pojas(0.5 + j * 0.43, 0.78 + j * 0.43, CRV_T, 0.07, 0.94 if j % 2 else 0.96, 1.0)    # ugaono kamenje
+k.vijenac(6.45, 0.25, CRV_T, 0.2)
+k.dvovodni(1.9, CRIJEP)
+k.dimnjak(0.72, 3.0, 2.6, boja('#8f8a82'))
+k.plocnik()
+
