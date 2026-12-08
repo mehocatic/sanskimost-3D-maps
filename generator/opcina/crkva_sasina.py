@@ -38,3 +38,9 @@ def zauzeto(x, z):
 def sredi(bogomolje):
     """OSM oznaka crkve bi nacrtala generičku crkvu preko naše"""
     return [b for b in bogomolje if math.hypot(b['x'] - CENTAR[0], b['z'] - CENTAR[1]) > 60]
+
+
+def bez_groblja(groblja):
+    """katoličko groblje crta ovaj modul, s krstovima umjesto nišana"""
+    return [p for p in groblja if math.hypot(sum(a for a, _ in p) / len(p) - GROBLJE_OKO[0],
+                                             sum(b for _, b in p) / len(p) - GROBLJE_OKO[1]) > 30]
