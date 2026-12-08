@@ -46,6 +46,8 @@ def red_auta(a, b, broj, popreko=True, popunjenost=0.75):
             p = a + d * (i / broj); vozilo(p.x, p.y, ugao)
 
 red_auta((403.0, 513.0), (428.0, 508.0), 9)
+red_auta((430.0, 455.0), (448.0, 437.0), 9, popunjenost=0.7)    # parking pred Bingom
+red_auta((417.0, 473.5), (455.0, 451.5), 15, popunjenost=0.55)
 red_auta((412.0, 500.0), (427.0, 494.0), 6)
 
 # ------------------------------------------- glavna hala -------------------------------------------
