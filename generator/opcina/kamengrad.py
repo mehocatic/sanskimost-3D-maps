@@ -3,7 +3,11 @@ spomenik osmanskim šehidima, ostaci Starog grada i kamenolom.
 
 blender -b --python-exit-code 1 --python generator/opcina/kamengrad.py
 Musalla, mihrab, kameni zid i džamija prema Google Street View i fotografijama; položaji sa satelita; ceste i voda
-iz OSM-a; kuće iz Microsoftovih tlocrta. Ostaci tvrđave su procjena (nema fotografija, plan je trokutast).
+iz OSM-a; kuće iz Microsoftovih tlocrta.
+Stari grad: prema snimcima iz zraka i sa zemlje (YouTube 2017. i 2021., fotografija „Grad na devet rijeka“) i opisu na
+Wikipediji: Gornji grad oko 100 x 25 m na stijeni, polukružna kula na zapadnom kraju, poligonalna kula s malim lučnim
+otvorom na jugoistoku, ispod stijene Donji grad (Palanka) s tri veće i nekoliko manjih prostorija. Položaj stijene sa
+satelita i OSM-a. Procjene: tlocrt zidova, visine, oblik stijene i cijeli raspored Palanke (nema snimaka).
 """
 import math, os, sys
 import numpy as np
