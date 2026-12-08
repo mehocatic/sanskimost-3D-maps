@@ -136,3 +136,18 @@ selo.zastava(o, m, SP[0] - F[0] * 1.9 + T[0] * 0.8, SP[1] - F[1] * 1.9 + T[1] * 
              ((0.03, 0.08, 0.35), (0.80, 0.62, 0.05)))
 m.objekat(o.kolekcija('Spomen'), kit.mat_atribut('Vrhpolje most · spomen i most', 0.7))
 
+# --- ostali putevi, kuće, zelenilo ---------------------------------------------------------------------
+o.pod = dict(o.pod, ceste=[c for c in o.pod['ceste'] if not any(math.dist(p, K_J) < 12 or math.dist(p, rel(17, -55)) < 3 for p in c['t'])])
+o.putevi()
+o.zauzmi([(x, z) for x, z, h in tacke], 7.0)
+o.zauzmi([(SP[0] + a, SP[1] + b) for a in range(-8, 9, 2) for b in range(-8, 9, 2)], 1.5)
+o.zauzeto |= d < 25
+selo.kuce(o)
+selo.zelenilo(o, korak=4.4)
+for x, z in zgusni(SANA, 3.5):                              # vrbe i šiblje po obalama
+    for strana in (-1, 1):
+        px, pz = x + o.R.uniform(-2, 2) + 0.45 * strana * o.R.uniform(24, 34), z + strana * o.R.uniform(22, 30)
+        i, j = o.indeks(px, pz)
+        if o.u_okviru(px, pz, 4) and 23 < d[i, j] < 36 and not o.zauzeto[i, j]:
+            o.sadi('grm' if o.R.random() < 0.5 else 'listopadno', px, pz, o.R.uniform(0.5, 0.95))
+o.zavrsi()
