@@ -86,3 +86,8 @@ def nacrtaj(o):
     blok(8.8, 0.0, 0.14, 0.14, HJ - 0.1, (0.25, 0.26, 0.27), 0.04)
     blok(L - 0.4, 0.0, 0.14, 0.14, HJ - 0.1, (0.25, 0.26, 0.27), 0.04)
 
+    L, ploha, blok = g.strana('sjever')                   # procjena
+    for j in range(12):
+        t = L * (j + 0.5) / 12
+        prozor(ploha, t, 3.9, 2.4, 1.6, 3, DRVO); prozor(ploha, t, 0.9, 2.4, 1.6, 3, DRVO)
+
