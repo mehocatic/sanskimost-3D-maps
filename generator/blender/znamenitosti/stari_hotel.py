@@ -71,3 +71,10 @@ for osm, vis in (('w1080814804', 5.2), ('w1080814803', 3.4)):
             if vis > 4: luk(m, tacka, s, 1.7, 0.8, 3.0, VIJENAC, 0.05); luk(m, tacka, s, 1.4, 0.95, 3.0, STAKLO, 0.08)
             else: ploha(s - 0.7, s + 0.7, 1.0, 2.4, VIJENAC, 0.05); ploha(s - 0.6, s + 0.6, 1.1, 2.3, STAKLO, 0.08)
     ploha_krova(m, S, zs + vis, KROV)
+S = tlocrt('w1080814804'); zs = min(zt(p.x, p.y) for p in S)
+for x, z in ((22, 36), (24, 48), (34, 52), (42, 50), (18, 48)):      # klime i ventilacija na krovu sale
+    q = B((x, z))
+    if unutra(S, q): m.kutija(q.x, q.y, zs + 5.2, 1.8, 1.2, 0.7, 0.1, boja('#b8bcbe'))
+
+m.objekat(col, kit.mat_atribut('Stari hotel · boje', 0.75))
+log('stari hotel (Hotel Asi): zgrada, sala i dogradnja')
