@@ -180,3 +180,15 @@ for red in range(4):
         luk_zid(OTVOR, 1.05, 0.34, TLO - 2.62 + red * RED, TLO - 2.62 + (red + 1) * RED - 0.02, k, k + math.tau / 16 - 0.03, R.choice(KAMEN), 2)
 disk(OTVOR, 0.9, TLO - 2.55, (0.008, 0.008, 0.008), 24)
 
+# rubnjaci uz cestu jugoistočno od spomenika i hrpa bijelog kamena
+gusta = zgusni(cesta, 1.0)
+for x, z in gusta:
+    x, z = x + 0.625 * 3.6, z - 0.78 * 3.6
+    if -1.0 < (x - P0[0]) * T[0] + (z - P0[1]) * T[1] < 38 and o.u_okviru(x, z):
+        kvad(x, z, o.h_at(x, z) + o.ZR - 0.1, 0.9, 0.28, 0.4, math.atan2(-T[1], T[0]), (0.55, 0.54, 0.50))
+kamen_mat = kit.mat_boja('Zvečarka · kamen', (0.66, 0.65, 0.60), 0.95, 0, 0)
+for _ in range(45):
+    x = P0[0] + T[0] * 5.2 + R.gauss(0, 0.7); z = P0[1] + T[1] * 5.2 + R.gauss(0, 0.7)
+    o.grudva(o.P(x, z, o.h_at(x, z) + o.ZR + R.uniform(0, 0.25)), R.uniform(0.15, 0.4), kamen_mat, 0.6, 0.4)
+m.objekat(o.kolekcija('Spomen'), kit.mat_atribut('Zvečarka · spomen', 0.7))
+
