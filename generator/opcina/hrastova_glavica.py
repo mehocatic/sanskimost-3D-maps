@@ -71,3 +71,12 @@ kam = kit.mat_boja('Hrastova glavica · tucanik', (0.20, 0.19, 0.17), 0.95, 0, 0
 for _ in range(520):
     k = R.uniform(0, math.tau); r = math.sqrt(R.uniform(0.35, 1.0)) * 4.4
     o.grudva(L(r * math.cos(k), r * math.sin(k), H0), R.uniform(0.07, 0.15), kam, 0.45, 0.3)
+# popločani pod unutar zidova
+POD = [(-3.95, -0.9), (0.7, -2.95), (2.4, -1.5), (2.6, 0.0), (2.4, 1.5), (0.7, 2.95), (-3.95, 0.9)]
+dvostrano([L(p, q, H0 + 0.12) for p, q in POD], (0.47, 0.45, 0.40))
+for a in np.arange(-3.6, 2.3, 0.6):
+    for b in np.arange(-2.7, 2.71, 0.6):
+        if u_poligonu(a, b, POD) and u_poligonu(a + 0.5, b + 0.5, POD):
+            dvostrano([L(p, q, H0 + 0.13) for p, q in ((a, b), (a + 0.54, b), (a + 0.54, b + 0.54), (a, b + 0.54))],
+                      mijesaj((0.50, 0.48, 0.42), (0.68, 0.66, 0.60), R.random()))
+
