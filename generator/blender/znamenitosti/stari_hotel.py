@@ -45,3 +45,5 @@ tekst(col, 'Natpis hotel veliki', 'HOTEL ASI', tacka(s, 4.2, 0.45), n, 0.5, 5.2,
 for ds in (-3.8, -1.4, 1.5):
     blok(s + ds, 0.05, 0.5, 0.5, 0.45, SOKL, 0.35); blok(s + ds, 0.5, 0.75, 0.75, 0.5, boja('#8a4a33'), 0.23)
 
+# strmi četverovodni krov i zabatni prozori potkrovlja
+mansarda(m, P, z0 + H, 3.4, 4.6, 0.5, SKRILJ, vrh=boja('#7c7d81'))
