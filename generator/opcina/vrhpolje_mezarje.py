@@ -15,6 +15,7 @@ from ostrvo import Ostrvo, kit, glatko, udaljenost, zgusni, u_poligonu
 from zajedno import u_lokalno
 import pecina as pe
 import selo
+import skola_vrhpolje
 
 o = Ostrvo('vrhpolje-mezarje', 63)
 R = o.R
@@ -48,6 +49,7 @@ CESMA = t(520, 222)
 # blaga zaravan pod parkom i česmom
 hp = selo.ravnaj(o, *t(505, 190), 18.0, 34.0)
 selo.ravnaj(o, *PAV, 5.0, 11.0)
+skola_vrhpolje.zaravni(o)                                   # OŠ „Vrhpolje“, istočno od raskršća
 
 col = o.osnovne_boje()
 maska = pe.meko(o.X, o.Z, MEZARJE + [], 2.5)
@@ -228,10 +230,15 @@ for x, z in zgusni(ZIVICA, 0.9):
 m.objekat(o.kolekcija('Mezarje'), kit.mat_atribut('Vrhpolje · šehidsko mezarje', 0.8))
 
 # ---------------------------------------------------------------- putevi, kuće, zelenilo --------------------------------
+# OSM-ov školski prilaz ide malo južnije od stvarnog: crta se uz školu
+ZONA_S = skola_vrhpolje.zona(o)
+o.pod['ceste'] = [c for c in o.pod['ceste'] if not (c['v'] == 'service' and any(u_poligonu(x, z, ZONA_S) for x, z in c['t']))]
 o.putevi(preskoci=('footway',))
 o.zauzmi([(x, z) for x, z in zgusni(MEZARJE + [MEZARJE[0]], 2.0)], 2.0)
+o.pod['zgrade'] = [p for p in o.pod['zgrade'] if not u_poligonu(sum(a for a, _ in p) / len(p), sum(b for _, b in p) / len(p), ZONA_S)]
 selo.kuce(o, preskoci=[(*CESMA, 9.0), (*PAV, 8.0)])
-selo.zelenilo(o, slobodno=[tuple(MEZARJE), tuple(PARK)], korak=4.6)
+skola_vrhpolje.nacrtaj(o)
+selo.zelenilo(o, slobodno=[tuple(MEZARJE), tuple(PARK), tuple(ZONA_S)], korak=4.6)
 for a, b in ((410, 190), (398, 215), (386, 238), (372, 268), (352, 300), (338, 328), (322, 356), (305, 384), (288, 410),
              (270, 438), (252, 466), (232, 496), (214, 524), (212, 556)):       # red smreka na zapadu
     x, z = t(a - 12, b)
@@ -242,5 +249,6 @@ for a, b in ((428, 150), (446, 130), (590, 168), (505, 160)):
     o.sadi('listopadno', *t(a, b), R.uniform(0.6, 0.85))
 for x, z in zgusni(T((486, 480), (462, 530), (420, 580), (352, 640), (300, 690)), 1.8):   # šiblje uz cestu na jugu
     o.sadi('grm', x + R.uniform(-1, 1), z + R.uniform(-0.8, 0.8), R.uniform(0.7, 1.1))
+skola_vrhpolje.drvece(o)
 o.zavrsi()
 print('nišana (mezara):', broj)
