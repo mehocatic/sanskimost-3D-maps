@@ -54,3 +54,15 @@ blok(s, 3.05, 4.4, 1.7, 0.24, boja('#c9704a'), 0.0)
 blok(s, 0.0, 3.4, 1.6, 0.2, boja('#9c978e'), 0.0)
 tekst(col, 'Natpis biblioteka', 'NARODNA BIBLIOTEKA', tacka(s, 4.2, 0.2), n, 0.55, 8.0, tuple(BIJELO), 1.5)
 blok(L + 1.1, 1.4, 0.55, 0.06, 0.4, boja('#2f6b4a'), 0.02)   # zelena tabla uz ulaz
+
+# popločano pred ulazom i pločnik uz Staničnu
+def pod(pts, rgb, dz=0.09):
+    Q = smjer_ccw([B(p) for p in pts]); ocisti_zelenilo(lambda t: unutra(Q, t))
+    ploha_po_terenu(m, Q, lambda p: zt(p.x, p.y) + dz, rgb, 1.5)
+pod([(80, 195.5), (86.5, 194.2), (86.2, 212), (84, 218.5), (79, 216), (81, 205)], PLOCE)
+pod([(86, 191.6), (106, 186.6), (106.4, 188.8), (86.5, 193.9)], PLOCE)
+for p, kut in (((81.8, 199.5), 1.5), ((81.8, 209.5), 1.65)):
+    q = B(p); klupa(m, q, kut, zt(q.x, q.y) + 0.1, boja('#8a5a32'), TAMNO)
+
+m.objekat(col, kit.mat_atribut('Biblioteka · boje', 0.8))
+log('narodna biblioteka: %d stranica tlocrta' % len(P))
