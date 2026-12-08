@@ -68,3 +68,15 @@ tacke = [(x, z, visina_puta(i)) for i, (x, z) in enumerate(cijeli) if o.u_okviru
 kit.traka(m, [(x, -z, h - o.ZR) for x, z, h in tacke], 8.4, 0.0, (0.17, 0.17, 0.17), pratiteren=False)
 
 
+def uz_put(pomak):
+    out = []
+    for i, (x, z, h) in enumerate(tacke):
+        a = tacke[max(i - 1, 0)]; b = tacke[min(i + 1, len(tacke) - 1)]
+        L = math.hypot(b[0] - a[0], b[1] - a[1]) or 1
+        out.append((x - (b[1] - a[1]) / L * pomak, z + (b[0] - a[0]) / L * pomak, h))
+    return out
+
+
+for pomak in (-3.5, 3.5):
+    kit.traka(m, [(x, -z, h - o.ZR + 0.03) for x, z, h in uz_put(pomak)], 0.18, 0.0, (0.85, 0.85, 0.82), pratiteren=False)
+kit.traka(m, [(x, -z, h - o.ZR + 0.03) for x, z, h in tacke], 0.14, 0.0, (0.85, 0.85, 0.82), pratiteren=False)
