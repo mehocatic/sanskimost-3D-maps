@@ -214,3 +214,10 @@ blok(-VEL - 0.85, SM + MAL + 0.7, VRH - 0.1, VRH + 0.05, KAMEN[1], 0.62)
 blok(VEL + 0.1, VEL + 0.7, 2.75, 3.65, PLOCA, 0.08, 0.37)  # ploča na srednjem stubu (bez natpisa)
 # kratki krilni zidovi do ograde
 zidano(-VEL - 2.6, -VEL - 0.85, -0.3, 1.5); zidano(SM + MAL + 0.7, SM + MAL + 2.2, -0.3, 1.5)
+# tabla s obavijestima lijevo od kapije, na zelenim stubićima
+for s in (SM + MAL + 1.5, SM + MAL + 2.7):
+    c = gt(s, 1.6); greda(m, (c.x, c.y, zt(c.x, c.y) - 0.1), (c.x, c.y, zt(c.x, c.y) + 2.5), 0.09, boja('#4c8a58'))
+blok(SM + MAL + 1.35, SM + MAL + 2.85, 1.15, 2.45, boja('#eef0ee'), 0.07, 1.62)
+blok(SM + MAL + 1.55, SM + MAL + 2.65, 1.95, 2.3, boja('#3d6fa8'), 0.03, 1.68)
+ocisti_zelenilo(lambda t: (t - G).length < 10)
+
