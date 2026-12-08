@@ -15,6 +15,7 @@ from mathutils import Vector, noise
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ostrvo import Ostrvo, kit, glatko, mijesaj, u_poligonu, udaljenost, zgusni, citaj, OVDJE
 import pecina as pe
+import skola_kamengrad
 
 o = Ostrvo('kamengrad', 23)
 R = o.R; X, Z = o.X, o.Z
@@ -26,7 +27,7 @@ MEZARJE = [(-7577, -2096), (-7545, -2164), (-7489, -2158), (-7446, -2138), (-743
            (-7472, -2100), (-7502, -2096), (-7536, -2092)]
 DZAMIJA = (-7292.0, -2175.0)
 DVORISTE = [(-7318, -2196), (-7270, -2200), (-7262, -2160), (-7310, -2152)]
-SKOLSKO = [(-7294, -2244), (-7241, -2239), (-7246, -2211), (-7299, -2218)]
+SKOLSKO = skola_kamengrad.zona()                          # OŠ „Skender Kulenović“ s igralištem
 SPOMENIK = (-7709.0, -1833.0)
 F = (0.73, 0.68)                                          # od obeliska prema ulazu
 FN = (-0.68, 0.73)                                        # jugozapadno: tribine
@@ -64,6 +65,7 @@ def zaravni(cx, cz, r, rub):
 # --- reljef ---------------------------------------------------------------------------------------
 TLO_M = zaravni(MUS[0], MUS[1], 11.0, 14.0)
 TLO_D = zaravni(DZAMIJA[0], DZAMIJA[1], 22.0, 14.0)
+skola_kamengrad.zaravni(zaravni)
 TLO_S = zaravni(SPOMENIK[0] + F[0] * 9, SPOMENIK[1] + F[1] * 9, 16.0, 10.0)
 kamenolom = maska(KAMENOLOM)
 terase = np.round(o.H / 7.0) * 7.0
@@ -251,7 +253,6 @@ valjak(mun, 0.82, 0.8, H0 + 30.0, H0 + 33.0, (0.86, 0.84, 0.76), 12)
 valjak(mun, 1.0, 0.04, H0 + 33.0, H0 + 39.0, KROVT, 12, False)
 o.ploha(m, DVORISTE, (0.47, 0.45, 0.39), 0.12, 0.6)
 ograda([DVORISTE[3], DVORISTE[2]])
-o.ploha(m, SKOLSKO, (0.30, 0.30, 0.29), 0.15, 0.6)
 
 # --- spomenik osmanskim šehidima: obelisk, plato, tribine i jarboli ----------------------------------------
 def sl(a, b):
@@ -403,22 +404,10 @@ for pts, vis, iz_osm in kuce:
     _, dx, dz = ivice[0]; L = math.hypot(dx, dz); u = (dx / L, dz / L); v = (-u[1], u[0])
     a_ = [(p[0] - cx) * u[0] + (p[1] - cz) * u[1] for p in pts]; b_ = [(p[0] - cx) * v[0] + (p[1] - cz) * v[1] for p in pts]
     sx, sy = max(a_) - min(a_), max(b_) - min(b_)
-    if iz_osm and sx * sy > 350:                              # škola: tlocrt kakav je, ravan sivi krov
-        dno = o.h_at(cx, cz) - 0.5
-        niz = [(x, -z) for x, z in pts]
-        for a, b in zip(niz, niz[1:] + niz[:1]):
-            p = [(*a, dno), (*b, dno), (*b, dno + 7.5), (*a, dno + 7.5)]
-            m.poly(p, (0.84, 0.82, 0.74)); m.poly(p[::-1], (0.84, 0.82, 0.74))
-            Lz = math.hypot(b[0] - a[0], b[1] - a[1]); ang = math.atan2(b[1] - a[1], b[0] - a[0])
-            for k_ in range(1, int(Lz // 3.0)):
-                f = k_ * 3.0 / Lz
-                for hh in (1.4, 4.6): m.kutija(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, dno + hh, 1.5, 0.2, 1.5, ang, (0.05, 0.09, 0.12))
-        krov_ = [(*a, dno + 7.5) for a in niz]
-        m.poly(krov_, (0.42, 0.43, 0.44)); m.poly(krov_[::-1], (0.42, 0.43, 0.44))
-    else:
-        o.kuca(m, cx, cz, max(sx, 4.0), max(sy, 3.5), ugao(*u), max(2.8, vis - 0.8), R.choice(ZIDOVI), R.choice(KROVOVI), min(2.8, max(1.1, sy * 0.28)))
+    o.kuca(m, cx, cz, max(sx, 4.0), max(sy, 3.5), ugao(*u), max(2.8, vis - 0.8), R.choice(ZIDOVI), R.choice(KROVOVI), min(2.8, max(1.1, sy * 0.28)))
     o.zauzmi([(cx + u[0] * a + v[0] * b, cz + u[1] * a + v[1] * b) for a in np.arange(-sx / 2, sx / 2 + 1, 3) for b in np.arange(-sy / 2, sy / 2 + 1, 3)], 3.0)
 m.objekat(o.kolekcija('Kamengrad'), kit.mat_atribut('Kamengrad · zidovi', 0.9))
+skola_kamengrad.nacrtaj(o)
 
 # --- voda, putevi i raslinje ------------------------------------------------------------------------------
 w = kit.Mreza('Voda')
@@ -475,6 +464,7 @@ for _ in range(380):                                          # grmlje po zaravn
 for i, j in zip(*np.nonzero(zarasli)):
     if R.random() < 0.12: o.sadi('grm', float(X[i, j]), float(Z[i, j]), R.uniform(0.7, 1.8))
 for x, z in STABLA: o.sadi('listopadno', x, z, 2.1)
+skola_kamengrad.drvece(o)
 for s_ in range(len(prilaz)):                                 # tuje uz prilaz spomeniku
     if s_ % 3: continue
     x, z = prilaz[s_]
