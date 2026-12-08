@@ -78,3 +78,12 @@ for s in (-1, 1):
 for a in (SA0 + 0.02, SA1):
     obje_strane(m, [W(a, -SB, z0 + SH), W(a, SB, z0 + SH), W(a, 0, z0 + SH + SU - 0.1)], ZID)
 
+# ---------------------------------------- betonska terasa s crnim krovom -----------------------------
+TA0, TA1, TB, POD = DUZ, DUZ + 12.0, 6.0, z0 + 2.5           # pod je iznad kamenog zida koji prolazi ispod
+PT = P4(TA0 - 0.5, TA1 + 1.5, -TB - 1.5, TB + 1.5)
+ocisti_zelenilo(lambda p: unutra(PT, p))
+c = W((TA0 + TA1) / 2, 0); m.kutija(c[0], c[1], POD - 0.45, TA1 - TA0, 2 * TB, 0.45, ang, BETON)
+for a in (TA0 + 0.5, (TA0 + TA1) / 2, TA1 - 0.3):              # betonski stubovi do tla
+    for b in (-TB + 0.3, 0.0, TB - 0.3):
+        q = W(a, b); dno = zt(*q) - 0.6
+        if dno < POD - 0.5: m.kutija(q[0], q[1], dno, 0.42, 0.42, POD - 0.45 - dno, ang, BETON_T)
