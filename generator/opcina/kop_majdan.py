@@ -62,3 +62,10 @@ for put in PUTEVI:
     pe.oboji(col, glatko((6.0 - udaljenost(X, Z, put)) / 3.0), (0.56, 0.46, 0.33))
 o.teren(col)
 
+m = kit.Mreza('Putevi kopa')
+for put in PUTEVI:
+    g = zgusni(put, 3.0); o.zauzmi(g, 5.0)
+    kit.traka(m, [(x, -z, o.h_at(x, z)) for x, z in g], 6.0, 0.35, (0.55, 0.47, 0.35), pratiteren=True)
+m.objekat(o.kolekcija('Putevi'), kit.mat_atribut('Kop · put', 0.95))
+o.putevi(preskoci=('track',))
+
