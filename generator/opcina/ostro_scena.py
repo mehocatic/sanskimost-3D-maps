@@ -4,13 +4,13 @@ blender -b --python-exit-code 1 --python generator/opcina/ostro_scena.py -- posa
 Posao zadaje generator/opcina/ostro.py. Sve što se gradi određeno je podacima i položajem, a ne komadom,
 pa se susjedni komadi spajaju bez šavova.
 """
-import bpy, bmesh, json, math, os, sys, time, random
+import bpy, bmesh, json, math, os, sys, time, random, types
 import numpy as np
 from mathutils import Vector
 OVDJE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(OVDJE, '..', 'faze'))
 sys.path.insert(0, os.path.join(OVDJE, '..', 'blender'))
-from zajedno import konfig, izlaz, citaj, log
+from zajedno import konfig, izlaz, citaj, log, varijanta
 import kit
 import zgrade as ZG
 sys.path.insert(0, OVDJE)
@@ -149,7 +149,7 @@ def ocisti():
     for i in list(D.images):
         if i.name.startswith('tlo-komad'): D.images.remove(i)
     for m in list(D.materials):
-        if m.name.startswith('Oštro · tlo'): D.materials.remove(m)
+        if m.name.startswith(('Oštro · tlo', 'Noć · ')): D.materials.remove(m)
     KOMAD = D.collections.new('Komad'); sc.collection.children.link(KOMAD)
 
 
@@ -462,6 +462,28 @@ def grupa(v, proto):
     return g
 
 
+# --- noć i zima ------------------------------------------------------------------------------
+NOC, ZIMA = 'noc' in varijanta(), 'zima' in varijanta()
+if ZIMA:
+    import zima
+    zima.svjetlo(sc)
+if NOC:
+    import noc
+    noc.mjesecina(sc)
+    LAMPE = np.array(noc.uz_ceste(citaj(izlaz('opcina', 'podaci.json')), k['noc']['razmak_ulica']) or [(0.0, 0.0)])
+
+
+def nocni_komad(bb):
+    """upaljeni prozori i ulična svjetla komada"""
+    noc.upali_prozore(); noc.materijali()
+    m = (LAMPE[:, 0] > bb[0]) & (LAMPE[:, 0] < bb[2]) & (LAMPE[:, 1] > bb[1]) & (LAMPE[:, 1] < bb[3])
+    if not m.any(): return
+    cilj = types.SimpleNamespace(collection=kol('Noć'))
+    tlo = lambda x, y: h_at(x, -y) + 0.45
+    noc.mrlje(cilj, 'Noć · krug svjetla', (1.0, 0.58, 0.2), 0.38, [(x, -z, tlo, 7.0, 7.0) for x, z in LAMPE[m]])
+    noc.kuglice(cilj, 'Noć · glava', [(x, -z, h_at(x, z) + 5.5) for x, z in LAMPE[m]], (1.0, 0.72, 0.36), 7.0, 0.45)
+
+
 # --- kamera i render -------------------------------------------------------------------------
 cam = D.cameras.new('Karta'); cam.type = 'ORTHO'; cam.clip_end = 90000
 co = D.objects.new('Kamera karta', cam); sc.collection.objects.link(co); sc.camera = co
@@ -489,6 +511,8 @@ for komad in POSAO['komadi']:
     bbo = V.tlo_okvir(ro, float(h.min()) - 5, float(h.max()) + 30)
     gradi_vode(bbo); gradi_ceste(bbo); gradi_zgrade(V, ro, bbo)
     n_st = gradi_stabla(V, ro, bbo)
+    if ZIMA: zima.materijali()
+    if NOC: nocni_komad(bbo)
     t1 = time.time()
     for c, r in komad['plocice']:
         u = V.u0 + (c + 0.5) * TS * V.res; v = V.v1 - (r + 0.5) * TS * V.res

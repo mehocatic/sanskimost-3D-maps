@@ -10,19 +10,23 @@ import bpy, os, sys, json, math
 import numpy as np
 from mathutils import Vector
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'faze'))
-from zajedno import konfig, okvir, izlaz, log
+from zajedno import konfig, okvir, izlaz, log, uz_varijantu
 
 k = konfig(); o = okvir(k); K = k['karta']; sc = bpy.context.scene; ZR = k['z_ref']
 t = np.load(izlaz(o['ime'], 'teren.npz')); hmin = float(t['H'].min()) - ZR; hmax = float(t['H'].max()) - ZR + 25
 el = math.radians(K['elevacija'])
 sunce = bpy.data.objects['Sunce']; sunce_rot = sunce.rotation_euler.copy()
 NOC = os.environ.get('NOC') == '1'
+ZIMA = os.environ.get('ZIMA') == '1'
 # PODRUCJE="x0,z0,x1,z1[;x0,z0,x1,z1...]" (lokalne koordinate): renderuj samo pločice koje ti pravougaonici dodiruju (ostale ostaju iz ranijeg rendera)
 PODRUCJA = [[float(a) for a in r.split(',')] for r in os.environ.get('PODRUCJE', '').split(';') if r.strip()]
 OBRUB = float(os.environ.get('OBRUB', '20'))      # m, rezerva oko područja (sjene, visoke zgrade)
-POD = 'plocice-noc' if NOC else 'plocice'
+POD = uz_varijantu('plocice')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+if ZIMA:                                         # snijeg po materijalima (blender/zima.py)
+    import zima
+    zima.pripremi(sc)
 if NOC:                                          # noćni pogledi: ista kamera, druga rasvjeta (blender/noc.py)
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import noc
     noc.pripremi(sc, k)
 

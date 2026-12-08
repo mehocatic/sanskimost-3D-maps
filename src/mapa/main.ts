@@ -3,7 +3,7 @@ import OpenSeadragon from 'openseadragon';
 import '@fontsource-variable/dm-sans/wght.css';
 import './mapa.css';
 import { crtajSvjetla, pripremiPut, type Svjetla } from './svjetla';
-import { ZUM_DETALJ, ZUM_PREGLED, citajSlojeve, dodajSlojeve, imaDetalja, type Mjesto } from './slojevi';
+import { ZUM_DETALJ, ZUM_PREGLED, citajSlojeve, citajVarijante, dodajSlojeve, imaDetalja, uVarijanti, type Mjesto } from './slojevi';
 import { IKONE, postaviIkone } from './ikone';
 import { postaviPopis, type Cilj } from './popis';
 import { sDruge, uz } from './izvor';
@@ -44,18 +44,27 @@ async function pokreni() {
   const upit = new URLSearchParams(location.search);
   let i = Math.max(0, karta.pogledi.findIndex((q) => q.azimut === Number(upit.get('a')))), ucitava = true;
   let prvi = true;
-  // dan / noć: iste kamere, druge pločice (noćne imaju "-noc" u imenu); izbor se pamti
-  const izUrl = new URLSearchParams(location.search).get('noc');
-  let noc = !op && !!karta.noc && (izUrl ? izUrl === '1' : localStorage.getItem('kt-noc') === '1');
+  // dan / noć i snijeg: iste kamere, druge pločice; nudi se samo ono što je renderovano i izbor se pamti
+  const spremne = await citajVarijante();
+  if (!op && karta.noc) spremne.push('noc');   // noćni grad postoji i bez općine
+  const ima = (n: boolean, z: boolean) => !n && !z ? true : spremne.includes([z && 'zima', n && 'noc'].filter(Boolean).join('-'));
+  const zapamceno = (kljuc: string) => (upit.get(kljuc) ?? localStorage.getItem(`kt-${kljuc}`)) === '1';
+  let noc = zapamceno('noc') && ima(true, false), zima = zapamceno('zima') && ima(false, true);
+  if (!ima(noc, zima)) zima = false;
+  const sada = () => [zima && 'zima', noc && 'noc'].filter(Boolean).join('-');
   let trajanje = 320;
-  const izvorPlocica = (p: Pogled) => uz(noc ? p.dzi.replace(`${OKVIR}-`, `${OKVIR}-noc-`) : p.dzi);
+  const izvorPlocica = (p: Pogled) => uz(uVarijanti(p.dzi, sada()));
   const oznaciDoba = () => {
     document.body.classList.toggle('kt-nocna', noc);
+    document.body.classList.toggle('kt-zimska', zima);
     const dugme = el('kt-doba'), opis = noc ? 'Uključi dan' : 'Uključi noć';
     dugme.innerHTML = noc ? IKONE.sunce : IKONE.mjesec; dugme.title = `${opis} (N)`; dugme.setAttribute('aria-label', opis);
     dugme.setAttribute('aria-pressed', String(noc));
+    const snijeg = el('kt-zima'), kako = zima ? 'Isključi snijeg' : 'Uključi snijeg';
+    snijeg.title = `${kako} (S)`; snijeg.setAttribute('aria-label', kako); snijeg.setAttribute('aria-pressed', String(zima));
   };
-  el('kt-doba').hidden = !op && !karta.noc;   // na karti općine noć vodi u noćni prikaz grada
+  el('kt-doba').hidden = !ima(true, false);
+  el('kt-zima').hidden = !ima(false, true);
   oznaciDoba();
   // najveće uvećanje: jedan piksel ekrana nikad ne pokriva manje od zum_m_po_pikselu metara
   const najvise = (p: Pogled) => p.m_po_pikselu / karta.zum_m_po_pikselu;
@@ -89,7 +98,7 @@ async function pokreni() {
   }
   viewer.addHandler('animation', ogranici);
   viewer.addHandler('open', async () => {
-    if (op) await dodajSlojeve(viewer, sloj(i));
+    if (op) await dodajSlojeve(viewer, sloj(i), sada());
     const p = karta.pogledi[i];
     if (!vratiNa) {
       if (prvi) pocetniPogled();
@@ -142,9 +151,13 @@ async function pokreni() {
     prikazi((i + korak + karta.pogledi.length) % karta.pogledi.length, 320);
   }
   // paljenje i gašenje svjetala: isti pogled se polako pretopi u noćni (ili dnevni)
-  function promijeniDoba() {
-    if (!karta.noc || ucitava) return;
-    noc = !noc; localStorage.setItem('kt-noc', noc ? '1' : '0'); oznaciDoba();
+  function promijeni(n: boolean, z: boolean) {
+    // ako baš ta kombinacija još nije renderovana, ostaje ono što je upravo uključeno
+    if (!ima(n, z)) { if (n !== noc) z = false; else n = false; }
+    if (ucitava || !ima(n, z) || (n === noc && z === zima)) return;
+    noc = n; zima = z;
+    localStorage.setItem('kt-noc', noc ? '1' : '0'); localStorage.setItem('kt-zima', zima ? '1' : '0');
+    oznaciDoba();
     prikazi(i, 1100);
   }
   // visina tla ispod sredine ekrana: na karti općine uzima se visina najbližeg mjesta (brda su visoka)
@@ -200,7 +213,7 @@ async function pokreni() {
       }
       const t = Math.min(1, (sada - pocetak) / trajanje), e = 1 - (1 - t) ** 3;
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
-      ctx.fillStyle = noc ? '#0f1830' : '#c9d3bd'; ctx.fillRect(0, 0, platno.width, platno.height);
+      ctx.fillStyle = noc ? '#0f1830' : zima ? '#d5dbe4' : '#c9d3bd'; ctx.fillRect(0, 0, platno.width, platno.height);
       crtaj(viewer.drawer.canvas, zaokret * (1 - e), 1);
       crtaj(slika, -zaokret * e, 1 - e);
       if (t < 1) requestAnimationFrame(korak); else kraj();
@@ -346,18 +359,12 @@ async function pokreni() {
     if (e.ctrlKey || e.metaKey || e.altKey || e.target instanceof HTMLInputElement) return;
     if (e.key.toLowerCase() === 'q') okreni(1);
     if (e.key.toLowerCase() === 'e') okreni(-1);
-    if (e.key.toLowerCase() === 'n') doba();
+    if (e.key.toLowerCase() === 'n') promijeni(!noc, zima);
+    if (e.key.toLowerCase() === 's') promijeni(noc, !zima);
   });
-  // noć postoji samo za grad: s karte općine prelazi se na isto mjesto i ugao noćnog grada
-  const doba = () => {
-    if (!op) { promijeniDoba(); return; }
-    const c = sredina(), p = karta.pogledi[i], [x, y, z] = naTlo(p, c.x, c.y, tloSada(c));
-    const uGradu = x > -2500 && x < 2300 && y > -2000 && y < 2200;
-    const polozaj = uGradu ? `&x=${x.toFixed(0)}&y=${y.toFixed(0)}&z=${z.toFixed(0)}&m=${Math.min(1, mppSada()).toFixed(2)}` : '';
-    location.search = `?okvir=grad&noc=1&a=${p.azimut}${polozaj}`;
-  };
   const uvecaj = (f: number) => { viewer.viewport.zoomBy(f); viewer.viewport.applyConstraints(); };
-  el('kt-doba').onclick = doba;
+  el('kt-doba').onclick = () => promijeni(!noc, zima);
+  el('kt-zima').onclick = () => promijeni(noc, !zima);
   el('kt-lijevo').onclick = () => okreni(1);
   el('kt-desno').onclick = () => okreni(-1);
   el('kt-kompas').onclick = () => okreni(-1);

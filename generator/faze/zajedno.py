@@ -8,7 +8,20 @@ R_ZEMLJE = 6371008.8
 
 def konfig():
     with open(KONFIG, encoding='utf-8') as f:
-        return json.load(f)
+        k = json.load(f)
+    # KARTA_IZLAZ: pločice idu u drugi folder (npr. pločice cijele općine izvan repozitorija)
+    if os.environ.get('KARTA_IZLAZ'): k['karta']['izlaz'] = os.environ['KARTA_IZLAZ']
+    return k
+
+
+def varijanta():
+    """'' (dan), 'noc', 'zima' ili 'zima-noc', iz varijabli okruženja NOC=1 i ZIMA=1"""
+    return '-'.join(n for n, v in (('zima', 'ZIMA'), ('noc', 'NOC')) if os.environ.get(v) == '1')
+
+
+def uz_varijantu(ime):
+    v = varijanta()
+    return ime + '-' + v if v else ime
 
 
 def okvir(k=None, ime=None):
@@ -19,7 +32,8 @@ def okvir(k=None, ime=None):
 
 
 def izlaz(ime_okvira, *dijelovi):
-    p = os.path.join(KORIJEN, 'generator', 'build', ime_okvira, *dijelovi)
+    # KARTA_BUILD: scene i međurezultati iz drugog radnog foldera
+    p = os.path.join(os.environ.get('KARTA_BUILD') or os.path.join(KORIJEN, 'generator', 'build'), ime_okvira, *dijelovi)
     os.makedirs(os.path.dirname(p) if os.path.splitext(p)[1] else p, exist_ok=True)
     return p
 

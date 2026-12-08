@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'faze'))
-from zajedno import konfig, izlaz, citaj, pisi, putanja, log
+from zajedno import konfig, izlaz, citaj, pisi, putanja, log, varijanta, uz_varijantu
 
 Image.MAX_IMAGE_PIXELS = None
 k = konfig(); K = k['karta']; ZR = k['z_ref']
@@ -110,13 +110,13 @@ class Piramida:
     def __init__(s, V):
         s.az = V['azimut']; s.W = V['sirina']; s.H = V['visina']
         s.maxn = math.ceil(math.log2(max(s.W, s.H)))
-        s.dir = os.path.join(MAPA, 'ostro-%d_files' % s.az)
+        s.dir = os.path.join(MAPA, '%s-%d_files' % (uz_varijantu('ostro'), s.az))
         s.ima = {n: set() for n in range(s.maxn + 1)}
         for n in range(s.maxn + 1):
             for f in glob.glob(os.path.join(s.dir, str(n), '*.webp')):
                 a, b = os.path.basename(f)[:-5].split('_'); s.ima[n].add((int(a), int(b)))
         s.prljave = set()
-        with open(os.path.join(MAPA, 'ostro-%d.dzi' % s.az), 'w', encoding='utf-8') as f:
+        with open(os.path.join(MAPA, '%s-%d.dzi' % (uz_varijantu('ostro'), s.az)), 'w', encoding='utf-8') as f:
             f.write('<?xml version="1.0" encoding="UTF-8"?>\n<Image xmlns="http://schemas.microsoft.com/deepzoom/2008" '
                     'Format="webp" Overlap="%d" TileSize="%d"><Size Width="%d" Height="%d"/></Image>\n' % (OV, DZ, s.W, s.H))
 
@@ -186,6 +186,9 @@ class Piramida:
                 alfa = q[..., 3:4]
                 zbir = alfa.sum((1, 3))
                 boja = (q[..., :3] * alfa).sum((1, 3)) / np.maximum(zbir, 1)
+                if 'noc' in varijanta():                 # sitna svjetla ne smiju nestati pri umanjivanju
+                    boja += 0.45 * np.clip(q[..., :3].max((1, 3)) - boja - 24, 0, None)
+                    boja = np.minimum(boja, 255)
                 novi = np.concatenate([boja, zbir / 4], -1).round().astype(np.uint8)
                 if s.spremi(novi, n, x, y): s.ima[n].add((x, y))
                 if len(kes) > 300: kes.clear()
@@ -205,7 +208,7 @@ class Piramida:
                     else: rasponi += [x, x]
                 zapis[str(y)] = rasponi
             nivoi[str(n)] = zapis
-        pisi(os.path.join(MAPA, 'ostro-%d.json' % s.az), {'sirina': s.W, 'visina': s.H, 'plocica': DZ, 'preklop': OV, 'nivoi': nivoi})
+        pisi(os.path.join(MAPA, '%s-%d.json' % (uz_varijantu('ostro'), s.az)), {'sirina': s.W, 'visina': s.H, 'plocica': DZ, 'preklop': OV, 'nivoi': nivoi})
 
 
 def main():
@@ -224,7 +227,7 @@ def main():
     svi = komadi(P)
     log('komada', len(svi), '| rendera', sum(len(e['plocice']) for e in svi), '| po klasi',
         [sum(len(e['plocice']) for e in svi if e['klasa'] == i) for i in range(3)])
-    put_gotovo = izlaz('ostro', 'gotovo.txt')
+    put_gotovo = izlaz('ostro', uz_varijantu('gotovo') + '.txt')
     gotovo = set(open(put_gotovo).read().split()) if os.path.exists(put_gotovo) and not arg.ponovo else set()
     red = [e for e in svi if '%d/%s' % (e['az'], e['k']) not in gotovo and str(e['klasa']) in arg.klase.split(',')]
     if arg.azimuti: red = [e for e in red if str(e['az']) in arg.azimuti.split(',')]

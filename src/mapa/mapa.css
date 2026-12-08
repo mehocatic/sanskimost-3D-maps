@@ -6,6 +6,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--sana);outline
 [hidden]{display:none!important}
 
 #kt-karta{position:fixed;inset:0;background:#c9d3bd;transition:background-color 1.1s}
+body.kt-zimska #kt-karta{background:#d5dbe4}
 body.kt-nocna #kt-karta{background:#0f1830}
 #kt-karta.kt-vrti{cursor:ew-resize}
 .kt-svjetla{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}

@@ -14,8 +14,8 @@ k = konfig(); o = okvir(k); K = k['karta']
 cilj = putanja(K['izlaz']); os.makedirs(cilj, exist_ok=True)
 pogledi = []
 NOC = os.environ.get('NOC') == '1'
-POD = 'plocice-noc' if NOC else 'plocice'
-PREFIKS = o['ime'] + ('-noc' if NOC else '')
+POD = uz_varijantu('plocice')
+PREFIKS = uz_varijantu(o['ime'])
 for azimut in K['azimuti']:
     pod = 'a%03d' % azimut
     pr = citaj(izlaz(o['ime'], POD, pod, 'projekcija.json')); T = pr['plocica']
@@ -67,7 +67,7 @@ for azimut in K['azimuti']:
 # srednja visina tla: stranica po njoj prenosi središte pogleda pri okretanju
 tlo = float(np.median(np.load(izlaz(o['ime'], 'teren.npz'))['H'])) - k['z_ref']
 noc = all(os.path.exists(os.path.join(cilj, '%s-noc-%d.dzi' % (o['ime'], a))) for a in K['azimuti'])
-pisi(os.path.join(cilj, o['ime'] + '.json'), {
+if os.environ.get('ZIMA') != '1': pisi(os.path.join(cilj, o['ime'] + '.json'), {
     'noc': noc,
     'okvir': o['ime'], 'tlo': round(tlo, 2), 'zum_m_po_pikselu': K['zum_m_po_pikselu'], 'pogledi': pogledi,
     'atribucija': '© OpenStreetMap contributors; Microsoft Building Footprints (ODbL); Copernicus DEM; Contains modified Copernicus Sentinel data 2026; Canopy height: Meta & World Resources Institute (CC BY 4.0)'})

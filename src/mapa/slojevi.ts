@@ -12,6 +12,14 @@ type Popis = { sirina: number; visina: number; plocica: number; preklop: number;
 // najbliži zum u metrima po pikselu ekrana: gdje ima detalja i gdje je samo gruba podloga
 export const ZUM_DETALJ = 0.18, ZUM_PREGLED = 2.2;
 
+// pločice iste karte u drugoj varijanti ('noc', 'zima', 'zima-noc'): ime dobije dodatak ispred ugla
+export function uVarijanti(ime: string, v: string) {
+  if (!v) return ime;
+  return ime.includes('-rub-') ? ime.replace('-rub-', `-${v}-rub-`) : ime.replace(/-(\d+)\.(dzi|json)$/, `-${v}-$1.$2`);
+}
+export const citajVarijante = (): Promise<string[]> =>
+  fetch(uz('varijante.json'), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+
 export const citajSlojeve = (): Promise<Slojevi | null> =>
   fetch(uz('slojevi.json'), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
@@ -24,21 +32,22 @@ function postoji(popis: Popis, nivo: number, x: number, y: number) {
 
 // oštri sloj ima rupe (prazni uglovi, a dok render traje i neurađene dijelove): tražimo samo ono što postoji
 const popisi = new Map<string, Popis>();
-async function izvor(s: Sloj): Promise<any> {
-  if (!s.popis) return uz(s.dzi);
-  const q: Popis = await (await fetch(uz(s.popis), { cache: 'no-store' })).json();
+async function izvor(s: Sloj, v: string): Promise<any> {
+  const dzi = uVarijanti(s.dzi, v);
+  if (!s.popis) return uz(dzi);
+  const q: Popis = await (await fetch(uz(uVarijanti(s.popis, v)), { cache: 'no-store' })).json();
   popisi.set(s.popis, q);
   const src: any = new (OpenSeadragon as any).DziTileSource({
     width: q.sirina, height: q.visina, tileSize: q.plocica, tileOverlap: q.preklop,
-    tilesUrl: uz(s.dzi.replace('.dzi', '_files/')), fileFormat: 'webp',
+    tilesUrl: uz(dzi.replace('.dzi', '_files/')), fileFormat: 'webp',
   });
   src.tileExists = (nivo: number, x: number, y: number) => postoji(q, nivo, x, y);
   return src;
 }
 
 // slojevi se slažu preko već otvorene podloge; širina podloge u viewport koordinatama je 1
-export async function dodajSlojeve(viewer: any, p: PogledSlojeva) {
-  const izvori = await Promise.all(p.slojevi.map((s) => izvor(s).catch(() => null)));
+export async function dodajSlojeve(viewer: any, p: PogledSlojeva, v: string) {
+  const izvori = await Promise.all(p.slojevi.map((s) => izvor(s, v).catch(() => null)));
   await Promise.all(p.slojevi.map((s, n) => new Promise<void>((gotovo) => {
     if (!izvori[n]) { gotovo(); return; }
     viewer.addTiledImage({
