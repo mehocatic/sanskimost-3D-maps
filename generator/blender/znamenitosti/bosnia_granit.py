@@ -95,3 +95,17 @@ while s < sirina + 3.9:
             q = a.lerp(b, k_ / 8); zq = za + (zb - za) * k_ / 8
             greda(m, (q.x, q.y, zq + 0.3), (q.x, q.y, zq + 1.4), 0.04, METAL)
     s += 2.5
+
+# tri jarbola: zastava BiH, njemačka i firmina bijela
+def jarbol(s, pojasevi):
+    q = uv(s, 15.6); z = zt(q.x, q.y)
+    m.kutija(q.x, q.y, z, 0.16, 0.16, 11.0, ang, METAL)
+    r = q + uu * 0.7
+    for j, rgb in enumerate(pojasevi):
+        m.kutija(r.x, r.y, z + 10.2 - (j + 1) * 3.6 / len(pojasevi), 1.2, 0.08, 3.6 / len(pojasevi), ang, rgb)
+jarbol(1.0, [PLAVA, boja('#f0c419'), PLAVA])
+jarbol(3.2, [boja('#1c1c1c'), boja('#c22a22'), boja('#e8b823')])
+jarbol(5.4, [BIJELO, PLAVA, BIJELO])
+
+m.objekat(col, kit.mat_atribut('Bosnia Granit · boje', 0.7))
+log('Bosnia Granit: hala %.0f x %.0f m' % (sirina, dubina))
