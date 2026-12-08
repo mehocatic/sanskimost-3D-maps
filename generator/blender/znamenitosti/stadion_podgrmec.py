@@ -157,17 +157,24 @@ for t in (8.0, LV - 10.0):                                # klupe za gledaoce iz
             r = q + vv * dv; m.kutija(r.x, r.y, z, 0.12, 0.12, h + 0.45, ang_v, STUB)
 
 # ------------------------------- istočni zid s reklamama i južni zid -------------------------------
-zid(m, [lok(-3.0, LV + 3.0), lok(LU + 3.0, LV + 3.0)], 2.0, 0.25, boja('#cfc9b6'), boja('#b8b2a0'))
+zid(m, [lok(-3.0, LV + 4.0), lok(66.0, LV + 4.0)], 2.0, 0.25, boja('#cfc9b6'), boja('#b8b2a0'))
+zid(m, [lok(96.0, LV + 4.0), lok(LU + 4.0, LV + 4.0)], 2.0, 0.25, boja('#cfc9b6'), boja('#b8b2a0'))
+zid(m, [lok(LU + 4.0, -2.0), lok(LU + 4.0, LV + 4.0)], 2.2, 0.3, boja('#c4bfae'), boja('#b0ab9b'))
 # reklamne table bez natpisa (koje su stvarno firme, na fotografijama se ne čita)
-for k_, hx in enumerate(('#1f4a8c', '#b9332b', '#e9e7df', '#1e6b46', '#24365e', '#d9a51f', '#e9e7df', '#b9332b')):
-    q = T(8.0 + k_ * 12.5, LV + 2.8); z = zt(q.x, q.y); a_ = math.atan2(uu.y, uu.x)
-    m.kutija(q.x, q.y, z + 0.7, 8.0, 0.1, 1.1, a_, boja(hx))
-    r = q - vv * 0.08; m.kutija(r.x, r.y, z + 1.1, 5.0, 0.06, 0.3, a_, BIJELO if hx != '#e9e7df' else boja('#3a3d42'))
-zid(m, [lok(LU + 4.0, -2.0), lok(LU + 4.0, LV + 3.0)], 2.2, 0.3, boja('#4a4d50'), boja('#5a5d60'))
-# jedan visoki stub rasvjete uz istočnu stranu
-q = T(LU * 0.42, LV + 1.4); z = zt(q.x, q.y)
-m.kutija(q.x, q.y, z, 0.35, 0.35, 16.0, 0, LIM)
-m.kutija(q.x, q.y, z + 16.0, 2.2, 0.6, 0.8, math.atan2(uu.y, uu.x), TAMNO)
+BOJE = ('#1f4a8c', '#b9332b', '#e9e7df', '#1e6b46', '#24365e', '#d9a51f', '#e9e7df', '#b9332b')
+def reklama(s, t, ugao, pomak, hx):
+    q = T(s, t); z = zt(q.x, q.y)
+    m.kutija(q.x, q.y, z + 0.7, 5.6, 0.1, 1.1, ugao, boja(hx))
+    r = q + pomak * 0.08
+    m.kutija(r.x, r.y, z + 1.1, 3.6, 0.06, 0.3, ugao, BIJELO if hx != '#e9e7df' else boja('#3a3d42'))
+for k_ in range(10):
+    reklama(4.0 + k_ * 6.3, LV + 3.8, ang_u, -vv, BOJE[k_ % 8])
+for k_ in range(6):
+    reklama(LU + 3.8, 8.0 + k_ * 9.0, ang_v, -uu, BOJE[(k_ + 3) % 8])
+# stub rasvjete stoji uz terenski rub pred tribinom
+q = T(LU * 0.42, 1.2); z = zt(q.x, q.y)
+m.kutija(q.x, q.y, z, 0.25, 0.25, 14.0, 0, TAMNO)
+m.kutija(q.x, q.y, z + 14.0, 1.4, 0.5, 0.45, ang_u, TAMNO)
 
 # ------------------------------- pomoćni teren s umjetnom travom -----------------------------------
 A = [Vector((260.0, 342.5)), Vector((281.0, 333.8)), Vector((297.3, 370.0)), Vector((276.0, 378.8))]
