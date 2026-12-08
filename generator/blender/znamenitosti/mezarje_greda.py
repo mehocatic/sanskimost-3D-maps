@@ -97,3 +97,29 @@ def nisan(q, z, h, rgb, sa_turbanom):
     else: m.kutija(q.x, q.y, z + h - 0.1, 0.14, 0.14, 0.14, ANG + 0.785, rgb)
 
 
+def mezar(q):
+    z = zt(q.x, q.y)
+    vrsta = rnd.random()
+    glava = q - DUZ * 0.95; noge = q + DUZ * 0.95
+    if vrsta < 0.34:                                       # bijeli mramorni okvir s pločom ili zasadom
+        kam = rnd.choice(BIJELI)
+        for s in (-0.5, 0.5):
+            c = q + POPR * s; m.kutija(c.x, c.y, z - 0.1, 2.1, 0.16, 0.42, ANG, kam, False)
+        for c in (glava, noge): m.kutija(c.x, c.y, z - 0.1, 0.16, 1.16, 0.42, ANG, kam, False)
+        m.kutija(q.x, q.y, z - 0.1, 1.9, 0.86, 0.3, ANG, kam if rnd.random() < 0.4 else rnd.choice(HUMKA), False)
+        nisan(glava, z + 0.2, rnd.uniform(0.95, 1.35), rnd.choice(BIJELI), rnd.random() < 0.55)
+        nisan(noge, z + 0.2, rnd.uniform(0.55, 0.8), rnd.choice(BIJELI), False)
+    elif vrsta < 0.58:                                     # niski betonski okvir
+        kam = rnd.choice(SIVI)
+        for s in (-0.48, 0.48):
+            c = q + POPR * s; m.kutija(c.x, c.y, z - 0.1, 2.0, 0.14, 0.3, ANG, kam, False)
+        for c in (glava, noge): m.kutija(c.x, c.y, z - 0.1, 0.14, 1.1, 0.3, ANG, kam, False)
+        m.kutija(q.x, q.y, z - 0.1, 1.85, 0.82, 0.22, ANG, rnd.choice(HUMKA), False)
+        nisan(glava, z + 0.1, rnd.uniform(0.8, 1.15), rnd.choice(BIJELI + SIVI[:1]), rnd.random() < 0.4)
+        nisan(noge, z + 0.1, rnd.uniform(0.45, 0.65), kam, False)
+    else:                                                  # humka s nišanima
+        m.kutija(q.x, q.y, z - 0.1, 1.8, 0.7, rnd.uniform(0.18, 0.3), ANG, rnd.choice(HUMKA), False)
+        nisan(glava, z, rnd.uniform(0.75, 1.3), rnd.choice(BIJELI + SIVI), rnd.random() < 0.3)
+        if rnd.random() < 0.75: nisan(noge, z, rnd.uniform(0.4, 0.7), rnd.choice(SIVI + BIJELI[:1]), False)
+
+
