@@ -172,3 +172,30 @@ for i in range(len(P)):
         if L > 2.4:
             for f in range(SPRATOVA): prozor(ploha, L / 2, G + f * KAT + 0.95, min(1.1, L - 1.0), 1.25)
 
+# --- krovovi na četiri vode, po jedan nad svakom stepenicom ------------------------------------------
+def krov(u0, v0, u1, v1, uspon, rgb, pre=0.7, dz=0.0):
+    u0 -= pre; v0 -= pre; u1 += pre; v1 += pre
+    z = z0 + H + dz
+    def t(u, v, h): q = xy(u, v); return (q.x, q.y, h)
+    pola = min(u1 - u0, v1 - v0) / 2
+    if u1 - u0 >= v1 - v0:
+        a, b = (u0 + pola, (v0 + v1) / 2), (u1 - pola, (v0 + v1) / 2)
+        plohe = [[(u0, v0), (u1, v0), b, a], [(u1, v1), (u0, v1), a, b], [(u1, v0), (u1, v1), b], [(u0, v1), (u0, v0), a]]
+    else:
+        a, b = ((u0 + u1) / 2, v0 + pola), ((u0 + u1) / 2, v1 - pola)
+        plohe = [[(u0, v1), (u0, v0), a, b], [(u1, v0), (u1, v1), b, a], [(u0, v0), (u1, v0), a], [(u1, v1), (u0, v1), b]]
+    for pl in plohe:
+        obje_strane(m, [t(u, v, z + uspon if (u, v) in (a, b) else z) for u, v in pl], rgb)
+    rub = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
+    for j in range(4):
+        (p0, q0), (p1, q1) = rub[j], rub[(j + 1) % 4]
+        obje_strane(m, [t(p0, q0, z - 0.22), t(p1, q1, z - 0.22), t(p1, q1, z), t(p0, q0, z)], STREHA)
+    obje_strane(m, [t(u, v, z - 0.22) for u, v in rub], STREHA)
+
+for j, (u0, v0, u1, v1, uspon) in enumerate(K['krovovi']):
+    krov(u0, v0, u1, v1, uspon, KROV if j % 2 == 0 else KROV2, 0.65, 0.012 * j)
+for u, v in K['dimnjaci']:
+    q = xy(u, v)
+    m.kutija(q.x, q.y, z0 + H + 0.6, 0.65, 0.65, 2.3, -ugao, DIM)
+    m.kutija(q.x, q.y, z0 + H + 2.9, 0.85, 0.85, 0.14, -ugao, KAPA)
+
