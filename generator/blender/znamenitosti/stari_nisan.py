@@ -58,3 +58,18 @@ for dx in (-0.55, 0.55): greda(m, (t.x + dx, t.y, zz), (t.x + dx, t.y, zz + 1.5)
 m.kutija(t.x, t.y, zz + 0.9, 1.35, 0.1, 0.75, 0.0, boja('#2f5a3f'))
 tekst(col, 'Natpis nišan', 'DREVNI NIŠAN', (t.x, t.y + 0.12, zz + 1.27), Vector((0, 1)), 0.2, 1.2, tuple(boja('#f0eee4')))
 
+# staza do najbliže tačke makadama sjeverno
+ceste_ = citaj(izlaz(o['ime'], 'ceste.json'))
+ulaz = C + Vector((0.0, 4.4)); naj = None
+for r in ceste_:
+    for p in r['tacke']:
+        q = B(p[:2]); d = (q - ulaz).length
+        if naj is None or d < naj[0]: naj = (d, q)
+if naj and naj[0] < 80:
+    kraj = naj[1]; u = (kraj - ulaz).normalized(); v = Vector((-u.y, u.x)) * 0.7
+    S = smjer_ccw([ulaz - v, kraj - v, kraj + v, ulaz + v])
+    ocisti_zelenilo(lambda t: unutra(S, t))
+    ploha_po_terenu(m, S, lambda p: zt(p.x, p.y) + 0.14, SLJUNAK, 0.9)
+
+m.objekat(col, kit.mat_atribut('Drevni nišan · boje', 0.9))
+log('drevni nišan: do puta %.0f m' % (naj[0] if naj else -1))
