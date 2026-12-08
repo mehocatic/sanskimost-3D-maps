@@ -113,6 +113,7 @@ function crtajAuto(ctx: CanvasRenderingContext2D, s: Stanje, put: Put, predjeno:
 
 // ----------------------------------------------------------------------- znak Hotela Centar na krovu
 // crvena oznaka (kao pin na karti) vrti se oko uspravne ose i svijetli; vrh pina je na tački p
+const JARBOL = 0.92;   // vrh pina je toliko iznad krova
 function crtajLogo(ctx: CanvasRenderingContext2D, s: Stanje, l: Logo, vrijeme: number, mirno: boolean) {
   const R = 1.5, D = 3.0, vis = D + R;                       // polumjer glave, njen centar iznad vrha, ukupna visina
   const ugao = mirno ? 0.6 : vrijeme * 1.1;                   // oko jedan krug u 6 s
@@ -134,17 +135,20 @@ function crtajLogo(ctx: CanvasRenderingContext2D, s: Stanje, l: Logo, vrijeme: n
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   const noc = s.noc ? 1 : 0.55, v = ((l.vidi >> s.pogled) & 1) ? 1 : 0.35;
-  const [tx, ty] = s.naEkran([l.p[0], l.p[1], l.p[2] - 0.8]);
+  const [tx, ty] = s.naEkran([l.p[0], l.p[1], l.p[2] - JARBOL]);
   sjaj(ctx, tx, ty, Math.max(5, 3.6 * m), Math.max(2.5, 3.6 * m * (s.gore[2] > 0 ? 0.62 : 1)), '255,40,28', 0.14 * noc * sjajnost * v);
   sjaj(ctx, sx, sy, Math.max(8, (s.noc ? 6.5 : 4.2) * m), Math.max(8, (s.noc ? 6.5 : 4.2) * m), '255,205,90', 0.6 * noc * sjajnost * v);
   ctx.restore();
-  // crveno postolje: ravan disk na krovu ispod pina
+  // crveno postolje: ravan disk na krovu ispod pina, i kratki jarbol do vrha pina
   const disk: [number, number][] = [];
-  for (let k = 0; k < 32; k++) { const f = (Math.PI * 2 * k) / 32; disk.push(s.naEkran([l.p[0] + 1.9 * Math.cos(f), l.p[1] + 1.9 * Math.sin(f), l.p[2] - 0.05])); }
+  for (let k = 0; k < 32; k++) { const f = (Math.PI * 2 * k) / 32; disk.push(s.naEkran([l.p[0] + 1.9 * Math.cos(f), l.p[1] + 1.9 * Math.sin(f), l.p[2] - JARBOL])); }
   ctx.save();
   ctx.beginPath(); staza(disk); ctx.fillStyle = `rgb(${Math.round(150 * (0.7 + 0.3 * sjajnost))},10,12)`; ctx.fill();
   ctx.globalCompositeOperation = 'lighter';
   ctx.lineWidth = Math.max(1, 0.2 * m); ctx.strokeStyle = `rgba(255,50,36,${0.45 * sjajnost})`; ctx.stroke();
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.beginPath(); staza([s.naEkran([l.p[0], l.p[1], l.p[2] - JARBOL]), s.naEkran(l.p)]);
+  ctx.lineWidth = Math.max(1, 0.22 * m); ctx.strokeStyle = '#9aa0a6'; ctx.stroke();
   ctx.restore();
   // tijelo: zlatnožuto, svjetlije kad je okrenuto licem prema kameri; središnji krug je prozračan
   ctx.save();
