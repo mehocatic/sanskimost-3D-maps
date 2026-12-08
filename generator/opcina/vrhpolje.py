@@ -80,3 +80,10 @@ for h in np.arange(DNO, VRH, korak):
         if not ljiljan(u + du / 2, h + korak / 2):
             blok(u + du / 2, -2.4, du + 0.005, 0.42, h, h + korak + 0.005, STELA if (u + du / 2) < pola * 0.35 else mijesaj(STELA, (0, 0, 0), 0.12))
         u += 0.14
+for u in (-3.6, 3.6):
+    blok(u, -2.4, 1.8, 0.6, 1.15, 2.4, PLOCA)
+for u, boje in ((-6.2, ((0.03, 0.08, 0.35), (0.80, 0.62, 0.05))), (0.0, ((0.85, 0.85, 0.85), (0.10, 0.35, 0.12))), (6.2, ((0.03, 0.08, 0.35), (0.80, 0.62, 0.05)))):
+    x, y, _ = L(u, -5.4, 0)
+    selo.zastava(o, m, x, -y, TLO + 0.3, 8.0, boje)
+m.objekat(o.kolekcija('Spomen'), kit.mat_atribut('Vrhpolje · spomenik', 0.55))
+
