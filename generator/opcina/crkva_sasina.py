@@ -57,3 +57,8 @@ def zatravi(rgb, TLO, x0, z0, P, kol0, red0):
     rgb = np.array(rgb)
     rgb[ii, jj] = TLO[i[ii] + int(round(UZORAK[1] / P)), j[jj] + int(round(UZORAK[0] / P))]
     return rgb
+
+
+def tlo(d, h_at, u, v):
+    p = d.p(u, v, 0)
+    return h_at(p[0], -p[1])
