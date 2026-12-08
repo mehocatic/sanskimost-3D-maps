@@ -166,6 +166,18 @@ for s in (-1, 1):
 podloga(m, [(-1036.1, -236.0), (-1029.6, -236.4), (-1029.0, -268.4), (-1034.2, -268.6)], PLOCE, 0.08)
 podloga(m, [(-1052.0, -231.0), (-1030.0, -231.5), (-1030.2, -236.2), (-1052.2, -235.6)], PLOCE, 0.07)
 zid(m, [(-1029.5, -236.4), (-1028.9, -268.4)], 0.14, 0.3, IVICNJAK)
+# kocke na parkingu: tanke tamnije fuge u oba smjera
+FUGA = boja('#86827c')
+for j in range(36):                                          # poprečno na ulicu
+    z = -237.0 - j * 0.88
+    xz, xi = -1036.0 + (z + 236.0) * -0.056, -1029.6 + (z + 236.0) * -0.0188
+    a_, b_ = B((xz + 0.15, z)), B((xi - 0.2, z))
+    greda(m, (a_.x, a_.y, zt(a_.x, a_.y) + 0.07), (b_.x, b_.y, zt(b_.x, b_.y) + 0.07), 0.05, FUGA)
+for dx in (1.1, 2.2, 3.3, 4.4, 5.5):                         # uzduž ulice
+    a_, b_ = B((-1036.0 + dx, -237.0)), B((-1034.4 + dx, -267.8))
+    for i in range(8):
+        p, q = a_.lerp(b_, i / 8), a_.lerp(b_, (i + 1) / 8)
+        if p.x < -1029.8: greda(m, (p.x, p.y, zt(p.x, p.y) + 0.07), (q.x, q.y, zt(q.x, q.y) + 0.07), 0.05, FUGA)
 for i, z in enumerate((-238.6, -241.4, -244.2, -249.4, -252.2, -257.5, -262.8)):
     q = B((-1032.3, z))
     auto(m, q, math.radians(4 if i % 3 else -6), zt(q.x, q.y) + 0.08, rnd.choice((AUTA[1], AUTA[1], AUTA[5], AUTA[2], AUTA[4])))
