@@ -17,3 +17,25 @@ CRNO = boja('#232427'); MANSARDA = boja('#3a3436'); MANSARDA_T = boja('#4a4244')
 NATPISI = [boja(h) for h in ('#1f5fa8', '#e8e6e0', '#2f7d46', '#26282c', '#c1272d', '#e8e6e0')]
 H = 9.4                                                       # tri etaže pod mansardom
 
+for osm in ('w1080811875', 'w1080811882'):
+    P = tlocrt(osm); z0 = min(zt(p.x, p.y) for p in P)
+    ocisti_zelenilo(lambda t: unutra(uvuci(P, -2.5), t))
+    for i in range(len(P)):
+        L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+        ulica = n.y > 0.6                                     # sjeverno pročelje prema trgu
+        ploha(0, L, -0.6, 3.2, CRNO if ulica else KREM_T)
+        ploha(0, L, 3.2, 6.2, ZUTA); ploha(0, L, 6.2, H, KREM)
+        for z in (3.2, 6.2, H - 0.12): blok(L / 2, z, L + 0.1, 0.14, 0.16, BIJELO)
+        br = int(L // 2.6)
+        if not br: continue
+        korak = L / br
+        for j in range(br):
+            s = korak * (j + 0.5)
+            if ulica:
+                ploha(s - korak / 2 + 0.12, s + korak / 2 - 0.12, 0.25, 2.55, STAKLO, 0.05)
+                blok(s, 2.7, korak - 0.3, 0.14, 0.55, NATPISI[(j + len(P)) % len(NATPISI)])   # firme
+            else:
+                ploha(s - 0.65, s + 0.65, 1.0, 2.3, STAKLO, 0.05)
+            for z in (3.9, 6.9):
+                ploha(s - 0.72, s + 0.72, z - 0.08, z + 1.6, BIJELO, 0.04)
+                ploha(s - 0.62, s + 0.62, z, z + 1.5, STAKLO, 0.07)
