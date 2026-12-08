@@ -49,3 +49,16 @@ for ds in (-1.9, 0.0, 1.9):
     ploha(L * 0.84 + ds - 0.65, L * 0.84 + ds + 0.65, 1.0, 2.3, STAKLO, 3.63)
 blok(L * 0.84, 2.8, 6.2, 2.5, 0.12, SOKL, 1.15)
 
+# ravan krov s redovima solarnih panela
+ploha_krova(m, P, z0 + H, KROV)
+a_, b_ = P[pr], P[(pr + 1) % len(P)]; uu = (b_ - a_).normalized(); nn = normala(P, pr); ang = math.atan2(uu.y, uu.x)
+sirina = (b_ - a_).length; dubina = max((p - a_).dot(-nn) for p in P)
+d = 4.0
+while d < dubina - 3.0:
+    s = 4.0
+    while s < sirina - 4.0:
+        q = a_ + uu * (s + 1.5) - nn * d
+        m.kutija(q.x, q.y, z0 + H + 0.12, 3.0, 1.7, 0.14, ang, SOLAR)
+        s += 3.4
+    d += 3.1
+
