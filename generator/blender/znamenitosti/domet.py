@@ -1,0 +1,149 @@
+# Faza znamenitosti (generator): stambene zgrade naselja "Domet" (Jezernice) iza trgovine Robot, po Google
+# Street Viewu i satelitu. Svako dulje pročelje je niz polja iz uzorka:
+#   W prozori · S stubište s ulazom · L lođa u boji s ravnim balkonom · O zaobljeni balkon
+#   D drvom zastakljena lođa · G prozori nad garažom
+import os, sys, math, random
+from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dijelovi import *
+from krovovi import krov_nad
+from zajedno import log
+
+col = kolekcija('Naselje Domet'); m = kit.Mreza('Domet zgrade')
+rnd = random.Random(1983)
+KAT = 2.85
+BIJELO = boja('#ece9e2'); STAKLO = boja('#45525d'); TAMNO = boja('#3a3436'); SOKL = boja('#9a928a')
+ROLETA = [boja(h) for h in ('#d9d6cf', '#8a6a55', '#b9b4ab')]
+
+def prozor(ploha, s, sir, za, zb, okvir):
+    ploha(s - sir / 2 - 0.09, s + sir / 2 + 0.09, za - 0.09, zb + 0.09, okvir, 0.05)
+    ploha(s - sir / 2, s + sir / 2, za, zb, STAKLO, 0.07)
+    ploha(s - 0.03, s + 0.03, za, zb, okvir, 0.09)
+    if rnd.random() < 0.35:
+        ploha(s - sir / 2, s + sir / 2, zb - (zb - za) * rnd.uniform(0.3, 1.0), zb, ROLETA[rnd.randrange(3)], 0.1)
+
+def zaobljen(F, s, sir, z, dub, ploca, ograda_, puna):
+    """balkon polukružnog tlocrta: ploča i puni parapet ili tanke šipke s rukohvatom"""
+    L, u, n, blok, ploha, tacka = F
+    luk_ = [(s - sir / 2 * math.cos(i * math.pi / 8), dub * math.sin(i * math.pi / 8)) for i in range(9)]
+    m.poly([tacka(a, z - 0.02, v) for a, v in luk_], ploca)
+    m.poly([tacka(a, z + 0.14, v) for a, v in luk_][::-1], ploca)
+    for (a, v), (b, w) in zip(luk_, luk_[1:]):
+        obje_strane(m, [tacka(a, z - 0.04, v), tacka(b, z - 0.04, w), tacka(b, z + 0.16, w), tacka(a, z + 0.16, v)], ploca)
+        if puna:
+            obje_strane(m, [tacka(a, z + 0.16, v), tacka(b, z + 0.16, w), tacka(b, z + 1.05, w), tacka(a, z + 1.05, v)], ograda_)
+        else:
+            greda(m, tacka(a, z + 1.05, v), tacka(b, z + 1.05, w), 0.09, ograda_)
+            for t in (0.0, 0.5):
+                c, d = a + (b - a) * t, v + (w - v) * t
+                greda(m, tacka(c, z + 0.1, d), tacka(c, z + 1.05, d), 0.05, ograda_)
+
+def ravan(F, s, sir, z, dub, ploca, ograda_, puna):
+    """ravni balkon s punim parapetom ili metalnom ogradom"""
+    L, u, n, blok, ploha, tacka = F
+    blok(s, z - 0.04, sir, dub, 0.16, ploca, 0.0)
+    if puna:
+        blok(s, z + 0.12, sir, 0.12, 0.95, ograda_, dub - 0.12)
+        for k_ in (-1, 1): blok(s + k_ * (sir / 2 - 0.06), z + 0.12, 0.12, dub - 0.12, 0.95, ograda_, 0.0)
+        return
+    br = max(2, int(sir / 0.28))
+    for j in range(br + 1): blok(s - sir / 2 + sir * j / br, z + 0.1, 0.05, 0.05, 0.9, ograda_, dub - 0.07)
+    blok(s, z + 1.0, sir, 0.1, 0.08, ograda_, dub - 0.1)
+    for k_ in (-1, 1): blok(s + k_ * (sir / 2 - 0.04), z + 1.0, 0.08, dub, 0.08, ograda_, 0.0)
+
+def polje(F, vrsta, s, sir, etaze, st):
+    L, u, n, blok, ploha, tacka = F
+    ok = st.get('okvir', BIJELO)
+    if vrsta in ('L', 'D'): ploha(s - sir / 2 + 0.15, s + sir / 2 - 0.15, 0.4, etaze * KAT + 0.3, st['akcent'], 0.02)
+    if vrsta == 'S':
+        ploha(s - 1.0, s + 1.0, 0.0, etaze * KAT + 0.4, st.get('stubiste', st['akcent']), 0.025)
+        for f in range(1, etaze): prozor(ploha, s, 0.9, f * KAT + 0.2, f * KAT + 1.5, ok)
+        ploha(s - 0.8, s + 0.8, 0.1, 2.4, ok, 0.06); ploha(s - 0.68, s + 0.68, 0.1, 2.3, STAKLO, 0.09)
+        ploha(s - 0.03, s + 0.03, 0.1, 2.3, ok, 0.11)
+        blok(s, 2.55, 2.4, 1.1, 0.14, st.get('nadstresnica', st['akcent']), 0.0)
+        return
+    for f in range(etaze):
+        z = f * KAT + 0.4
+        if vrsta == 'W':
+            if sir > 4.2:
+                for d in (-sir * 0.22, sir * 0.22): prozor(ploha, s + d, 1.25, z + 0.85, z + 2.25, ok)
+            else:
+                prozor(ploha, s, min(1.6, sir - 1.2), z + 0.85, z + 2.25, ok)
+        elif vrsta == 'G':
+            if f == 0:                                                     # garažna rolo-vrata
+                ploha(s - 1.5, s + 1.5, 0.0, 2.35, boja('#e6e5e0'), 0.06)
+                for j in range(1, 8): ploha(s - 1.5, s + 1.5, j * 0.29, j * 0.29 + 0.025, boja('#bcbbb6'), 0.08)
+            else:
+                prozor(ploha, s, min(2.2, sir - 1.0), z + 0.85, z + 2.25, ok)
+        elif f == 0:
+            prozor(ploha, s - sir * 0.16, 0.8, z + 1.0, z + 2.0, ok)
+        elif vrsta == 'L':
+            prozor(ploha, s, min(2.0, sir - 1.2), z + 0.15, z + 2.25, ok)
+            boje = st['balkoni']
+            ravan(F, s, sir - 0.5, z, 1.0, st.get('ploca', BIJELO), boje[(f + int(s)) % len(boje)], st['puna'])
+        elif vrsta == 'O':
+            prozor(ploha, s, min(2.0, sir - 1.2), z + 0.15, z + 2.25, ok)
+            boje = st['balkoni']
+            zaobljen(F, s, sir - 0.6, z, 1.15, st.get('ploca', BIJELO), boje[f % len(boje)], st['puna'])
+        elif vrsta == 'D':
+            drvo_ = boja('#7a452e')
+            blok(s, z + 0.05, sir - 0.6, 0.55, 0.85, drvo_, 0.0)
+            blok(s, z + 0.9, sir - 0.7, 0.5, 1.45, STAKLO, 0.0)
+            br = 4
+            for j in range(br + 1): blok(s - (sir - 0.7) / 2 + (sir - 0.7) * j / br, z + 0.9, 0.09, 0.06, 1.45, drvo_, 0.48)
+            blok(s, z + 2.35, sir - 0.6, 0.6, 0.12, drvo_, 0.0)
+
+def zabat_kraj(F, etaze, st):
+    """bočna (kraća) stranica: puni zid s jednim nizom malih prozora"""
+    L, u, n, blok, ploha, tacka = F
+    for f in range(etaze):
+        prozor(ploha, L * 0.5, 0.8, f * KAT + 1.4, f * KAT + 2.5, st.get('okvir', BIJELO))
+
+def zgrada(osm, etaze, st, uzorak, drugi=None):
+    """zidovi i polja; uzorak ide na pročelje čija normala najbolje prati 'prema', drugi na suprotno"""
+    P = tlocrt(osm); z0 = min(zt(p.x, p.y) for p in P); H = etaze * KAT + 0.5
+    prema = Vector(st['prema']).normalized()
+    ocisti_zelenilo(lambda t: unutra(uvuci(P, -3.0), t))
+    for i in range(len(P)):
+        F = lice(P, m, i, z0); L, u, n, blok, ploha, tacka = F
+        naprijed = n.dot(prema)
+        ploha(0, L, -0.8, 0.4, SOKL)
+        ploha(0, L, 0.4, H, st['zid'] if abs(naprijed) > 0.7 else st['zabat'])
+        if abs(naprijed) > 0.7 and L > 15:
+            red = uzorak if naprijed > 0 else (drugi or uzorak)
+            red = red[:max(2, round(len(red) * min(1.0, L / st['duzina'])))]
+            for j, v in enumerate(red): polje(F, v, L * (j + 0.5) / len(red), L / len(red), etaze, st)
+        elif L > 7:
+            zabat_kraj(F, etaze, st)
+        blok(L / 2, H - 0.12, L + 0.15, 0.2, 0.18, st.get('vijenac', BIJELO), 0.0)
+    ploha_krova(m, P, z0 + H, st['krov'])
+    return P, z0, H
+
+def osa(pts, a, b):
+    """pravougaonik oko tačaka pts s dužom osom a -> b: sredina (x, z), kut, dužina, širina"""
+    d = Vector((b[0] - a[0], -(b[1] - a[1]))).normalized(); v = Vector((-d.y, d.x))
+    uu = [Vector((p[0], -p[1])).dot(d) for p in pts]; vv = [Vector((p[0], -p[1])).dot(v) for p in pts]
+    c = d * (min(uu) + max(uu)) / 2 + v * (min(vv) + max(vv)) / 2
+    return (c.x, -c.y), math.degrees(math.atan2(d.y, d.x)), max(uu) - min(uu), max(vv) - min(vv)
+
+def krov(pravougaonik, z, st, zabatici=(), vis=2.7, strana=1):
+    """dvovodni krov s dimnjacima; zabatici su udjeli duž ose gdje na strani 'strana' strši manji zabat"""
+    sredina, kut, duz, sir = pravougaonik
+    krov_nad(m, sredina, kut, duz, sir, z, vis, st['krov'], zabat=st['zabat'], pre=0.6)
+    c = B(sredina); t = math.radians(kut); u = Vector((math.cos(t), math.sin(t))); v = Vector((-u.y, u.x))
+    if v.dot(Vector(st['prema'])) < 0: v = -v
+    v = v * strana
+    def T(s, w, h): p = c + u * s + v * w; return (p.x, p.y, z + h)
+    pola = sir / 2 + 0.6
+    for udio in zabatici:                                       # manji zabati i bijeli krovni prozori
+        s = (udio - 0.5) * duz; w, h = 2.6, 2.0
+        dub = h / vis * pola
+        obje_strane(m, [T(s - w, pola - 0.5, 0.05), T(s + w, pola - 0.5, 0.05), T(s, pola - 0.5, h)], st['zid'])
+        obje_strane(m, [T(s - w - 0.25, pola, 0.0), T(s, pola, h + 0.18), T(s, pola - dub, h + 0.18)], st['krov'])
+        obje_strane(m, [T(s + w + 0.25, pola, 0.0), T(s, pola - dub, h + 0.18), T(s, pola, h + 0.18)], st['krov'])
+        q = c + u * s + v * (pola - 0.45); m.kutija(q.x, q.y, z + 0.45, 1.1, 0.12, 0.7, t, STAKLO)
+    for j in range(int(duz // 6)):
+        s = -duz / 2 + (j + 0.5) * duz / int(duz // 6)
+        q = c + u * s + v * rnd.uniform(-0.8, 0.8)
+        m.kutija(q.x, q.y, z + vis - 0.8, 0.55, 0.45, 1.4, t, boja('#b7aba0'))
+        m.kutija(q.x, q.y, z + vis + 0.6, 0.7, 0.6, 0.12, t, TAMNO)
