@@ -58,3 +58,18 @@ def prozor(ploha, t, h, sir, vis, polja=2, okvir=BIJELO_OKVIR, van=0.0):
     ploha(t - sir / 2, t + sir / 2, h + vis * 0.7, h + vis * 0.7 + 0.07, okvir, van + 0.13)
 
 
+def krov(z, h_sjever, h_jug, h_sljeme, sljeme_v, boja, rub, zid, pre=0.6, zabati=True):
+    """dvovodni krov po dužoj osi; sljeme_v je položaj sljemena (od -dv/2 do dv/2)"""
+    hu, hv = z.du / 2 + pre, z.dv / 2
+    ps = h_sljeme - h_sjever; pj = h_sljeme - h_jug
+    hs = h_sjever - ps * pre / (sljeme_v + hv); hj = h_jug - pj * pre / (hv - sljeme_v)
+    z.poly([(-hu, -hv - pre, hs), (hu, -hv - pre, hs), (hu, sljeme_v, h_sljeme), (-hu, sljeme_v, h_sljeme)], boja)
+    z.poly([(-hu, sljeme_v, h_sljeme), (hu, sljeme_v, h_sljeme), (hu, hv + pre, hj), (-hu, hv + pre, hj)],
+           tuple(c * 0.9 for c in boja))
+    for v, h in ((-hv - pre, hs), (hv + pre, hj)):
+        z.poly([(-hu, v, h - 0.25), (hu, v, h - 0.25), (hu, v, h), (-hu, v, h)], rub)
+    if zabati:
+        for u in (-z.du / 2, z.du / 2):
+            z.poly([(u, -hv, h_sjever), (u, sljeme_v, h_sljeme - 0.05), (u, hv, h_jug)], zid)
+
+
