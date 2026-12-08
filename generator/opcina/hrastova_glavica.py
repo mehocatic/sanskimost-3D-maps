@@ -123,3 +123,18 @@ ploca((-4.0, -0.95), (-4.0, 0.95), 0.25, 1.65, 0.65, 1.88, 1)
 for kraj in ((0.8, -3.1), (0.8, 3.1)):
     ploca((-4.0, -0.95 if kraj[1] < 0 else 0.95), kraj, 0.25, 2.1, 0.5, 1.92, 3)
 
+# okrugli kameni bunar s tamnim kamenim obodom i rešetkom nad jamom
+for red in range(4):
+    for i in range(14):
+        a = math.tau * (i + 0.5 * (red % 2)) / 14; b = a + math.tau / 14 - 0.04
+        boja = R.choice(((0.30, 0.28, 0.24), (0.38, 0.35, 0.29), (0.24, 0.23, 0.20)))
+        dvostrano([L(0.86 * math.cos(k), 0.86 * math.sin(k), h) for k, h in
+                   ((a, H0 + 0.13 + red * 0.18), (b, H0 + 0.13 + red * 0.18), (b, H0 + 0.29 + red * 0.18), (a, H0 + 0.29 + red * 0.18))], boja)
+prsten(0.56, 1.0, H0 + 0.85, H0 + 0.99, (0.07, 0.06, 0.055))
+dvostrano([L(0.57 * math.cos(math.tau * i / 28), 0.57 * math.sin(math.tau * i / 28), H0 + 0.88) for i in range(28)], (0.004, 0.004, 0.004))
+for k in (-0.32, -0.1, 0.12, 0.34):
+    s = math.sqrt(0.57 ** 2 - k * k)
+    dvostrano([L(p, q, H0 + 0.95) for p, q in ((-s, k - 0.02), (s, k - 0.02), (s, k + 0.02), (-s, k + 0.02))], (0.20, 0.19, 0.18))
+    dvostrano([L(p, q, H0 + 0.955) for p, q in ((k - 0.02, -s), (k + 0.02, -s), (k + 0.02, s), (k - 0.02, s))], (0.20, 0.19, 0.18))
+m.objekat(o.kolekcija('Spomen'), kit.mat_atribut('Hrastova glavica · spomen', 0.75))
+
