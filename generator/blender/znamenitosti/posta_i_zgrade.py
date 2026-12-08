@@ -5,7 +5,7 @@
 # - blok uz parking (w1080811905): 5 etaža, staklene radnje u prizemlju, sivo-bež fasada s oker
 #   panelima balkona, veliki sivi murali (vodopad) na oba zabatna zida, antene na krovu
 # - ZiraatBank / Apoteka (w1080811874): stara zgrada se uklanja, model je u modulu ziraat
-# - zapadno od Ključke (w1080811906): bež stambena zgrada na 5 etaža
+# - zapadno od Ključke (w1080811906): stara zgrada se uklanja, model je u modulu kljucka_zapad
 # - zgrade uz južnu stranu kružnog toka: tamnosivi krovovi, krem/žute fasade; lososova zgrada istočno
 import bpy, bmesh, math, random
 from mathutils import Vector, Matrix
@@ -159,21 +159,7 @@ remove_building('Zgrada w1080811874')
 
 # ================= bež stambena zgrada zapadno od Ključke (w1080811906) =====================
 remove_building('Zgrada w1080811906')
-M_BEZ = mat('Ključka · bež fasada', (0.80, 0.68, 0.52))
-KP = P([(2.8,234.4),(-6.2,239.4),(-13.1,226.7),(-4.1,221.7)])
-kz = ground(KP); FHk = 2.9
-prism('Ključka 6 · prizemlje', offset(KP, -0.3), kz, kz + 3.6, M_STAKLO)
-prism('Ključka 6 · fasada', KP, kz + 3.6, kz + 3.6 + 4 * FHk + 0.4, M_BEZ)
-for i in range(4):
-    a_, b_ = KP[i], KP[(i + 1) % 4]
-    av = Vector(a_); bv = Vector(b_); dd = (bv - av).normalized(); nrm = Vector((dd.y, -dd.x))
-    cc = Vector((sum(p[0] for p in KP) / 4, sum(p[1] for p in KP) / 4))
-    if ((av + bv) / 2 + nrm - cc).length < ((av + bv) / 2 - cc).length: nrm = -nrm
-    for f in range(4):
-        zb = kz + 3.6 + f * FHk
-        face_boxes(a_, b_, nrm, zb + 0.85, zb + 2.25, 2.6, 1.2, M_STAKLO, 'Ključka 6 · prozori %d' % f)
-kt = kz + 3.6 + 4 * FHk + 0.4
-prism('Ključka 6 · krov', offset(KP, 0.4), kt, kt + 0.35, M_KROV)
+# novi model s Ključkom 8 je u modulu kljucka_zapad
 
 # boje okolnih zgrada su u generator/config/sanski-most.json (znamenitosti.boje)
 print('SAVED')

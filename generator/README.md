@@ -196,3 +196,8 @@ GAT i apoteka Eše crta samo modul `firme` (ranije ih je `bitne_zgrade` crtao dr
 reklamama, stepenicama, baštom kafića Square pod galerijom i pergolom Rolex. Sve po Street
 Viewu (avgust 2024.); mjere, začelja i strane koje se ne vide su procjena.
 
+## Ključka ulica
+
+`kljucka_istok` i `kljucka_zapad` su zgrade od Gradskog mosta do OŠ "Hasan Kikić" po Street Viewu; zajednički
+dijelovi su u `kljucka_dijelovi.py`. U OSM-u je ta ulica upisana kao "1. marta".
+Mjesta na pročelju zadaju se udjelom od lijevog do desnog kraja. Palazzo i ZiraatBank imaju svoje module.
