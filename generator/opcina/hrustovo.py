@@ -21,3 +21,17 @@ m = kit.Mreza('Spomen-obilježje')
 H = TLO + 0.3
 
 
+def krug(r, n=40):
+    return [(CX + r * math.cos(math.tau * i / n), CZ + r * math.sin(math.tau * i / n)) for i in range(n)]
+
+
+def valjak(r, h0, h1, boja, n=40):
+    k = krug(r, n)
+    for a, b in zip(k, k[1:] + k[:1]):
+        m.poly([(a[0], -a[1], h0 - o.ZR), (b[0], -b[1], h0 - o.ZR), (b[0], -b[1], h1 - o.ZR), (a[0], -a[1], h1 - o.ZR)][::-1], boja)
+    m.poly([(x, -z, h1 - o.ZR) for x, z in k][::-1], boja)
+
+
+valjak(6.4, TLO - 0.4, TLO + 0.22, (0.62, 0.61, 0.57))
+valjak(6.0, TLO, TLO + 0.28, (0.16, 0.30, 0.08))
+valjak(3.2, TLO, TLO + 0.55, (0.66, 0.65, 0.60))
