@@ -188,3 +188,8 @@ betonska terasa s crnim krovom prema Sani, podignuta iznad kamenog zida. Mjere t
 - `krovovi.py` nije modul nego zajednički dijelovi (kosi krov, prozori, lukovi, klupa).
 
 GAT i apoteka Eše crta samo modul `firme` (ranije ih je `bitne_zgrade` crtao drugi put preko toga).
+
+## Ključka ulica
+
+`kljucka_istok` i `kljucka_zapad` su zgrade od Gradskog mosta do OŠ "Hasan Kikić" po Street Viewu; zajednički
+dijelovi su u `kljucka_dijelovi.py`. U OSM-u je ta ulica upisana kao "1. marta".
