@@ -121,3 +121,13 @@ for i in range(len(AP)):
     if L > 1.6: lucni(tacka(L / 2, 0), t, n, 0.9, 2.2, z0 + 2.0)
     obje_strane(m, [tacka(-0.15, AH - 0.1, 0.35), tacka(L + 0.15, AH - 0.1, 0.35), W(DUZ, 0, z0 + AH + 2.6)], CRIJEP if i % 2 else CRIJEP_T)
 
+# ---------------------------------------- lođa na sjeveroistoku -------------------------------------
+LA0, LA1, LB0, LB1 = 13.2, 20.8, POLA, POLA + 4.6
+for a in (LA0 + 0.2, (LA0 + LA1) / 2, LA1 - 0.2):
+    p = W(a, LB1 - 0.2); m.kutija(p[0], p[1], z0, 0.38, 0.38, 3.5, ang, BETON)
+for a0, a1, b0, b1 in ((LA0, LA1, LB1 - 0.3, LB1), (LA0, LA0 + 0.3, LB0, LB1), (LA1 - 0.3, LA1, LB0, LB1)):
+    p = W((a0 + a1) / 2, (b0 + b1) / 2); m.kutija(p[0], p[1], z0, a1 - a0, b1 - b0, 1.25, ang, OPEKA)
+p = W((LA0 + LA1) / 2, (LB0 + LB1) / 2); m.kutija(p[0], p[1], z0 + 3.5, LA1 - LA0 + 0.3, LB1 - LB0 + 0.3, 0.55, ang, BETON)
+m.kutija(p[0], p[1], z0, LA1 - LA0, LB1 - LB0, 0.2, ang, STAZA)
+p = W((LA0 + LA1) / 2, LB0 + 1.2); m.kutija(p[0], p[1], z0 + 0.2, 2.2, 0.9, 0.95, ang, BIJELO)
+
