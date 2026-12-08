@@ -100,3 +100,20 @@ for red in range(int(VIS / RED)):
     for strana in (-1, 1):                                   # svijetla ivica izreza
         kr = KW + strana * pola
         luk_zid(P0, 2.22, 0.42, H0 + red * RED, H0 + (red + 1) * RED, kr - 0.035, kr + 0.035, (0.78, 0.77, 0.72), 1)
+# unutrašnje lice: siva ploha, bijeli ljiljan i tamna ploča (bez teksta)
+luk_zid(P0, 2.00, 0.06, H0, H0 + VIS, KW - math.radians(58), KW + math.radians(58), (0.30, 0.31, 0.32), 18)
+IN = (-W[0], -W[1]); BO = (-W[1], W[0])
+
+
+def na_zidu(u, h):
+    return o.P(P0[0] + W[0] * 1.90 + BO[0] * u, P0[1] + W[1] * 1.90 + BO[1] * u, H0 + h)
+
+
+LJILJAN = ([(0, 2.30), (0.17, 1.98), (0.09, 1.55), (-0.09, 1.55), (-0.17, 1.98)],
+           [(0.08, 1.50), (0.30, 1.86), (0.52, 1.84), (0.56, 1.62), (0.40, 1.68), (0.22, 1.46)],
+           [(-0.08, 1.50), (-0.30, 1.86), (-0.52, 1.84), (-0.56, 1.62), (-0.40, 1.68), (-0.22, 1.46)],
+           [(-0.30, 1.50), (0.30, 1.50), (0.30, 1.36), (-0.30, 1.36)],
+           [(0.07, 1.36), (0.26, 1.02), (0.0, 1.16), (-0.26, 1.02), (-0.07, 1.36)])
+for lik in LJILJAN: dvostrano([na_zidu(u - 0.45, h) for u, h in lik], (0.86, 0.86, 0.83))
+dvostrano([na_zidu(u, h) for u, h in ((0.35, 1.25), (1.30, 1.25), (1.30, 2.05), (0.35, 2.05))], (0.02, 0.02, 0.022))
+
