@@ -39,3 +39,20 @@ krov_nad(m, (-1068.6, 167.1), 1.8, 9.0, 7.8, z0i + 9.6, 1.9, CRIJEP)
 q = B((-1058.8, 139.0)); m.kutija(q.x, q.y, z0i + 9.6, 9.0, 4.0, 2.2, -0.04, BIJELO)      # glava stubišta i lifta
 m.kutija(q.x, q.y, z0i + 11.8, 9.3, 4.3, 0.2, -0.04, SIVA)
 
+# ulaz sa sjeverne strane zapadnog krila: tamnosivi okvir, staklena vrata, nadstrešnica, rampa i natpis
+def najbliza(P, xz):
+    t = B(xz)
+    def raz(i):
+        a, b = P[i], P[(i + 1) % len(P)]; d = b - a
+        s = max(0.0, min(1.0, (t - a).dot(d) / d.length_squared)); return (t - a - d * s).length
+    i = min(range(len(P)), key=raz)
+    a, b = P[i], P[(i + 1) % len(P)]; d = b - a
+    return i, max(0.0, min(1.0, (t - a).dot(d) / d.length_squared)) * d.length
+
+i, s = najbliza(Pz, (-1079.0, 139.9))
+L, u, n, blok, ploha, tacka = lice(Pz, m, i, z0z)
+ploha(s - 3.6, s + 3.6, 0.0, 4.6, SIVA, 0.13)
+ploha(s - 2.1, s + 2.1, 0.1, 3.0, BIJELO, 0.16); ploha(s - 1.95, s + 1.95, 0.15, 2.85, STAKLO, 0.19)
+for ds in (-0.9, 0.0, 0.9): ploha(s + ds - 0.04, s + ds + 0.04, 0.15, 2.85, BIJELO, 0.21)
+blok(s, 3.15, 7.6, 2.6, 0.24, SIVA, 0.0)
+for ds in (-3.4, 3.4): blok(s + ds, 0.0, 0.2, 0.2, 3.15, SIVA, 2.2)
