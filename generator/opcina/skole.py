@@ -85,3 +85,31 @@ for k in range(3):
 jx, jy, _ = tacka(du / 2 - 2, lice * (dv / 2 + 6), 0)
 selo.zastava(o, m, jx, -jy, o.h_at(jx, -jy) + o.ZR)
 
+# --- dvorište, igralište --------------------------------------------------------------------------------
+dv_ = [tacka(u, lice * v, 0)[:2] for u, v in ((-du / 2 - 2, dv / 2 + 0.5), (du / 2 + 2, dv / 2 + 0.5), (du / 2 + 2, dv / 2 + 9), (-du / 2 - 2, dv / 2 + 9))]
+DVORISTE = [(x, -y) for x, y in dv_]
+pe.plato(o, m, DVORISTE, (0.50, 0.48, 0.43), 0.12, 10)
+pe.plato(o, m, igr, (0.24, 0.25, 0.27), 0.12, 24)
+if PODACI['pijesak']: pe.plato(o, m, PODACI['pijesak'], (0.52, 0.40, 0.24), 0.10, 24)
+
+
+def crta(p, q, sirina=0.14):
+    kit.traka(m, [(x, -z, o.h_at(x, z)) for x, z in (p, ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2), q)], sirina, 0.17, (0.85, 0.85, 0.82), pratiteren=False)
+
+
+def uv(u, v):
+    """tačka igrališta: u po kraćoj strani 0..1, v po dužoj 0..1"""
+    a_ = [igr[0][i] + (igr[1][i] - igr[0][i]) * u for i in (0, 1)]
+    b_ = [igr[3][i] + (igr[2][i] - igr[3][i]) * u for i in (0, 1)]
+    return tuple(a_[i] + (b_[i] - a_[i]) * v for i in (0, 1))
+
+
+for p, q in (((0.05, 0.04), (0.95, 0.04)), ((0.95, 0.04), (0.95, 0.96)), ((0.95, 0.96), (0.05, 0.96)), ((0.05, 0.96), (0.05, 0.04)), ((0.05, 0.5), (0.95, 0.5))):
+    crta(uv(*p), uv(*q))
+for v in (0.04, 0.96):
+    for u in (0.38, 0.62):
+        x, z = uv(u, v); m.kutija(x, -z, o.h_at(x, z), 0.12, 0.12, 2.1, 0.0, STOLARIJA)
+    greda_a, greda_b = uv(0.38, v), uv(0.62, v)
+    pe.greda(m, (greda_a[0], -greda_a[1], o.h_at(*greda_a) + 2.0), (greda_b[0], -greda_b[1], o.h_at(*greda_b) + 2.0), 0.12, 0.12, STOLARIJA)
+m.objekat(o.kolekcija('Škola'), kit.mat_atribut(o.ime + ' · škola', 0.8))
+
