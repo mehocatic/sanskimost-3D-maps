@@ -100,5 +100,47 @@ m.kutija(p.x + 2.75, p.y + 0.65, z + 2.3, 0.9, 0.12, 1.5, 0.23, boja('#e9e7de'))
 ograda(m, [(-141.8, -58.5), (-137.0, -62.4)], 1.5, TAMNO, 0.5, (0.15, 0.95), 0.05)
 ograda(m, [(-132.6, -64.2), (-129.2, -63.6)], 1.5, TAMNO, 0.5, (0.15, 0.95), 0.05)
 
+# prilazi i parking: isti asfalt kao ceste
+am = kit.Mreza('ŠUP asfalt')
+PARKING = [(-181.0, -62.5), (-172.0, -66.5), (-148.0, -37.5), (-156.0, -30.5)]
+for pts in (PARKING,
+            [(-150.0, -37.5), (-140.5, -34.5), (-136.0, -41.0), (-127.0, -62.5), (-129.0, -66.0), (-146.0, -69.8),
+             (-147.5, -62.0), (-145.5, -48.0)],                       # prilaz ispred radionica i magacina
+            [(-128.5, -63.0), (-124.0, -66.0), (-111.0, -104.0), (-114.0, -110.0), (-127.0, -100.0), (-130.5, -82.0)]):
+    podloga(am, pts, kit.boja('asfalt'), 0.055)
+am.objekat(col, kit.mat_boja('Asfalt · ŠUP', kit.boja('asfalt'), 0.85))
+# parkirna mjesta: dva reda, crte okomite na ulicu
+A, E = B((-181.0, -62.5)), B((-156.0, -30.5))                         # rub uz ulicu
+D_, C_ = B((-172.0, -66.5)), B((-148.0, -37.5))                       # rub uz travu
+duz = (E - A).length; br = int(duz // 2.7)
+for k in range(br + 1):
+    f = k / br
+    for g0, g1 in ((0.03, 0.4), (0.6, 0.97)):
+        a = A.lerp(E, f).lerp(D_.lerp(C_, f), g0); b = A.lerp(E, f).lerp(D_.lerp(C_, f), g1)
+        v = (E - A).normalized() * 0.07
+        q = smjer_ccw([a - v, a + v, b + v, b - v])
+        m.poly([(p.x, p.y, zt(p.x, p.y) + 0.12) for p in q], boja('#e6e6e2'))
+for k in range(br):
+    f = (k + 0.5) / br
+    for g in (0.21, 0.79):
+        if rnd.random() < 0.62:
+            p = A.lerp(E, f).lerp(D_.lerp(C_, f), g)
+            smjer = D_.lerp(C_, f) - A.lerp(E, f)
+            auto(m, p, math.atan2(smjer.y, smjer.x), zt(p.x, p.y) + 0.08, rnd.choice(AUTA))
+# šljunčani rub uz parking i zarasla parcela s velikim stablom
+podloga(m, [(-172.0, -66.5), (-168.5, -68.5), (-145.0, -41.0), (-148.0, -37.5)], boja('#a89f8c'), 0.07)
+PARCELA = [(-168.5, -68.5), (-167.0, -88.0), (-158.0, -90.0), (-153.5, -78.0), (-150.5, -56.0), (-146.5, -43.0), (-145.0, -41.0)]
+Q = podloga(m, PARCELA, boja('#7d8148'), 0.07)
+xs = [p[0] for p in PARCELA]; zs = [p[1] for p in PARCELA]
+for _ in range(520):                                                  # busenje visoke trave i korova
+    t = B((rnd.uniform(min(xs), max(xs)), rnd.uniform(min(zs), max(zs))))
+    if not unutra(Q, t): continue
+    s = rnd.uniform(0.25, 0.7)
+    m.kutija(t.x, t.y, zt(t.x, t.y), s, s, rnd.uniform(0.2, 0.6), rnd.uniform(0, 3.1),
+             boja(rnd.choice(('#8f8a55', '#a79a66', '#5f7437', '#6d7f3d'))))
+drvo(col, (-163.0, -82.0), 1.5, rnd)
+for p in ((-165.0, -73.0), (-157.0, -64.0)):
+    drvo(col, p, 0.4, rnd)
+
 m.objekat(col, kit.mat_atribut('ŠUP · boje', 0.75))
 log('ŠUP: škola, radionice i parking')
