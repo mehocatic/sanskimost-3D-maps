@@ -70,3 +70,21 @@ class Kuca:
             self.ploha(x - 0.04, x + 0.04, za, zb, okvir, 0.12)
         if gore: self.ploha(a, b, zb - gore - 0.04, zb - gore + 0.04, okvir, 0.12)
 
+    def natpis(self, t, z, rijec, vel, sir, rgb=BIJELO, podloga=None, ime=None):
+        s = t * self.L
+        if podloga is not None: self.ploha(s - sir / 2 - 0.15, s + sir / 2 + 0.15, z - vel * 0.8, z + vel * 0.8, podloga, 0.15)
+        tekst(self.col, 'Natpis ' + (ime or rijec), rijec, self.tacka(s, z, 0.2), self.n, vel, sir, tuple(rgb), 0.6)
+
+    def balkon(self, t, sir, z, dub, ploca, ograda, stubici=0.18, puna=False):
+        s = t * self.L
+        self.blok(s, z - 0.18, sir, dub, 0.18, ploca, 0.0)
+        if puna:
+            self.blok(s, z, sir, 0.14, 1.0, ograda, dub - 0.14)
+            for k in (-1, 1): self.blok(s + k * (sir / 2 - 0.07), z, 0.14, dub - 0.14, 1.0, ograda, 0.0)
+            return
+        br = int(sir / stubici)
+        for j in range(br + 1):
+            self.blok(s - sir / 2 + sir * j / br, z, 0.07, 0.07, 0.95, ograda, dub - 0.09)
+        self.blok(s, z + 0.95, sir, 0.14, 0.1, ograda, dub - 0.14)
+        for k in (-1, 1): self.blok(s + k * (sir / 2 - 0.05), z + 0.95, 0.1, dub, 0.1, ograda, 0.0)
+
