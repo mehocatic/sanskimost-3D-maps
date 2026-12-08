@@ -154,3 +154,19 @@ st = dict(zid=boja('#ecebe5'), zabat=boja('#e8bbb2'), akcent=boja('#d4604a'), kr
           balkoni=[boja('#d9d9d5')], puna=False, prema=(0.42, -0.91), duzina=49)
 P, z0, H = zgrada('w237036599', 5, st, 'LWSWLLWSWL', 'WLSWWLWSLW')
 krov(osa(tlocrti['w237036599'], (664.7, 645.7), (709.1, 625.0)), z0 + H, st, (0.2, 0.5, 0.8), strana=-1)
+
+# ============================================ lososni blok u obliku slova L (w1081183644) ===============
+# zaobljeni balkoni s tamnom ogradom i drvom zastakljene lođe na sjeveru
+st = dict(zid=boja('#dfb199'), zabat=boja('#e4b49d'), akcent=boja('#a9533c'), krov=boja('#7a3f35'),
+          balkoni=[boja('#3a3436')], puna=False, prema=(-0.43, 0.9), duzina=47, nadstresnica=boja('#8a4a34'))
+P, z0, H = zgrada('w1081183644', 5, st, 'OWSDOWDSWO', 'WOSWWDWSOW')
+krov(osa([(683.0, 674.8), (677.8, 663.8), (720.9, 643.1), (726.4, 654.0)], (683.0, 674.8), (718.7, 657.6)),
+     z0 + H, st, (0.22, 0.5, 0.76))
+st_k = dict(st, prema=(0.9, 0.43))
+krov(osa([(738.3, 671.0), (727.6, 676.1), (714.9, 649.7), (725.4, 644.1)], (727.6, 676.1), (718.7, 657.6)),
+     z0 + H + 0.03, st_k, (0.3,))
+# istočno krilo: zaobljeni balkoni na istočnoj strani
+for i in range(len(P)):
+    F = lice(P, m, i, z0)
+    if F[2].dot(Vector((0.9, 0.43))) > 0.9 and F[0] > 20:
+        for j, v in enumerate('WOWOW'): polje(F, v, F[0] * (j + 0.5) / 5, F[0] / 5, 5, st)
