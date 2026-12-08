@@ -47,3 +47,27 @@ col[zemlja, :3] = (np.array((0.37, 0.33, 0.18)) + s2[..., None] * 0.12)[zemlja]
 col[d_u < 3.5, :3] = (np.array((0.28, 0.19, 0.11)) + s2[..., None] * 0.15)[d_u < 3.5]
 o.teren(col)
 
+m = kit.Mreza('Spomen-obilježje')
+
+
+def dvostrano(p, boja):
+    m.poly(p, boja); m.poly(p[::-1], boja)
+
+
+def prsten(r0, r1, h0, h1, boja, n=40):
+    """kameni prsten oko sredine"""
+    for i in range(n):
+        a = math.tau * i / n; b = math.tau * (i + 1) / n
+        for r in (r0, r1):
+            dvostrano([L(r * math.cos(k), r * math.sin(k), h) for k, h in ((a, h0), (b, h0), (b, h1), (a, h1))], boja)
+        dvostrano([L(r * math.cos(k), r * math.sin(k), h1) for r, k in ((r0, a), (r0, b), (r1, b), (r1, a))], boja)
+
+
+H0 = TLO + 0.25
+# kružna osnova od tamnog tucanog kamena, prečnik 9 m, i šiljak iza (vrh suze)
+dvostrano([L(4.5 * math.cos(math.tau * i / 48), 4.5 * math.sin(math.tau * i / 48), H0) for i in range(48)], (0.13, 0.12, 0.11))
+dvostrano([L(p, q, H0 + 0.005) for p, q in ((-5.4, 0.0), (-4.0, -1.1), (-4.0, 1.1))], (0.13, 0.12, 0.11))
+kam = kit.mat_boja('Hrastova glavica · tucanik', (0.20, 0.19, 0.17), 0.95, 0, 0)
+for _ in range(520):
+    k = R.uniform(0, math.tau); r = math.sqrt(R.uniform(0.35, 1.0)) * 4.4
+    o.grudva(L(r * math.cos(k), r * math.sin(k), H0), R.uniform(0.07, 0.15), kam, 0.45, 0.3)
