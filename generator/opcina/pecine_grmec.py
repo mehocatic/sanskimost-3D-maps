@@ -102,3 +102,14 @@ if IME == 'japra-izvor':
     w.objekat(o.kolekcija('Voda'), pe.mat_vode(o, 'vrelo', 0.14))
     pe.kamenje(o, [(x + R.choice((-1, 1)) * R.uniform(2.0, 3.4), z + R.uniform(-2, 2), h - 0.3) for x, z, h in niz[::2]], 0.25, 0.8)
 else:
+    staza = None
+    ceste = [p for c in o.pod['ceste'] for p in c['t'] if math.dist(p, (CX, CZ)) < 90]
+    if ceste:                                                # utabana staza od puta do ulaza
+        cilj_ = min(ceste, key=lambda p: math.dist(p, (CX, CZ)))
+        staza = zgusni([tuple(cilj_), F.xz(2.0, -10.0), F.xz(OTVORI[0][0], -2.0)], 1.5)
+        m = kit.Mreza('Staza')
+        kit.traka(m, [(x, -z, o.h_at(x, z)) for x, z in staza], 1.4, 0.2, (0.46, 0.36, 0.22), pratiteren=True)
+        m.objekat(o.kolekcija('Putevi'), kit.mat_atribut(IME + ' · staza', 0.95))
+        o.zauzmi(staza, 1.5)
+o.putevi()
+
