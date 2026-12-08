@@ -198,3 +198,24 @@ for j, (dio, a_, b_) in enumerate((
         ([(647.6, 749.1), (662.7, 745.5), (657.6, 726.9), (643.0, 732.3)], (662.7, 745.5), (657.6, 726.9)),
         ([(640.5, 733.0), (655.3, 727.5), (651.2, 712.8), (636.1, 716.9)], (655.3, 727.5), (651.2, 712.8)))):
     krov(osa(dio, a_, b_), z0 + H + 0.03 * j, st, (0.5,), vis=2.6)
+
+# ============================================ dugi blok s garažama (w1081183642) ========================
+# bijeli zid, žuti i narandžasti parapeti, garaže u prizemlju, ulazi sa stubama i smeđim nadstrešnicama
+st = dict(zid=boja('#eeece6'), zabat=boja('#e9e6de'), akcent=boja('#c58058'), krov=boja('#7b4338'),
+          balkoni=[boja('#e5c04c'), boja('#c9835c'), boja('#e5c04c')], puna=True,
+          prema=(0.38, -0.92), duzina=85, stubiste=boja('#c58058'), nadstresnica=boja('#8a5238'))
+uz = 'GGLSGLLGSGGLSGLLGSGG'
+P, z0, H = zgrada('w1081183642', 5, st, uz, 'WWLWWLWWSWWLWWLWWSWW')
+for i in range(len(P)):
+    F = lice(P, m, i, z0); L, u, n, blok, ploha, tacka = F
+    if n.dot(Vector(st['prema'])) > 0.9 and L > 60:
+        for j, v in enumerate(uz):
+            if v != 'S': continue
+            s = L * (j + 0.5) / len(uz)
+            for k_ in range(5): blok(s, k_ * 0.2, 2.2, 0.35, 0.2, boja('#b09484'), (4 - k_) * 0.35)   # stube
+            for d in (-1.1, 1.1): greda(m, tacka(s + d, 0.9, 1.75), tacka(s + d, 1.9, 0.05), 0.07, TAMNO)
+krov(osa([(839.2, 610.0), (760.2, 642.3), (745.6, 632.4), (833.7, 596.4)], (760.2, 642.3), (839.2, 610.0)),
+     z0 + H, st, (0.12, 0.31, 0.5, 0.69, 0.88), strana=-1)
+
+m.objekat(col, kit.mat_atribut('Domet · boje', 0.8))
+log('Domet: šest stambenih zgrada iza Robota')
