@@ -44,3 +44,15 @@ f = glatko((9.0 - d_ot) / 5.0)
 o.H = o.H * (1 - f) + (TLO - 2.8) * f
 d_c = udaljenost(X, Z, cesta)
 
+# --- boje terena --------------------------------------------------------------------------------------
+col = o.osnovne_boje()
+sum_ = o.sum_polje(d_c < 400, 0.09)
+col[o.C != 10, :3] = (np.array((0.35, 0.48, 0.18)) + sum_[..., None] * 0.10)[o.C != 10]
+T = (0.78, 0.625)                                           # smjer ceste
+ukl = (X - P0[0]) * T[0] + (Z - P0[1]) * T[1]               # uz cestu (+ jugoistok)
+pop = (X - P0[0]) * 0.625 + (Z - P0[1]) * -0.78             # od ceste prema šumi
+prosirenje = (ukl > -34) & (ukl < -5) & (pop < -3) & (pop > -12.5) & (d_c < 11)
+col[prosirenje, :3] = (np.array((0.42, 0.39, 0.31)) + o.sum_polje(prosirenje, 0.5)[..., None] * 0.08)[prosirenje]
+col[d_c < 4.4, :3] = (0.42, 0.40, 0.33)
+o.teren(col)
+
