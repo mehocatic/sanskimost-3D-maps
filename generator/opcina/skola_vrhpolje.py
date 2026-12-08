@@ -65,3 +65,24 @@ def nacrtaj(o):
     prozor(ploha, sred, 0.7, 3.0, 1.7, 3, DRVO)
     prozor(ploha, 2.6, 0.7, 1.9, 1.7, 2, DRVO)
 
+    L, ploha, blok = g.strana('jug')                      # t = 0 na zapadnom uglu
+    # uvučeni ulaz: tamna niša, ostakljeni vjetrobran, staklene prizme iznad i rukohvati
+    ploha(0.8, 8.2, 0.0, 6.5, (0.55, 0.55, 0.53), 0.02)
+    ploha(1.1, 4.4, 3.3, 6.3, BLOKOVI, 0.06)
+    for i in range(1, 6): ploha(1.1 + i * 0.55, 1.14 + i * 0.55, 3.3, 6.3, (0.55, 0.58, 0.58), 0.08)
+    blok(3.6, 0.0, 5.2, 1.5, 2.9, (0.78, 0.78, 0.76))
+    for i in range(7): prozor(ploha, 1.4 + i * 0.73, 0.9, 0.6, 1.75, 1, van=1.5)
+    blok(3.6, 2.9, 5.5, 1.7, 0.18, LIM)
+    ploha(6.5, 8.0, 0.1, 2.5, (0.03, 0.04, 0.05), 0.06)
+    for t in (0.6, 2.2, 3.8, 5.4, 7.0, 8.4):
+        blok(t, 0.0, 0.08, 0.08, 1.05, METAL, 2.6)
+    for h in (0.6, 1.0): blok(4.5, h, 7.9, 0.07, 0.07, METAL, 2.6)
+    blok(4.5, -0.2, 8.4, 2.7, 0.3, (0.55, 0.54, 0.50))
+    n = 13; w = (L - 9.6) / n
+    for j in range(n):                                     # dva niza prozora duž cijele zgrade
+        t = 9.3 + w * (j + 0.5)
+        prozor(ploha, t, 4.3, w - 0.45, 2.0, 3, DRVO)
+        prozor(ploha, t, 0.9, w - 0.45, 2.1, 3, DRVO)
+    blok(8.8, 0.0, 0.14, 0.14, HJ - 0.1, (0.25, 0.26, 0.27), 0.04)
+    blok(L - 0.4, 0.0, 0.14, 0.14, HJ - 0.1, (0.25, 0.26, 0.27), 0.04)
+
