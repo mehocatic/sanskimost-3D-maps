@@ -200,3 +200,10 @@ for strana in (-1, 1):
 blok(0, 0, 3.05, 2.25, 1.1, 0.18, KAMEN)
 blok(0, 0, 3.23, 1.7, 0.7, 0.75, (0.66, 0.62, 0.50))
 blok(0, 0, 3.98, 1.9, 0.85, 0.12, KAMEN)
+for lice in (0.47, -0.47):                                   # lučna niša i tamna ploča gore
+    blok(0, lice, 0.55, 0.9, 0.05, 1.35, (0.05, 0.11, 0.08))
+    for k in range(5):
+        blok(0, lice, 1.9 + k * 0.09, 0.9 * math.sqrt(max(0.05, 1 - (k / 5) ** 2)), 0.05, 0.095, (0.05, 0.11, 0.08))
+    blok(0, lice * 0.8, 3.35, 1.4, 0.04, 0.5, TAMNO)
+blok(0, 0.75, 0.15, 1.1, 0.5, 0.35, KAMEN)                   # korito
+
