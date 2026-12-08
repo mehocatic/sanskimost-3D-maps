@@ -36,3 +36,15 @@ PUTEVI = [T((362, 5), (376, 22), (391, 42), (401, 70), (406, 102), (409, 160), (
           T((228, 262), (290, 281), (322, 322), (336, 350), (370, 370), (396, 405), (413, 432)),
           T((386, 190), (420, 215), (452, 245), (500, 268), (540, 300), (548, 330))]
 
+f = np.zeros(X.shape); jac = np.zeros(X.shape)
+for poli, k in ETAZE:
+    m_ = pe.meko(X, Z, poli, 9.0)
+    jac = np.maximum(jac, m_ * k)
+    f = np.maximum(f, m_)
+# etaže: visina se zaokružuje na stepenice od 6 m s kratkim strmim odsjecima
+KORAK_E = 6.0
+n1 = o.sum_polje(f > 0, 0.02)
+v = (o.H + n1 * 3.0) / KORAK_E
+stepenasto = (np.floor(v) + glatko((v - np.floor(v) - 0.62) / 0.34)) * KORAK_E - n1 * 3.0 - 2.0
+o.H = o.H * (1 - f) + stepenasto * f
+
