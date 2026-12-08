@@ -103,3 +103,25 @@ def nacrtaj(o):
     krov(d, 6.4, 6.4, 8.3, 0.0, LIM, SOKL, ZID, 0.45)
     m.objekat(kol, kit.mat_atribut('Škola Vrhpolje · zidovi', 0.85))
 
+    # --- dvorište: prilaz s ivičnjacima, parking, asfaltirano igralište, kapija i šupa ----------------
+    t = kit.Mreza('Dvorište Vrhpolje')
+    PRILAZ = T((127, 258), (170, 268), (230, 276), (268, 262), (298, 258), (298, 330), (240, 322), (170, 306), (127, 300))
+    JUZNI = T((298, 322), (462, 345), (462, 362), (298, 340))
+    IGRALISTE = T((538, 205), (578, 200), (668, 282), (645, 322), (560, 318), (528, 305))
+    for poli in (PRILAZ, JUZNI): o.ploha(t, poli, ASFALT, 0.2, 0.7)
+    o.ploha(t, IGRALISTE, (0.26, 0.26, 0.25), 0.2, 0.8)
+    for linija in (PRILAZ[0:4], PRILAZ[5:]):
+        for a, b in zip(linija, linija[1:]):
+            d_ = math.hypot(b[0] - a[0], b[1] - a[1])
+            for k in range(int(d_ / 1.1)):
+                f = (k + 0.5) / int(d_ / 1.1)
+                px, pz = a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f
+                t.kutija(px, -pz, o.h_at(px, pz), 1.0, 0.25, 0.35, math.atan2(-(b[1] - a[1]), b[0] - a[0]), IVICA)
+    for (px, pz), ang, boja in zip(T((236, 268), (254, 266), (272, 265)), (1.45, 1.5, 1.55),
+                                   ((0.03, 0.03, 0.035), (0.04, 0.04, 0.05), (0.55, 0.57, 0.60))):
+        o.auto(t, px, pz, ang, boja)
+    (a, b) = T((297, 332), (297, 356))                      # metalna kapija južno od ulaza
+    for k in range(9):
+        px, pz = a[0] + (b[0] - a[0]) * k / 8, a[1] + (b[1] - a[1]) * k / 8
+        t.kutija(px, -pz, o.h_at(px, pz), 0.1, 0.1, 1.3, 0.0, METAL)
+    t.kutija((a[0] + b[0]) / 2, -(a[1] + b[1]) / 2, o.h_at(*a) + 1.15, 0.08, b[1] - a[1], 0.1, 0.0, METAL)
