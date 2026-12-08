@@ -122,3 +122,15 @@ def slijepo(L, blok, ploha, tacka, sjever_s):
     for f in range(SPRATOVA): prozor(ploha, sjever_s(1.1), G + f * KAT + 1.1, 0.65, 0.9)
     oluk(blok, sjever_s(0.2)); oluk(blok, sjever_s(L - 0.2))
 
+def juzni_kraj(L, blok, ploha, tacka, istok_s):
+    """južni kraj zapadnog krila: dva stupca prozora i balkoni na uglu, gore zastakljeni"""
+    zid(ploha, 0, L, BEZ_S)
+    for j in (0, 1):
+        s = istok_s(2.6 + j * 4.2)
+        for f in range(SPRATOVA): prozor(ploha, s, G + f * KAT + 0.95, 1.3, 1.35)
+        garaza(ploha, s, 2.6)
+    s = istok_s(L - 2.2)
+    for f in range(SPRATOVA):
+        balkon(blok, ploha, s, G + f * KAT, 3.4, 1.0, f == SPRATOVA - 1)
+    oluk(blok, istok_s(0.25))
+
