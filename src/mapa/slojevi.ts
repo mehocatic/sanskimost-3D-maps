@@ -1,5 +1,6 @@
 // Slojevi cijele općine na glavnoj karti: gruba podloga, oštri sloj, grad i detaljna ostrva. Podatke daje generator/opcina/slojevi.py.
 import OpenSeadragon from 'openseadragon';
+import { uz } from './izvor';
 
 export type Sloj = { id: string; dzi: string; popis?: string; x: number; y: number; sirina: number; visina: number };
 export type PogledSlojeva = { azimut: number; sirina: number; m_po_pikselu: number; slojevi: Sloj[]; oznake: Record<string, [number, number]> };
@@ -12,7 +13,7 @@ type Popis = { sirina: number; visina: number; plocica: number; preklop: number;
 export const ZUM_DETALJ = 0.18, ZUM_PREGLED = 2.2;
 
 export const citajSlojeve = (): Promise<Slojevi | null> =>
-  fetch('./slojevi.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  fetch(uz('slojevi.json'), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
 function postoji(popis: Popis, nivo: number, x: number, y: number) {
   const r = popis.nivoi[nivo]?.[y];
@@ -24,12 +25,12 @@ function postoji(popis: Popis, nivo: number, x: number, y: number) {
 // oštri sloj ima rupe (prazni uglovi, a dok render traje i neurađene dijelove): tražimo samo ono što postoji
 const popisi = new Map<string, Popis>();
 async function izvor(s: Sloj): Promise<any> {
-  if (!s.popis) return `./${s.dzi}`;
-  const q: Popis = await (await fetch(`./${s.popis}`, { cache: 'no-store' })).json();
+  if (!s.popis) return uz(s.dzi);
+  const q: Popis = await (await fetch(uz(s.popis), { cache: 'no-store' })).json();
   popisi.set(s.popis, q);
   const src: any = new (OpenSeadragon as any).DziTileSource({
     width: q.sirina, height: q.visina, tileSize: q.plocica, tileOverlap: q.preklop,
-    tilesUrl: `./${s.dzi.replace('.dzi', '_files/')}`, fileFormat: 'webp',
+    tilesUrl: uz(s.dzi.replace('.dzi', '_files/')), fileFormat: 'webp',
   });
   src.tileExists = (nivo: number, x: number, y: number) => postoji(q, nivo, x, y);
   return src;
