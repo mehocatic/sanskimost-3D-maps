@@ -379,6 +379,11 @@ def boja_l(p, v):
 police = pe.litica(o, okv, POD_L, -60.0, 62.0, vrh_l, dubina_l, boja=boja_l, kapa=4.5, hrapavo=1.5, ime='Litica Starog grada')
 for x_, z_, h_, v_ in police:
     if R.random() < 0.34: o.sadi('grm', x_, z_, R.uniform(0.35, 0.9), h=h_ - 0.3)
+stijena_mat = kit.mat_boja('Kamengrad · krš', (0.56, 0.54, 0.46), 0.95, 0, 0)
+for _ in range(230):                                         # odlomljene gromade pod liticom i po zaravni
+    a_, b_ = R.uniform(-58, 60), R.uniform(13, 25) if R.random() < 0.8 else R.uniform(-15, 7)
+    x_, z_ = tv(a_, b_)
+    o.grudva(o.P(x_, z_, o.h_at(x_, z_) + o.ZR), R.uniform(0.4, 1.9 if b_ > 12 else 0.8), stijena_mat, 0.6, 0.45)
 for _ in range(240):                                         # gromade u kamenolomu
     x = R.uniform(-7970, -7800); z = R.uniform(-2315, -2120)
     i, j = o.indeks(x, z)
