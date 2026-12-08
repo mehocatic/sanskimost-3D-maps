@@ -88,3 +88,8 @@ for i in range(4):
     obje_strane(m, [tacka(0, TV, 0.06), tacka(L, TV, 0.06), tacka(L / 2, TV + 1.7, 0.06)], OPEKA)
     greda(m, tacka(0, TV, 0.1), tacka(L / 2, TV + 1.75, 0.1), 0.2, SVIJETLO)
     greda(m, tacka(L, TV, 0.1), tacka(L / 2, TV + 1.75, 0.1), 0.2, SVIJETLO)
+vrh = W((TA0 + TA1) / 2, 0)
+ugl = [(p.x + (p.x - vrh[0]) * 0.08, p.y + (p.y - vrh[1]) * 0.08, z0 + TV + 0.35) for p in T]
+for i in range(4): obje_strane(m, [ugl[i], ugl[(i + 1) % 4], (*vrh, z0 + TV + 6.8)], LIM if i % 2 else LIM_T)
+ploha_krova(m, T, z0 + TV, LIM_T)
+kriz(vrh, z0 + TV + 6.6, 1.7, v, 0.14)
