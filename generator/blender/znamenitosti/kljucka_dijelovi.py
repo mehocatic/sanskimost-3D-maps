@@ -42,3 +42,15 @@ class Kuca:
         self.L, self.u, self.n, self.blok, self.ploha, self.tacka = lice(P, m, self.pr, self.z0)
 
     # ------------------------------------------------------------------ otvori na pročelju
+    def pojas(self, za, zb, rgb, van=0.03, od=0.0, do=1.0):
+        self.ploha(od * self.L, do * self.L, za, zb, rgb, van)
+
+    def prozor(self, t, sir, za, zb, okvir=BIJELO, staklo=STAKLO, roleta=None, precke=1):
+        s = t * self.L
+        self.ploha(s - sir / 2 - 0.12, s + sir / 2 + 0.12, za - 0.12, zb + 0.12, okvir, 0.07)
+        self.ploha(s - sir / 2, s + sir / 2, za, zb, staklo, 0.1)
+        for j in range(1, precke + 1):
+            x = s - sir / 2 + sir * j / (precke + 1)
+            self.ploha(x - 0.035, x + 0.035, za, zb, okvir, 0.12)
+        if roleta: self.ploha(s - sir / 2, s + sir / 2, zb - (zb - za) * roleta[0], zb, roleta[1], 0.13)
+
