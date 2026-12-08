@@ -46,3 +46,25 @@ voda = [p for p in voda if o.u_okviru(*p, 1)]
 kit.traka(w, [(x, -z, VODA - o.ZR) for x, z in voda], 46.0, 0.0, (0.03, 0.16, 0.14), pratiteren=False)
 w.objekat(o.kolekcija('Voda'), pe.mat_vode(o, 'voda', 0.12))
 
+# --- put i most --------------------------------------------------------------------------------------
+m = kit.Mreza('Most')
+cijeli = zgusni(PUT, 2.0)
+du_ = [0.0]
+for a, b in zip(cijeli[:-1], cijeli[1:]):
+    du_.append(du_[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+s_j = du_[min(range(len(cijeli)), key=lambda i: math.dist(cijeli[i], K_J))]
+s_s = du_[min(range(len(cijeli)), key=lambda i: math.dist(cijeli[i], K_S))]
+
+
+def visina_puta(i):
+    x, z = cijeli[i]
+    teren = o.h_at(x, z) + o.ZR
+    if s_j <= du_[i] <= s_s: return HM + 0.35
+    f = min(1.0, min(abs(du_[i] - s_j), abs(du_[i] - s_s)) / 25.0)
+    return max(teren + 0.25, (HM + 0.35) * (1 - f) + (teren + 0.25) * f)      # put ne tone u nasip
+
+
+tacke = [(x, z, visina_puta(i)) for i, (x, z) in enumerate(cijeli) if o.u_okviru(x, z, 1)]
+kit.traka(m, [(x, -z, h - o.ZR) for x, z, h in tacke], 8.4, 0.0, (0.17, 0.17, 0.17), pratiteren=False)
+
+
