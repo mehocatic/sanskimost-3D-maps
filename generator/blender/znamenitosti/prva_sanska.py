@@ -222,3 +222,41 @@ for s, d in ((22.6, -20.6), (26.8, -20.6), (22.6, -24.2), (26.8, -24.2)):
     kutija(s, d, 0.0, 0.16, 0.16, 2.9, SOKL)
 kutija(24.7, -22.4, 2.9, 4.8, 4.2, 0.16, BIJELO)
 
+# --- ograda s kapijom, tabla, zastava ----------------------------------------------------------------
+OGR = 18.6
+
+
+def zeljezna(s0, s1, d=OGR):
+    ograda(m, [F(s0, d), F(s1, d)], 1.55, CRNA, 2.5, (0.12, 0.92), 0.07)
+    br = int((s1 - s0) / 0.22)
+    for i in range(1, br):
+        p = FB(s0 + (s1 - s0) * i / br, d); z = zt(p.x, p.y)
+        greda(m, (p.x, p.y, z + 0.15), (p.x, p.y, z + 1.55), 0.035, CRNA)
+
+
+zeljezna(-7.0, 10.0)
+zeljezna(16.0, 36.0)
+for s, ds in ((10.0, 0.5), (16.0, -0.5)):                        # krila kapije otvorena prema dvorištu
+    kraj = (s + ds, OGR - 2.8)
+    ograda(m, [F(s, OGR), F(*kraj)], 1.55, CRNA, 1.4, (0.12, 0.55, 0.92), 0.06)
+    p = FB(s, OGR); greda(m, (p.x, p.y, zt(p.x, p.y)), (p.x, p.y, zt(p.x, p.y) + 3.6), 0.14, CRNA)
+# plava EU tabla desno od kapije (zvjezdice u krugu, bez teksta)
+p = FB(8.0, OGR + 0.35); z = zt(p.x, p.y)
+for ds in (-0.7, 0.7):
+    q = FB(8.0 + ds, OGR + 0.35); greda(m, (q.x, q.y, z), (q.x, q.y, z + 1.5), 0.09, CRNA)
+m.kutija(p.x, p.y, z + 1.45, 2.0, 0.1, 1.7, ANG, PLAVA)
+for i in range(12):
+    ug = math.tau * i / 12
+    q = FB(8.0 + 0.55 * math.cos(ug), OGR + 0.42)
+    m.kutija(q.x, q.y, z + 2.3 + 0.55 * math.sin(ug) - 0.07, 0.14, 0.04, 0.14, ANG, ZUTA)
+# jarbol sa zastavom Bosne i Hercegovine
+p = FB(17.2, OGR - 0.8); z = zt(p.x, p.y)
+greda(m, (p.x, p.y, z), (p.x, p.y, z + 6.0), 0.12, boja('#9b9da1'))
+a, b = Vector((p.x, p.y)), Vector((p.x, p.y)) + UB * 1.5
+obje_strane(m, [(a.x, a.y, z + 5.0), (b.x, b.y, z + 5.0), (b.x, b.y, z + 5.9), (a.x, a.y, z + 5.9)], PLAVA)
+c = a.lerp(b, 0.75); e = a.lerp(b, 0.28)
+for van in (0.01, -0.01):
+    o_ = NB * van
+    obje_strane(m, [(c.x + o_.x, c.y + o_.y, z + 5.9), (e.x + o_.x, e.y + o_.y, z + 5.9),
+                    (c.x + o_.x, c.y + o_.y, z + 5.05)], ZUTA)
+
