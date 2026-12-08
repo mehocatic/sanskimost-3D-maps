@@ -104,3 +104,19 @@ for i in range(len(P)):
             prozor(ploha, s, 1.9, 4.25, 5.65)
             if juzna: prozor(ploha, s, 2.1, 1.0, 2.8)
 
+# ---------------------------------------- streha i krov ----------------------------------------------
+dno, gore, tjeme = uvuci(P, -0.85), uvuci(P, 0.25), uvuci(P, 5.0)
+for i in range(len(P)):
+    j = (i + 1) % len(P)
+    obje_strane(m, [(dno[i].x, dno[i].y, z0 + H - 0.15), (dno[j].x, dno[j].y, z0 + H - 0.15),
+                    (gore[j].x, gore[j].y, z0 + H + 0.95), (gore[i].x, gore[i].y, z0 + H + 0.95)], STREHA)
+    d = dno[j] - dno[i]; br = int(d.length / 0.5)
+    for k_ in range(br + 1):                                  # rebra crijepa
+        a, b = dno[i] + d * (k_ / br), gore[i] + (gore[j] - gore[i]) * (k_ / br)
+        greda(m, (a.x, a.y, z0 + H - 0.12), (b.x, b.y, z0 + H + 0.98), 0.07, STREHA_T)
+    greda(m, (dno[i].x, dno[i].y, z0 + H - 0.2), (dno[j].x, dno[j].y, z0 + H - 0.2), 0.2, STREHA_T)
+    obje_strane(m, [(gore[i].x, gore[i].y, z0 + H + 0.95), (gore[j].x, gore[j].y, z0 + H + 0.95),
+                    (tjeme[j].x, tjeme[j].y, z0 + H + 2.5), (tjeme[i].x, tjeme[i].y, z0 + H + 2.5)], KROV)
+ploha_krova(m, tjeme, z0 + H + 2.5, KROV)
+ploha_krova(m, dno, z0 + H - 0.17, BETON)
+
