@@ -173,5 +173,48 @@ for p in (a, b):
     m.kutija(p.x, p.y, zt(p.x, p.y), 0.45, 0.45, 2.15, math.atan2(u.y, u.x), CRVENI_ZID)
 ograda(m, [(264.0, 133.5), (264.8, 94.0), (282.8, 88.0), (278.0, 62.5)], 1.5, boja('#8e9295'), 3.0, (0.6, 1.0), 0.06)
 
+# ------------------------------------ okolina: nova zgrada uz 10. oktobar -------------------------------
+# bijela zgrada s tamnosivim balkonima i ravnim krovom zapadno od platoa (Street View avgust 2024, satelit)
+FASADA = boja('#e6e4df'); SIVA = boja('#5c6068'); STAKLO = boja('#44525f'); KROV_R = boja('#c3bfb2')
+KAT, KATOVA = 2.95, 6
+
+def zgrada(pts, katova, boja_krova, balkoni=()):
+    P = tlocrt(pts); z0 = min(zt(q.x, q.y) for q in P); vis = katova * KAT + 0.4
+    ocisti_zelenilo(lambda t: unutra(uvuci(P, -1.0), t))
+    for i in range(len(P)):
+        L, u_, n, blok, ploha, tacka = lice(P, m, i, z0)
+        ploha(0.0, L, -1.0, 0.55, SIVA)
+        ploha(0.0, L, 0.55, vis + 0.6, FASADA)
+        br = max(1, int(L // 3.3)); korak = L / br
+        s_bal = [j for j in range(br) if j % 2 == 0] if (n.x, n.y) and any(n.dot(Vector(b)) > 0.8 for b in balkoni) else []
+        for kat in range(katova):
+            h = 0.4 + kat * KAT
+            for j in range(br):
+                c = (j + 0.5) * korak
+                if j in s_bal:
+                    ploha(c - 0.6, c + 0.6, h + 0.15, h + 2.35, STAKLO, 0.03)
+                    blok(c, h - 0.12, 2.9, 1.15, 0.18, FASADA)
+                    blok(c, h + 0.06, 2.9, 0.12, 0.95, SIVA, 1.05)
+                    for strana in (-1.39, 1.39): blok(c + strana, h + 0.06, 0.12, 1.05, 0.95, SIVA)
+                else:
+                    ploha(c - 0.65, c + 0.65, h + 0.85, h + 2.2, SIVA, 0.03)
+                    ploha(c - 0.55, c + 0.55, h + 0.95, h + 2.1, STAKLO, 0.05)
+        blok(L / 2, vis + 0.4, L + 0.1, 0.2, 0.25, SIVA, -0.1)
+    ploha_krova(m, P, z0 + vis + 0.1, boja_krova)
+    return z0 + vis + 0.1
+
+krov = zgrada(teren(196.0, 107.4, 3.0, 17.4, 22.0), KATOVA, KROV_R, ((-1, 0), (1, 0), (0, -1)))
+for x, z in ((190.5, 101.0), (196.0, 104.0), (199.0, 109.0), (194.0, 112.5), (201.0, 115.0), (191.0, 116.0)):   # dimnjaci i kupole
+    q = B((x, z)); m.kutija(q.x, q.y, krov, 0.9, 0.9, 0.7, 0.05, SIVA)
+q = B((197.5, 100.5)); m.kutija(q.x, q.y, krov, 3.2, 3.0, 2.2, 0.05, FASADA)           # izlaz stepeništa i lifta
+krov = zgrada(teren(194.8, 92.4, 3.0, 17.0, 7.6), 1, boja('#6d7077'))
+for i in range(5):                                                                     # krovni prozori aneksa
+    for j in range(2):
+        q = B((189.0 + i * 2.9, 90.8 + j * 3.0 - i * 0.15)); m.kutija(q.x, q.y, krov, 1.2, 1.1, 0.18, 0.05, boja('#b9c2c9'))
+# popločan trotoar i parkirana auta pred ulazom sa strane ulice
+podloga(m, teren(185.4, 105.0, 3.0, 3.2, 30.0), boja('#a08a80'), 0.07)
+for x, z, rgb in ((185.3, 96.0, AUTA[0]), (185.7, 103.0, AUTA[1])):
+    q = B((x, z)); auto(m, q, math.radians(93), zt(q.x, q.y) + 0.07, rgb)
+
 m.objekat(col, kit.mat_atribut('Partizan · boje', 0.8))
-log('Partizan: igralište')
+log('Partizan: igralište i zgrada uz 10. oktobar')
