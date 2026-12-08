@@ -117,3 +117,11 @@ LJILJAN = ([(0, 2.30), (0.17, 1.98), (0.09, 1.55), (-0.09, 1.55), (-0.17, 1.98)]
 for lik in LJILJAN: dvostrano([na_zidu(u - 0.45, h) for u, h in lik], (0.86, 0.86, 0.83))
 dvostrano([na_zidu(u, h) for u, h in ((0.35, 1.25), (1.30, 1.25), (1.30, 2.05), (0.35, 2.05))], (0.02, 0.02, 0.022))
 
+# dva kamena stuba nasuprot zida
+for strana in (-1, 1):
+    c = od(P0, 2.05, KW + math.pi + strana * math.radians(34))
+    for red in range(int(VIS / RED)):
+        for i in range(7):
+            k0 = math.tau * (i + 0.5 * (red % 2)) / 7
+            luk_zid(c, 0.20, 0.20, H0 + red * RED, H0 + (red + 1) * RED - 0.025, k0, k0 + math.tau / 7 - 0.05, R.choice(KAMEN), 2)
+
