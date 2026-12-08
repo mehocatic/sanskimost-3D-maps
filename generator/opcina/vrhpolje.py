@@ -46,3 +46,8 @@ def blok(u, v, du, dv, h0, h1, boja):
         m.poly([L(*p, h) for p in tk], boja); m.poly([L(*p, h) for p in tk[::-1]], boja)
 
 
+KAMEN, PLOCA, STELA = (0.56, 0.55, 0.52), (0.045, 0.045, 0.055), (0.66, 0.68, 0.70)
+blok(0, 0, 13.5, 14.0, -0.5, 0.30, (0.48, 0.47, 0.44))
+for k in range(5):                                        # stepenice sprijeda
+    blok(0, 6.9 - 0.42 * k, 9.0 - 0.1 * k, 0.5, 0.3, 0.42 + 0.17 * k, KAMEN)
+blok(0, -0.9, 11.0, 7.8, 0.3, 1.15, KAMEN)
