@@ -343,6 +343,10 @@ for r_ in range(int(13.0 / RED)):
         a_ = -10 - sir / 2 + k_ * 0.7 + pom
         x_, z_ = tv(a_, 3.5 + 0.25 * noise.noise(Vector((k_ * 0.9, r_ * 0.4, 1.0))))
         kvad(x_, z_, dno + r_ * RED, 0.72, 1.9 - 0.7 * t_, RED - 0.03, ugao(*TU), R.choice(ZIDINE))
+# sjeverozapadni zid, urušen na više mjesta, poprečni i krajnji zid
+zid([(-42, -8.5), (-22, -11.5), (2, -12.5), (24, -10.5), (40, -4.0)], 2.2, 1.5, rupe=-0.12, sjeme=4.0)
+zid([(3, -12.0), (4.5, 7.0)], 1.7, 1.2, rupe=-0.2, sjeme=5.0)
+zid([(40, -4.0), (37, 1.0), (30, 6.0)], 3.2, 1.6, rupe=-0.3, sjeme=6.0)
 for _ in range(240):                                         # gromade u kamenolomu
     x = R.uniform(-7970, -7800); z = R.uniform(-2315, -2120)
     i, j = o.indeks(x, z)
