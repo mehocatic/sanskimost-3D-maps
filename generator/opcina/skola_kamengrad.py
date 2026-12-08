@@ -1,0 +1,20 @@
+"""OŠ „Skender Kulenović“ u Donjem Kamengradu (kod Fajtovaca), uz put R405.
+
+Tlocrt, igralište i parking su sa satelitskog snimka (44.78722, 16.57506), a pročelje na sprat s
+prozorima, ulaz s bijelim trijemom, jarboli, bijeli stubići, živica i visoki borovi prema Street
+Viewu (nov 2025).
+PROCJENA: visine, strane koje se ne vide s puta (dvorane i zapadno krilo), tačan tekst na trijemu.
+"""
+import math
+from ostrvo import kit, zgusni
+from skola_dijelovi import Zgrada, prozor, krov, natpis
+
+ZID = (0.86, 0.82, 0.70); SOKL = (0.28, 0.28, 0.27); LIM = (0.55, 0.57, 0.58); RUB = (0.22, 0.23, 0.24)
+BIJELO = (0.84, 0.84, 0.82); ASFALT = (0.25, 0.25, 0.25); SLJUNAK = (0.48, 0.44, 0.36); METAL = (0.55, 0.57, 0.60)
+LINIJA = (0.74, 0.74, 0.70)
+
+
+def T(*p):
+    return [(-7266.0 + (a - 445) * 0.275, -2280.0 + (b - 230) * 0.275) for a, b in p]
+
+
