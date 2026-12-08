@@ -145,3 +145,17 @@ ploha_po_terenu(m, staza, lambda p: zt(p.x, p.y) + 0.09, STAZA, 1.2)
 # opsega staze oko crkve
 for a0, a1, b0, b1 in ((-1.0, 25.5, -POLA - 1.3, -POLA - 0.2), (-1.0, 12.8, POLA + 0.2, POLA + 1.3)):
     ploha_po_terenu(m, P4(a0, a1, b0, b1), lambda p: zt(p.x, p.y) + 0.08, STAZA, 1.5)
+a, b = ograda; d = b - a; L = d.length; t = d / L; kapija = (F - a).dot(t)
+s = 0.0
+while s < L:
+    if abs(s - kapija) > 2.0:
+        p = a + t * s; zz = zt(p.x, p.y)
+        greda(m, (p.x, p.y, zz), (p.x, p.y, zz + 1.05), 0.09, DRVO)
+        if int(s / 0.45) % 6 == 0: m.kutija(p.x, p.y, zz, 0.3, 0.3, 1.25, math.atan2(t.y, t.x), SVIJETLO)
+        q = a + t * min(L, s + 0.45); zq = zt(q.x, q.y)
+        if abs(s + 0.45 - kapija) > 2.0:
+            for h in (0.35, 0.85): greda(m, (p.x, p.y, zz + h), (q.x, q.y, zq + h), 0.06, DRVO)
+    s += 0.45
+
+m.objekat(col, kit.mat_atribut('Katolička crkva · boje', 0.8))
+log('katolička crkva: gotovo, tlo %.2f' % z0)
