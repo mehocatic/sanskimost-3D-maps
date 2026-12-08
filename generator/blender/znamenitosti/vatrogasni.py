@@ -80,15 +80,15 @@ m.kutija(c.x, c.y, z + 15.0, 4.3, 4.3, 0.35, 0.0, KROV)
 # --- dvorište, vozila i rampa ------------------------------------------------------------------------
 D_ = [B(p) for p in K['dvoriste']]
 ploha_po_terenu(m, D_, lambda p: zt(p.x, p.y) + 0.12, ASFALT, 1.6)
-for x, z_, kut in K['vozila']:
+for n_, (x, z_, kut) in enumerate(K['vozila']):
     p = B((x, z_)); h = zt(p.x, p.y) + 0.12; u = Vector((math.cos(kut), math.sin(kut)))
     m.kutija(p.x, p.y, h + 0.6, 6.4, 2.4, 0.5, kut, TAMNO)
     q = p - u * 1.0; m.kutija(q.x, q.y, h + 1.1, 4.2, 2.45, 1.7, kut, CRVENA)
     m.kutija(q.x, q.y, h + 1.55, 4.24, 2.49, 0.16, kut, BIJELO)
     q = p + u * 2.25; m.kutija(q.x, q.y, h + 1.1, 1.9, 2.4, 1.0, kut, CRVENA)
     m.kutija(q.x, q.y, h + 2.1, 1.8, 2.34, 0.75, kut, STAKLO); m.kutija(q.x, q.y, h + 2.85, 1.9, 2.4, 0.15, kut, CRVENA)
-    rotacija(col, q, kut, h + 3.0, 0.5)
-    rotacija(col, p - u * 2.95, kut, h + 2.85, 0.8)
+    rotacija(col, q, kut, h + 3.0, 0.5, trepce=n_ == 0)      # rotacija radi samo na prvom kamionu
+    rotacija(col, p - u * 2.95, kut, h + 2.85, 0.8, trepce=n_ == 0)
     for du in (-2.2, -0.7, 2.2):
         r = p + u * du; m.kutija(r.x, r.y, h, 1.0, 2.55, 0.95, kut, boja('#1d1d1f'))
     for dv in (-0.45, 0.45):                                               # ljestve na krovu
