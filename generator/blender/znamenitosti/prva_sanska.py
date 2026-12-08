@@ -269,3 +269,62 @@ for i in range(12):
     p = B(tuple(KRAJ + ULICA * (5.6 + i * 2.95) + BOK * 5.6))
     auto(m, p, math.atan2(smjer.y, smjer.x), zt(p.x, p.y) + 0.08, rnd.choice(AUTA))
 
+# --- betonska igrališta na livadi, staza do njih i klupa ---------------------------------------------
+
+
+def igraliste(ugl, golovi):
+    """betonska ploča s bijelim crtama; ugl su četiri ugla (x, z), kraći rub prvi"""
+    P = podloga(m, ugl, IGRALISTE, 0.09)
+    a, b, c, e = [Vector(p) for p in ugl]
+    s0, s1 = (a + b) / 2, (c + e) / 2
+    if (c - b).length < (b - a).length:                          # osa uz dužu stranu
+        s0, s1 = (b + c) / 2, (e + a) / 2
+    os_ = (s1 - s0).normalized(); bok = Vector((-os_.y, os_.x))
+    duz = (s1 - s0).length; sir = min((b - a).length, (c - b).length)
+    sred = (s0 + s1) / 2
+
+    def crta(p, q):
+        br = max(1, int((q - p).length / 2.0))
+        for i in range(br):
+            r, t = B(p.lerp(q, i / br)), B(p.lerp(q, (i + 1) / br))
+            greda(m, (r.x, r.y, zt(r.x, r.y) + 0.12), (t.x, t.y, zt(t.x, t.y) + 0.12), 0.12, CRTA)
+    w = os_ * (duz / 2 - 0.8); h = bok * (sir / 2 - 0.8)
+    for p, q in ((sred - w - h, sred + w - h), (sred + w - h, sred + w + h), (sred + w + h, sred - w + h),
+                 (sred - w + h, sred - w - h), (sred - h, sred + h)):
+        crta(p, q)
+    krug = [sred + os_ * (1.9 * math.cos(math.tau * i / 16)) + bok * (1.9 * math.sin(math.tau * i / 16)) for i in range(17)]
+    for p, q in zip(krug, krug[1:]): crta(p, q)
+    for strana in (-1, 1):
+        g = B(sred + os_ * strana * (duz / 2 - 1.0)); z = zt(g.x, g.y)
+        bb = B(bok)
+        if golovi:
+            for ds in (-1.5, 1.5):
+                q = g + bb * ds; greda(m, (q.x, q.y, z), (q.x, q.y, z + 2.0), 0.12, CRTA)
+            l, r = g + bb * -1.5, g + bb * 1.5
+            greda(m, (l.x, l.y, z + 2.0), (r.x, r.y, z + 2.0), 0.12, CRTA)
+        else:
+            ob = B(os_) * strana
+            greda(m, (g.x, g.y, z), (g.x, g.y, z + 3.2), 0.16, CRNA)
+            f = g - ob * 0.3
+            m.kutija(f.x, f.y, z + 2.8, 1.8, 0.08, 1.05, math.atan2(bb.y, bb.x), CRTA)
+            f = g - ob * 0.65
+            m.kutija(f.x, f.y, z + 2.95, 0.45, 0.45, 0.06, 0.0, NARANDZA)
+
+
+igraliste([(597, -228), (609, -238), (635, -208), (623, -198)], True)
+igraliste([(578, -250), (588, -259), (605, -241), (594, -231)], False)
+podloga(m, [(595, -257), (602, -263), (613, -250), (607, -244)], IGRALISTE, 0.09)
+staza = [(566.0, -232.0), (572.0, -236.5), (581.0, -238.0), (588.0, -241.0)]
+for a, b in zip(staza, staza[1:]):
+    d_ = Vector((b[0] - a[0], b[1] - a[1])).normalized(); o_ = Vector((-d_.y, d_.x)) * 1.0
+    podloga(m, [tuple(Vector(a) + o_), tuple(Vector(b) + o_), tuple(Vector(b) - o_), tuple(Vector(a) - o_)], BETON, 0.1)
+for x, z in ((577.0, -212.0), (574.0, -240.0)):                  # klupe na travi
+    p = B((x, z)); h = zt(p.x, p.y)
+    m.kutija(p.x, p.y, h + 0.42, 1.8, 0.45, 0.08, ANG, DRVO)
+    for ds in (-0.7, 0.7):
+        q = p + UB * ds; m.kutija(q.x, q.y, h, 0.1, 0.4, 0.42, ANG, CRNA)
+for p, vel in (((559.5, -234.5), 1.0), (F(37.5, 4.0), 0.85), (F(-5.0, 15.5), 0.9)):
+    drvo(col, p, vel, rnd)
+
+m.objekat(col, kit.mat_atribut('Prva sanska', 0.75))
+log('Prva sanska škola: krila, ulaz, dvorište i igrališta')
