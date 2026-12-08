@@ -48,3 +48,17 @@ v = (o.H + n1 * 3.0) / KORAK_E
 stepenasto = (np.floor(v) + glatko((v - np.floor(v) - 0.62) / 0.34)) * KORAK_E - n1 * 3.0 - 2.0
 o.H = o.H * (1 - f) + stepenasto * f
 
+s1 = o.sum_polje(jac > 0.02, 0.035, 2.0); s2 = o.sum_polje(jac > 0.02, 0.13, 5.0)
+gy, gx = np.gradient(o.H, o.S)
+strmo = glatko((np.hypot(gx, gy) - 0.35) / 0.45)
+ravno = np.array((0.44, 0.27, 0.16)) + s2[..., None] * np.array((0.18, 0.12, 0.08)) + np.clip(s1, 0, None)[..., None] * np.array((0.22, 0.20, 0.16))
+odsjek = np.array((0.33, 0.15, 0.08)) + s2[..., None] * np.array((0.20, 0.11, 0.06))
+zemlja = ravno * (1 - strmo[..., None]) + odsjek * strmo[..., None]
+col = o.osnovne_boje()
+col[o.C != 40, :3] = np.where((o.C != 40)[..., None], (0.19, 0.36, 0.12), 0)[o.C != 40]
+vidljivo = np.clip(jac * (1.15 + 0.6 * s1), 0, 1)
+pe.oboji(col, vidljivo, zemlja)
+for put in PUTEVI:
+    pe.oboji(col, glatko((6.0 - udaljenost(X, Z, put)) / 3.0), (0.56, 0.46, 0.33))
+o.teren(col)
+
