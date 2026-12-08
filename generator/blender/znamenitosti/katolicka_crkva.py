@@ -131,3 +131,17 @@ p = W((LA0 + LA1) / 2, (LB0 + LB1) / 2); m.kutija(p[0], p[1], z0 + 3.5, LA1 - LA
 m.kutija(p[0], p[1], z0, LA1 - LA0, LB1 - LB0, 0.2, ang, STAZA)
 p = W((LA0 + LA1) / 2, LB0 + 1.2); m.kutija(p[0], p[1], z0 + 0.2, 2.2, 0.9, 0.95, ang, BIJELO)
 
+# ---------------------------------------- dvorište ---------------------------------------------------
+ograda = [B(p) for p in ((433.0, -240.0), (486.0, -280.0))]
+parcela = [B(p) for p in ((433, -240), (486, -280), (519, -240), (527, -229), (510, -215), (472, -187), (465, -195), (457, -205))]
+jz = (B((433, -240)), B((457, -205)))                    # uz jugozapadnu i južnu među ostaje red drveća
+def od_duzi(q, a, b):
+    t = max(0.0, min(1.0, (q - a).dot(b - a) / (b - a).length_squared)); return (q - a.lerp(b, t)).length
+def smeta(q):                                            # na satelitu je oko crkve otvoren travnjak
+    return unutra(parcela, q) and od_duzi(q, *jz) > 5.0 and od_duzi(q, B((457, -205)), B((510, -215))) > 9.0
+ocisti_zelenilo(smeta)
+staza = smjer_ccw([Vector(W(a, b)) for a, b in ((-8.2, -1.3), (TA0 - 2.8, -1.3), (TA0 - 2.8, 1.3), (-8.2, 1.3))])
+ploha_po_terenu(m, staza, lambda p: zt(p.x, p.y) + 0.09, STAZA, 1.2)
+# opsega staze oko crkve
+for a0, a1, b0, b1 in ((-1.0, 25.5, -POLA - 1.3, -POLA - 0.2), (-1.0, 12.8, POLA + 0.2, POLA + 1.3)):
+    ploha_po_terenu(m, P4(a0, a1, b0, b1), lambda p: zt(p.x, p.y) + 0.08, STAZA, 1.5)
