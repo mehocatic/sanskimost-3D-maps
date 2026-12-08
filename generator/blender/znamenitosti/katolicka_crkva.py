@@ -73,3 +73,18 @@ for s in (-4.2, 4.2):
     lucni(W(0, s), v, -u, 0.95, 2.3, z0 + 1.9)
     p = W(-0.14, s); kriz(p, z0 + 5.0, 1.0, v, 0.12, BIJELO)
 
+# ---------------------------------------- zvonik ---------------------------------------------------
+TA0, TA1, TP, TV = -1.6, 2.6, 2.1, 19.6
+T = P4(TA0, TA1, -TP, TP)
+for i in range(4):
+    L, t, n, blok, ploha, tacka = lice(T, m, i, z0)
+    ploha(0, L, 0, 0.7, SOKL, 0.02); ploha(0, L, 0.7, TV, OPEKA)
+    for s in (0.18, L - 0.18): blok(s, 0.0, 0.36, 0.1, TV, SVIJETLO)
+    for h in (STREHA - 0.2, 11.4, 15.2, TV - 0.3): blok(L / 2, h, L + 0.3, 0.18, 0.3, SVIJETLO)
+    if n.dot(u) < 0.9:                                   # istočna strana je u krovu broda
+        lucni(tacka(L / 2, 0), t, n, 0.85, 2.2, z0 + 12.1)
+        for s in (L / 2 - 0.55, L / 2 + 0.55): lucni(tacka(s, 0), t, n, 0.75, 2.5, z0 + 16.0, SVIJETLO, boja('#2a2f38'))
+    # mali zabat u dnu šiljka
+    obje_strane(m, [tacka(0, TV, 0.06), tacka(L, TV, 0.06), tacka(L / 2, TV + 1.7, 0.06)], OPEKA)
+    greda(m, tacka(0, TV, 0.1), tacka(L / 2, TV + 1.75, 0.1), 0.2, SVIJETLO)
+    greda(m, tacka(L, TV, 0.1), tacka(L / 2, TV + 1.75, 0.1), 0.2, SVIJETLO)
