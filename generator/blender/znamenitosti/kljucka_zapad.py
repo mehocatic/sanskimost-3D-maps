@@ -108,3 +108,18 @@ k.blok(0.54 * k.L, 8.05, 2.3, 0.45, 0.18, boja('#d8d0bc'), -0.3)
 k.dvovodni(1.4, CRIJEP_T, pre=0.2)
 k.plocnik()
 
+# ============================================ bež trospratnica (18) =====================================
+BEZ3 = boja('#c4a582'); ROZE = boja('#dcb1a0'); KAPAK = boja('#7a5b48')
+k = Kuca(m, col, 'w1564244787', 9.5, BEZ3, sokl=boja('#8d7a6c'), etaze=3)
+k.pojas(0.45, 3.1, ROZE, 0.03)
+k.izlog(0.06, 0.34, 0.6, 2.75, BIJELO, polja=3)
+k.vrata(0.46, 0.9, 2.7, boja('#7a3a34'))
+k.izlog(0.60, 0.94, 0.4, 2.8, boja('#8a4038'), polja=3)
+for f in (0, 1):
+    z = 3.35 + f * 2.95
+    for t, w in ((0.24, 0.95), (0.72, 1.9)):
+        k.prozor(t, w, z + 0.7, z + 2.2, boja('#b39a80'), roleta=(0.55, KAPAK), precke=1 if w > 1 else 0)
+k.oluk(0.015, boja('#4a4038'))
+k.ravni(boja('#615a55'), 0.75, boja('#3e3835'))
+k.plocnik()
+
