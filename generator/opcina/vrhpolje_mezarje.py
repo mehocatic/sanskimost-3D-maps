@@ -155,3 +155,16 @@ def poklopac(r, h, boja, dolje=False):
 
 
 prsten(3.6, hpv - 0.6, 3.6, hpv + 0.35, PLOCE); poklopac(3.6, hpv + 0.35, PLOCE)
+stubovi_p = osmo(2.9, hpv + 0.35, 0.5)
+for i in range(8):
+    a, b = stubovi_p[i], stubovi_p[(i + 1) % 8]
+    m.kutija(a[0], a[1], hpv + 0.35, 0.34, 0.34, 2.45, math.atan2(a[1] + pz, a[0] - px), BIJ)
+    n = 10
+    for k in range(n):                                       # luk između stubova: puni dio iznad krivulje
+        f0, f1 = k / n, (k + 1) / n
+        q0 = (a[0] + (b[0] - a[0]) * f0, a[1] + (b[1] - a[1]) * f0)
+        q1 = (a[0] + (b[0] - a[0]) * f1, a[1] + (b[1] - a[1]) * f1)
+        d0 = hpv + 2.45 + 0.7 * math.sqrt(max(0.0, 1 - (2 * f0 - 1) ** 2))
+        d1 = hpv + 2.45 + 0.7 * math.sqrt(max(0.0, 1 - (2 * f1 - 1) ** 2))
+        p = [(*q0, d0), (*q1, d1), (*q1, hpv + 3.35), (*q0, hpv + 3.35)]
+        m.poly(p, BIJ); m.poly(p[::-1], BIJ)
