@@ -99,3 +99,20 @@ def sekcija(L, blok, ploha, tacka, od_istoka):
     blok(s, 2.68, 3.4, 0.08, 0.1, STREHA, 1.3)
     blok(s, -0.5, 2.3, 3.4, 0.62, boja('#8f8a80'))
     for k_ in (-1.35, 1.35): blok(s + k_, -0.5, 0.3, 3.4, 1.35, BETON)
+    # prozori uz stubište
+    d_p = d_u + 0.1
+    for f in range(1, SPRATOVA):
+        prozor(ploha, od_istoka(d_p), G + f * KAT + 0.55, 1.05, 1.3, 0.0, 0.9)
+    # izbačeni dio na gornja dva sprata
+    d_e = zid_b + 3.7; s = od_istoka(d_e)
+    blok(s, G + 3 * KAT + 0.1, 2.4, 0.7, 2 * KAT, ZUTA)
+    for f in (3, 4): prozor(ploha, s, G + f * KAT + 0.95, 1.1, 1.25, 0.7)
+    for f in (0, 1, 2): prozor(ploha, s, G + f * KAT + 0.95, 1.1, 1.25)
+    oluk(blok, od_istoka(L - 3.4))
+    # stub balkona na zapadnom uglu, na izbačenom dijelu; dva sprata zastakljena
+    s = od_istoka(L - 1.6)
+    blok(s, 0.0, 3.0, 0.45, H - 0.1, ZUTA)
+    garaza(ploha, s, 2.2, 0.45)
+    for f in range(SPRATOVA):
+        balkon(blok, ploha, s, G + f * KAT, 3.0, 1.05, f in (2, 3), 0.45)
+
