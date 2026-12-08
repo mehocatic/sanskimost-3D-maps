@@ -113,3 +113,9 @@ for v in (0.04, 0.96):
     pe.greda(m, (greda_a[0], -greda_a[1], o.h_at(*greda_a) + 2.0), (greda_b[0], -greda_b[1], o.h_at(*greda_b) + 2.0), 0.12, 0.12, STOLARIJA)
 m.objekat(o.kolekcija('Škola'), kit.mat_atribut(o.ime + ' · škola', 0.8))
 
+o.putevi()
+selo.kuce(o, [(zx, zz, du * 0.75)])
+slobodno = [DVORISTE, igr] + ([PODACI['pijesak']] if PODACI['pijesak'] else [])
+o.zauzmi([(zx + a, zz + b) for a in range(-12, 13, 2) for b in range(-12, 13, 2)], 1.5)
+selo.zelenilo(o, slobodno)
+o.zavrsi()
