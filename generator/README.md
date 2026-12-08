@@ -173,3 +173,5 @@ Jezernicama od Mašinskog mosta (ukupno oko 1 km; trase po satelitskim snimcima,
   Mapama trajno zatvoren i nije posebno modeliran.
 - `lijeva_obala`: ugao oko Šehidskog spomen-obilježja i asfalt na spoju cesta iz Centar.blend i generatora.
 - `krovovi.py` nije modul nego zajednički dijelovi (kosi krov, prozori, lukovi, klupa).
+
+GAT i apoteka Eše crta samo modul `firme` (ranije ih je `bitne_zgrade` crtao drugi put preko toga).
