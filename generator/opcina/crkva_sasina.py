@@ -68,3 +68,11 @@ def krst(d, u, v, h, vis, rgb=KAPA, debljina=0.1):
     """krst okrenut pročelju: poprečna prečka ide po širini crkve"""
     d.kvadar(u, v, h, debljina, debljina, vis, rgb)
     d.kvadar(u, v, h + vis * 0.62, debljina, vis * 0.6, debljina, rgb)
+
+
+def dvovodni(d, u0, u1, cv, pola, h, uspon, rgb, rub=VIJENAC):
+    """krov sa sljemenom po osi u"""
+    for s in (-1, 1):
+        d.poly([(u0, cv + s * pola, h), (u1, cv + s * pola, h), (u1, cv, h + uspon), (u0, cv, h + uspon)][::s * -1], rgb)
+        d.kvadar((u0 + u1) / 2, cv + s * pola, h - 0.18, u1 - u0, 0.14, 0.2, rub)
+    d.kvadar((u0 + u1) / 2, cv, h + uspon - 0.05, u1 - u0, 0.22, 0.14, rub)
