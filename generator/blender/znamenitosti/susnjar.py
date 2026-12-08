@@ -112,3 +112,13 @@ for s in (-1, 1):
 pr = prsten(2.6, 0.0, 10, 0.0, 1.0, 1.0); pr2 = prsten(2.5, 0.35, 10, 0.0, 1.0, 1.0)
 plast(pr, pr2, (PLOCA_T,)); obje_strane(m, pr2, PLOCA)
 
+# ---------------------------------------- staza od ulice ----------------------------------------------
+i0 = max(range(len(PLATO)), key=lambda i: normala(PLATO, i).y + 0.001 * (PLATO[(i + 1) % len(PLATO)] - PLATO[i]).length)
+s0 = (PLATO[i0] + PLATO[(i0 + 1) % len(PLATO)]) / 2
+s1 = B((1322.0, 436.0))
+d = s1 - s0; nn = Vector((-d.y, d.x)).normalized() * 1.5
+ploha_po_terenu(m, smjer_ccw([s0 - nn, s1 - nn, s1 + nn, s0 + nn]), lambda p: zt(p.x, p.y) + 0.07, STAZA, 1.5)
+ocisti_zelenilo(lambda q: abs((q - s0).cross(d.normalized())) < 3.0 and 0 < (q - s0).dot(d.normalized()) < d.length)
+
+m.objekat(col, kit.mat_atribut('Šušnjar · boje', 0.55))
+log('Šušnjar: plato na %.2f, spomenik %.1f m' % (zp, 13.4 * MJ))
