@@ -39,3 +39,10 @@ for osm in ('w1080811875', 'w1080811882'):
             for z in (3.9, 6.9):
                 ploha(s - 0.72, s + 0.72, z - 0.08, z + 1.6, BIJELO, 0.04)
                 ploha(s - 0.62, s + 0.62, z, z + 1.5, STAKLO, 0.07)
+            if ulica and j % 2 == 0:                          # zaobljeni balkoni
+                for z in (3.35, 6.35):
+                    luk = [(s + 1.25 * math.cos(math.pi * (1 - k_ / 6)), 0.95 * math.sin(math.pi * k_ / 6)) for k_ in range(7)]
+                    obje_strane(m, [tacka(a, z, d) for a, d in luk], KREM_T)
+                    for (a0, d0), (a1, d1) in zip(luk, luk[1:]):
+                        obje_strane(m, [tacka(a0, z, d0), tacka(a1, z, d1), tacka(a1, z + 0.95, d1), tacka(a0, z + 0.95, d0)], BIJELO)
+                        greda(m, tacka(a0, z + 1.0, d0), tacka(a1, z + 1.0, d1), 0.07, CRNO)
