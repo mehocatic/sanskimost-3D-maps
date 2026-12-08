@@ -27,3 +27,15 @@ for i in range(len(P)):
         s = 1.5
         while s <= L * 0.55: ploha(s - 0.05, s + 0.05, 5.2, 7.4, BIJELO, 0.08); s += 2.2
 
+# staklena stijena: gledano s ceste od otprilike petine do dvije trećine širine
+L, u, n, blok, ploha, tacka = lice(P, m, pr, z0)
+od, do = L * 0.17, L * 0.67
+ploha(od, do, 0.1, 6.9, STAKLO, 0.06)
+br = int((do - od) / 2.0)
+for j in range(br + 1):
+    s = od + (do - od) * j / br; ploha(s - 0.08, s + 0.08, 0.1, 6.9, PLAVA, 0.09)
+for z in (0.1, 2.4, 3.9, 5.4, 6.9): ploha(od, do, z - 0.08, z + 0.08, PLAVA, 0.1)
+ulaz = od + (do - od) * 0.86
+ploha(ulaz - 1.2, ulaz + 1.2, 0.05, 2.7, BIJELO, 0.12); ploha(ulaz - 1.05, ulaz + 1.05, 0.1, 2.55, STAKLO, 0.14)
+ploha(ulaz - 0.04, ulaz + 0.04, 0.1, 2.55, BIJELO, 0.16)
+ploha(0.4, od - 0.3, 0.5, 6.9, boja('#dfe3e4'), 0.05)               # svijetli ostakljeni dio lijevo
