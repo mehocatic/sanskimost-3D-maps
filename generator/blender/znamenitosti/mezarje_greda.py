@@ -150,3 +150,40 @@ for a, b in zip(rub, rub[1:]):
         greda(m, (p.x, p.y, zp - 0.1), (p.x, p.y, zp + 1.15), 0.12, OGRADA)
         for h in (0.55, 1.05): greda(m, (p.x, p.y, zp + h), (q.x, q.y, zq + h), 0.06, OGRADA)
 
+# ---------------------------------------------------------------- kapija ----------------------------------------
+# sredina velikog luka stoji na putu; zid je okomit na prilaz, lice gleda na zapad
+G = B((854.5, 321.2))
+ULAZ = (B((871.6, 325.9)) - B((844.6, 319.7))).normalized()   # smjer ulaska
+LIJEVO = Vector((-ULAZ.y, ULAZ.x))
+ang_g = math.atan2(LIJEVO.y, LIJEVO.x)
+z0 = zt(G.x, G.y)
+
+
+def gt(s, van=0.0):
+    """tačka na kapiji: s ulijevo od sredine velikog luka, van prema prilazu"""
+    return G + LIJEVO * s - ULAZ * van
+
+
+def blok(s0, s1, za, zb, rgb, dub=0.65, van=0.0):
+    c = gt((s0 + s1) / 2, van); m.kutija(c.x, c.y, z0 + za, s1 - s0, dub, zb - za, ang_g, rgb)
+
+
+def zidano(s0, s1, za, zb):
+    """kameni zid u redovima blokova nejednake nijanse"""
+    red = 0; z = za
+    while z < zb - 0.02:
+        vis = min(0.26, zb - z); s = s0
+        while s < s1 - 0.02:
+            sir = min(s1 - s, rnd.uniform(0.32, 0.6) * (0.5 if s == s0 and red % 2 else 1.0))
+            blok(s, s + sir - 0.025, z, z + vis - 0.025, rnd.choice(KAMEN), 0.66)
+            s += sir
+        blok(s0 + 0.01, s1 - 0.01, z, z + vis, FUGA, 0.6)
+        z += vis; red += 1
+
+
+VEL, MAL = 2.35, 0.7                                      # polovina širine velikog i malog otvora
+SM = VEL + 0.8 + MAL                                      # sredina malog luka
+VRH = 4.3
+zidano(-VEL - 0.85, -VEL, -0.3, VRH - 0.35)               # desni stub
+zidano(VEL, VEL + 0.8, -0.3, VRH - 0.35)                  # srednji stub
+zidano(SM + MAL, SM + MAL + 0.7, -0.3, VRH - 0.35)        # lijevi stub
