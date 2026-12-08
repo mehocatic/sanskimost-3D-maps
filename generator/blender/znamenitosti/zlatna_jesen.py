@@ -30,3 +30,9 @@ Pz, z0z = zidovi('w1082021763', 6.9, 2)
 Pi, z0i = zidovi('w1082021764', 9.6, 3)
 krov_nad(m, (-1088.5, 146.8), 0.7, 38.0, 14.0, z0z + 6.9, 3.0, CRIJEP)
 krov_nad(m, (-1087.7, 154.6), 90.0, 8.0, 12.8, z0z + 6.9, 2.4, CRIJEP, zabat=BIJELO, pre=0.3)
+for x0_, x1_ in ((-1107.8, -1094.5), (-1081.0, -1069.8)):        # svjetlija strelica krova uz južnu stranu
+    a, b = B((x0_, 154.4)), B((x1_, 154.4)); c = (a + b) / 2; d = b - a
+    m.kutija(c.x, c.y, z0z + 6.75, d.length, 2.2, 0.18, math.atan2(d.y, d.x), CRIJEP_S)
+krov_nad(m, (-1058.9, 157.9), -91.6, 43.4, 12.9, z0i + 9.6, 3.0, CRIJEP)
+krov_nad(m, (-1074.5, 175.9), 1.8, 20.0, 10.4, z0i + 9.6, 2.5, CRIJEP)
+krov_nad(m, (-1068.6, 167.1), 1.8, 9.0, 7.8, z0i + 9.6, 1.9, CRIJEP)
