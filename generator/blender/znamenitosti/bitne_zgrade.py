@@ -1,6 +1,6 @@
 # Faza znamenitosti (generator): bitne javne zgrade i firme, po Google satelitu, Street Viewu i
 # fotografijama: policija, sud, dom zdravlja i bolnica, Robot, Bingo kod stadiona, Mega
-# Centar, autobuska stanica s peronima, džamije, GAT, Bosnia Granit i Eše.
+# Centar, autobuska stanica s peronima, GAT, Bosnia Granit i Eše.
 import bpy, os, sys, math, random
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -327,56 +327,7 @@ ang_bus = math.atan2(u.y, u.x)
 for t, rgb in ((0.22, boja('#e6e7e8')), (0.68, boja('#2b5ea8'))):
     q = A_ + u * (L * t) + v * 6.0; autobus((q.x, -q.y), ang_bus, rgb)
 
-# =============================================== džamije ============================================
-def prsten(c, r, z, br=8, faza=0.0):
-    return [(c.x + r * math.cos(faza + i * math.tau / br), c.y + r * math.sin(faza + i * math.tau / br), z) for i in range(br)]
-def tijelo(c, r0, r1, z0_, z1_, rgb, br=8):
-    a, b = prsten(c, r0, z0_, br, math.pi / br), prsten(c, r1, z1_, br, math.pi / br)
-    for i in range(br): m.poly([a[i], a[(i + 1) % br], b[(i + 1) % br], b[i]], rgb)
-
-def dzamija(osm, munara_vis=24.0, kupola=boja('#6f7a80')):
-    P = tlocrt(osm); z0 = min(zt(p.x, p.y) for p in P); H = 6.4; imena.append(osm)
-    ocisti_zelenilo(lambda t: (t - sredina(P)).length < 13)
-    for i in range(len(P)):
-        L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
-        ploha(0, L, -0.8, 0.6, SOKL); ploha(0, L, 0.6, H, BIJELO)
-        blok(L / 2, H - 0.15, L + 0.3, 0.25, 0.3, boja('#d9d2bf'))
-        br = int(L // 3.0)
-        for j in range(br):
-            s = (L - br * 3.0) / 2 + 3.0 * (j + 0.5)
-            ploha(s - 0.62, s + 0.62, 1.5, 4.3, boja('#cfc6ae'), 0.04)
-            ploha(s - 0.5, s + 0.5, 1.6, 4.1, STAKLO, 0.07)
-            m.poly([tacka(s - 0.5, 4.1, 0.07), tacka(s + 0.5, 4.1, 0.07), tacka(s + 0.25, 4.65, 0.07), tacka(s, 4.85, 0.07), tacka(s - 0.25, 4.65, 0.07)], STAKLO)
-    mansarda(m, P, z0 + H, 1.7, 2.6, 0.35, LIM_T, vrh=LIM)
-    c = sredina(P); r = min((c - (P[i] + P[(i + 1) % len(P)]) / 2).length for i in range(len(P))) * 0.7
-    tijelo(c, r, r, z0 + H + 1.7, z0 + H + 3.2, BIJELO)
-    nivoi = [(1.04, 0.0), (0.93, 0.36), (0.72, 0.66), (0.42, 0.87), (0.06, 0.98)]
-    for (r0, h0), (r1, h1) in zip(nivoi[:-1], nivoi[1:]):
-        tijelo(c, r * r0, r * r1, z0 + H + 3.2 + h0 * r, z0 + H + 3.2 + h1 * r, kupola, 12)
-    m.kutija(c.x, c.y, z0 + H + 3.2 + r * 0.95, 0.12, 0.12, 1.3, 0, ZUTA)
-    # munara na uglu
-    ug = max(P, key=lambda p: p.x - p.y * 0.3); q = ug + (ug - c).normalized() * 0.9
-    tijelo(q, 1.15, 1.05, z0 - 0.5, z0 + 7.0, BIJELO)
-    tijelo(q, 0.9, 0.75, z0 + 7.0, z0 + munara_vis * 0.72, BIJELO)
-    zb = z0 + munara_vis * 0.72
-    tijelo(q, 0.75, 1.5, zb - 0.6, zb, boja('#d9d2bf'), 10)
-    tijelo(q, 1.5, 1.5, zb, zb + 0.9, BIJELO, 10)
-    m.poly(prsten(q, 1.5, zb + 0.9, 10, math.pi / 10), LIM)
-    tijelo(q, 0.68, 0.64, zb, z0 + munara_vis, BIJELO)
-    tijelo(q, 0.9, 0.04, z0 + munara_vis, z0 + munara_vis + 5.2, kupola, 10)
-    m.kutija(q.x, q.y, z0 + munara_vis + 5.0, 0.1, 0.1, 1.0, 0, ZUTA)
-    # noću: kandilji oko šerefe i pod vrhom munare, a u džamiji svijetle svi prozori
-    oznaka(col, 'Kandilj', (q.x, q.y, zb + 0.9), r=1.7)
-    oznaka(col, 'Kandilj', (q.x, q.y, z0 + munara_vis + 0.1), r=1.05)
-    oznaka(col, 'Džamija svjetlo', (c.x, c.y, z0), r=max((p - c).length for p in P) + 1.0)
-    i = najbolja(P, (-0.6, 1)); ulaz(P, z0, i, boja('#6f7a80'), 2.8)
-    pod([(x, -y) for x, y in ((c.x - 11, c.y - 11), (c.x + 11, c.y - 11), (c.x + 11, c.y + 11), (c.x - 11, c.y + 11))], PLOCE, 0.04, ocisti=False)
-
-dzamija('w346175347', 25.0)
-dzamija('w387996518', 27.0, boja('#4f7f6a'))
-dzamija('w294800384', 22.0)
-
-# GAT i apoteka Eše su u modulu firme, a Bosnia Granit u modulu bosnia_granit.
+# GAT i apoteka Eše su u modulu firme, Bosnia Granit u modulu bosnia_granit, a džamije u modulu dzamije.
 
 # ======================================= džemat Kruhari-Jezernice ===================================
 P = tlocrt('ms_669_707'); z0 = min(zt(p.x, p.y) for p in P)
