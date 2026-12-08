@@ -221,3 +221,17 @@ blok(SM + MAL + 1.35, SM + MAL + 2.85, 1.15, 2.45, boja('#eef0ee'), 0.07, 1.62)
 blok(SM + MAL + 1.55, SM + MAL + 2.65, 1.95, 2.3, boja('#3d6fa8'), 0.03, 1.68)
 ocisti_zelenilo(lambda t: (t - G).length < 10)
 
+# ---------------------------------------------------------------- kućica i stabla --------------------------------
+k = B(KUCA); zk = zt(k.x, k.y)
+ocisti_zelenilo(lambda t: (t - k).length < 6)
+m.kutija(k.x, k.y, zk - 0.4, 6.4, 4.8, 3.2, 0.25, boja('#e7e4da'))
+ca, sa = math.cos(0.25), math.sin(0.25)
+ugao = lambda a_, b_, h: (k.x + a_ * ca - b_ * sa, k.y + a_ * sa + b_ * ca, zk + h)
+for sg in (-1, 1):
+    obje_strane(m, [ugao(-3.6, sg * 2.8, 2.7), ugao(3.6, sg * 2.8, 2.7), ugao(3.6, 0, 4.1), ugao(-3.6, 0, 4.1)], boja('#6f747a'))
+for kraj in (-3.2, 3.2):
+    obje_strane(m, [ugao(kraj, -2.4, 2.8), ugao(kraj, 2.4, 2.8), ugao(kraj, 0, 3.95)], boja('#e7e4da'))
+for a_ in (-1.9, 0.0, 1.9):
+    obje_strane(m, [ugao(a_ - 0.45, -2.43, 0.9), ugao(a_ + 0.45, -2.43, 0.9), ugao(a_ + 0.45, -2.43, 2.1), ugao(a_ - 0.45, -2.43, 2.1)],
+                boja('#46576a'))
+
