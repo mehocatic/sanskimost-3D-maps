@@ -1,6 +1,4 @@
 # Faza znamenitosti (generator): objekti na Sani po Google satelitu i fotografijama.
-# - ljetna terasa kluba Palazzo: drvena paluba na stubovima od staze do vode, crna ograda, stolovi,
-#   suncobrani, šank i natpis; natpis i na zapadnom zidu kluba
 # - restoran "Splav na Sani": plutajuća platforma na buradima s krovom na stubovima, kuhinjom,
 #   ogradom, stolovima i mostićem do obale; uz njega manji splav
 import bpy, os, sys, math, random
@@ -60,49 +58,6 @@ def stubovi(T, ang, L, W, z, korak=3.5):
             q = T(s, t); dno = min(zt(q.x, q.y), VODA) - 0.8
             kut(T, ang, s, t, dno, 0.26, 0.26, z - 0.4 - dno, GRED)
 
-# ======================================= terasa kluba Palazzo =======================================
-T, u, v, ang = okvir_((-48.8, 274.5), (0.34, 0.94))                       # duž obale
-L, W = 21.0, 10.0
-z = 0.45
-PT = smjer_ccw([T(s, t) for s, t in ((-L / 2 - 1, -W / 2 - 1), (L / 2 + 1, -W / 2 - 1), (L / 2 + 1, W / 2 + 1), (-L / 2 - 1, W / 2 + 1))])
-ocisti_zelenilo(lambda p: unutra(PT, p))
-stubovi(T, ang, L, W, z)
-paluba(T, ang, L, W, z)
-# v pokazuje prema rijeci ili kopnu; rijeka je zapadno (Blender -x)
-r = -1.0 if v.x > 0 else 1.0
-ograda(T, ang, (-L / 2, r * W / 2), (L / 2, r * W / 2), z)
-ograda(T, ang, (-L / 2, -r * W / 2), (-L / 2, r * W / 2), z)
-ograda(T, ang, (L / 2, -r * W / 2), (L / 2, r * W / 2), z)
-ograda(T, ang, (-L / 2, -r * W / 2), (-2.0, -r * W / 2), z)
-ograda(T, ang, (2.0, -r * W / 2), (L / 2, -r * W / 2), z)                  # ulaz sa staze
-for i, s in enumerate((-8.0, -4.2, -0.4, 3.4)):
-    sto(T, ang, s, r * 3.4, z, KREM if i % 2 == 0 else CRVENA)
-    sto(T, ang, s + 0.6, r * 0.2, z, CRVENA if i % 2 == 0 else KREM)
-# šank s krovom na sjevernoj/južnoj strani palube
-kut(T, ang, 8.0, 0, z, 2.6, 4.2, 1.1, GRED); kut(T, ang, 8.0, 0, z + 1.1, 2.8, 4.4, 0.08, KREM)
-for ds in (-1.5, 1.5):
-    for dt in (-2.3, 2.3): kut(T, ang, 8.0 + ds, dt, z, 0.14, 0.14, 2.9, CRNA)
-kut(T, ang, 8.0, 0, z + 2.9, 3.6, 5.2, 0.16, TAMNO)
-n_ = Vector((-u.x, -u.y)); q = T(8.0 - 1.85, 0)
-tekst(col, 'Natpis terasa', 'PALAZZO', (q.x, q.y, z + 2.55), n_, 0.55, 4.0, tuple(KREM), 1.5)
-# stubići sa svjetiljkama uz ogradu prema rijeci
-for s in (-10.2, -5.0, 0.2, 5.4, 10.2):
-    kut(T, ang, s, r * (W / 2 - 0.15), z, 0.1, 0.1, 2.4, CRNA)
-    kut(T, ang, s, r * (W / 2 - 0.15), z + 2.4, 0.3, 0.3, 0.3, boja('#f3e3ab'))
-# staza od terase do puta uz obalu
-a, b = T(0, -r * W / 2), T(0, -r * (W / 2 + 4.5))
-d = b - a; sir = Vector((-d.y, d.x)).normalized() * 1.6
-m.poly([(a.x - sir.x, a.y - sir.y, z), (a.x + sir.x, a.y + sir.y, z),
-        (b.x + sir.x, b.y + sir.y, zt(b.x, b.y) + 0.1), (b.x - sir.x, b.y - sir.y, zt(b.x, b.y) + 0.1)], DRVO[1])
-
-# natpis na zapadnom zidu kluba
-P = tlocrt('w227926269'); z0 = min(zt(p.x, p.y) for p in P)
-kandidati = [i for i in range(len(P)) if (P[(i + 1) % len(P)] - P[i]).length > 4]
-i = max(kandidati, key=lambda i: -normala(P, i).x)
-Lz, uz, nz, blok, ploha, tacka = lice(P, m, i, z0)
-blok(Lz / 2, 3.0, min(Lz - 0.6, 6.0), 0.1, 1.1, CRNA, 0.02)
-tekst(col, 'Natpis Palazzo', 'CLUB PALAZZO', tacka(Lz / 2, 3.55, 0.2), nz, 0.7, min(Lz - 1.0, 5.6), tuple(KREM), 2.0)
-
 # ============================================ splav na Sani =========================================
 T, u, v, ang = okvir_((-21.7, 366.0), (0.42, 0.91))
 L, W = 22.0, 11.5
@@ -160,4 +115,4 @@ for s in (-1.5, 0.5, 2.5):
     for t in (-1.93, 1.93): kut(T, ang, s, t, z + 0.9, 1.0, 0.07, 1.0, STAKLO)
 
 m.objekat(col, kit.mat_atribut('Na Sani · boje', 0.75))
-log('na Sani: terasa Palazzo, splav i manji splav')
+log('na Sani: splav i manji splav')

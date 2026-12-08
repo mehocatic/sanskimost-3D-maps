@@ -169,3 +169,10 @@ Jezernicama od Mašinskog mosta preko krivine na Ključkoj ( trase po satelitski
 fasadna opeka, crveni krov, zvonik na pročelju, apsida, lođa i travnjak s ogradom. `susnjar` je Memorijalni kompleks
 Šušnjar sa spomenikom žrtvama fašizma (Petar Krstić, 1970.): plato po OSM ogradi, skulptura (visina oko 17 m je
 procjena) i prorijeđen park. Natpisi i bijeli kameni križevi iz parka nisu modelirani jer im položaj nije potvrđen.
+
+## ZiraatBank i Club Palazzo
+
+`ziraat` je okrugla žuta zgrada na Trgu ljiljana (Street View 2024.): crveni pojas s natpisom, dva sprata stakla u
+žutoj rešetki i plitka siva kupola. `palazzo` je Club Palazzo: crvena fasada s natpisom na Ključkoj, sala iza nje i
+betonska terasa s crnim krovom prema Sani, podignuta iznad kamenog zida. Mjere terase i bočne strane su procjena.
+
