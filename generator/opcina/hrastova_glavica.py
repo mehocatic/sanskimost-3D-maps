@@ -80,3 +80,21 @@ for a in np.arange(-3.6, 2.3, 0.6):
             dvostrano([L(p, q, H0 + 0.13) for p, q in ((a, b), (a + 0.54, b), (a + 0.54, b + 0.54), (a, b + 0.54))],
                       mijesaj((0.50, 0.48, 0.42), (0.68, 0.66, 0.60), R.random()))
 
+# bijeli rebrasti zid: dva kraka i kratka stražnja stranica
+BIJELA, REBRO = (0.80, 0.79, 0.75), (0.66, 0.65, 0.62)
+ZIDOVI = [((0.8, -3.1), (-4.0, -0.95), 2.15, 2.0), ((-4.0, -0.95), (-4.0, 0.95), 2.0, 2.0), ((-4.0, 0.95), (0.8, 3.1), 2.0, 2.15)]
+for (ap, aq), (bp, bq), va, vb in ZIDOVI:
+    duz = math.hypot(bp - ap, bq - aq); t = ((bp - ap) / duz, (bq - aq) / duz); nn = (-t[1] * 0.09, t[0] * 0.09)
+    donji = [(ap + nn[0], aq + nn[1]), (bp + nn[0], bq + nn[1]), (bp - nn[0], bq - nn[1]), (ap - nn[0], aq - nn[1])]
+    for i, (h0_, h1_) in enumerate(((va, vb), (vb, vb), (vb, va), (va, va))):
+        p0, p1 = donji[i], donji[(i + 1) % 4]
+        dvostrano([L(*p0, H0), L(*p1, H0), L(*p1, H0 + h1_), L(*p0, H0 + h0_)], BIJELA)
+    dvostrano([L(*donji[0], H0 + va), L(*donji[1], H0 + vb), L(*donji[2], H0 + vb), L(*donji[3], H0 + va)], (0.70, 0.69, 0.66))
+    for k in range(1, int(duz / 0.28)):
+        f_ = k * 0.28 / duz
+        p, q = ap + (bp - ap) * f_, aq + (bq - aq) * f_
+        for s in (-1, 1):
+            x, z = L(p + nn[0] * s * 1.15, q + nn[1] * s * 1.15)
+            kut = math.atan2(-(E[1] * t[0] + N[1] * t[1]), E[0] * t[0] + N[0] * t[1])
+            m.kutija(x, -z, H0 - o.ZR, 0.10, 0.05, va + (vb - va) * f_, kut, REBRO)
+
