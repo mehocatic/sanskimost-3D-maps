@@ -93,3 +93,71 @@ for i in range(len(P)):
 ploha_krova(m, P, z0 + VIS - 0.05, boja('#8b8f93'))
 for x, z in ((-1045.0, -262.0), (-1040.0, -258.0)):
     q = B((x, z)); m.kutija(q.x, q.y, z0 + VIS, 1.4, 1.0, 0.7, 0.1, ROLETNA)
+
+# --------------------------------------------- bijela kuća ----------------------------------------------------
+K = tlocrt([(-1036.6, -236.4), (-1049.0, -237.2), (-1048.2, -253.2), (-1036.0, -253.0)])
+zk = min(zt(p.x, p.y) for p in K)
+STREHA = 8.3
+for i in range(len(K)):
+    L, u_, n, blok, ploha, tacka = lice(K, m, i, zk)
+    ploha(0.0, L, -1.0, STREHA, BIJELO)
+    if n.x > 0.8:                                               # prema ulici (s = od juga)
+        k = L / 16.6
+        br = 14                                                 # zatvoreno prizemlje od bijelih panela
+        for j in range(br):
+            ploha((j + 0.05) * L / br, (j + 0.95) * L / br, 0.25, 1.4, OKVIR, 0.06)
+            ploha((j + 0.05) * L / br, (j + 0.95) * L / br, 1.48, 2.75, OKVIR, 0.06)
+        ploha(0.0, L, 0.0, 2.9, boja('#d5d6d4'), 0.04)
+        blok(L / 2, 2.95, L + 0.2, 0.75, 0.14, ROLETNA)
+        for h in (3.6, 6.15):
+            prozor(ploha, blok, 2.9 * k, h + 0.35, 2.2, 1.3, 0.7)
+            prozor(ploha, blok, 14.0 * k, h + 0.35, 1.5, 1.3, 0.75)
+        for h in (3.2, 5.85):                                   # dva balkona s ogradom i cvijećem
+            ploha(5.6 * k, 11.4 * k, h, h + 2.35, boja('#d8d9d6'), 0.02)
+            ploha(7.0 * k, 9.6 * k, h + 0.1, h + 2.1, STAKLO, 0.04)
+            ploha(8.27 * k, 8.34 * k, h + 0.1, h + 2.1, OKVIR, 0.06)
+            blok(8.5 * k, h - 0.05, 6.2 * k, 1.25, 0.18, OKVIR)
+            blok(8.5 * k, h + 1.05, 6.2 * k, 0.07, 0.08, TAMNO, 1.17)
+            for j in range(22):
+                blok((5.45 + j * 0.29) * k, h + 0.13, 0.05, 0.05, 0.95, TAMNO, 1.18)
+            for j in range(7):
+                s = (5.7 + j * 0.93) * k
+                blok(s, h + 1.12, 0.4, 0.3, 0.2, DRVO, 1.1)
+                blok(s, h + 1.3, 0.36, 0.32, 0.22, rnd.choice((CVIJET, LIST, CVIJET)), 1.09)
+                blok(s + 0.1, h + 0.35, 0.18, 0.12, 0.75, LIST, 1.22)
+        for s in (0.35, L - 0.35):
+            blok(s, 0.0, 0.14, 0.12, STREHA, TAMNO)
+    else:
+        br = max(1, int(L // 3.8))
+        for j in range(br):
+            for h in (1.1, 3.9, 6.5):
+                prozor(ploha, blok, (j + 0.5) * L / br, h, 1.2, 1.25, 0.4 if h > 2 else 0.0)
+
+# tamni četverovodni krov sa sljemenom sjever-jug i zabatom prema ulici
+
+
+def t(x, z, h):
+    q = B((x, z)); return (q.x, q.y, zk + h)
+
+
+kr = [(-1035.6, -235.5), (-1050.0, -236.3), (-1049.2, -253.4), (-1035.1, -253.2)]
+s0, s1 = (-1042.8, -241.8), (-1042.4, -248.6)
+for tacke in (((0, 1), (s0,)), ((1, 2), (s1, s0)), ((2, 3), (s1,)), ((3, 0), (s0, s1))):
+    (a, b), vrh = tacke
+    obje_strane(m, [t(*kr[a], STREHA), t(*kr[b], STREHA)] + [t(*p, STREHA + 2.9) for p in vrh], KROV)
+for a, b in zip(kr, kr[1:] + kr[:1]):
+    greda(m, t(*a, STREHA - 0.05), t(*b, STREHA - 0.05), 0.35, TAMNO)
+greda(m, t(*s0, STREHA + 2.95), t(*s1, STREHA + 2.95), 0.28, TAMNO)
+# istaknuti zabat nad balkonima
+a, b, v = (-1034.9, -241.6), (-1034.7, -248.4), (-1034.8, -245.0)
+leda = (-1041.0, -245.0)
+for p in (a, b):
+    obje_strane(m, [t(*p, 8.55), t(*v, 10.7), t(*leda, 10.7), t(-1040.0, p[1], 8.55)], KROV)
+    greda(m, t(*p, 8.55), t(*v, 10.7), 0.3, TAMNO)
+obje_strane(m, [t(-1036.1, -242.2, STREHA - 0.1), t(-1036.0, -247.8, STREHA - 0.1), t(-1036.0, -245.0, 10.4)], BIJELO)
+# istureni južni dio s vlastitim malim krovom
+q = B((-1036.0, -238.4)); m.kutija(q.x, q.y, zk + 2.9, 1.4, 3.4, 5.4, 0.04, BIJELO)
+for h in (3.9, 6.5):
+    m.kutija(q.x + 0.72, q.y, zk + h, 0.06, 1.2, 1.2, 0.04, STAKLO)
+for s in (-1, 1):
+    obje_strane(m, [t(-1034.9, -238.4 - s * 2.1, 8.3), t(-1034.9, -238.4, 9.5), t(-1039.0, -238.4, 9.5), t(-1039.0, -238.4 - s * 2.1, 8.3)], KROV)
