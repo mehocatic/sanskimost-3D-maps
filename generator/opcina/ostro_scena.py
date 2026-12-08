@@ -15,6 +15,7 @@ import kit
 import zgrade as ZG
 sys.path.insert(0, OVDJE)
 import dzamije_sela as DS
+import crkva_sasina as CS
 
 POSAO = citaj(sys.argv[sys.argv.index('--') + 1])
 k = konfig(); ZR = k['z_ref']; D = bpy.data
@@ -22,6 +23,10 @@ ob = citaj(izlaz('ostro', 'objekti.json'))
 # džamije s vlastitim modelima: njihova mjesta, bez generičkih kuća pod njima
 ob['bogomolje'] = DS.sredi(ob['bogomolje'])
 ob['zgrade'] = [z for z in ob['zgrade'] if not DS.zauzeto(sum(p[0] for p in z['points']) / len(z['points']), sum(p[1] for p in z['points']) / len(z['points']))]
+# crkva u Sasini s dvorištem: bez generičke crkve, kuća i nišana pod njom
+ob['bogomolje'] = CS.sredi(ob['bogomolje'])
+ob['groblja'] = CS.bez_groblja(ob['groblja'])
+ob['zgrade'] = [z for z in ob['zgrade'] if not CS.zauzeto(sum(p[0] for p in z['points']) / len(z['points']), sum(p[1] for p in z['points']) / len(z['points']))]
 X0, Z0, T, P = ob['x0'], ob['z0'], ob['korak'], ob['piksel']
 H = np.load(izlaz('ostro', 'H.npy'), mmap_mode='r'); H0 = np.load(izlaz('ostro', 'H0.npy'), mmap_mode='r')
 TLO = np.load(izlaz('ostro', 'tlo.npy'), mmap_mode='r')
@@ -206,7 +211,7 @@ def teren(V, rect, bb):
     tb = (co[:, 0].min(), -co[:, 1].max(), co[:, 0].max(), -co[:, 1].min())          # x0, z0, x1, z1 mreže
     a = max(0, int((tb[0] - X0) / P) - 2); b = min(TLO.shape[1], int((tb[2] - X0) / P) + 3)
     c = max(0, int((tb[1] - Z0) / P) - 2); d = min(TLO.shape[0], int((tb[3] - Z0) / P) + 3)
-    rgb = np.asarray(TLO[c:d, a:b])
+    rgb = CS.zatravi(np.asarray(TLO[c:d, a:b]), TLO, X0, Z0, P, a, c)
     slika = np.ones((d - c, b - a, 4), np.float32); slika[..., :3] = rgb[::-1] / np.float32(255)
     img = D.images.new('tlo-komad', b - a, d - c, alpha=True); img.pixels.foreach_set(slika.ravel()); img.update()
     uv = me.uv_layers.new(name='uv')
@@ -378,6 +383,7 @@ def gradi_zgrade(V, rect, bb):
     m = kit.Mreza('Posebno')
     for b in ob['bogomolje']:
         if unutar(b['x'], b['z'], bb) and not DS.gradi(m, b, h_at): gradi_bogomolju(m, b)
+    if unutar(*CS.CENTAR, bb, 110.0): CS.gradi(m, h_at)
     for n in dodiruje(OG, bb):                          # mezarja i groblja: sitni bijeli nišani
         p = ob['groblja'][n]; r = random.Random(int(abs(p[0][0]) * 17 + abs(p[0][1])))
         xs = [a for a, _ in p]; zs = [b for _, b in p]
@@ -412,7 +418,7 @@ def gradi_stabla(V, rect, bb):
     h = visine(H, x, z) - ZR
     px, py = V.piksel(x, z, h + 5)
     m = (px >= rect[0]) & (px <= rect[2]) & (py >= rect[1]) & (py <= rect[3])
-    for zx, zz, zr in DS.ZONE: m &= (x - zx) ** 2 + (z - zz) ** 2 > zr * zr          # bez drveća kroz džamije
+    for zx, zz, zr in DS.ZONE + CS.ZONE: m &= (x - zx) ** 2 + (z - zz) ** 2 > zr * zr          # bez drveća kroz džamije
     n, x, z, h = n[m], x[m], z[m], h[m]
     if not len(n): return 0
     vel = SVEL[n] / 100.0; vrsta = SVRSTA[n]; rot = np.mod(x * 12.9898 + z * 78.233, math.tau)
