@@ -21,6 +21,76 @@
     "mulez": {"opis": "detaljno ostrvo: Mulež, stijena s via ferratom i visećim mostom", "x": [11100, 11950], "z": [13250, 14000], "korak": 1.5, "m_po_pikselu": 0.25},
     "jama-zvecarka": {"opis": "detaljno ostrvo: spomen-obilježje Jama Zvečarka uz cestu Lušci Palanka - Bosanska Krupa", "x": [-25240, -24940], "z": [-1300, -1000], "korak": 1.0, "m_po_pikselu": 0.12},
     "hrastova-glavica": {"opis": "detaljno ostrvo: spomen-obilježje na jami Hrastova glavica", "x": [-14490, -14190], "z": [-8795, -8495], "korak": 1.0, "m_po_pikselu": 0.12},
+    "kerkezova": {
+      "opis": "Kerkezova pećina uz put prema Bosanskoj Krupi",
+      "x": [-20550, -20250],
+      "z": [1825, 2125],
+      "korak": 1.0,
+      "m_po_pikselu": 0.12
+    },
+    "dvogrla": {
+      "opis": "pećina Dvogrla na Grmeču",
+      "x": [-5525, -5285],
+      "z": [12860, 13100],
+      "korak": 1.0,
+      "m_po_pikselu": 0.12
+    },
+    "celic": {
+      "opis": "Čelić pećina na Grmeču",
+      "x": [-5985, -5745],
+      "z": [11645, 11885],
+      "korak": 1.0,
+      "m_po_pikselu": 0.12
+    },
+    "japra-izvor": {
+      "opis": "izvor Japre",
+      "x": [-21035, -20735],
+      "z": [-1340, -1040],
+      "korak": 1.0,
+      "m_po_pikselu": 0.12
+    },
+    "kop-majdan": {
+      "opis": "površinski kop kod Starog Majdana",
+      "x": [-5960, -5060],
+      "z": [-8765, -7865],
+      "korak": 2.5,
+      "m_po_pikselu": 0.28
+    },
+    "usorci": {
+      "opis": "područna škola Usorci",
+      "x": [2925, 3225],
+      "z": [-9790, -9490],
+      "korak": 1.5,
+      "m_po_pikselu": 0.14
+    },
+    "pancic": {
+      "opis": "osnovna škola Josif Pančić",
+      "x": [12205, 12505],
+      "z": [8195, 8495],
+      "korak": 1.5,
+      "m_po_pikselu": 0.14
+    },
+    "hrustovo": {
+      "opis": "šehidsko spomen-obilježje u Hrustovu",
+      "x": [3870, 4170],
+      "z": [10125, 10425],
+      "korak": 1.5,
+      "m_po_pikselu": 0.12
+    },
+    "vrhpolje": {
+      "opis": "spomenik poginulim borcima i civilnim žrtvama u Vrhpolju",
+      "x": [6270, 6570],
+      "z": [10650, 10950],
+      "korak": 1.5,
+      "m_po_pikselu": 0.12
+    },
+    "vrhpolje-most": {
+      "opis": "spomenik kod mosta u Vrhpolju",
+      "x": [5285, 5705],
+      "z": [8395, 8815],
+      "korak": 1.5,
+      "m_po_pikselu": 0.14
+    },
     "proba-trg-ljiljana": {
       "opis": "Probni okvir 700 x 700 m oko Trga Ljiljana (uključuje most, Mahalu i džamiju)",
       "x": [
