@@ -48,3 +48,16 @@ def nacrtaj(o):
         krov(g, h + dh, h + dh, h + dh + sljeme, 0.0, LIM, RUB, ZID, 0.55)
         return g
 
+    # sjeverno krilo uz put, s ulazom na istočnom zabatu
+    N = tijelo(420, 207.4, 52.8, 11.2, 26.3, 7.2, 1.9, ('sjever', 'jug', 'zapad'))
+    tijelo(335.4, 212.3, 20.5, 11.0, 116.3, 7.2, 1.8, ('sjever', 'jug', 'istok'), dh=0.03)  # zapadno krilo
+    tijelo(388, 252, 22.0, 15.0, 116.3, 7.2, 2.2, ('sjever', 'jug', 'istok'), dh=0.06)      # srednji trakt prema igralištu
+    D = tijelo(341, 319, 20.5, 18.0, 116.3, 5.6, 1.7)                                       # dvorana
+    for ime in ('sjever', 'jug'):                                                           # visoki prozori dvorane
+        L, ploha, blok = D.strana(ime)
+        for j in range(5): prozor(ploha, L * (j + 0.5) / 5, 3.4, 2.4, 1.3, 3)
+    L, ploha, blok = D.strana('istok'); ploha(2.0, 3.8, 0.05, 2.4, (0.12, 0.13, 0.15), 0.12)
+    for u, v in ((-14.0, 0.0), (9.0, 0.0)):                                                 # dimnjaci sjevernog krila
+        N.kutija(u, v, 8.4, 0.9, 0.9, 2.8, ZID)
+        N.kutija(u, v, 11.2, 1.15, 1.15, 0.2, SOKL)
+
