@@ -235,3 +235,5 @@ for a_ in (-1.9, 0.0, 1.9):
     obje_strane(m, [ugao(a_ - 0.45, -2.43, 0.9), ugao(a_ + 0.45, -2.43, 0.9), ugao(a_ + 0.45, -2.43, 2.1), ugao(a_ - 0.45, -2.43, 2.1)],
                 boja('#46576a'))
 
+for p, v in KROSNJE:
+    drvo(col, p, v, rnd)
