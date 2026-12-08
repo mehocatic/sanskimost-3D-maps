@@ -39,3 +39,10 @@ def luk(m, tacka, s, sir, za, zp, rgb, van):
     pts += [tacka(s + r * math.cos(i * math.pi / 8), zp + r * math.sin(i * math.pi / 8), van) for i in range(9)]
     m.poly(pts, rgb)
 
+def klupa(m, p, kut, z, drvo, noga):
+    """klupa s naslonom, duža strana u smjeru kuta (radijani)"""
+    u = Vector((math.cos(kut), math.sin(kut))); v = Vector((-u.y, u.x))
+    m.kutija(p.x, p.y, z + 0.42, 2.0, 0.55, 0.1, kut, drvo)
+    q = p + v * 0.28; m.kutija(q.x, q.y, z + 0.55, 2.0, 0.1, 0.5, kut, drvo)
+    for st in (-0.8, 0.8):
+        q = p + u * st; m.kutija(q.x, q.y, z, 0.12, 0.5, 0.45, kut, noga)
