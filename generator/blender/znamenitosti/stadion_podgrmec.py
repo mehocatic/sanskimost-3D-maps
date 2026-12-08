@@ -79,8 +79,11 @@ def gol(sredina_s, sm, sir=7.32, vis=2.44):
 gol(3, 1); gol(LU - 3, -1)
 
 # ------------------------------------------ ograda terena ------------------------------------------
-ograda(m, [lok(0.5, 0.2), lok(LU - 0.5, 0.2), lok(LU - 0.5, LV - 0.2), lok(0.5, LV - 0.2), lok(0.5, 0.2)],
-       1.1, OGRADA, 2.6, (0.55, 1.0))
+# po fotografijama nema ograde oko cijelog terena: zelena ograda je pred tribinom i iza sjevernog gola
+OGRADA_Z = boja('#2f6b45')
+ograda(m, [lok(0.5, 0.2), lok(LU - 0.5, 0.2)], 1.1, OGRADA_Z, 2.6, (0.55, 1.0))
+ograda(m, [lok(-0.8, 0.2), lok(-0.8, LV)], 1.0, OGRADA_Z, 3.0, (0.9,))
+na_travi([(0, LV + 0.3), (68, LV + 0.3), (68, LV + 1.5), (0, LV + 1.5)], boja('#cfccc0'), 0.07)   # staza uz istočnu liniju
 
 # ------------------------------------- zapadna natkrivena tribina ----------------------------------
 P = tlocrt('w1080917710')
