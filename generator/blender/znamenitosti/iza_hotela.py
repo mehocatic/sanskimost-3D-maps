@@ -155,3 +155,28 @@ u_ = (P[(prema + 1) % len(P)] - P[prema]).normalized()
 duz = (P[(prema + 1) % len(P)] - P[prema]).length
 sir = (P[(prema + 2) % len(P)] - P[(prema + 1) % len(P)]).length
 krov_nad(m, (c.x, -c.y), math.degrees(math.atan2(u_.y, u_.x)), duz, sir, z0 + 2.9, 1.2, boja('#8e4a3a'), pre=0.35)
+
+# ============================================ bijela kuća s tamnim krovom (w959149489) ===================
+BIJELA = boja('#eceae3'); KAMEN = boja('#8d8474'); KROV_T = boja('#3c3b40')
+P = tlocrt('w959149489'); z0 = min(zt(p.x, p.y) for p in P)
+prema = max(range(len(P)), key=lambda i: normala(P, i).dot(Vector((-0.7, -0.7))))
+for i in range(len(P)):
+    L, u, n, blok, ploha, tacka = lice(P, m, i, z0)
+    ploha(0, L, -0.6, 3.0, KAMEN); ploha(0, L, 3.0, 6.0, BIJELA)
+    for t in (0.26, 0.74):
+        prozor(ploha, t * L, 1.4, 1.0, 2.3, okvir=boja('#4a4a4e'))
+        prozor(ploha, t * L, 1.5, 3.9, 5.3, okvir=boja('#4a4a4e'))
+    if i == prema:
+        ploha(L * 0.5 - 0.7, L * 0.5 + 0.7, 0.0, 2.4, boja('#4a342a'), 0.06)
+        blok(L * 0.5, 2.9, L * 0.55, 1.2, 0.16, BIJELA, 0.0)
+        for j in range(10): blok(L * 0.5 - L * 0.27 + j * L * 0.06, 3.05, 0.05, 0.05, 0.9, KROV_T, 1.1)
+        blok(L * 0.5, 3.95, L * 0.56, 0.1, 0.08, KROV_T, 1.07)
+c = sum(P, Vector((0.0, 0.0))) / len(P)
+u_ = (P[(prema + 1) % len(P)] - P[prema]).normalized()
+duz = (P[(prema + 1) % len(P)] - P[prema]).length
+sir = (P[(prema + 2) % len(P)] - P[(prema + 1) % len(P)]).length
+krov_nad(m, (c.x, -c.y), math.degrees(math.atan2(u_.y, u_.x)), duz, sir, z0 + 6.0, 2.2, KROV_T, pre=0.65)
+m.kutija(c.x + 1.2, c.y + 0.6, z0 + 6.8, 0.6, 0.6, 2.0, 0.7, KAMEN)
+
+m.objekat(col, kit.mat_atribut('Iza hotela · boje', 0.85))
+log('Iza hotela: dva bloka, garaže i bijela kuća')
