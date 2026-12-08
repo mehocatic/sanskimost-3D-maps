@@ -57,3 +57,15 @@ k.dvovodni(2.0, CRIJEP_T)
 k.dimnjak(0.45, 4.0, 2.4); k.dimnjak(0.75, 6.0, 2.2)
 k.plocnik()
 
+# ============================================ roza kuća s balkonom (w1080811878) =======================
+ROZA = boja('#e3a99d')
+k = Kuca(m, col, 'w1080811878', 6.5, ROZA)
+k.pojas(3.55, 5.7, boja('#e8ddd4'), 0.04, 0.1, 0.9)                           # uvučena lođa
+k.izlog(0.2, 0.78, 3.65, 5.5, BIJELO, polja=3, gore=0.5)
+k.balkon(0.5, k.L * 0.86, 3.45, 1.0, boja('#d8d2c8'), boja('#8c9094'))
+k.natpis(0.52, 4.0, 'PRODAJA', 0.3, 2.2, boja('#b3261e'), BIJELO)
+k.izlog(0.12, 0.42, 0.5, 2.9, BIJELO, polja=2)
+k.vrata(0.7, 2.2, 2.8, BIJELO, boja('#3d3a38'))
+k.dvovodni(1.7, CRIJEP)
+k.plocnik()
+
