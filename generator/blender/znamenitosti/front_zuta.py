@@ -87,3 +87,15 @@ def sekcija(L, blok, ploha, tacka, od_istoka):
         d = zid_b * (j + 0.5) / stupci
         for f in range(SPRATOVA):
             prozor(ploha, od_istoka(d), G + f * KAT + 0.95, min(1.5, zid_b / stupci - 0.5))
+    # ulaz: vrata, crijep nad njima, betonski zidići i popločana staza
+    d_u = max(1.2, zid_b + 1.5); s = od_istoka(d_u)
+    ploha(s - 0.95, s + 0.95, 0.25, 2.55, OKVIR_, 0.06)
+    for k_ in (-0.45, 0.45):
+        ploha(s + k_ - 0.33, s + k_ + 0.33, 0.55, 2.35, STAKLO, 0.09)
+    ploha(s + 1.15, s + 1.5, 1.25, 1.6, boja('#2f8a55'), 0.07)          # tabla s kućnim brojem
+    a, b = s - 1.7, s + 1.7
+    obje_strane(m, [tacka(a, 3.35, 0.02), tacka(b, 3.35, 0.02), tacka(b, 2.75, 1.35), tacka(a, 2.75, 1.35)], CRIJEP)
+    for k_ in (a, b): obje_strane(m, [tacka(k_, 3.35, 0.02), tacka(k_, 2.75, 1.35), tacka(k_, 2.75, 0.02)], STREHA)
+    blok(s, 2.68, 3.4, 0.08, 0.1, STREHA, 1.3)
+    blok(s, -0.5, 2.3, 3.4, 0.62, boja('#8f8a80'))
+    for k_ in (-1.35, 1.35): blok(s + k_, -0.5, 0.3, 3.4, 1.35, BETON)
