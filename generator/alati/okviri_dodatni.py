@@ -322,7 +322,7 @@ dodaj(ob('kljevacko-vrelo', 'Kljevačko vrelo', PRIRODA, [(krug(2596, -10214, 13
 # spomenik na mostu u Vrhpolju: samo betonska skulptura s jarbolom, ne cijeli most
 _v = O('vrhpolje-spomenik', visina=10)
 # skulptura s jarbolom: SP = rel(32, -69) u generator/opcina/vrhpolje_most.py (središte ostrva iz osi mosta)
-zamijeni('vrhpolje-most', [(rect(5517.4, -8538.0, 5517.4, -8538.0, 4.0), 22.0, 28.0)])
+pass
 # Korčanica: spomenik s bazenom i napušteni hotel kao jedan objekat
 _h = [(-18062, -8474), (-18046, -8517), (-18064, -8524), (-18080, -8481)]
 for o_ in OBJEKTI:
@@ -343,8 +343,8 @@ dodaj(
     zgrade_osm('mega-centar', 'Mega Centar', 'Trgovina', ['w731722141', 'w509629132']),
 )
 KORZO = {    # samo stvarne firme; izmišljene opisne nazive iz konfiguracije ne treba prikazivati
-    'w1081822605': 'Camel', 'w959149546': 'dm drogerie', 'w959149544': 'Sweet Snack', 'w510374623': 'Rent a quad',
-    'w510101782': 'Pekara Beki', 'w510101792': 'Dr. Bego', 'w1081822582': 'GameZone', 'w1081824428': 'La Scala caffe',
+    'w1081822605': 'Camel', 'w959149546': 'dm drogerie', 'w510374623': 'Rent a quad',
+    'w510101792': 'Dr. Bego', 'w1081822582': 'GameZone', 'w1081824428': 'La Scala caffe',
     'w387998907': 'Hotel Centar', 'w387998908': 'Kino Sana',
 }
 for oid, ime in KORZO.items():
@@ -376,13 +376,24 @@ for id_, ime, kljuc, vrsta, vis in (
     if kljuc and kljuc in OBR and OBR[kljuc]:
         OBJEKTI[:] = [o for o in OBJEKTI if o['id'] != id_]
         dodaj(iz_obrisa(id_, ime, vrsta, kljuc, visina=vis))
-for i, d in enumerate(OBR.get('front', [])):
-    dodaj(ob(f'front-{i}', 'Zgrada u Frontu', 'Stambena zgrada', [([tuple(q) for q in d['p']], d['z'], d['v'])]))
-for i, d in enumerate(OBR.get('front-fasade', [])):
-    dodaj(ob(f'front-fasada-{i}', 'Kula u Frontu', 'Stambena zgrada', [([tuple(q) for q in d['p']], d['z'], d['v'])]))
 # hotel CAT Deluxe
 for o_ in OBJEKTI:
-    if o_['id'] == 'cat-deluxe': o_['naziv'] = 'Hotel CAT Deluxe i Vita Nova'
+    if o_['id'] == 'cat-deluxe': o_['naziv'] = 'Vita Nova'
+dodaj(iz_obrisa('hotel-cat-deluxe', 'Hotel CAT Deluxe', 'Hotel', 'cat-hotel', visina=26))
+# Korzo cijeli, zaglađen obris
+dodaj(iz_obrisa('korzo', 'Korzo', ZNAM, 'korzo', 'Šetalište s trgovinama i kafićima.', visina=18))
+# Hotel Centar je veći od jedne OSM zgrade: s aneksom, jedan zaglađen okvir
+OBJEKTI[:] = [o for o in OBJEKTI if o['id'] != 'korzo-w387998907']
+dodaj(zgrade_osm('hotel-centar', 'Hotel Centar', ZNAM, ['w387998907', 'w387998909'], hull=True))
+# KORT: cijeli kompleks, sa halama iza i sa strane
+_k = O('kort', visina=10)
+_osm = [osm('w1081180660')]
+zamijeni('kort', [(prosiri(omotac_([q for p, _, _ in _k for q in p] + [q for p in _osm for q in p]), 1.5), _k[0][1], _k[0][2])])
+# zelena zgrada
+for o_ in OBJEKTI:
+    if o_['id'] == 'zelena-zgrada': o_['naziv'] = 'Fadingova zgrada'
+# spomenik na mostu u Vrhpolju: samo modelirani spomenik s jarbolom
+zamijeni('vrhpolje-most', [(rect(5526.0, -8536.0, 5526.0, -8536.0, 4.5), 22.0, 29.0)])
 
 
 def main():

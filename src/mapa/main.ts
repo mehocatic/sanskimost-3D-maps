@@ -290,6 +290,7 @@ async function pokreni() {
   viewer.addHandler('canvas-click', (e: { quick: boolean; position: { x: number; y: number } }) => {
     if (e.quick) odabir.klik(e.position.x, e.position.y);
   });
+  let pinSat = 0;
   function izaberi(c: Cilj) {
     if (ucitava) return;
     if (c.id && !op) { location.search = `?mjesto=${c.id}`; return; }   // izvan grada: na kartu općine
@@ -299,6 +300,8 @@ async function pokreni() {
     const objekat = c.kartica ? odabir.po(c.kartica) : null;
     odabir.otvori(objekat);
     trazeno = objekat ? null : c;
+    // oznaka s imenom se na dvije sekunde pokaže pa nestane sama
+    clearTimeout(pinSat); pinSat = window.setTimeout(() => { if (trazeno === c) trazeno = null; }, 2000);
     pin.querySelector('span')!.textContent = c.n;
     if (c.id) { doMjesta(op!.mjesta.find((m) => m.id === c.id)!); return; }
     const novi = c.ugao === undefined ? i : karta.pogledi.findIndex((q) => q.azimut === c.ugao);
