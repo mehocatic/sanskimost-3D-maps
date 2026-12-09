@@ -14,14 +14,14 @@ IZLAZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'okviri_obrisi.
 #   crop = (x0, y0, x1, y1) trokuti čije je težište unutra; dio = 'najveci' ili (x0, y0, x1, y1) težište dijela; zatvori = metara
 GRAD = 'grad'
 SPEC = {
-    'seja': (GRAD, r'^Trgovina SEJA\|Trgovina SEJA$', {}),
-    'tehnomobil': (GRAD, r'^Tehnomobil\|Tehnomobil$', {}),
-    'westal': (GRAD, r'^Westal\|Westal$', {}),
-    'milksan': (GRAD, r'^Milk-San\|Milk-San$', {}),
-    'sup': (GRAD, r'^ŠUP\|ŠUP$', {}),
-    'remus': (GRAD, r'^REMUS\|REMUS$', {}),
-    'cat': (GRAD, r'^CAT Deluxe, Vita Nova i praona\|CAT Deluxe i Vita Nova$', {}),
-    'sparkasse': (GRAD, r'^Sparkasse i BBI\|', {}),
+    'seja': (GRAD, r'^Trgovina SEJA\|Trgovina SEJA$', {'zgrade': 3.0, 'res': 1.0}),
+    'tehnomobil': (GRAD, r'^Tehnomobil\|Tehnomobil$', {'zgrade': 3.0, 'res': 1.0}),
+    'westal': (GRAD, r'^Westal\|Westal$', {'zgrade': 3.0, 'res': 1.0}),
+    'milksan': (GRAD, r'^Milk-San\|Milk-San$', {'zgrade': 3.0, 'res': 1.0}),
+    'sup': (GRAD, r'^ŠUP\|ŠUP$', {'zgrade': 3.0, 'res': 1.0}),
+    'remus': (GRAD, r'^REMUS\|REMUS$', {'zgrade': 3.0, 'res': 1.0, 'zatvori': 8.0}),
+    'cat': (GRAD, r'^CAT Deluxe, Vita Nova i praona\|CAT Deluxe i Vita Nova$', {'zgrade': 3.0, 'res': 1.0}),
+    'sparkasse': (GRAD, r'^Sparkasse i BBI\|', {'zgrade': 3.0, 'res': 1.0}),
     'hifa': (GRAD, r'^HIFA Petrol\|HIFA · (dijelovi|garaza|nadstresnica)$', {}),
     'pumpa-ina': (GRAD, r'^Pumpe\|Pumpa · INA$', {}),
     'pumpa-ep': (GRAD, r'^Pumpe\|Pumpa · EP$', {}),
@@ -29,9 +29,9 @@ SPEC = {
     'pumpa-cavkunovic': (GRAD, r'^Pumpe\|Pumpa · Čavkunović$', {}),
     'pumpa-cat': (GRAD, r'^Pumpe\|Pumpa · CAT$', {}),
     'stadion': (GRAD, r'^Stadion Podgrmeč\|', {}),
-    'partizan': (GRAD, r'^Igralište Partizan\|', {}),
+    'partizan': (GRAD, r'^Igralište Partizan\|', {'ispod': 7.0, 'res': 1.0}),
     'kort': (GRAD, r'^KORT\|', {}),
-    'olimpija': (GRAD, r'^Bazeni Olimpija\|Bazeni Olimpija$', {}),
+    'olimpija': (GRAD, r'^Bazeni Olimpija\|Bazeni Olimpija$', {'zgrade': 3.0, 'res': 1.0, 'hull': True}),
     'hipodrom': (GRAD, r'^Hipodrom i Bazeni Sanski Most\|(Hipodrom i bazeni|Hipodrom · trava)$',
                  {'crop': (900, -2560, 1340, -2100), 'res': 1.0, 'dio': 'najveci', 'minpl': 100}),
     'bazeni': (GRAD, r'^Hipodrom i Bazeni Sanski Most\|(Hipodrom i bazeni|Hipodrom · trava)$',
@@ -40,33 +40,40 @@ SPEC = {
     'masinski': (GRAD, r'^Mašinski most\|Mašinski most · (ploča|railway)', {}),
     'karica': (GRAD, r'^Karića most\|Karića most · ploča$', {}),
     'capljanski': (GRAD, r'^Čapljanski most\|Čapljanski most · ploča$', {}),
-    'pijaca': (GRAD, r'^Pijaca · natkrivena tržnica\|(Pod tržnice|Kuća uz pijacu|Jedinstveni krov tržnice)$', {}),
-    'stara-pijaca': (GRAD, r'^Stara pijaca[^|]*\|Mesh_(1261|1266|1271|1278)$', {'zatvori': 2.0}),
+    'pijaca': (GRAD, r'^(Pijaca · natkrivena tržnica\|(Pod tržnice|Kuća uz pijacu|Jedinstveni krov tržnice)$|Stara pijaca[^|]*\|Mesh_(1261|1266|1271|1278)$)', {'hull': True, 'res': 1.0}),
     'trg': (GRAD, r'^Trg Ljiljana · kružni tok\|Trg Ljiljana · trava ostrva$', {}),
     # ostrva
     'blihe': ('blihe', r'^Litica\|', {'zatvori': 2.0}),
-    'sanice': ('slapovi-sanice', r'^Sedra\|', {'zatvori': 7.0, 'res': 1.0}),
+    'sanice': ('slapovi-sanice', r'^Sedra\|', {'zatvori': 7.0, 'res': 1.0, 'dio': None}),
     'oko': ('bobijasko-oko', r'^Litica\|', {}),
     'hrustovacka': ('hrustovacka', r'^Litica\|', {}),
     'kerkezova': ('kerkezova', r'^Litica\|', {'zatvori': 2.0}),
     'dvogrla': ('dvogrla', r'^Litica\|', {'zatvori': 2.0}),
     'celic': ('celic', r'^Litica\|', {'zatvori': 2.0}),
     'japra': ('japra-izvor', r'^(Litica|Voda)\|', {'zatvori': 2.0}),
-    'stari-grad': ('kamengrad', r'^Kamengrad\|Stari grad$', {}),
+    'stari-grad': ('kamengrad', r'^Kamengrad\|Stari grad$', {'hull': True, 'res': 1.0}),
     'musalla': ('kamengrad', r'^Kamengrad\|Musalla$', {}),
-    'skola-kamengrad': ('kamengrad', r'^Škola Skender Kulenović\|', {}),
+    'skola-kamengrad': ('kamengrad', r'^Škola Skender Kulenović\|', {'hull': True}),
     'zvecarka': ('jama-zvecarka', r'^Spomen\|', {}),
     'glavica': ('hrastova-glavica', r'^Spomen\|', {'res': 0.25}),
     'hrustovo': ('hrustovo', r'^Spomen\|', {'res': 0.25}),
     'vrhpolje': ('vrhpolje', r'^Spomen\|', {'res': 0.25}),
     'korcanica-kupole': ('korcanica', r'^Spomenik\|Polukupola', {'res': 0.25, 'zatvori': 1.0}),
     'mezarje': ('vrhpolje-mezarje', r'^Mezarje\|', {}),
-    'skola-vrhpolje': ('vrhpolje-mezarje', r'^Škola Vrhpolje\|', {}),
+    'skola-vrhpolje': ('vrhpolje-mezarje', r'^Škola Vrhpolje\|', {'hull': True}),
     'spomenik-kamengrad': ('kamengrad', r'^Kamengrad\|Kamengrad$', {'crop': (-7745, 1805, -7690, 1860)}),
 }
 
 
-def footprint(D, idx, sel, crop=None, res=0.5, zatvori=1.0, eps=0.6, minpl=4.0, dio=None):
+_ob = []
+def _OSM():
+    if not _ob:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'build', 'grad', 'podaci.json')
+        _ob.extend(json.load(open(p, encoding='utf-8'))['buildings'])
+    return _ob
+
+
+def footprint(D, idx, sel, crop=None, res=0.5, zatvori=4.0, eps=1.2, minpl=4.0, dio='najveci', iznad=0.0, hull=False, dbg=None, zgrade=0.0, ispod=0.0, izuzmi=()):
     keys = [k for k in idx if re.search(sel, k)]
     if not keys: raise SystemExit('nema objekata: ' + sel)
     T = []
@@ -79,15 +86,47 @@ def footprint(D, idx, sel, crop=None, res=0.5, zatvori=1.0, eps=0.6, minpl=4.0, 
         T.append(tri)
     tri = np.concatenate(T)
     if not len(tri): raise SystemExit('prazno: ' + sel)
+    if ispod:    # bez visokih zgrada u blizini
+        z0 = np.percentile(tri[:, :, 2], 5)
+        visoki = tri[tri[:, :, 2].max(axis=1) >= z0 + ispod]
+        tri = np.concatenate([tri, visoki]) if False else tri
+    if iznad:    # bez tla, asfalta i trave: samo ono što strši iznad najniže tačke objekta
+        z0 = np.percentile(tri[:, :, 2], 5)
+        tri = tri[tri[:, :, 2].max(axis=1) > z0 + iznad]
+        if not len(tri): raise SystemExit('prazno nakon visine: ' + sel)
     x0, y0 = tri[:, :, 0].min() - 3, tri[:, :, 1].min() - 3
     W = int((tri[:, :, 0].max() + 3 - x0) / res) + 1; H = int((tri[:, :, 1].max() + 3 - y0) / res) + 1
     img = np.zeros((H, W), np.uint8)
     px = np.stack([(tri[:, :, 0] - x0) / res, (tri[:, :, 1] - y0) / res], -1).astype(np.int32)
-    for i in range(0, len(px), 50000):
-        cv2.fillPoly(img, list(px[i:i + 50000]), 255)
+    if zgrade:    # samo zgrade: visina površine iznad tla u okolini (tlo = minimum u prozoru od 40 m)
+        from scipy.ndimage import minimum_filter
+        zt = tri[:, :, 2].max(axis=1); red = np.argsort(zt)
+        hm = np.full((H, W), -32000, np.int16)
+        for i in red:
+            cv2.fillPoly(hm, [px[i]], int(zt[i] * 10))
+        valid = hm > -32000
+        tlo = minimum_filter(np.where(valid, hm, 32000), size=int(40 / res) | 1)
+        img = ((hm - tlo > zgrade * 10) & valid).astype(np.uint8) * 255
+    else:
+        for i in range(0, len(px), 50000):
+            cv2.fillPoly(img, list(px[i:i + 50000]), 255)
+    if ispod and len(visoki):    # tlocrt visokih zgrada (i 3 m oko njih) se oduzima
+        pv = np.stack([(visoki[:, :, 0] - x0) / res, (visoki[:, :, 1] - y0) / res], -1).astype(np.int32)
+        m = np.zeros_like(img)
+        for i in range(0, len(pv), 50000): cv2.fillPoly(m, list(pv[i:i + 50000]), 255)
+        k = int(3 / res) * 2 + 1
+        img[cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))) > 0] = 0
+    if izuzmi:    # zgrade (OSM id) koje ne pripadaju objektu a leže na njegovom tlu
+        for b in _OSM():
+            if b['id'] in izuzmi:
+                q = np.array([[(x - x0) / res, (-z - y0) / res] for x, z in b['points']], np.float32)
+                cv2.fillPoly(img, [q.astype(np.int32)], 0)
+                cv2.polylines(img, [q.astype(np.int32)], True, 0, int(3 / res))
     kn = int(zatvori / res) * 2 + 1
     img = cv2.morphologyEx(img, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kn, kn)))
     cs, _ = cv2.findContours(img, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    if dbg: cv2.imwrite(dbg, np.flipud(img))
+    if hull: cs = [cv2.convexHull(np.concatenate(cs))]
     dijelovi = []
     for c in cs:
         pov = cv2.contourArea(c) * res * res
