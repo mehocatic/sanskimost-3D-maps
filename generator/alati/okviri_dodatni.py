@@ -129,7 +129,7 @@ OBJEKTI = [
     ob('capljanski-most', 'Čapljanski most', 'Most', [(pojas(OSM.get('w165012206', [(0, 0), (1, 1)]), 12.5), -2.6, 4.0)]),
     # --- parkovi ---------------------------------------------------------------------------------------------------
     ob('park-hamzibegova', 'Park kod Hamza-begove džamije', 'Park', [(osm('w77938276'), 2.6, 3.6)]),
-    ob('park-zdena', 'Park uz Zdenu', 'Park', [(osm('w40699110'), -2.5, -1.3)]),
+    ob('park-zdena', 'Mali park na Zdeni', 'Park', [(osm('w40699110'), -2.5, -1.3)]),
     ob('park-trg', 'Park kod Trga ljiljana', 'Park', [(osm('w1080814801'), -1.0, 0.2)]),
     ob('park-centar', 'Park u centru', 'Park', [(osm('w1081739682'), 0.3, 1.5)]),
     ob('park-kort', 'Park kod KORT-a', 'Park', [(osm('w207968017'), 0.5, 1.5)]),
@@ -383,7 +383,7 @@ dodaj(iz_obrisa('hotel-cat-deluxe', 'Hotel CAT Deluxe', 'Hotel', 'cat-hotel', vi
 # Korzo cijeli, zaglađen obris
 # Hotel Centar je veći od jedne OSM zgrade: s aneksom, jedan zaglađen okvir
 OBJEKTI[:] = [o for o in OBJEKTI if o['id'] != 'korzo-w387998907']
-dodaj(zgrade_osm('hotel-centar', 'Hotel Centar', ZNAM, ['w387998907', 'w387998909'], hull=True))
+dodaj(iz_obrisa('hotel-centar', 'Hotel Centar', ZNAM, 'hotel-centar', visina=14))
 # KORT: cijeli kompleks, sa halama iza i sa strane
 _k = O('kort', visina=10)
 _osm = [osm('w1081180660')]
