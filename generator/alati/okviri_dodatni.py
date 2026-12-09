@@ -242,6 +242,149 @@ zamijeni('dabarska', [(rect(-2256, -6300, -2256, -6300, 24), 30.0, 56.0)])   # s
 OBJEKTI[:] = [o for o in OBJEKTI if o['id'] != 'park-trg']
 
 
+# ======================== drugi krug: priroda, memorijali, trgovine, firme, zgrade ==========================
+import numpy as np
+
+
+def krug(cx, cy, r, n=28):
+    return [(cx + r * math.cos(2 * math.pi * i / n), cy + r * math.sin(2 * math.pi * i / n)) for i in range(n)]
+
+
+def prosiri(p, m):
+    """poligon pomaknut od težišta za m metara (za izbočene oblike)"""
+    cx, cy = sum(x for x, _ in p) / len(p), sum(y for _, y in p) / len(p)
+    out = []
+    for x, y in p:
+        l = math.hypot(x - cx, y - cy) or 1
+        out.append((x + (x - cx) / l * m, y + (y - cy) / l * m))
+    return out
+
+
+def omotac_(tacke):
+    P = sorted(set((round(x, 2), round(y, 2)) for x, y in tacke))
+    cr = lambda o, a, b: (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, up = [], []
+    for q in P:
+        while len(lo) >= 2 and cr(lo[-2], lo[-1], q) <= 0: lo.pop()
+        lo.append(q)
+    for q in reversed(P):
+        while len(up) >= 2 and cr(up[-2], up[-1], q) <= 0: up.pop()
+        up.append(q)
+    return lo[:-1] + up[:-1]
+
+
+# visina tla u gradu (centar_teren.npz je već bez ZR)
+_T = os.path.join(KOR, 'generator', 'build', 'grad', 'centar_teren.npz')
+_DEM = np.load(_T) if os.path.exists(_T) else None
+
+
+def zg(x, y, nema=3.0):
+    if _DEM is None: return nema
+    i = int(round((-y - float(_DEM['z0'])) / float(_DEM['korak']))); j = int(round((x - float(_DEM['x0'])) / float(_DEM['korak'])))
+    H = _DEM['Hc']
+    if 0 <= i < H.shape[0] and 0 <= j < H.shape[1] and np.isfinite(H[i, j]): return float(H[i, j])
+    return nema
+
+
+_BLD = {b['id']: b for b in json.load(open(PODACI, encoding='utf-8'))['buildings']} if os.path.exists(PODACI) else {}
+
+
+def zgrade_osm(id_, naziv, vrsta, osm_ids, opis='', pretraga=None, visina=None, hull=False):
+    """okvir iz OSM tlocrta zgrada; visinu daje OSM (ili visina)"""
+    dijelovi = []
+    for i in osm_ids:
+        p = osm(i); cx = sum(x for x, _ in p) / len(p); cy = sum(y for _, y in p) / len(p)
+        z = zg(cx, cy); h = visina or _BLD[i].get('height', 8.0)
+        dijelovi.append((p, round(z, 1), round(z + h, 1)))
+    if hull and len(dijelovi) > 1:
+        z = min(d[1] for d in dijelovi); v = max(d[2] for d in dijelovi)
+        dijelovi = [(omotac_([q for d in dijelovi for q in d[0]]), z, v)]
+    return ob(id_, naziv, vrsta, dijelovi, opis, pretraga)
+
+
+def iz_obrisa(id_, naziv, vrsta, kljuc, opis='', pretraga=None, visina=None, dio=None):
+    d = O(kljuc, visina=visina)
+    if dio is not None: d = [d[dio]]
+    return ob(id_, naziv, vrsta, d, opis, pretraga)
+
+
+# --- priroda i memorijali ------------------------------------------------------------------------------------------
+# Bobijaško oko: krug oko cijelog bazena i litice
+zamijeni('bobijasko-oko', [(krug(-16090, -7241, 52), 214.0, 226.0)])
+# Slapovi Sanice: jedan okvir oko cijelog sektora slapova
+_s = O('sanice')
+zamijeni('slapovi-sanice', [(prosiri(omotac_([q for p, _, _ in _s for q in p]), 7), _s[0][1] - 1, _s[0][2] + 1)])
+# Jama Zvečarka: samo paviljon i njegova neposredna okolina
+_z = O('zvecarka', visina=9)
+zamijeni('jama-zvecarka', [(prosiri(_z[0][0], 3), _z[0][1], _z[0][2])])
+# Kljevačko vrelo (OSM natural=spring, generator/opcina/hrustovacka.py)
+dodaj(ob('kljevacko-vrelo', 'Kljevačko vrelo', PRIRODA, [(krug(2596, -10214, 13), 45.0, 54.0)], 'Izvor ispod Hrustovačke pećine.'))
+# spomenik na mostu u Vrhpolju: samo betonska skulptura s jarbolom, ne cijeli most
+_v = O('vrhpolje-spomenik', visina=10)
+# skulptura s jarbolom: SP = rel(32, -69) u generator/opcina/vrhpolje_most.py (središte ostrva iz osi mosta)
+zamijeni('vrhpolje-most', [(rect(5517.4, -8538.0, 5517.4, -8538.0, 4.0), 22.0, 28.0)])
+# Korčanica: spomenik s bazenom i napušteni hotel kao jedan objekat
+_h = [(-18062, -8474), (-18046, -8517), (-18064, -8524), (-18080, -8481)]
+for o_ in OBJEKTI:
+    if o_['id'] == 'korcanica':
+        o_['naziv'] = 'Korčanica'
+        o_['opis'] = 'Spomenik i napušteni planinski hotel.'
+        o_['dijelovi'].append({'p': [[x, y] for x, y in prosiri(_h, 2)], 'z': 700.0, 'v': 720.0})
+# Rimski (Ćemerlija) most u Starom Majdanu
+dodaj(ob('rimski-most', 'Rimski most', ZNAM, [(okrenut(-4896.4, 6800, 0, 11, 17), 33.0, 39.0)], 'Kameni most preko Gračanice u Starom Majdanu.'))
+# Mala Venecija: cijeli niz mostića i zidova uz kanal
+dodaj(iz_obrisa('mala-venecija', 'Mala Venecija', ZNAM, 'venecija', 'Kanal s mostićima uz Sanu.', visina=3))
+
+# --- javne zgrade i trgovine -----------------------------------------------------------------------------------------
+dodaj(
+    zgrade_osm('policija', 'Policijska stanica', 'Javna ustanova', ['w1080917692']),
+    zgrade_osm('sud', 'Općinski sud', 'Javna ustanova', ['w1080811899']),
+    zgrade_osm('bingo', 'Bingo', 'Trgovina', ['w509621747']),
+    zgrade_osm('mega-centar', 'Mega Centar', 'Trgovina', ['w731722141', 'w509629132']),
+)
+KORZO = {    # samo stvarne firme; izmišljene opisne nazive iz konfiguracije ne treba prikazivati
+    'w1081822605': 'Camel', 'w959149546': 'dm drogerie', 'w959149544': 'Sweet Snack', 'w510374623': 'Rent a quad',
+    'w510101782': 'Pekara Beki', 'w510101792': 'Dr. Bego', 'w1081822582': 'GameZone', 'w1081824428': 'La Scala caffe',
+    'w387998907': 'Hotel Centar', 'w387998908': 'Kino Sana',
+}
+for oid, ime in KORZO.items():
+    if oid in _BLD:
+        dodaj(zgrade_osm('korzo-' + oid, ime, ZNAM if ime in ('Hotel Centar', 'Kino Sana') else ('Diskoteka' if ime == 'Camel' else 'Trgovina'), [oid]))
+FIRME = {
+    'w1082298662': 'Sana Metall', 'w686399794': 'Vrhpolje promet', 'w686399788': 'Svijet keramike', 'w1082295687': 'Autocentar Kukavica',
+    'w686399779': 'GAT', 'w1082298687': 'GAT hala', 'w686399777': 'Alagić A car servis', 'w686404063': 'KemoDoors',
+    'w686404065': 'Poljoprivredna apoteka Eše', 'w686404066': 'ADLES montažne kuće', 'w686404067': 'Zlatni med', 'w686399785': 'Javor',
+    'w686399784': 'Ferro Plast Pro', 'w686399787': 'Kromex', 'w1082298686': 'Car Industries KFZ Bros', 'w1082298685': 'Betonara Seed',
+    'w686399797': 'Bosnia Granit',
+}
+for oid, ime in FIRME.items():
+    if oid in _BLD:
+        dodaj(zgrade_osm('firma-' + oid, ime, 'Firma', [oid], 'Industrijska zona Šejkovača.' if oid != 'w686399797' else ''))
+HALE = {'HIK': ['w1088476613'], 'Istracom': ['w1088476607'], 'Megacentar skladište': ['w722554620'], 'Velika hala': ['w722554624'],
+        'Hala Zdena 1': ['w722554621'], 'Hala Zdena 2': ['w722554623'], 'Hala Zdena 3': ['w722554625'], 'Hala Zdena 4': ['w722554626'],
+        'Hala Zdena 5': ['w722554627'], 'Hala Zdena 6': ['w1088476606'], 'Hala Zdena 7': ['w1088476612'], 'Hala Zdena 8': ['w1088476614']}
+for ime, ids in HALE.items():
+    if all(i in _BLD for i in ids):
+        dodaj(zgrade_osm('hala-' + ime.lower().replace(' ', '-'), ime, 'Firma', ids, 'Industrijska zona Zdena.'))
+# zgrade bez OSM tlocrta: obris modela
+for id_, ime, kljuc, vrsta, vis in (
+        ('sap', 'Stolarija SAP', 'sap', 'Firma', 16), ('cnc-lab', 'CNC LAB', 'cnc', 'Firma', 12), ('zlatna-jesen', 'Dom Zlatna jesen', 'zlatna-jesen', 'Javna ustanova', 18), ('palazzo', 'Palazzo', 'palazzo', 'Trgovina', 9),
+        ('vkb-sarena', 'Šarena zgrada, 17. VKB', 'vkb-sarena', 'Stambena zgrada', 26), ('vkb-bijela', 'Bijela zgrada s lokalima, 17. VKB', 'vkb-bijela', 'Stambena zgrada', 22),
+        ('vkb-siva', 'Siva novogradnja, 17. VKB', 'vkb-siva', 'Stambena zgrada', 28), ('vkb-gradnja', 'Zgrada u izgradnji, 17. VKB', 'vkb-gradnja', 'Stambena zgrada', 36),
+        ('vkb-okrugla', 'Okrugla zgrada, 17. VKB', 'vkb-okrugla', 'Stambena zgrada', 12), ('vkb-novogradnja', 'Novogradnja, 17. VKB', 'vkb-novogradnja', 'Stambena zgrada', 28),
+        ('zelena-zgrada', 'Zelena zgrada', 'zelena', 'Stambena zgrada', 26)):
+    if kljuc and kljuc in OBR and OBR[kljuc]:
+        OBJEKTI[:] = [o for o in OBJEKTI if o['id'] != id_]
+        dodaj(iz_obrisa(id_, ime, vrsta, kljuc, visina=vis))
+for i, d in enumerate(OBR.get('front', [])):
+    dodaj(ob(f'front-{i}', 'Zgrada u Frontu', 'Stambena zgrada', [([tuple(q) for q in d['p']], d['z'], d['v'])]))
+for i, d in enumerate(OBR.get('front-fasade', [])):
+    dodaj(ob(f'front-fasada-{i}', 'Kula u Frontu', 'Stambena zgrada', [([tuple(q) for q in d['p']], d['z'], d['v'])]))
+# hotel CAT Deluxe
+for o_ in OBJEKTI:
+    if o_['id'] == 'cat-deluxe': o_['naziv'] = 'Hotel CAT Deluxe i Vita Nova'
+
+
 def main():
     out = [o for o in OBJEKTI if o['dijelovi']]
     json.dump(out, open(IZLAZ, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

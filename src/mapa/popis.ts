@@ -16,7 +16,6 @@ const M: Record<string, Cilj> = {
   venecija: { n: 'Mala Venecija', p: [-440, -314, 2.5] },
   pravoslavna: { n: 'Hram sv. Petra i Pavla', p: [72.4, -318.2, -2.4], kartica: 'Hram Svetih apostola Petra i Pavla' },
   katolicka: { n: 'Crkva Uznesenja BDM', p: [468.6, 244.3, 0.3], kartica: 'Crkva Uznesenja Blažene Djevice Marije' },
-  muhadzirska: { n: 'Džamija muhadžira', p: [1049.5, -810.5, 3.3], kartica: 'Džamija bosanskih muhadžira' },
   sasina: { n: 'Crkva Rođenja BDM u Sasini', p: [5642.2, 3573.5, 92.9], kartica: 'Crkva u Sasini' },
   rimski: { n: 'Rimski most', p: [-4896.4, 6800, 37.1], ugao: 135 },
   susnjar: { n: 'Šušnjar', p: [1316.6, -498.9, 16.9], kartica: 'Memorijalni kompleks Šušnjar' },
@@ -39,6 +38,7 @@ const M: Record<string, Cilj> = {
   hrustovo: { n: 'Spomen-obilježje u Hrustovu', id: 'hrustovo', kartica: 'Spomen-obilježje u Hrustovu' },
   vrhpolje: { n: 'Spomenik u Vrhpolju', id: 'vrhpolje', kartica: 'Spomenik u Vrhpolju' },
   vrhpoljeMost: { n: 'Spomenik na mostu u Vrhpolju', id: 'vrhpolje-most', kartica: 'Spomenik na mostu u Vrhpolju' },
+  spomenikKamengrad: { n: 'Spomenik osmanskim šehidima', id: 'kamengrad', p: [-7699, 1826, 90], kartica: 'Spomenik osmanskim šehidima u Kamengradu' },
   mezarje: { n: 'Šehidsko mezarje Vrhpolje', id: 'vrhpolje-mezarje', kartica: 'Šehidsko mezarje Vrhpolje' },
 };
 
@@ -46,8 +46,8 @@ const GLAVNA = ['centar', 'most', 'hamzibegova', 'stanica', 'korzo', 'venecija',
   'rimski', 'blihe', 'dabarska', 'hrustovacka', 'oko', 'zvecarka', 'glavica'];
 const TEME: [string, string[]][] = [
   ['Priroda', ['blihe', 'sanica', 'oko', 'dabarska', 'hrustovacka', 'kerkezova', 'dvogrla', 'celic', 'japra', 'kljevac', 'mulez', 'korcanica']],
-  ['Baština', ['kamengrad', 'rimski', 'hamzibegova', 'muhadzirska', 'pravoslavna', 'katolicka', 'sasina', 'musala', 'stanica']],
-  ['Sjećanje', ['susnjar', 'zvecarka', 'glavica', 'hrustovo', 'vrhpolje', 'vrhpoljeMost', 'mezarje']],
+  ['Baština', ['kamengrad', 'rimski', 'hamzibegova', 'pravoslavna', 'katolicka', 'sasina', 'musala', 'stanica']],
+  ['Sjećanje', ['susnjar', 'spomenikKamengrad', 'zvecarka', 'glavica', 'hrustovo', 'vrhpolje', 'vrhpoljeMost', 'mezarje']],
 ];
 
 // imaOpcine: bez pločica općine nude se samo mjesta u gradu

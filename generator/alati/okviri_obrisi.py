@@ -37,6 +37,23 @@ SPEC = {
     'bazeni': (GRAD, r'^Hipodrom i Bazeni Sanski Most\|(Hipodrom i bazeni|Hipodrom · trava)$',
                {'crop': (1160, -2560, 1340, -2420), 'res': 1.0, 'dio': (1040, -2540, 1290, -2420), 'minpl': 100}),
     'src-stadion': (GRAD, r'^OŠ Mahala i sportski centar\|OŠ Mahala i SRC$', {'dio': 'najveci'}),
+    # novi objekti
+    'vkb-sarena': ('grad2', r'^17\. VKB · istok\|17\. VKB · šarena zgrada$', {'res': 1.0}),
+    'vkb-bijela': ('grad2', r'^17\. VKB · istok\|17\. VKB · bijela zgrada', {'zgrade': 3.0, 'res': 1.0}),
+    'vkb-siva': ('grad2', r'^17\. VKB · istok\|17\. VKB · siva novogradnja$', {'res': 1.0}),
+    'vkb-gradnja': ('grad2', r'^17\. VKB · istok\|17\. VKB · zgrada u izgradnji$', {'zgrade': 3.0, 'res': 1.0}),
+    'vkb-okrugla': ('grad2', r'^17\. VKB · istok\|17\. VKB · okrugla zgrada$', {'res': 1.0}),
+    'vkb-novogradnja': ('grad2', r'^Novogradnja 17\. VKB\|', {'zgrade': 3.0, 'res': 1.0}),
+    'granit': ('grad2', r'^Bosnia Granit\|', {'zgrade': 3.0, 'res': 1.0}),
+    'palazzo': ('grad2', r'^Club Palazzo\|', {'zgrade': 3.0, 'res': 1.0}),
+    'cnc': ('grad2', r'^CNC LAB\|', {'zgrade': 3.0, 'res': 1.0}),
+    'zlatna-jesen': ('grad2', r'^Dom Zlatna jesen\|', {'zgrade': 3.0, 'res': 1.0, 'hull': True}),
+    'sap': ('grad2', r'^Stolarija SAP\|', {'zgrade': 3.0, 'res': 1.0}),
+    'front': ('grad2', r'^Front · blokovi\.001\|Front · blokovi$', {'zgrade': 3.0, 'res': 1.0, 'dio': None, 'zatvori': 2.0}),
+    'front-fasade': ('grad2', r'^Front · blokovi\|Front · fasade$', {'zgrade': 3.0, 'res': 1.0, 'dio': None, 'zatvori': 2.0}),
+    'zelena': ('grad2', r'^Zelena zgrada\|', {'zgrade': 3.0, 'res': 1.0}),
+    'venecija': ('grad2', r'^Mala Venecija · mostići\|Mala Venecija · mostići i zidovi$', {'res': 0.5, 'zatvori': 1.0}),
+    'vrhpolje-spomenik': ('vrhpolje-most', r'^Spomen\|Most$', {'crop': (5524, -8492, 5550, -8470), 'zgrade': 1.5, 'res': 0.25}),
     'masinski': (GRAD, r'^Mašinski most\|Mašinski most · (ploča|railway)', {}),
     'karica': (GRAD, r'^Karića most\|Karića most · ploča$', {}),
     'capljanski': (GRAD, r'^Čapljanski most\|Čapljanski most · ploča$', {}),
@@ -54,7 +71,7 @@ SPEC = {
     'stari-grad': ('kamengrad', r'^Kamengrad\|Stari grad$', {'hull': True, 'res': 1.0}),
     'musalla': ('kamengrad', r'^Kamengrad\|Musalla$', {}),
     'skola-kamengrad': ('kamengrad', r'^Škola Skender Kulenović\|', {'hull': True}),
-    'zvecarka': ('jama-zvecarka', r'^Spomen\|', {}),
+    'zvecarka': ('jama-zvecarka', r'^Spomen\|', {'zgrade': 1.2, 'res': 0.5, 'zatvori': 2.0}),
     'glavica': ('hrastova-glavica', r'^Spomen\|', {'res': 0.25}),
     'hrustovo': ('hrustovo', r'^Spomen\|', {'res': 0.25}),
     'vrhpolje': ('vrhpolje', r'^Spomen\|', {'res': 0.25}),
@@ -138,6 +155,7 @@ def footprint(D, idx, sel, crop=None, res=0.5, zatvori=4.0, eps=1.2, minpl=4.0, 
         if len(a) < 3: continue
         p = [(float(x0 + q[0] * res), float(y0 + q[1] * res)) for q in a]
         dijelovi.append((pov, p))
+    if not dijelovi: return []
     if dio == 'najveci':
         dijelovi = [max(dijelovi)]
     elif dio:
@@ -152,6 +170,7 @@ def main(mapa):
         D = os.path.join(mapa, scena)
         if D not in ind: ind[D] = json.load(open(os.path.join(D, 'index.json'), encoding='utf-8'))
         izlaz[kljuc] = footprint(D, ind[D], sel, **op)
+        if not izlaz[kljuc]: print('PRAZNO:', kljuc)
     json.dump(izlaz, open(IZLAZ, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(len(izlaz), 'obrisa ->', IZLAZ)
 
