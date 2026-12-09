@@ -1,89 +1,115 @@
-"""Obrisi modela za zlatni okvir: konveksni omotač tlocrta pojedinih objekata iz Blender scena.
+"""Obrisi modela za zlatni okvir: tlocrt objekta kao unija svih njegovih trokuta (rasterizirano, pa obris).
 
-python generator/alati/okviri_obrisi.py <mapa s omotačima>
-Ulaz: mapa s grad.json i <ostrvo>.json, koje u Blenderu pravi izvlačenje omotača (po objektu: tlocrt 'h', tlo 'z0', vrh 'z1').
-Izlaz: generator/alati/okviri_obrisi.json, ključ -> {"p": [[x, y], ...], "z": tlo, "v": vrh}; čita ga okviri_dodatni.py.
-Ključ se spaja iz svih odabranih objekata (spoji=True) ili je jedan po objektu (ključ.0, ključ.1 ...).
+python generator/alati/okviri_obrisi.py <mapa s trokutima>
+Ulaz: mapa s podmapama grad/ i <ostrvo>/ koje pravi okviri_trokuti.py u Blenderu (scena grada i scene ostrva).
+Izlaz: generator/alati/okviri_obrisi.json: ključ -> [{"p": tlocrt, "z": tlo, "v": vrh}, ...] (jedan ili više dijelova).
+Za razliku od konveksnog omotača obris prati stvarni oblik (L-zgrade, staze, dvorišta) i ne hvata susjedne objekte.
 """
 import json, os, re, sys
+import numpy as np, cv2
 
 IZLAZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'okviri_obrisi.json')
-NE = r'tanjir|asfalt|trava|LED|svjetilj|stabl|Prilazi|Stela|citylight|jarbol|zastava|kleka'
 
-# ključ: (scena, kolekcija, uključi, isključi, spoji)
+# ključ: (scena, selektor "kolekcija|objekat", opcije)
+#   crop = (x0, y0, x1, y1) trokuti čije je težište unutra; dio = 'najveci' ili (x0, y0, x1, y1) težište dijela; zatvori = metara
+GRAD = 'grad'
 SPEC = {
-    'seja': ('grad', 'Trgovina SEJA', r'^Trgovina SEJA$', None, True),
-    'tehnomobil': ('grad', 'Tehnomobil', r'^Tehnomobil$', None, True),
-    'westal': ('grad', 'Westal', r'^Westal$', None, True),
-    'milksan': ('grad', 'Milk-San', r'^Milk-San$', None, True),
-    'sup': ('grad', 'ŠUP', r'^ŠUP$', None, True),
-    'remus': ('grad', 'REMUS', r'^REMUS$', None, True),
-    'cat': ('grad', 'CAT Deluxe, Vita Nova i praona', r'^CAT Deluxe i Vita Nova$', None, True),
-    'sparkasse': ('grad', 'Sparkasse i BBI', None, None, True),
-    'hifa': ('grad', 'HIFA Petrol', None, None, False),
-    'pumpa-ina': ('grad', 'Pumpe', r'^Pumpa · INA$', None, True),
-    'pumpa-ep': ('grad', 'Pumpe', r'^Pumpa · EP$', None, True),
-    'pumpa-prodist': ('grad', 'Pumpe', r'^Pumpa · Prodist$', None, True),
-    'pumpa-cavkunovic': ('grad', 'Pumpe', r'^Pumpa · Čavkunović$', None, True),
-    'pumpa-cat': ('grad', 'Pumpe', r'^Pumpa · CAT$', None, True),
-    'stadion': ('grad', 'Stadion Podgrmeč', None, None, True),
-    'partizan': ('grad', 'Igralište Partizan', None, None, True),
-    'kort': ('grad', 'KORT', None, None, True),
-    'olimpija': ('grad', 'Bazeni Olimpija', r'^Bazeni Olimpija$', None, True),
-    'hipodrom': ('grad', 'Hipodrom i Bazeni Sanski Most', r'trava', None, True),
-    'masinski': ('grad', 'Mašinski most', r'railway', None, True),
-    'karica': ('grad', 'Karića most', r'ploča', None, True),
-    'capljanski': ('grad', 'Čapljanski most', r'ploča', None, True),
-    'pijaca': ('grad', 'Pijaca · natkrivena tržnica', r'^(Pod tržnice|Kuća uz pijacu)$', None, False),
-    'stara-pijaca': ('grad', r'^Stara pijaca', r'^Mesh_(1261|1266|1271|1278)$', None, False),
-    'trg': ('grad', 'Trg Ljiljana · kružni tok', r'trava ostrva', None, True),
+    'seja': (GRAD, r'^Trgovina SEJA\|Trgovina SEJA$', {}),
+    'tehnomobil': (GRAD, r'^Tehnomobil\|Tehnomobil$', {}),
+    'westal': (GRAD, r'^Westal\|Westal$', {}),
+    'milksan': (GRAD, r'^Milk-San\|Milk-San$', {}),
+    'sup': (GRAD, r'^ŠUP\|ŠUP$', {}),
+    'remus': (GRAD, r'^REMUS\|REMUS$', {}),
+    'cat': (GRAD, r'^CAT Deluxe, Vita Nova i praona\|CAT Deluxe i Vita Nova$', {}),
+    'sparkasse': (GRAD, r'^Sparkasse i BBI\|', {}),
+    'hifa': (GRAD, r'^HIFA Petrol\|HIFA · (dijelovi|garaza|nadstresnica)$', {}),
+    'pumpa-ina': (GRAD, r'^Pumpe\|Pumpa · INA$', {}),
+    'pumpa-ep': (GRAD, r'^Pumpe\|Pumpa · EP$', {}),
+    'pumpa-prodist': (GRAD, r'^Pumpe\|Pumpa · Prodist$', {}),
+    'pumpa-cavkunovic': (GRAD, r'^Pumpe\|Pumpa · Čavkunović$', {}),
+    'pumpa-cat': (GRAD, r'^Pumpe\|Pumpa · CAT$', {}),
+    'stadion': (GRAD, r'^Stadion Podgrmeč\|', {}),
+    'partizan': (GRAD, r'^Igralište Partizan\|', {}),
+    'kort': (GRAD, r'^KORT\|', {}),
+    'olimpija': (GRAD, r'^Bazeni Olimpija\|Bazeni Olimpija$', {}),
+    'hipodrom': (GRAD, r'^Hipodrom i Bazeni Sanski Most\|(Hipodrom i bazeni|Hipodrom · trava)$',
+                 {'crop': (900, -2560, 1340, -2100), 'res': 1.0, 'dio': 'najveci', 'minpl': 100}),
+    'bazeni': (GRAD, r'^Hipodrom i Bazeni Sanski Most\|(Hipodrom i bazeni|Hipodrom · trava)$',
+               {'crop': (1160, -2560, 1340, -2420), 'res': 1.0, 'dio': (1040, -2540, 1290, -2420), 'minpl': 100}),
+    'src-stadion': (GRAD, r'^OŠ Mahala i sportski centar\|OŠ Mahala i SRC$', {'dio': 'najveci'}),
+    'masinski': (GRAD, r'^Mašinski most\|Mašinski most · (ploča|railway)', {}),
+    'karica': (GRAD, r'^Karića most\|Karića most · ploča$', {}),
+    'capljanski': (GRAD, r'^Čapljanski most\|Čapljanski most · ploča$', {}),
+    'pijaca': (GRAD, r'^Pijaca · natkrivena tržnica\|(Pod tržnice|Kuća uz pijacu|Jedinstveni krov tržnice)$', {}),
+    'stara-pijaca': (GRAD, r'^Stara pijaca[^|]*\|Mesh_(1261|1266|1271|1278)$', {'zatvori': 2.0}),
+    'trg': (GRAD, r'^Trg Ljiljana · kružni tok\|Trg Ljiljana · trava ostrva$', {}),
     # ostrva
-    'blihe': ('blihe', 'Litica', None, None, True),
-    'sanice': ('slapovi-sanice', 'Sedra', None, None, True),
-    'oko': ('bobijasko-oko', 'Litica', None, None, True),
-    'dabarska': ('dabarska', 'Litica', None, None, True),
-    'hrustovacka': ('hrustovacka', 'Litica', None, None, True),
-    'kerkezova': ('kerkezova', 'Litica', None, None, True),
-    'dvogrla': ('dvogrla', 'Litica', None, None, True),
-    'celic': ('celic', 'Litica', None, None, True),
-    'japra': ('japra-izvor', r'^(Litica|Voda)$', None, None, True),
-    'stari-grad': ('kamengrad', 'Kamengrad', r'^Stari grad$', None, True),
-    'musalla': ('kamengrad', 'Kamengrad', r'^Musalla$', None, True),
-    'skola-kamengrad': ('kamengrad', 'Škola Skender Kulenović', None, None, True),
-    'zvecarka': ('jama-zvecarka', 'Spomen', None, None, True),
-    'mezarje': ('vrhpolje-mezarje', 'Mezarje', None, None, True),
-    'skola-vrhpolje': ('vrhpolje-mezarje', 'Škola Vrhpolje', None, None, True),
+    'blihe': ('blihe', r'^Litica\|', {'zatvori': 2.0}),
+    'sanice': ('slapovi-sanice', r'^Sedra\|', {'zatvori': 7.0, 'res': 1.0}),
+    'oko': ('bobijasko-oko', r'^Litica\|', {}),
+    'hrustovacka': ('hrustovacka', r'^Litica\|', {}),
+    'kerkezova': ('kerkezova', r'^Litica\|', {'zatvori': 2.0}),
+    'dvogrla': ('dvogrla', r'^Litica\|', {'zatvori': 2.0}),
+    'celic': ('celic', r'^Litica\|', {'zatvori': 2.0}),
+    'japra': ('japra-izvor', r'^(Litica|Voda)\|', {'zatvori': 2.0}),
+    'stari-grad': ('kamengrad', r'^Kamengrad\|Stari grad$', {}),
+    'musalla': ('kamengrad', r'^Kamengrad\|Musalla$', {}),
+    'skola-kamengrad': ('kamengrad', r'^Škola Skender Kulenović\|', {}),
+    'zvecarka': ('jama-zvecarka', r'^Spomen\|', {}),
+    'glavica': ('hrastova-glavica', r'^Spomen\|', {'res': 0.25}),
+    'hrustovo': ('hrustovo', r'^Spomen\|', {'res': 0.25}),
+    'vrhpolje': ('vrhpolje', r'^Spomen\|', {'res': 0.25}),
+    'korcanica-kupole': ('korcanica', r'^Spomenik\|Polukupola', {'res': 0.25, 'zatvori': 1.0}),
+    'mezarje': ('vrhpolje-mezarje', r'^Mezarje\|', {}),
+    'skola-vrhpolje': ('vrhpolje-mezarje', r'^Škola Vrhpolje\|', {}),
+    'spomenik-kamengrad': ('kamengrad', r'^Kamengrad\|Kamengrad$', {'crop': (-7745, 1805, -7690, 1860)}),
 }
 
 
-def hull(P):
-    P = sorted(set(map(tuple, P)))
-    if len(P) < 3: return P
-    cr = lambda o, a, b: (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
-    lo, up = [], []
-    for p in P:
-        while len(lo) >= 2 and cr(lo[-2], lo[-1], p) <= 0: lo.pop()
-        lo.append(p)
-    for p in reversed(P):
-        while len(up) >= 2 and cr(up[-2], up[-1], p) <= 0: up.pop()
-        up.append(p)
-    return lo[:-1] + up[:-1]
+def footprint(D, idx, sel, crop=None, res=0.5, zatvori=1.0, eps=0.6, minpl=4.0, dio=None):
+    keys = [k for k in idx if re.search(sel, k)]
+    if not keys: raise SystemExit('nema objekata: ' + sel)
+    T = []
+    for k in keys:
+        z = np.load(os.path.join(D, idx[k]))
+        tri = z['w'][z['t']]
+        if crop:
+            c = tri.mean(axis=1)
+            tri = tri[(c[:, 0] >= crop[0]) & (c[:, 0] <= crop[2]) & (c[:, 1] >= crop[1]) & (c[:, 1] <= crop[3])]
+        T.append(tri)
+    tri = np.concatenate(T)
+    if not len(tri): raise SystemExit('prazno: ' + sel)
+    x0, y0 = tri[:, :, 0].min() - 3, tri[:, :, 1].min() - 3
+    W = int((tri[:, :, 0].max() + 3 - x0) / res) + 1; H = int((tri[:, :, 1].max() + 3 - y0) / res) + 1
+    img = np.zeros((H, W), np.uint8)
+    px = np.stack([(tri[:, :, 0] - x0) / res, (tri[:, :, 1] - y0) / res], -1).astype(np.int32)
+    for i in range(0, len(px), 50000):
+        cv2.fillPoly(img, list(px[i:i + 50000]), 255)
+    kn = int(zatvori / res) * 2 + 1
+    img = cv2.morphologyEx(img, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kn, kn)))
+    cs, _ = cv2.findContours(img, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    dijelovi = []
+    for c in cs:
+        pov = cv2.contourArea(c) * res * res
+        if pov < minpl: continue
+        a = cv2.approxPolyDP(c, eps / res, True)[:, 0, :]
+        if len(a) < 3: continue
+        p = [(float(x0 + q[0] * res), float(y0 + q[1] * res)) for q in a]
+        dijelovi.append((pov, p))
+    if dio == 'najveci':
+        dijelovi = [max(dijelovi)]
+    elif dio:
+        dijelovi = [d for d in dijelovi if dio[0] <= np.mean([q[0] for q in d[1]]) <= dio[2] and dio[1] <= np.mean([q[1] for q in d[1]]) <= dio[3]]
+    z = float(np.percentile(tri[:, :, 2], 5)); v = float(tri[:, :, 2].max())
+    return [{'p': [[round(x, 1), round(y, 1)] for x, y in p], 'z': round(z, 1), 'v': round(v, 1)} for _, p in dijelovi]
 
 
 def main(mapa):
-    dump = {}
-    izlaz = {}
-    for kljuc, (scena, kol, uklj, isklj, spoji) in SPEC.items():
-        dump.setdefault(scena, json.load(open(os.path.join(mapa, scena + '.json'), encoding='utf-8')))
-        objekti = [(n, o) for k, d in dump[scena].items() if re.search(kol, k) for n, o in d.items()
-                   if (not uklj or re.search(uklj, n)) and (uklj or not re.search(NE, n))]
-        if not objekti: raise SystemExit(f'nema objekata za {kljuc}')
-        if spoji:
-            tacke = [p for _, o in objekti for p in o['h']]
-            izlaz[kljuc] = {'p': hull(tacke), 'z': min(o['z0'] for _, o in objekti), 'v': max(o['z1'] for _, o in objekti)}
-        else:
-            for i, (n, o) in enumerate(objekti):
-                izlaz[f'{kljuc}.{i}'] = {'p': o['h'], 'z': o['z0'], 'v': o['z1']}
+    izlaz, ind = {}, {}
+    for kljuc, (scena, sel, op) in SPEC.items():
+        D = os.path.join(mapa, scena)
+        if D not in ind: ind[D] = json.load(open(os.path.join(D, 'index.json'), encoding='utf-8'))
+        izlaz[kljuc] = footprint(D, ind[D], sel, **op)
     json.dump(izlaz, open(IZLAZ, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(len(izlaz), 'obrisa ->', IZLAZ)
 

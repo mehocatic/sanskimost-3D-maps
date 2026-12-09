@@ -142,45 +142,92 @@ OBR = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'o
 
 
 def O(kljuc, visina=None, dno=0.0, vrh=0.0):
-    """dio iz obrisa; visina = najviše toliko iznad tla (ravni objekti imaju nisku ogradu), dno/vrh = pomak"""
-    o = OBR[kljuc]
-    v = o['v'] + vrh if visina is None else min(o['v'], o['z'] + visina) + vrh
-    return ([tuple(q) for q in o['p']], round(o['z'] + dno, 1), round(v, 1))
+    """dijelovi obrisa; visina = najviše toliko iznad tla (ravni objekti dobiju nisku ogradu), dno/vrh = pomak"""
+    out = []
+    for d in OBR[kljuc]:
+        v = d['v'] + vrh if visina is None else min(d['v'], d['z'] + visina) + vrh
+        out.append(([tuple(q) for q in d['p']], round(d['z'] + dno, 1), round(v, 1)))
+    return out
 
 
-def O_svi(prefiks, **kw):
-    return [O(k, **kw) for k in OBR if k.startswith(prefiks + '.')]
+def dijelovi_od(lista):
+    return [{'p': [[round(x, 1), round(y, 1)] for x, y in p], 'z': z, 'v': v} for p, z, v in lista]
 
 
-def zamijeni(id_, dijelovi):
+def zamijeni(id_, lista):
     for o in OBJEKTI:
         if o['id'] == id_:
-            o['dijelovi'] = [{'p': [[round(x, 1), round(y, 1)] for x, y in p], 'z': z, 'v': v} for p, z, v in dijelovi]
+            o['dijelovi'] = dijelovi_od(lista)
             return
     raise SystemExit('nema ' + id_)
 
 
+def dodaj(*objekti):
+    OBJEKTI.extend(objekti)
+
+
+# ---- sela: zgrade zadane u lokalnom (u, v) koordinatnom sustavu džamije (generator/blender/dzamija_kit.py) ----------------
+def kutija_uv(cx, cy, kibla, u0, u1, v0, v1):
+    a = math.radians(90 - kibla); c, s = math.cos(a), math.sin(a)
+    return [(cx + u * c - v * s, cy + u * s + v * c) for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))]
+
+
+def omotac(tacke):
+    P = sorted(set((round(x, 2), round(y, 2)) for x, y in tacke))
+    cr = lambda o, a, b: (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, up = [], []
+    for q in P:
+        while len(lo) >= 2 and cr(lo[-2], lo[-1], q) <= 0: lo.pop()
+        lo.append(q)
+    for q in reversed(P):
+        while len(up) >= 2 and cr(up[-2], up[-1], q) <= 0: up.pop()
+        up.append(q)
+    return lo[:-1] + up[:-1]
+
+
+# Fajtovci: središte kupole lok(44.789977, 16.513267), kibla 162; visina tla iz DEM-a oštrog sloja
+FAJ = (-12150.3, 2591.2, 162.0, 209.4)
+fx, fy, fk, fz = FAJ
+faj_zgrada = omotac([q for r in ((-14.2, 7.8, -10.6, 3.2), (-14.2, 15.4, -11.0, 3.0), (-14.4, 7.4, 8.0, 13.8), (-20.2, -14.2, -11.0, 13.6))
+                     for q in kutija_uv(fx, fy, fk, r[0], r[1], r[2], r[3])])
+faj_turbe = kutija_uv(fx, fy, fk, 11.6 - 3.2, 11.6 + 3.2, 6.2 - 3.2, 6.2 + 3.2)
+# Sasina: središte lađe lok(44.798837, 16.738469), osa 60 stepeni od sjevera, tlo iz DEM-a
+SASINA = (5648.6, 3577.5)
+dodaj(
+    ob('dzamija-fajtovci', 'Džamija u Fajtovcima', 'Vjerski objekat', [(faj_zgrada, fz, fz + 14.0)],
+       'Džamija generala Mehmeda Alagića u Fajtovcima.', 'Džamija u Fajtovcima'),
+    ob('turbe-alagic', 'Turbe generala Mehmeda Alagića', 'Turbe', [(faj_turbe, fz, fz + 5.0)],
+       'Turbe uz džamiju u Fajtovcima.'),
+)
+OBJEKTI[:] = [o for o in OBJEKTI if o['id'] != 'hipodrom']
+zamijeni('sasina', [(okrenut(SASINA[0], SASINA[1], 90 - 60, 26, 12), 92.9, 109.0)])
+zamijeni('os-vrhpolje', O('skola-vrhpolje', visina=10))
+
 for id_, k, kw in [
-    ('blihe', 'blihe', {}), ('slapovi-sanice', 'sanice', {}), ('bobijasko-oko', 'oko', {'vrh': -13}), 
+    ('blihe', 'blihe', {}), ('slapovi-sanice', 'sanice', {}), ('bobijasko-oko', 'oko', {'vrh': -13}),
     ('hrustovacka', 'hrustovacka', {}), ('kerkezova', 'kerkezova', {}), ('dvogrla', 'dvogrla', {}), ('celic', 'celic', {}),
     ('japra-izvor', 'japra', {}), ('tvrdjava-kamengrad', 'stari-grad', {}), ('musala-kamengrad', 'musalla', {}),
-    ('os-skender-kulenovic', 'skola-kamengrad', {'visina': 10}), ('os-vrhpolje', 'skola-vrhpolje', {'visina': 10}),
-    ('vrhpolje-mezarje', 'mezarje', {'visina': 4}),
+    ('os-skender-kulenovic', 'skola-kamengrad', {'visina': 10}), ('vrhpolje-mezarje', 'mezarje', {'visina': 4}),
     ('seja', 'seja', {}), ('tehnomobil', 'tehnomobil', {'visina': 14}), ('westal', 'westal', {}), ('milksan', 'milksan', {}),
     ('sup', 'sup', {}), ('remus', 'remus', {'visina': 14}), ('cat-deluxe', 'cat', {'visina': 14}), ('sparkasse', 'sparkasse', {}),
     ('pumpa-ina', 'pumpa-ina', {}), ('pumpa-ep', 'pumpa-ep', {}), ('pumpa-prodist', 'pumpa-prodist', {}),
-    ('pumpa-cavkunovic', 'pumpa-cavkunovic', {}), ('pumpa-cat', 'pumpa-cat', {}),
+    ('pumpa-cavkunovic', 'pumpa-cavkunovic', {}), ('pumpa-cat', 'pumpa-cat', {}), ('pumpa-hifa', 'hifa', {}),
     ('stadion', 'stadion', {'visina': 7}), ('partizan', 'partizan', {'visina': 5}), ('kort', 'kort', {'visina': 8}),
-    ('olimpija', 'olimpija', {'visina': 8}), ('hipodrom', 'hipodrom', {'visina': 1.5}),
+    ('olimpija', 'olimpija', {'visina': 8}),
     ('masinski-most', 'masinski', {'visina': 9, 'dno': -1.0}), ('karica-most', 'karica', {'dno': -1.0, 'vrh': 0.8}),
     ('capljanski-most', 'capljanski', {'dno': -1.0, 'vrh': 0.8}),
 ]:
-    zamijeni(id_, [O(k, **kw)])
+    zamijeni(id_, O(k, **kw))
+# hipodrom (staza) i bazeni su dva objekta; trava staze je niska
+dodaj(ob('hipodrom', 'Hipodrom', 'Sport', [(p, z, v) for p, z, v in O('hipodrom', visina=2)], 'Konjička staza s tribinom.'),
+      ob('bazeni-hipodrom', 'Bazeni uz hipodrom', 'Sport', [(p, z, v) for p, z, v in O('bazeni', visina=9)], 'Bazeni i pripadajući parking.'))
+dodaj(ob('spomenik-kamengrad', 'Spomenik osmanskim šehidima u Kamengradu', SPOMEN, [(p, z, v) for p, z, v in O('spomenik-kamengrad', visina=16)],
+         'Obelisk s platoom i tribinama kod Kamengrada.'))
+zamijeni('pijaca', O('pijaca', visina=7) + O('stara-pijaca', visina=4))
+zamijeni('trg-ljiljana', O('trg', visina=1.5) + [(osm('w1080814801'), -1.0, 0.2)])
+SRC = O('src-stadion', visina=3)
+zamijeni('src-mahala', SRC + [(osm('w226889078'), SRC[0][1], SRC[0][1] + 2.0), (osm('w1564983609'), SRC[0][1], SRC[0][1] + 2.0)])
 zamijeni('dabarska', [(rect(-2256, -6300, -2256, -6300, 24), 30.0, 56.0)])   # samo ulaz u pećinu (OSM cave_entrance), ne cijela litica
-zamijeni('pumpa-hifa', O_svi('hifa'))
-zamijeni('pijaca', [O('pijaca.0', visina=7), O('pijaca.1', visina=5)] + O_svi('stara-pijaca', visina=4))
-zamijeni('trg-ljiljana', [O('trg', visina=1.5), (osm('w1080814801'), -1.0, 0.2)])
-zamijeni('src-mahala', [(osm('w226624263'), 2.4, 4.5), (osm('w226889078'), 2.4, 4.5), (osm('w1564983609'), 2.4, 4.5)])
 OBJEKTI[:] = [o for o in OBJEKTI if o['id'] != 'park-trg']
 
 
