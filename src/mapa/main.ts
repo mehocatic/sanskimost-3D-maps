@@ -266,8 +266,11 @@ async function pokreni() {
   document.body.appendChild(pin);
   pin.querySelector('button')!.onclick = () => { trazeno = null; };
   const naKarti = (c: Cilj): [number, number] | null => (c.p ? naSliku(karta.pogledi[i], c.p) : op ? sloj(i).oznake[c.id!] ?? null : null);
-  // objekti koji se mogu zaokružiti i otvoriti (samo grad)
-  const objekti: Objekat[] = await fetch(uz('objekti.json')).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+  // objekti koji se mogu zaokružiti i otvoriti
+  const citaj = (ime: string): Promise<Objekat[]> => fetch(uz(ime)).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+  const [osnovni, dodatni] = await Promise.all([citaj('objekti.json'), citaj('objekti-dodatni.json')]);
+  // dodatni (ostrva općine, sport, trgovine, pumpe, mostovi) zamjenjuju osnovne s istim id-om
+  const objekti = [...osnovni.filter((o) => !dodatni.some((d) => d.id === o.id)), ...dodatni];
   const prikaz = () => {
     if (ucitava || !viewer.world.getItemAt(0)) return null;
     const p = karta.pogledi[i];
