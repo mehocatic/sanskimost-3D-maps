@@ -137,6 +137,53 @@ OBJEKTI = [
 ]
 
 
+# ---- stvarni obrisi modela (generator/alati/okviri_obrisi.py) umjesto pravokutnika ----------------------------------------
+OBR = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'okviri_obrisi.json'), encoding='utf-8'))
+
+
+def O(kljuc, visina=None, dno=0.0, vrh=0.0):
+    """dio iz obrisa; visina = najviše toliko iznad tla (ravni objekti imaju nisku ogradu), dno/vrh = pomak"""
+    o = OBR[kljuc]
+    v = o['v'] + vrh if visina is None else min(o['v'], o['z'] + visina) + vrh
+    return ([tuple(q) for q in o['p']], round(o['z'] + dno, 1), round(v, 1))
+
+
+def O_svi(prefiks, **kw):
+    return [O(k, **kw) for k in OBR if k.startswith(prefiks + '.')]
+
+
+def zamijeni(id_, dijelovi):
+    for o in OBJEKTI:
+        if o['id'] == id_:
+            o['dijelovi'] = [{'p': [[round(x, 1), round(y, 1)] for x, y in p], 'z': z, 'v': v} for p, z, v in dijelovi]
+            return
+    raise SystemExit('nema ' + id_)
+
+
+for id_, k, kw in [
+    ('blihe', 'blihe', {}), ('slapovi-sanice', 'sanice', {}), ('bobijasko-oko', 'oko', {'vrh': -13}), 
+    ('hrustovacka', 'hrustovacka', {}), ('kerkezova', 'kerkezova', {}), ('dvogrla', 'dvogrla', {}), ('celic', 'celic', {}),
+    ('japra-izvor', 'japra', {}), ('tvrdjava-kamengrad', 'stari-grad', {}), ('musala-kamengrad', 'musalla', {}),
+    ('os-skender-kulenovic', 'skola-kamengrad', {'visina': 10}), ('os-vrhpolje', 'skola-vrhpolje', {'visina': 10}),
+    ('vrhpolje-mezarje', 'mezarje', {'visina': 4}),
+    ('seja', 'seja', {}), ('tehnomobil', 'tehnomobil', {'visina': 14}), ('westal', 'westal', {}), ('milksan', 'milksan', {}),
+    ('sup', 'sup', {}), ('remus', 'remus', {'visina': 14}), ('cat-deluxe', 'cat', {'visina': 14}), ('sparkasse', 'sparkasse', {}),
+    ('pumpa-ina', 'pumpa-ina', {}), ('pumpa-ep', 'pumpa-ep', {}), ('pumpa-prodist', 'pumpa-prodist', {}),
+    ('pumpa-cavkunovic', 'pumpa-cavkunovic', {}), ('pumpa-cat', 'pumpa-cat', {}),
+    ('stadion', 'stadion', {'visina': 7}), ('partizan', 'partizan', {'visina': 5}), ('kort', 'kort', {'visina': 8}),
+    ('olimpija', 'olimpija', {'visina': 8}), ('hipodrom', 'hipodrom', {'visina': 1.5}),
+    ('masinski-most', 'masinski', {'visina': 9, 'dno': -1.0}), ('karica-most', 'karica', {'dno': -1.0, 'vrh': 0.8}),
+    ('capljanski-most', 'capljanski', {'dno': -1.0, 'vrh': 0.8}),
+]:
+    zamijeni(id_, [O(k, **kw)])
+zamijeni('dabarska', [(rect(-2256, -6300, -2256, -6300, 24), 30.0, 56.0)])   # samo ulaz u pećinu (OSM cave_entrance), ne cijela litica
+zamijeni('pumpa-hifa', O_svi('hifa'))
+zamijeni('pijaca', [O('pijaca.0', visina=7), O('pijaca.1', visina=5)] + O_svi('stara-pijaca', visina=4))
+zamijeni('trg-ljiljana', [O('trg', visina=1.5), (osm('w1080814801'), -1.0, 0.2)])
+zamijeni('src-mahala', [(osm('w226624263'), 2.4, 4.5), (osm('w226889078'), 2.4, 4.5), (osm('w1564983609'), 2.4, 4.5)])
+OBJEKTI[:] = [o for o in OBJEKTI if o['id'] != 'park-trg']
+
+
 def main():
     out = [o for o in OBJEKTI if o['dijelovi']]
     json.dump(out, open(IZLAZ, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
