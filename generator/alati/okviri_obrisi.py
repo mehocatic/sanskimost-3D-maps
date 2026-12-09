@@ -29,8 +29,8 @@ SPEC = {
     'pumpa-cavkunovic': (GRAD, r'^Pumpe\|Pumpa · Čavkunović$', {}),
     'pumpa-cat': (GRAD, r'^Pumpe\|Pumpa · CAT$', {}),
     'stadion': (GRAD, r'^Stadion Podgrmeč\|', {}),
-    'partizan': (GRAD, r'^Igralište Partizan\|', {'ispod': 7.0, 'res': 1.0}),
-    'kort': (GRAD, r'^KORT\|', {}),
+    'partizan': (GRAD, r'^Igralište Partizan\|', {'ispod': 7.0, 'kvadri': ((196.0, -107.4, 10.0, 11.0), (194.8, -92.4, 8.5, 3.8)), 'res': 1.0}),
+    'kort': (GRAD, r'^KORT\|', {'zgrade': 3.0, 'res': 1.0}),
     'olimpija': (GRAD, r'^Bazeni Olimpija\|Bazeni Olimpija$', {'zgrade': 3.0, 'res': 1.0, 'hull': True}),
     'hipodrom': (GRAD, r'^Hipodrom i Bazeni Sanski Most\|(Hipodrom i bazeni|Hipodrom · trava)$',
                  {'crop': (900, -2560, 1340, -2100), 'res': 1.0, 'dio': 'najveci', 'minpl': 100}),
@@ -41,7 +41,7 @@ SPEC = {
     'karica': (GRAD, r'^Karića most\|Karića most · ploča$', {}),
     'capljanski': (GRAD, r'^Čapljanski most\|Čapljanski most · ploča$', {}),
     'pijaca': (GRAD, r'^(Pijaca · natkrivena tržnica\|(Pod tržnice|Kuća uz pijacu|Jedinstveni krov tržnice)$|Stara pijaca[^|]*\|Mesh_(1261|1266|1271|1278)$)', {'hull': True, 'res': 1.0}),
-    'trg': (GRAD, r'^Trg Ljiljana · kružni tok\|Trg Ljiljana · trava ostrva$', {}),
+    'trg': (GRAD, r'^Trg Ljiljana · kružni tok\|(?!.*(svjetiljka|citylight|jarbol|zastava))', {'hull': True, 'res': 1.0}),
     # ostrva
     'blihe': ('blihe', r'^Litica\|', {'zatvori': 2.0}),
     'sanice': ('slapovi-sanice', r'^Sedra\|', {'zatvori': 7.0, 'res': 1.0, 'dio': None}),
@@ -73,7 +73,7 @@ def _OSM():
     return _ob
 
 
-def footprint(D, idx, sel, crop=None, res=0.5, zatvori=4.0, eps=1.2, minpl=4.0, dio='najveci', iznad=0.0, hull=False, dbg=None, zgrade=0.0, ispod=0.0, izuzmi=()):
+def footprint(D, idx, sel, crop=None, res=0.5, zatvori=4.0, eps=1.2, minpl=4.0, dio='najveci', iznad=0.0, hull=False, dbg=None, zgrade=0.0, ispod=0.0, izuzmi=(), kvadri=()):
     keys = [k for k in idx if re.search(sel, k)]
     if not keys: raise SystemExit('nema objekata: ' + sel)
     T = []
@@ -116,6 +116,9 @@ def footprint(D, idx, sel, crop=None, res=0.5, zatvori=4.0, eps=1.2, minpl=4.0, 
         for i in range(0, len(pv), 50000): cv2.fillPoly(m, list(pv[i:i + 50000]), 255)
         k = int(3 / res) * 2 + 1
         img[cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))) > 0] = 0
+    for cx, cy, a, b in kvadri:    # pravougaonici (središte x, y, poluosa x, poluosa y; u metrima, sa 2 m okolo) se brišu
+        q = np.array([[(cx - a - 2 - x0) / res, (cy - b - 2 - y0) / res], [(cx + a + 2 - x0) / res, (cy + b + 2 - y0) / res]])
+        cv2.rectangle(img, tuple(q[0].astype(int)), tuple(q[1].astype(int)), 0, -1)
     if izuzmi:    # zgrade (OSM id) koje ne pripadaju objektu a leže na njegovom tlu
         for b in _OSM():
             if b['id'] in izuzmi:

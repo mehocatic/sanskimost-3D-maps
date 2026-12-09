@@ -224,7 +224,18 @@ dodaj(ob('hipodrom', 'Hipodrom', 'Sport', [(p, z, v) for p, z, v in O('hipodrom'
 dodaj(ob('spomenik-kamengrad', 'Spomenik osmanskim šehidima u Kamengradu', SPOMEN, [(p, z, v) for p, z, v in O('spomenik-kamengrad', visina=16)],
          'Obelisk s platoom i tribinama kod Kamengrada.'))
 zamijeni('pijaca', O('pijaca', visina=7))
-zamijeni('trg-ljiljana', O('trg', visina=1.5))
+def prsten(i, siri):
+    """zatvorena OSM cesta (kružni tok) raširena za pola širine kolovoza"""
+    P = OSM[i][:-1]
+    cx, cy = sum(x for x, _ in P) / len(P), sum(y for _, y in P) / len(P)
+    out = []
+    for x, y in P:
+        l = math.hypot(x - cx, y - cy) or 1
+        out.append((x + (x - cx) / l * siri, y + (y - cy) / l * siri))
+    return out
+
+
+zamijeni('trg-ljiljana', [(prsten('w207515309', 4.0), -1.0, 1.0)])
 SRC = O('src-stadion', visina=3)
 zamijeni('src-mahala', SRC + [(osm('w226889078'), SRC[0][1], SRC[0][1] + 2.0), (osm('w1564983609'), SRC[0][1], SRC[0][1] + 2.0)])
 zamijeni('dabarska', [(rect(-2256, -6300, -2256, -6300, 24), 30.0, 56.0)])   # samo ulaz u pećinu (OSM cave_entrance), ne cijela litica
