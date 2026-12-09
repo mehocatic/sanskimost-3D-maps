@@ -381,7 +381,6 @@ for o_ in OBJEKTI:
     if o_['id'] == 'cat-deluxe': o_['naziv'] = 'Vita Nova'
 dodaj(iz_obrisa('hotel-cat-deluxe', 'Hotel CAT Deluxe', 'Hotel', 'cat-hotel', visina=26))
 # Korzo cijeli, zaglađen obris
-dodaj(iz_obrisa('korzo', 'Korzo', ZNAM, 'korzo', 'Šetalište s trgovinama i kafićima.', visina=18))
 # Hotel Centar je veći od jedne OSM zgrade: s aneksom, jedan zaglađen okvir
 OBJEKTI[:] = [o for o in OBJEKTI if o['id'] != 'korzo-w387998907']
 dodaj(zgrade_osm('hotel-centar', 'Hotel Centar', ZNAM, ['w387998907', 'w387998909'], hull=True))

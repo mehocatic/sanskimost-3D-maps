@@ -12,7 +12,7 @@ const M: Record<string, Cilj> = {
   most: { n: 'Gradski most', p: [-95.5, -190.8, -4.9], kartica: 'Gradski most' },
   hamzibegova: { n: 'Hamza-begova džamija', p: [-168.8, -319.7, 3.7], kartica: 'Hamza-begova džamija' },
   stanica: { n: 'Željeznička stanica', p: [387.7, -111.2, 1.5], kartica: 'Stara željeznička stanica' },
-  korzo: { n: 'Korzo', p: [-397, -74, 2.1], m: 0.5, kartica: 'Korzo' },
+  korzo: { n: 'Korzo', p: [-397, -74, 2.1], m: 0.5 },
   venecija: { n: 'Mala Venecija', p: [-440, -314, 2.5] },
   pravoslavna: { n: 'Hram sv. Petra i Pavla', p: [72.4, -318.2, -2.4], kartica: 'Hram Svetih apostola Petra i Pavla' },
   katolicka: { n: 'Crkva Uznesenja BDM', p: [468.6, 244.3, 0.3], kartica: 'Crkva Uznesenja Blažene Djevice Marije' },
