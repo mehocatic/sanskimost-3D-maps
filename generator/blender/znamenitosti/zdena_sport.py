@@ -130,9 +130,8 @@ stub_rasvjete(tuple(cc + w_os * 0 + w_n * 12.0), 8.0)
 # ================================================ 2. Ribnjak "Eko riba" ================================================
 PRAZNO_R = [lok_e(300, 232), lok_e(420, 232), lok_e(420, 440), lok_e(300, 440)]
 ocisti_zelenilo(lambda t: unutra(smjer_ccw([B(p) for p in PRAZNO_R]), t))
-# šljunčani prostor i pokošena trava uz vodu
-trava_na([lok_e(335, 246), lok_e(398, 240), lok_e(400, 305), lok_e(338, 306)], SLJUNAK, 0.05)
-trava_na([lok_e(300, 300), lok_e(335, 306), lok_e(350, 345), lok_e(300, 340)], TRAVA_A, 0.04, tlo)
+# šljunčani prostor uz stazu (istočna obala ribnjaka; ribnjak je OSM voda w1088479879, oko x -3003..-2981, z 491..516)
+trava_na([lok_e(392, 250), lok_e(452, 246), lok_e(454, 312), lok_e(392, 314)], SLJUNAK, 0.05)
 
 # drvena staza (mostić) uz ribnjak: sjever-jug, s ogradom i uzdužnim daskama
 def staza(tacke, sirina=2.4, rukohvat=True, visina=0.35):
@@ -155,12 +154,12 @@ def staza(tacke, sirina=2.4, rukohvat=True, visina=0.35):
 
 staza([lok_e(388, 252), lok_e(388, 432)], 2.4)
 staza([lok_e(268, 372), lok_e(388, 372)], 1.6)                  # poprečna staza između ribnjaka (brana)
-staza([lok_e(330, 240), lok_e(330, 300), lok_e(300, 330)], 1.4, rukohvat=False, visina=0.1)
+staza([lok_e(388, 300), lok_e(322, 300)], 1.6)                    # molo u ribnjak
 
 # terasa ispred drvenih kućica (OSM zgrade na izvoru) i stolovi s klupama
-TER = [lok_e(238, 262), lok_e(300, 266), lok_e(298, 300), lok_e(236, 296)]
+TER = [lok_e(226, 258), lok_e(258, 258), lok_e(258, 306), lok_e(226, 306)]
 trava_na(TER, DRVO_S, 0.25)
-ograda(m, [TER[0], TER[1], TER[2]], 0.95, DRVO_T, 2.4, (0.5, 1.0), 0.05)
+ograda(m, [TER[0], TER[1], TER[2], TER[3]], 0.95, DRVO_T, 2.4, (0.5, 1.0), 0.05)
 
 
 def sto(p, ang, parasol=True):
@@ -177,7 +176,7 @@ def sto(p, ang, parasol=True):
             obje_strane(m, [a, b, (q.x, q.y, z + 2.55)], KREM)
 
 
-for p, ang in ((lok_e(352, 262), 0.2), (lok_e(364, 285), -0.1), (lok_e(318, 268), 0.0), (lok_e(345, 318), 0.3), (lok_e(266, 280), 0.1), (lok_e(312, 292), -0.2)):
+for p, ang in ((lok_e(414, 262), 0.2), (lok_e(433, 284), -0.1), (lok_e(436, 258), 0.0), (lok_e(418, 306), 0.3), (lok_e(240, 280), 0.1), (lok_e(345, 242), -0.2)):
     sto(p, ang, parasol=rnd.random() < 0.7)
 
 # kameni obruč na izvoru Zdene
@@ -187,8 +186,8 @@ for i in range(14):
     m.kutija(iz.x + 1.1 * math.cos(a), iz.y + 1.1 * math.sin(a), zz - 0.1, 0.55, 0.45, 0.45, a, KAMEN)
 
 # vrbe i ostalo drveće uz ribnjak
-for p, v in ((lok_e(300, 345), 1.5), (lok_e(352, 340), 1.35), (lok_e(318, 395), 1.4), (lok_e(396, 330), 1.2), (lok_e(268, 320), 1.3), (lok_e(300, 420), 1.2),
-             (lok_e(370, 440), 1.3), (lok_e(325, 232), 1.2)):
+for p, v in ((lok_e(386, 316), 1.5), (lok_e(402, 340), 1.35), (lok_e(318, 395), 1.4), (lok_e(406, 296), 1.2), (lok_e(264, 330), 1.3), (lok_e(300, 420), 1.2),
+             (lok_e(370, 440), 1.3), (lok_e(312, 236), 1.2), (lok_e(272, 250), 1.1)):
     drvo(col, p, v, rnd)
 
 m.objekat(col, kit.mat_atribut('Zdena sport · boje', 0.85))
