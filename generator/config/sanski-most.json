@@ -389,7 +389,7 @@
       "asfalt"
     ],
     "preskoci_centar": ["Zgrada banke na Trgu oslobodilaca w959151441", "Zelena stambeno-poslovna zgrada w510397159", "Zgrada UniCredit banke w1080919898", "Parking kod Konzuma", "Parking kod Konzuma.001"],
-    "zamjenjuju_osm": {
+    "zamjenjuju_osm": {"w1088482874": "zdena_sport", 
       "w959149487": "iza_hotela",
       "w959149488": "iza_hotela",
       "ms_-235_83": "iza_hotela",
