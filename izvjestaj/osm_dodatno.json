@@ -1,0 +1,44 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-12T13:28:51Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 519029537,
+  "lat": 44.7855807,
+  "lon": 16.5718750,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "sunni",
+    "name": "Fatihova Musalla",
+    "religion": "muslim",
+    "wikidata": "Q17997763",
+    "wikimedia_commons": "Category:Fatihova Musalla",
+    "wikipedia": "bs:Fatihova Musalla"
+  }
+},
+{
+  "type": "way",
+  "id": 207772127,
+  "center": {
+    "lat": 44.7696650,
+    "lon": 16.6376714
+  },
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "Musala",
+    "oneway": "no",
+    "ref": "R-405",
+    "surface": "asphalt"
+  }
+}
+
+  ]
+}
