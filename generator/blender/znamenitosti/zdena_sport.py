@@ -250,10 +250,70 @@ def sto(p, ang, parasol=True):
 for p, ang in ((lok_e(300, 252), 0.1), (lok_e(325, 262), 0.2), (lok_e(350, 252), 0.0), (lok_e(312, 292), -0.1), (lok_e(345, 292), 0.1), (lok_e(262, 280), 0.0),
                (lok_e(362, 320), 0.2), (lok_e(300, 318), 0.0)):
     sto(p, ang, parasol=rnd.random() < 0.75)
-iz = B(lok_e(232, 350)); zz = zt(iz.x, iz.y)
-for i in range(14):
-    a = i * math.tau / 14
-    m.kutija(iz.x + 1.1 * math.cos(a), iz.y + 1.1 * math.sin(a), zz - 0.1, 0.55, 0.45, 0.45, a, KAMEN)
+# --- izvor rijeke Zdene: kameni bazen u obliku potkovice, voda iz stijene, stepenice, mostić i tabla ---
+iz = B(lok_e(228, 350)); zz = max(zt(iz.x, iz.y), NIVO)
+KAMEN_T = boja('#6f6c64'); KAMEN_S = boja('#9b988e')
+N_ = 26
+for i in range(N_):
+    a = math.pi * 0.35 + i * (math.pi * 1.3) / (N_ - 1)           # luk otvoren prema istoku (potok)
+    r = 4.2 + 0.25 * math.sin(i * 1.7)
+    c = (iz.x + r * math.cos(a + math.pi), iz.y + r * math.sin(a + math.pi))
+    h = 1.1 + 0.35 * math.sin(i * 2.3)
+    m.kutija(c[0], c[1], zz - 0.4, 1.35, 1.1, h + 0.4, a + math.pi / 2, KAMEN_T if i % 3 else KAMEN_S)
+    m.kutija(c[0], c[1], zz + h, 1.4, 1.2, 0.18, a + math.pi / 2, KAMEN_S)   # kapa
+for i in range(18):                                                   # kamenje u vodi
+    a = i * 0.9; r = 1.0 + 0.4 * (i % 5)
+    m.kutija(iz.x + 1.0 + r * math.cos(a), iz.y + r * math.sin(a), zz - 0.1, 0.6, 0.5, 0.35, a, KAMEN)
+for i in range(24):
+    a0_, a1_ = i * math.tau / 24, (i + 1) * math.tau / 24
+    voda_m.poly([(iz.x + 1.0, iz.y, zz + 0.28),
+                 (iz.x + 1.0 + 3.7 * math.cos(a1_), iz.y + 3.4 * math.sin(a1_), zz + 0.28),
+                 (iz.x + 1.0 + 3.7 * math.cos(a0_), iz.y + 3.4 * math.sin(a0_), zz + 0.28)], VODA)
+for i in range(4):                                                    # stepenice ka bazenu (sa istočne strane)
+    m.kutija(iz.x + 5.4 + i * 0.5, iz.y + 3.2, zz - 0.2 + i * 0.12, 0.5, 1.8, 0.2, 0.0, KAMEN_S)
+tb = B(lok_e(210, 330)); zb = zt(tb.x, tb.y)                          # tabla "Izvor rijeke Zdene"
+m.kutija(tb.x, tb.y, zb, 0.12, 0.12, 1.6, 0.0, DRVO_T); m.kutija(tb.x, tb.y, zb + 1.2, 0.1, 1.5, 0.9, 0.0, boja('#2c5a3a'))
+sm_ = B(lok_e(250, 372)); zm_ = zt(sm_.x, sm_.y)
+staza([lok_e(246, 372), lok_e(272, 372)], 1.2, True, 0.4)             # mostić preko dovodnog kanala
+
+# --- park kraj ribnjaka (južno od ceste): dječije igralište, sjenica, klupe, popločane staze, nadstrešnica ---
+CRV = boja('#b3342a'); ZELE = boja('#4f9c3a'); ZUTO = boja('#e2b83c'); KROV_SJ = boja('#4b3a30')
+PAVE = boja('#a7a59d')
+trava_na([(-2992, 493), (-2956, 491), (-2900, 497), (-2848, 500), (-2848, 505), (-2900, 503), (-2956, 499), (-2992, 499)], PAVE, 0.08)   # staza u luku
+trava_na([(-2995, 492), (-2975, 489), (-2975, 497), (-2995, 498)], PAVE, 0.08)
+def klupa(x, z, ang):
+    g = zt(*B((x, z))); ca, sa = math.cos(ang), math.sin(ang)
+    for dx in (-0.7, 0.7):
+        m.kutija(x + dx * ca, -(z + dx * sa), g, 0.08, 0.5, 0.45, ang, KAMEN_T)
+    m.kutija(x, -z, g + 0.45, 1.8, 0.45, 0.06, ang, CRV); m.kutija(x - 0.2 * sa, -(z + 0.0) - 0.2 * ca, g + 0.75, 1.8, 0.06, 0.4, ang, CRV)
+for xk, zk in ((-2990, 497), (-2972, 495), (-2952, 497), (-2936, 500), (-2918, 501), (-2896, 499), (-2874, 500)):
+    klupa(xk, zk, 0.0)
+# toranj sa tobogan, ljuljačka, razboj
+tx, tz = -2927.0, 498.0; g0 = zt(*B((tx, tz)))
+for dx, dz in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+    m.kutija(tx + dx * 0.9, -(tz + dz * 0.9), g0, 0.14, 0.14, 2.6, 0.0, DRVO)
+m.kutija(tx, -tz, g0 + 1.2, 2.0, 2.0, 0.1, 0.0, ZUTO); m.kutija(tx, -tz, g0 + 2.55, 2.4, 2.4, 0.18, 0.0, ZELE)
+m.kutija(tx, -(tz - 1.0), g0 + 1.2, 2.0, 0.1, 0.8, 0.0, ZUTO)
+for i in range(8):
+    m.kutija(tx + 1.3 + i * 0.28, -(tz + 0.9), g0 + 1.15 - i * 0.12, 0.3, 0.8, 0.06, 0.0, ZELE)    # tobogan
+sx, sz = -2916.0, 499.0; gs = zt(*B((sx, sz)))
+for dz in (-1.2, 1.2):
+    greda(m, (sx - 1.2, -(sz + dz), gs), (sx, -(sz + dz), gs + 2.4), 0.08, DRVO); greda(m, (sx + 1.2, -(sz + dz), gs), (sx, -(sz + dz), gs + 2.4), 0.08, DRVO)
+greda(m, (sx, -(sz - 1.3), gs + 2.4), (sx, -(sz + 1.3), gs + 2.4), 0.1, DRVO)
+rx, rz = -2944.0, 499.5; gr = zt(*B((rx, rz)))                        # razboj (crveno-bijeli)
+for dx in (-1.3, 1.3): m.kutija(rx + dx, -rz, gr, 0.14, 0.14, 2.2, 0.0, CRV)
+greda(m, (rx - 1.3, -rz, gr + 2.1), (rx + 1.3, -rz, gr + 2.1), 0.07, CRV)
+# sjenica (osmerokutna / četverokutna, krov na četiri vode)
+gx, gz = -2958.5, 493.5; gg = zt(*B((gx, gz)))
+m.kutija(gx, -gz, gg, 4.6, 4.6, 0.2, 0.0, PAVE)
+for dx, dz in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+    m.kutija(gx + dx * 1.9, -(gz + dz * 1.9), gg + 0.2, 0.18, 0.18, 2.3, 0.0, DRVO)
+kv = [(gx - 2.9, -(gz - 2.9), gg + 2.5), (gx + 2.9, -(gz - 2.9), gg + 2.5), (gx + 2.9, -(gz + 2.9), gg + 2.5), (gx - 2.9, -(gz + 2.9), gg + 2.5)]
+vr = (gx, -gz, gg + 3.7)
+for i in range(4):
+    obje_strane(m, [kv[i], kv[(i + 1) % 4], vr], KROV_SJ)
+m.kutija(gx, -gz, gg + 0.7, 2.2, 0.7, 0.07, 0.0, DRVO_S)
+ocisti_zelenilo(lambda t: (t.x - gx) ** 2 + (t.y + gz) ** 2 < 25 or (t.x - tx) ** 2 + (t.y + tz) ** 2 < 36 or (t.x - sx) ** 2 + (t.y + sz) ** 2 < 12)
 
 # gusto zasjenjeno drveće oko jarka (vrbe uz vodu, bukve i grabovi)
 zabr = [(lok_e(a, b)) for a, b in ((300, 252), (325, 262), (350, 252), (312, 292), (345, 292), (262, 280), (362, 320), (300, 318))]
@@ -296,7 +356,30 @@ trava_na([lok_e(455, 150), lok_e(625, 150), lok_e(625, 215), lok_e(455, 215)], b
 trava_na([lok_e(352, 90), lok_e(405, 90), lok_e(412, 200), lok_e(358, 200)], TRAVA_A, 0.04, tlo)
 for (a_, b_) in ((470, 175), (500, 178), (530, 175), (560, 178)):
     auto(m, B(lok_e(a_, b_)), 0.0, zt(*B(lok_e(a_, b_))), AUTA[(a_ // 30) % 6])
-ograda(m, [lok_e(450, 218), lok_e(630, 220)], 1.6, boja('#3d4a45'), 3.0, (0.5, 1.0), 0.05)
+ZELOGR = boja('#2f5b3c')
+
+
+def stap(tacke, vis=1.7):
+    """tamnozelena metalna ograda sa šiljcima: stubovi na 3 m, dvije vodoravne šipke, vertikalni štapovi na 0,16 m"""
+    for a_, b_ in zip(tacke, tacke[1:]):
+        a_, b_ = B(a_), B(b_); d = b_ - a_; L = d.length; u = d / L; ang = math.atan2(u.y, u.x)
+        br = max(1, round(L / 3.0))
+        for i in range(br + 1):
+            p = a_.lerp(b_, i / br); z = zt(p.x, p.y)
+            m.kutija(p.x, p.y, z, 0.1, 0.1, vis + 0.15, 0.0, ZELOGR)
+        for k in range(int(L / 0.16) + 1):
+            p = a_ + u * (k * 0.16); z = zt(p.x, p.y)
+            m.kutija(p.x, p.y, z, 0.025, 0.025, vis, 0.0, ZELOGR)
+        for h in (0.25, vis - 0.2):
+            q0, q1 = a_, b_
+            greda(m, (q0.x, q0.y, zt(q0.x, q0.y) + h), (q1.x, q1.y, zt(q1.x, q1.y) + h), 0.04, ZELOGR)
+
+
+stap([(-2981, 446), (-2979, 460), (-2976, 469), (-2970, 473), (-2888, 488), (-2838, 490)])   # ulična strana i zapadni dio
+stap([(-2838, 490), (-2823, 423), (-2814, 425)])
+# ulazna kapija (dvokrilna) i betonski stubovi uz parking
+kg = (-2930, 481.2); g_ = zt(*B(kg))
+for dx in (-2.8, 2.8): m.kutija(kg[0] + dx, -kg[1], g_, 0.35, 0.35, 2.2, 0.0, boja('#b5b2a8'))
 
 m.objekat(col, kit.mat_atribut('Zdena sport · boje', 0.85))
 tlo.objekat(col, kit.mat_atribut('Zdena sport · trava', 0.9))
