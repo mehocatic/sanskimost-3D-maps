@@ -1,0 +1,632 @@
+[
+ {
+  "osm": "n519029537",
+  "ime": "Fatihova Musalla",
+  "lat": 44.785581,
+  "lon": 16.571875,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "ostrvo Kamengrad (opcina/kamengrad.py, musalla)"
+ },
+ {
+  "osm": "w191458513",
+  "ime": "",
+  "lat": 44.919507,
+  "lon": 16.863855,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Ališići 14779 m"
+ },
+ {
+  "osm": "w192254613",
+  "ime": "",
+  "lat": 44.933208,
+  "lon": 16.736695,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Ališići 8444 m"
+ },
+ {
+  "osm": "w192254614",
+  "ime": "",
+  "lat": 44.933213,
+  "lon": 16.736851,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Ališići 8450 m"
+ },
+ {
+  "osm": "w192254617",
+  "ime": "Džamija Ćela",
+  "lat": 44.933213,
+  "lon": 16.736843,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Ališići 8449 m"
+ },
+ {
+  "osm": "w245401682",
+  "ime": "Trnavska džamija",
+  "lat": 44.802549,
+  "lon": 16.668353,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Trnova (6 m od OSM tačke)"
+ },
+ {
+  "osm": "w285270431",
+  "ime": "Džamija Čelopek",
+  "lat": 44.949604,
+  "lon": 16.461798,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Budimlić Japra 7881 m"
+ },
+ {
+  "osm": "w287097979",
+  "ime": "",
+  "lat": 44.92725,
+  "lon": 16.441196,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Budimlić Japra 5105 m"
+ },
+ {
+  "osm": "w291587132",
+  "ime": "",
+  "lat": 44.814336,
+  "lon": 16.527325,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Okreč (9 m od OSM tačke)"
+ },
+ {
+  "osm": "w291591158",
+  "ime": "Džamija Došci",
+  "lat": 44.800943,
+  "lon": 16.538091,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Došci (3 m od OSM tačke)"
+ },
+ {
+  "osm": "w292142674",
+  "ime": "Sultan Mehmed Fatihova Džamija",
+  "lat": 44.786312,
+  "lon": 16.574623,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "ostrvo Kamengrad (opcina/kamengrad.py, džamija sultana Mehmeda Fatiha)"
+ },
+ {
+  "osm": "w292290753",
+  "ime": "Džamija Srednji Bišćani",
+  "lat": 44.550319,
+  "lon": 16.364242,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Sanica 23833 m"
+ },
+ {
+  "osm": "w292744847",
+  "ime": "",
+  "lat": 44.936046,
+  "lon": 16.614142,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Ališići 10205 m"
+ },
+ {
+  "osm": "w293355361",
+  "ime": "",
+  "lat": 44.918389,
+  "lon": 16.666801,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Ališići 6445 m"
+ },
+ {
+  "osm": "w294800384",
+  "ime": "Džamija",
+  "lat": 44.778103,
+  "lon": 16.676607,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "Šehovci (znamenitosti/dzamije.py)"
+ },
+ {
+  "osm": "w295792921",
+  "ime": "Sanička džamija",
+  "lat": 44.619509,
+  "lon": 16.648545,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Sanica (0 m od OSM tačke)"
+ },
+ {
+  "osm": "w295824256",
+  "ime": "",
+  "lat": 44.938452,
+  "lon": 16.675536,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Ališići 8441 m"
+ },
+ {
+  "osm": "w301906019",
+  "ime": "Nova Džamija Donji Kamengrad",
+  "lat": 44.789561,
+  "lon": 16.56905,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Donji Kamengrad (2 m od OSM tačke)"
+ },
+ {
+  "osm": "w331583591",
+  "ime": "",
+  "lat": 44.94046,
+  "lon": 16.804692,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Ališići 12225 m"
+ },
+ {
+  "osm": "w345713444",
+  "ime": "",
+  "lat": 44.881742,
+  "lon": 16.43338,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Budimlić Japra (1 m od OSM tačke)"
+ },
+ {
+  "osm": "w346175347",
+  "ime": "Džamija bosanskih muhadžira",
+  "lat": 44.759411,
+  "lon": 16.680294,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "džamija bosanskih muhadžira (znamenitosti/dzamije.py)"
+ },
+ {
+  "osm": "w346178044",
+  "ime": "Hamza-begova džamija",
+  "lat": 44.763825,
+  "lon": 16.664862,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "Hamza-begova (ručni model iz Centar.blend)"
+ },
+ {
+  "osm": "w346183794",
+  "ime": "Tominska džamija",
+  "lat": 44.70279,
+  "lon": 16.73392,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Tomina (6 m od OSM tačke)"
+ },
+ {
+  "osm": "w350148859",
+  "ime": "",
+  "lat": 44.672912,
+  "lon": 16.746889,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Vrhpolje (6 m od OSM tačke)"
+ },
+ {
+  "osm": "w350563747",
+  "ime": "",
+  "lat": 44.914704,
+  "lon": 16.872421,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Ališići 15188 m"
+ },
+ {
+  "osm": "w356944879",
+  "ime": "",
+  "lat": 44.562461,
+  "lon": 16.791534,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Šljivari 10630 m"
+ },
+ {
+  "osm": "w377053331",
+  "ime": "",
+  "lat": 44.790307,
+  "lon": 16.468743,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Skucani Vakuf lijevi (9 m od OSM tačke)"
+ },
+ {
+  "osm": "w387996518",
+  "ime": "Džamija",
+  "lat": 44.766319,
+  "lon": 16.647263,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "Podbriježje (znamenitosti/dzamije.py)"
+ },
+ {
+  "osm": "w393580740",
+  "ime": "",
+  "lat": 44.782699,
+  "lon": 16.511814,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Naprelje (8 m od OSM tačke)"
+ },
+ {
+  "osm": "w393580870",
+  "ime": "Džamija Generala Mehmeda Alagića",
+  "lat": 44.789981,
+  "lon": 16.513253,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Fajtovci (1 m od OSM tačke)"
+ },
+ {
+  "osm": "w393586318",
+  "ime": "",
+  "lat": 44.784129,
+  "lon": 16.458885,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Skucani Vakuf desni (4 m od OSM tačke)"
+ },
+ {
+  "osm": "w393586320",
+  "ime": "",
+  "lat": 44.781842,
+  "lon": 16.481933,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Gorice (7 m od OSM tačke)"
+ },
+ {
+  "osm": "w410568760",
+  "ime": "",
+  "lat": 44.924842,
+  "lon": 16.818103,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Ališići 11934 m"
+ },
+ {
+  "osm": "w410568797",
+  "ime": "",
+  "lat": 44.924861,
+  "lon": 16.818085,
+  "u_opcini": false,
+  "vjera": "",
+  "stanje": "izvan općine",
+  "najblize": "Ališići 11934 m"
+ },
+ {
+  "osm": "w418914189",
+  "ime": "",
+  "lat": 44.675577,
+  "lon": 16.717793,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Hrustovo (3 m od OSM tačke)"
+ },
+ {
+  "osm": "w443736945",
+  "ime": "",
+  "lat": 44.827184,
+  "lon": 16.469908,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Modra (19 m od OSM tačke)"
+ },
+ {
+  "osm": "w443736955",
+  "ime": "",
+  "lat": 44.814825,
+  "lon": 16.491646,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Lukavice (1 m od OSM tačke)"
+ },
+ {
+  "osm": "w443737312",
+  "ime": "",
+  "lat": 44.829157,
+  "lon": 16.510665,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Čirkići (2 m od OSM tačke)"
+ },
+ {
+  "osm": "w443738296",
+  "ime": "",
+  "lat": 44.844297,
+  "lon": 16.459292,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Zenkovići (0 m od OSM tačke)"
+ },
+ {
+  "osm": "w447353526",
+  "ime": "Džamija Stari Majdan",
+  "lat": 44.828492,
+  "lon": 16.606085,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "ostrvo Stari Majdan (opcina/majdan.py, džamija s kupolom)"
+ },
+ {
+  "osm": "w447355423",
+  "ime": "Džamija Gornji Utriš",
+  "lat": 44.832867,
+  "lon": 16.606377,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "ostrvo Stari Majdan (opcina/majdan.py, Gornji Utriš)"
+ },
+ {
+  "osm": "w447360980",
+  "ime": "",
+  "lat": 44.80698,
+  "lon": 16.640009,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Dževar (0 m od OSM tačke)"
+ },
+ {
+  "osm": "w513473481",
+  "ime": "",
+  "lat": 44.656454,
+  "lon": 16.767294,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Gornji Kamičak (7 m od OSM tačke)"
+ },
+ {
+  "osm": "w514298886",
+  "ime": "",
+  "lat": 44.597157,
+  "lon": 16.679098,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Korjenovo 2608 m"
+ },
+ {
+  "osm": "w587377489",
+  "ime": "",
+  "lat": 44.596471,
+  "lon": 16.744993,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Šljivari 5374 m"
+ },
+ {
+  "osm": "w587428313",
+  "ime": "",
+  "lat": 44.551222,
+  "lon": 16.793357,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Šljivari 11706 m"
+ },
+ {
+  "osm": "w587635000",
+  "ime": "Džamija Gornje Hrustovo",
+  "lat": 44.665033,
+  "lon": 16.71565,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Gornje Hrustovo (8 m od OSM tačke)"
+ },
+ {
+  "osm": "w587657211",
+  "ime": "",
+  "lat": 44.662961,
+  "lon": 16.774362,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Donji Kamičak (2 m od OSM tačke)"
+ },
+ {
+  "osm": "w589566666",
+  "ime": "",
+  "lat": 44.558102,
+  "lon": 16.736196,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Korjenovo 8171 m"
+ },
+ {
+  "osm": "w590324234",
+  "ime": "Gradska džamija",
+  "lat": 44.554059,
+  "lon": 16.368755,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Sanica 23360 m"
+ },
+ {
+  "osm": "w591569126",
+  "ime": "Džamijs Vrše",
+  "lat": 44.814603,
+  "lon": 16.551519,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Vrše (3 m od OSM tačke)"
+ },
+ {
+  "osm": "w591617030",
+  "ime": "",
+  "lat": 44.795112,
+  "lon": 16.626095,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Bartikovci (4 m od OSM tačke)"
+ },
+ {
+  "osm": "w599526454",
+  "ime": "",
+  "lat": 44.635912,
+  "lon": 16.70588,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Šljivari (4 m od OSM tačke)"
+ },
+ {
+  "osm": "w614520946",
+  "ime": "",
+  "lat": 44.773497,
+  "lon": 16.641834,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "Zdena (znamenitosti/dzamije.py)"
+ },
+ {
+  "osm": "w647490897",
+  "ime": "Džemat Ramići",
+  "lat": 44.584507,
+  "lon": 16.719801,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Korjenovo 5006 m"
+ },
+ {
+  "osm": "w686387624",
+  "ime": "Mesdžid Sanski Most",
+  "lat": 44.758048,
+  "lon": 16.71003,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Kruhari mesdžid (0 m od OSM tačke)"
+ },
+ {
+  "osm": "w841406401",
+  "ime": "",
+  "lat": 44.782085,
+  "lon": 16.609396,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Husimovci (3 m od OSM tačke)"
+ },
+ {
+  "osm": "w1044500178",
+  "ime": "",
+  "lat": 44.728645,
+  "lon": 16.69149,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Čaplje (13 m od OSM tačke)"
+ },
+ {
+  "osm": "w1047677580",
+  "ime": "",
+  "lat": 44.86374,
+  "lon": 16.693698,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Ališići (3 m od OSM tačke)"
+ },
+ {
+  "osm": "w1268593498",
+  "ime": "",
+  "lat": 44.576144,
+  "lon": 16.851783,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Gornji Kamičak 11175 m"
+ },
+ {
+  "osm": "w1388882813",
+  "ime": "",
+  "lat": 44.620498,
+  "lon": 16.681949,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "ima",
+  "model": "dzamije_sela: Korjenovo (0 m od OSM tačke)"
+ },
+ {
+  "osm": "w1418948796",
+  "ime": "",
+  "lat": 44.929018,
+  "lon": 16.88974,
+  "u_opcini": false,
+  "vjera": "muslim",
+  "stanje": "izvan općine",
+  "najblize": "Ališići 17074 m"
+ },
+ {
+  "osm": "w1550136994",
+  "ime": "",
+  "lat": 44.719371,
+  "lon": 16.669654,
+  "u_opcini": true,
+  "vjera": "muslim",
+  "stanje": "nema objekta",
+  "model": "NEMA OBJEKTA: šuma na obali Sane, satelit 2026-12-12 (dzamije_sela.BEZ_OBJEKTA)"
+ }
+]
