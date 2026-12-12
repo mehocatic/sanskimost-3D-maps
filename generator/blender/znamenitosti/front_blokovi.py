@@ -20,6 +20,7 @@ KROV_SIVI = boja('#56585c'); KROV_TAMNI = boja('#474b53'); KROV_CRVENI = boja('#
 KROV_SMEDI = boja('#5a3a2e'); STREHA = boja('#3f3a36'); PANEL = boja('#232b3e'); PANEL_R = boja('#8d95a6')
 NARANDZA = boja('#c47b3c'); OKER = boja('#c99152'); BORDO = boja('#7c2630'); PLAVA = boja('#2b3a5e')
 KAT = 2.82
+CRIJEP_DUGI = boja('#72453a'); CRIJEP_DUGI_S = boja('#40332f')   # dugi redovi: smeđi crijep, sjeverna voda u sjeni (Apple/Google satelit, bez solarnih panela)
 
 # --- osnovni dijelovi -----------------------------------------------------------------------------
 def prozor(ploha, s, z, sir, vis, van=0.0, okvir_=BIJELO, krila=True):
@@ -58,13 +59,13 @@ def okvir_zgrade(P):
 
 def tacka3(c, d, p, a, b, z): q = c + d * a + p * b; return (q.x, q.y, z)
 
-def krov_dvije_vode(c, d, p, pd, ps, z, uspon, rgb, zabat=None, pre=0.5, kapa=0.0):
-    """krov na dvije vode; kapa>0 daje skošene krajeve (zabat odrezan), duljine kapa"""
+def krov_dvije_vode(c, d, p, pd, ps, z, uspon, rgb, zabat=None, pre=0.5, kapa=0.0, rgb_sjever=None):
+    """krov na dvije vode; kapa>0 daje skošene krajeve (zabat odrezan), duljine kapa; rgb_sjever: druga boja sjeverne vode"""
     a, w = pd + pre, ps + pre
     zs = z - uspon * pre / ps; zv = z + uspon
     for s in (-1, 1):
         obje_strane(m, [tacka3(c, d, p, -a, s * w, zs), tacka3(c, d, p, a, s * w, zs),
-                        tacka3(c, d, p, a - kapa, 0, zv), tacka3(c, d, p, -a + kapa, 0, zv)], rgb)
+                        tacka3(c, d, p, a - kapa, 0, zv), tacka3(c, d, p, -a + kapa, 0, zv)], rgb_sjever if (rgb_sjever and s * p.y > 0) else rgb)
         obje_strane(m, [tacka3(c, d, p, -a, s * w, zs - 0.16), tacka3(c, d, p, a, s * w, zs - 0.16),
                         tacka3(c, d, p, a, s * w, zs), tacka3(c, d, p, -a, s * w, zs)], STREHA)
     for e in (-1, 1):
@@ -223,8 +224,7 @@ def tip_trake(osm, zid, traka, krov_kraj, dijelovi_krova, sirina_trake, korak_po
     for tl in dijelovi_krova:
         Q = tlocrt(tl)
         c, d, p, pd, ps = okvir_zgrade(Q)
-        krov_dvije_vode(c, d, p, pd, ps, z0 + H, 2.0, KROV_TAMNI, krov_kraj, 0.55, kapa=min(3.2, pd * 0.3))
-        for strana in (-1, 1): solarni(c, d, p, -pd + 3.6, pd - 3.6, strana, ps + 0.55, z0 + H - 0.1, 2.05)
+        krov_dvije_vode(c, d, p, pd, ps, z0 + H, 2.0, CRIJEP_DUGI, krov_kraj, 0.55, kapa=min(3.2, pd * 0.3), rgb_sjever=CRIJEP_DUGI_S)
         br = max(2, int(pd / 4))
         for j in range(br):
             a = -pd + 3.5 + (2 * pd - 7) * j / max(1, br - 1)
@@ -324,7 +324,9 @@ def tip_niz(osm, n_):
             balkon(blok, ploha, L * 0.35, 2.85, L * 0.46, 0.95, True, bal)
         c = Vector(((xa + xb) / 2, (ya + yb) / 2)); d = Vector((0, 1)); p = Vector((-1, 0))
         ps = (xb - xa) / 2
-        krov_dvije_vode(c, d, p, korak / 2, ps, z0 + H, 2.1, CRIJEP if j % 3 else boja('#8a432f'), zid, 0.35)
+        sivi = K.get('niz_krov', {}).get(osm)
+        if sivi: krov_dvije_vode(c, d, p, korak / 2, ps, z0 + H, 2.1, boja(sivi), boja(sivi), 0.35, kapa=min(3.4, korak / 2 * 0.45))
+        else: krov_dvije_vode(c, d, p, korak / 2, ps, z0 + H, 2.1, CRIJEP if j % 3 else boja('#8a432f'), zid, 0.35)
         dimnjak(c, d, p, korak * 0.2, ps * 0.3 * (1 if j % 2 else -1), ps, z0 + H, 2.1, boja('#b06a50'), 1.0)
 
 # --- niz radnji uz ulicu 17. VKB ---------------------------------------------------------------------
@@ -426,12 +428,13 @@ def garaze(x, z, sir, dub, vrsta):
     uzduz = sir >= dub; duz = max(sir, dub); ud = min(sir, dub)
     br = max(1, round(duz / 3.0)); korak = duz / br
     zid = boja('#d9d6cc' if vrsta == 'bijele' else '#8c8f92')
+    MJ = ('#8c8f92', '#d9d6cc', '#7a6250', '#a5a8a6')
     osa = Vector((1, 0)) if uzduz else Vector((0, 1)); pop = Vector((-osa.y, osa.x)); ang = math.atan2(osa.y, osa.x)
     for j in range(br):
         q = c + osa * (-duz / 2 + korak * (j + 0.5))
         h = 2.3 + (j * 7 % 3) * 0.08
-        m.kutija(q.x, q.y, z0 - 0.3, korak - 0.06, ud, h + 0.3, ang, zid)
-        krov = boja(('#d6d8d6', '#c3c7c9', '#e4e3de', '#aeb2b4')[(j * 3) % 4])
+        m.kutija(q.x, q.y, z0 - 0.3, korak - 0.06, ud, h + 0.3, ang, boja(MJ[(j * 5 + 1) % 4]) if vrsta == 'mjesovite' else zid)
+        krov = boja(('#d6d8d6', '#c3c7c9', '#e4e3de', '#aeb2b4')[(j * 3) % 4] if vrsta != 'mjesovite' else ('#9a9ea1', '#7d756c', '#b4b7b8', '#6f6a64', '#d2d3d0')[(j * 3) % 5])
         m.kutija(q.x, q.y, z0 + h, korak - 0.02, ud + 0.35, 0.12, ang, krov)
         for t in (-0.3, 0.0, 0.3):                            # rebra limenog krova
             r = q + osa * (t * korak)
