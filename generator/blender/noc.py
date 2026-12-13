@@ -316,6 +316,9 @@ def pripremi(sc, k):
     if ime == 'opcina':
         print('[noc] naselja %d' % pregled(sc, k), flush=True); return
     if ime == 'grad': reflektori(sc, k['noc']['reflektori'])
+    if ime == 'stadion-rudara':                  # reflektori stadiona: žarišta, zraci, halo i bazeni svjetla
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import noc_stadion; noc_stadion.pripremi(sc)
     n = upali_prozore(); materijali(); m = krugovi(sc, k)
     for mat in D.materials:                      # prozori Gradske džamije: svjetlo iznutra
         if mat.name.split('.')[0] in ('Material_46', 'Material_49') and mat.use_nodes:
