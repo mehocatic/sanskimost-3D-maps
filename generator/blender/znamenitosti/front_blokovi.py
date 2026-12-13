@@ -329,6 +329,54 @@ def tip_niz(osm, n_):
         else: krov_dvije_vode(c, d, p, korak / 2, ps, z0 + H, 2.1, CRIJEP if j % 3 else boja('#8a432f'), zid, 0.35)
         dimnjak(c, d, p, korak * 0.2, ps * 0.3 * (1 if j % 2 else -1), ps, z0 + H, 2.1, boja('#b06a50'), 1.0)
 
+# --- tip E: jedna veća zgrada od žute fasadne cigle s više ulaza i stanova (zapadno od 17. VKB) ----------
+CIGLA = boja('#cfb582'); CIGLA_T = boja('#b8a070'); TRAKA = boja('#e4ddcb'); CRVENO = boja('#9b3b35'); LIM_PL = boja('#4c5663')
+def tip_ciglen(C):
+    P, z0 = osnova(C['osm']); S = C['sekcije']          # sekcije: [Ya, Yb, etaže, uspon krova]
+    def sek(y):
+        for a, b, e, u in S:
+            if a - 0.01 <= y <= b + 0.01: return e
+        return S[0][2]
+    for i, n, L, u, nn, blok, ploha, tacka in lica(P, z0):
+        ym = (P[i].y + P[(i + 1) % len(P)].y) / 2; et = sek(ym); H = 0.9 + et * KAT
+        ploha(0, L, -0.8, H, CIGLA); ploha(0, L, -0.8, 0.9, CRVENO if n.x < -0.7 else SOKL, 0.03)
+        for f in range(1, et + 1): ploha(0, L, 0.9 + f * KAT - 0.12, 0.9 + f * KAT + 0.05, TRAKA, 0.04)
+        ploha(0, L, H - 0.3, H, TRAKA, 0.04)
+        if L < 4: continue
+        br = max(1, int(L / 3.0)); w = L / br
+        zapad = n.x < -0.7; istok = n.x > 0.7
+        for j in range(br):
+            sj = w * (j + 0.5)
+            ulazno = zapad and L > 12 and j in (br // 4, (br * 3) // 4)
+            for f in range(et):
+                z = 0.9 + f * KAT
+                if ulazno and f == 0: continue
+                if (istok or zapad) and j % 3 == 1:          # lođa/balkon s tamnosmeđom ogradom
+                    balkon(blok, ploha, sj, z + 0.1, w * 0.9, 1.1, f % 2 == 0, boja('#5b3a2c'))
+                else:
+                    prozor(ploha, sj, z + 0.85, 1.25, 1.35, 0.0, BIJELO)
+                    ploha(sj - 0.62, sj + 0.62, z + 0.7, z + 0.85, boja('#7a4a38'), 0.05)    # roletna kutija
+                    if rnd.random() < 0.12: klima(blok, sj + 1.0, z + 0.6)
+            if ulazno:
+                ulaz(blok, ploha, sj, DRVO_T)
+                for st in range(3): blok(sj, -0.35 - st * 0.3, 2.2, 0.5, 0.3 * (3 - st) + 0.05, CRVENO)    # crvene stepenice
+        if istok: oluk(blok, w * 0.5, H)
+    # krovovi: po sekciji dvije vode (sljeme sjever–jug), tamnosivi lim kao na Street Viewu
+    ys = [q.y for q in P]
+    for a, b, e, up in S:
+        ym = (a + b) / 2; xs = []
+        for q in range(len(P)):
+            A_, B_ = P[q - 1], P[q]
+            if (A_.y > ym) != (B_.y > ym): xs.append(A_.x + (B_.x - A_.x) * (ym - A_.y) / (B_.y - A_.y))
+        xa, xb = min(xs), max(xs); H = 0.9 + e * KAT
+        c = Vector(((xa + xb) / 2, (a + b) / 2)); d = Vector((0, 1)); p = Vector((-1, 0))
+        krov_dvije_vode(c, d, p, (b - a) / 2, (xb - xa) / 2, z0 + H, up, LIM_PL, CIGLA, 0.4)
+        dimnjak(c, d, p, (b - a) * 0.15, (xb - xa) * 0.12, (xb - xa) / 2, z0 + H, up, boja('#a8a49b'), 1.0)
+    # natkrivena terasa kafića MAK uz istočno pročelje sjeverne sekcije
+    ak = C.get('terasa')
+    if ak:
+        c = B(ak[:2]); blok_ = m.kutija; blok_(c.x, c.y, zt(c.x, c.y) + 2.7, ak[2], ak[3], 0.25, 0.0, boja('#3b3d40'))
+
 # --- niz radnji uz ulicu 17. VKB ---------------------------------------------------------------------
 def luk_prozor(ploha, tacka, s, z, sir, vis, okvir_=TAMNO, vrata=False):
     """izlog ili prozor s lučnim vrhom"""
@@ -579,6 +627,7 @@ tip_trake(T['osm'], boja('#e6e3dc'), BORDO, KROV_CRVENI, T['krovovi'], 0.85, 3.9
 tip_obli(K['obli_balkoni'])
 tip_lokali(K['s_lokalima'])
 for j, osm in enumerate(K['nizovi']): tip_niz(osm, j)
+if 'ciglen' in K: tip_ciglen(K['ciglen'])
 niz_radnji()
 for g in K['garaze']: garaze(*g)
 for s in K['supe']: supa(*s)
