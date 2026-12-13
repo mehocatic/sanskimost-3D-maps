@@ -209,16 +209,18 @@ for u in (5.0, 13.5, 22.0, 30.5):
 
 # ---- zgrada s dječijom igraonicom (po fotografiji: bijela dvospratnica, tamni ravni krov s debelim vijencem, staklo) ----
 KR_T = (0.16, 0.17, 0.19); TAM = (0.20, 0.21, 0.23); STAKLO = (0.08, 0.13, 0.17); OKVIR_B = (0.93, 0.93, 0.91)
-B1 = [sp(*p) for p in ((330, 685), (452, 735), (400, 875), (285, 827))]
-B2 = [sp(*p) for p in ((322, 487), (370, 500), (370, 552), (420, 563), (452, 732), (330, 688), (255, 692), (300, 557))]
-B3 = [sp(*p) for p in ((255, 692), (330, 688), (285, 827), (262, 795))]
-prizma(B1, 6.8, ZID, KR_T, 0.55, 0.97, 0.6)                 # glavna zgrada: bijeli zidovi, ravni tamni krov
-prizma(B2, 3.2, ZID, KR_T, 0.2, 0.99, 0.2)                  # sjeverno krilo: prizemlje bijelo,
-prizma(B2, 3.0, TAM, KR_T, 0.5, 0.97, 0.6, z_off=3.2)       # sprat obložen tamnom oblogom, ravni krov
-prizma(B3, 3.4, (0.90, 0.90, 0.88), KR_T, 0.3, 0.97, 0.4)   # niski aneks s tamnim vratima i dimnjakom
-kx, kz = sp(335, 595)
-box(kx, kz, 6.2 + 0.5, 5.0, 5.2, 1.0, math.radians(22), (0.34, 0.36, 0.40))                  # nadogradnja na krovu sjevernog krila (sa satelita)
-bx, bz = sp(272, 770); box(bx, bz, 3.8, 0.55, 0.55, 1.3, 0, (0.80, 0.80, 0.78))                # dimnjak aneksa
+# Tamne površine na satelitu uz zgradu su sjene (sunce s juga), a ne zgrade: zgrada je JEDAN pravokutni volumen
+# (siva ravna krovna ploča 14 x 16 m), a sivi "kvadar" sjeverno od nje je mali aneks s dimnjakom.
+def pravokutnik(cp, w, d, ang_deg):
+    x, z = sp(*cp); a_ = math.radians(ang_deg); ca, sa = math.cos(a_), math.sin(a_)
+    return [(x + u * ca - v * sa, z + u * sa + v * ca) for (u, v) in ((-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2))]
+
+
+B1 = pravokutnik((367, 780), 14.0, 15.8, 22.3)
+B3 = pravokutnik((335, 595), 6.4, 6.8, 22.0)
+prizma(B1, 6.8, ZID, KR_T, 0.55, 0.97, 0.6)                 # glavna zgrada: bijeli zidovi, ravni tamni krov s vijencem
+prizma(B3, 3.4, (0.90, 0.90, 0.88), KR_T, 0.3, 0.97, 0.4)   # aneks s tamnim vratima i dimnjakom
+bx, bz = sp(345, 590); box(bx, bz, 3.8, 0.55, 0.55, 1.3, 0, (0.80, 0.80, 0.78))                # dimnjak aneksa
 
 
 def otvori(P, vis, vrsta):
@@ -241,7 +243,7 @@ def otvori(P, vis, vrsta):
                 x, z = tacka(t); box(x, z, 0.1, 1.5, 0.1, 2.3, ang, (0.10, 0.11, 0.12))
 
 
-otvori(B1, 6.8, 'zgrada'); otvori(B2, 6.2, 'zgrada'); otvori(B3, 3.4, 'aneks')
+otvori(B1, 6.8, 'zgrada'); otvori(B3, 3.4, 'aneks')
 stub_svjetlo(*sp(480, 562), 7.5)
 
 # ---- dječija igrališta (maroon gumena podloga, ljuljačke, drveni toranj s toboganom) ---------------------------------
