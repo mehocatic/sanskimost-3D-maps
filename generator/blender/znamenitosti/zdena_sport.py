@@ -179,14 +179,33 @@ def nivo_u(t):
 
 
 if cent:
-    ploha_po_terenu(tlo, smjer_ccw([q.copy() for q in RIJ]), lambda t: max(zt(t.x, t.y), nivo_u(t)) + 0.12, SUMSKO, 3.0)
+    ploha_po_terenu(tlo, smjer_ccw([q.copy() for q in RIJ]), lambda t: max(zt(t.x, t.y), nivo_u(t)) + 0.12, boja('#7a9a4c'), 3.0)
     tok = next(w for w in citaj(izlaz(o['ime'], 'podaci.json'))['waterways'] if w['id'] == 'w207790312')['points']
-    tok = [B(p) for p in tok if p[0] > lok_e(470, 0)[0] - 4 and p[0] < -2670]
-    for a_, b_ in zip(tok, tok[1:]):
-        d = b_ - a_; nrm = Vector((-d.y, d.x)).normalized() * 2.4
-        q = [a_ - nrm, b_ - nrm, b_ + nrm, a_ + nrm]
-        if (q[1] - q[0]).cross(q[2] - q[0]) < 0: q.reverse()
-        voda_m.poly([(t.x, t.y, nivo_u(t) + 0.2) for t in q], VODA)
+    # jedan neprekinut, gladak tok: od izlaza zadnjeg bazena do OSM vode nizvodno, zajednički vrhovi (bez rupa), širina raste prema OSM koritu
+    kraj_x = -2630.0
+    osn = [B(lok_e(470, 388))] + [B(p) for p in tok if -2956 < p[0] < kraj_x]
+    gl = []                                                        # Catmull-Rom: gladak oblik, tačka svaka ~2 m
+    for i in range(len(osn) - 1):
+        p0, p1, p2, p3 = osn[max(i - 1, 0)], osn[i], osn[i + 1], osn[min(i + 2, len(osn) - 1)]
+        br = max(1, int((p2 - p1).length / 2.0))
+        for k_ in range(br):
+            t_ = k_ / br; t2 = t_ * t_; t3 = t2 * t_
+            gl.append(0.5 * ((2 * p1) + (-p0 + p2) * t_ + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3))
+    gl.append(osn[-1])
+    niv = []; tren = None
+    for t in gl:                                                   # nivo vode: nikad ne raste nizvodno, bez skokova
+        n_ = nivo_u(t) + 0.2
+        tren = n_ if tren is None else min(tren, n_)
+        niv.append(tren)
+    pol = []
+    for i, t in enumerate(gl):
+        d = gl[min(i + 1, len(gl) - 1)] - gl[max(i - 1, 0)]; nrm = Vector((-d.y, d.x)).normalized()
+        w_ = 2.4 + 2.2 * max(0.0, min(1.0, (t.x + 2760.0) / 90.0))   # 4,8 m, a prije puta/mosta kao OSM korito (~9 m)
+        pol.append((t - nrm * w_, t + nrm * w_))
+    for i in range(len(gl) - 1):
+        q = [(*pol[i][0], niv[i]), (*pol[i + 1][0], niv[i + 1]), (*pol[i + 1][1], niv[i + 1]), (*pol[i][1], niv[i])]
+        if (q[1][0]-q[0][0])*(q[2][1]-q[0][1])-(q[1][1]-q[0][1])*(q[2][0]-q[0][0]) < 0: q.reverse()
+        voda_m.poly(q, VODA)
     for c_ in cent[::40]:
         ocisti_zelenilo(lambda t, c_=c_: (t.x - c_[0]) ** 2 + (t.y - c_[1]) ** 2 < 36)
 zemlja([lok_e(255, 235), lok_e(470, 235), lok_e(470, 470), lok_e(255, 470)], SUMSKO)
