@@ -39,10 +39,10 @@ def kf(u, v):
 CX, CZ = sp(640, 760)
 TLO = selo.ravnaj(o, CX, CZ, 36, 66)
 o.teren(o.osnovne_boje())
-o.putevi()
+o.putevi(preskoci=('service',))                             # servisna cesta uz traku je ucrtana ručno (asfalt/beton niže)
 
 m = kit.Mreza('Sportski centar Hrustovo')
-BETON = (0.62, 0.57, 0.50); ASFALT = (0.31, 0.31, 0.32); PLATO = (0.56, 0.48, 0.35); PLOCE = (0.66, 0.62, 0.55)
+BETON = (0.62, 0.57, 0.50); ASFALT = (0.58, 0.56, 0.52); PLATO = (0.56, 0.48, 0.35); PLOCE = (0.66, 0.62, 0.55)
 TRAVA_V = (0.20, 0.38, 0.17); TAMNI = (0.09, 0.10, 0.12); SIVI = (0.40, 0.42, 0.45); BIJELO = (0.88, 0.88, 0.84)
 MREZA = (0.30, 0.32, 0.32); ZID = (0.84, 0.82, 0.76); MAROON = (0.30, 0.11, 0.13); STUB = (0.36, 0.22, 0.12)
 
@@ -101,6 +101,10 @@ def stub_svjetlo(x, z, visina=9.0):
     box(x, z, visina - 0.05, 0.9, 0.3, 0.06, AL, (0.95, 0.92, 0.70))
 
 
+from ostrvo import zgusni as selo_zgusni
+for c in o.pod['ceste']:                                    # istočni servisni putevi: makadam
+    if c['v'] == 'service' and min(x for x, z in c['t']) > 4090:
+        kit.traka(m, [(x, -z, g(x, z)) for x, z in selo_zgusni(c['t'], 2.5)][::-1], 3.0, 0.2, (0.56, 0.49, 0.38))
 # ---- asfaltna traka (parking uz OSM cestu), pješčani plato, ploče ------------------------------------------------
 asfalt = [sp(*p) for p in ((372, 0), (560, 0), (545, 170), (482, 300), (472, 346), (597, 410), (606, 470), (520, 562), (500, 690), (452, 733),
                            (420, 563), (370, 552), (370, 500), (322, 487), (325, 300), (345, 100))]
@@ -114,17 +118,18 @@ tlo(apron, (0.70, 0.66, 0.58), 0.12)
 # makadamski put zapadno od mezarja (neasfaltiran, ~4,5 m)
 put = [sp(*p) for p in ((100, 0), (135, 120), (185, 330), (180, 560), (150, 760), (150, 1000), (90, 1280))]
 put = [(x, z) for (x0, z0), (x1, z1) in zip(put, put[1:]) for x, z in [(x0 + (x1 - x0) * t / 6, z0 + (z1 - z0) * t / 6) for t in range(6)]] + [put[-1]]
-kit.traka(m, [(x, -z, g(x, z)) for x, z in put], 4.5, 0.10, (0.60, 0.52, 0.38), pratiteren=True)
-# parking mjesta: kosi redovi uz istočni rub trake i kod zgrade
-for i in range(13):
-    a, b = sp(398 + i * 6.5, 12 + i * 20), sp(430 + i * 6.5, 6 + i * 20)
-    traka_l(a, b, 0.13, BIJELO, 0.13)
-for i in range(8):
-    a, b = sp(452 + i * 18, 356 + i * 12), sp(448 + i * 18, 395 + i * 12)
-    traka_l(a, b, 0.13, BIJELO, 0.13)
-for i in range(6):
-    a, b = sp(345 + i * 22, 458 + i * 9), sp(352 + i * 22, 498 + i * 9)
-    traka_l(a, b, 0.13, BIJELO, 0.13)
+kit.traka(m, [(x, -z, g(x, z)) for x, z in put], 4.5, 0.10, (0.60, 0.52, 0.38))
+# parking mjesta (oznake očitane sa z21 satelita): kosi red uz istočni rub trake, dva reda uz plato, i oznaka invalidskog mjesta
+for i in range(14):
+    a = sp(466 - 7.5 * i, 8 + 20 * i); traka_l(a, (a[0] + 35 * MPP, a[1] + 15 * MPP), 0.13, BIJELO, 0.13)
+for i in range(7):
+    a = sp(452 + 24.5 * i, 367 + 9.5 * i); traka_l(a, (a[0] - 4 * MPP, a[1] + 34 * MPP), 0.13, BIJELO, 0.13)
+for i in range(5):
+    a = sp(360 + 22.5 * i, 425 + 9.5 * i); traka_l(a, (a[0] - 3 * MPP, a[1] + 37 * MPP), 0.13, BIJELO, 0.13)
+x, z = sp(474, 388); box(x, z, 0.16, 0.9, 0.9, 0.02, -0.3, (0.16, 0.30, 0.62))
+# rubovi parking polja
+traka_l(sp(452, 358), sp(578, 407), 0.10, BIJELO, 0.13)
+traka_l(sp(330, 495), sp(463, 513), 0.10, BIJELO, 0.13)
 
 # ---- ograđeni kompleks: teren s umjetnom travom ispod tamnog krova i betonski teren ---------------------------------
 DUZ, SIR_T = 40.9, 20.8                                     # trava (m), do donjeg ruba krova
@@ -219,12 +224,12 @@ for s_ in (-1, 1):
         x, z = pa[0] + (pb[0] - pa[0]) * t, pa[1] + (pb[1] - pa[1]) * t
         box(x, z, 0, 0.7, 0.7, 0.7, 0, (0.16, 0.30, 0.12))
 
-# ---- mezarje zapadno od trake: bijeli nišani u redovima -------------------------------------------------------------------
-for ri, ix in enumerate((272, 296, 322)):
-    for jy in range(14 + ri * 14, 482, 38):
-        x, z = sp(ix + o.R.uniform(-3, 3), jy + o.R.uniform(-4, 4))
-        box(x, z, 0, 0.5, 0.18, 1.25 + o.R.uniform(-0.1, 0.2), math.radians(o.R.uniform(-6, 6)), (0.90, 0.90, 0.86))
-        box(x, z + 1.1, 0, 0.9, 1.7, 0.12, 0, (0.60, 0.57, 0.50))
+# ---- mezarje zapadno od trake: bijele ploče (humke) i uzglavlja, položaji očitani sa satelita --------------------------------
+GROBOVI = [(272, 20), (276, 62), (279, 104), (283, 147), (322, 198), (315, 223), (310, 240), (302, 259), (292, 300), (285, 350), (272, 403), (270, 448), (267, 505)]
+for (gi, gj) in GROBOVI:
+    x, z = sp(gi, gj)
+    box(x, z, 0, 1.0, 2.0, 0.28, math.radians(8), (0.88, 0.88, 0.84))
+    box(x, z - 1.05, 0, 0.55, 0.14, 0.95, math.radians(8), (0.92, 0.92, 0.88))
 a, b = sp(352, 0), sp(330, 470)
 box((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0, 0.35, math.hypot(b[0] - a[0], b[1] - a[1]), 0.7, math.atan2(b[1] - a[1], b[0] - a[0]) - math.pi / 2, (0.55, 0.52, 0.48))
 
