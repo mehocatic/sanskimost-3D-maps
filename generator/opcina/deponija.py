@@ -1,7 +1,7 @@
 """Detaljno ostrvo: deponija (na Google Mapama "Mülldeponie") u šumi iznad sela, sa makadamom, livadama i kućama sela istočno.
 
 blender -b --python-exit-code 1 --python generator/opcina/deponija.py
-Oznaka na Google Mapama: oko 44.7506994, 16.649511 (pretraga "vrše"). Obrisi, putevi, livade i kuće precrtani su s Appleovog satelitskog
+Oznaka na Google Mapama: oko 44.7506994, 16.649511. Obrisi, putevi, livade i kuće precrtani su s Appleovog satelitskog
 snimka (maps.apple.com, center 44.750776, 16.650168, span 0.005745 x 0.015639; 0,7609 m po tački ekrana, snimak 1624 x 959).
 Georeferenciranje provjereno na OSM-u: ceste i tlocrti kuća pokazuju na iste prelaze i raskrsnice (OSM ceste i kuće su na ovom snimku
 pomaknute 10-30 m, zato se ne crtaju, nego su precrtani sa satelita).

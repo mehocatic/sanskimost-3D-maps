@@ -17,6 +17,7 @@ tamne mrlje otpada, hrpe (~270 grudvi), makadam od JZ prema SI (glavni, 4,2 m), 
 šest livada i krčevina oko deponije, selo istočno (14 kuća + 6 šupa) i šuma (~28 000 stabala, 15 % četinara).
 
 ## TODO(verify)
+0. **Naziv mjesta:** ostrvo je neutralno nazvano „deponija“ (bez imena sela). Najbliže imenovano naselje u OSM-u (Nominatim, zoom 14) je zaselak Đedovača (≈ 1 km JZ), ali nije potvrđeno da deponija pripada njemu, a ni kako se selo istočno od deponije zove. Pitati korisnika za lokalni naziv prije ikakvog javnog natpisa.
 1. **Ograda i kapija:** na oba snimka se ne vidi ograda ni kapija; nisu modelirane. Potrebno Street View/teren (na kraju makadama Street View nema pokrivenosti: probano, crn ekran).
 2. **Tri tamna objekta na ulazu** (Apple ≈ (782,524), (785,545), (789,566); Google ≈ (1025–1050, 480–560)): modelirani kao tamni blokovi 2,4×5 m — mogu biti betonski blokovi, kontejneri ili zemljani nasip.
 3. **Mašine/kontejneri:** nisu vidljivi; nema ih. Tamna mrlja na Google (≈1330, 560) može biti mašina ili hrpa.
