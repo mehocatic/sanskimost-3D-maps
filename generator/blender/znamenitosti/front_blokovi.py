@@ -351,6 +351,13 @@ def tip_ciglen(C):
             for f in range(et):
                 z = 0.9 + f * KAT
                 if ulazno and f == 0: continue
+                if istok and f == 0 and L >= 10:             # prizemlje uz ulicu: lokali (kafić MAK, frizerski salon), izlozi i vrata s nadstrešnicom
+                    if j % 3 == 1:
+                        ulaz(blok, ploha, sj, TAMNO)
+                    else:
+                        ploha(sj - 1.05, sj + 1.05, 0.35, 2.55, TAMNO, 0.05); ploha(sj - 0.93, sj + 0.93, 0.45, 2.45, STAKLO, 0.08)
+                        if j % 3 == 2: ploha(sj - 0.5, sj + 0.5, 0.45, 1.6, boja('#d8b0a8'), 0.1)       # plakat u izlogu
+                    continue
                 if (istok or zapad) and j % 3 == 1:          # lođa/balkon s tamnosmeđom ogradom
                     balkon(blok, ploha, sj, z + 0.1, w * 0.9, 1.1, f % 2 == 0, boja('#5b3a2c'))
                 else:
@@ -361,6 +368,7 @@ def tip_ciglen(C):
                 ulaz(blok, ploha, sj, DRVO_T)
                 for st in range(3): blok(sj, -0.35 - st * 0.3, 2.2, 0.5, 0.3 * (3 - st) + 0.05, CRVENO)    # crvene stepenice
         if istok: oluk(blok, w * 0.5, H)
+        if istok and L >= 10: blok(L / 2, 2.85, L * 0.9, 1.4, 0.22, boja('#3b3d40')); blok(L / 2, 3.1, L * 0.9, 0.12, 0.7, boja('#2f3133'), 1.35)   # tamna streha nad lokalima, natpis
     # krovovi: po sekciji dvije vode (sljeme sjever–jug), tamnosivi lim kao na Street Viewu
     ys = [q.y for q in P]
     for a, b, e, up in S:
@@ -621,6 +629,7 @@ if 'kosi' in K:
     Q = K['kosi']; jug = B(Q['jug']); sj_ = B(Q['sjever']); u_ = (sj_ - jug).normalized(); v_ = Vector((u_.y, -u_.x))
     def okv(t0, t1, s0, s1): return smjer_ccw([jug + u_ * s0 + v_ * t0, jug + u_ * s0 + v_ * t1, jug + u_ * s1 + v_ * t1, jug + u_ * s1 + v_ * t0])
     for t0, t1, s0, s1 in Q['asfalt']: podloga(okv(t0, t1, s0, s1), 'asfalt')
+    for t0, t1, s0, s1 in Q.get('beton', []): podloga(okv(t0, t1, s0, s1), 'beton', 0.02)         # pločnik i prilazi uz istočno pročelje
     A = Q['auta']; ang = math.atan2(v_.y, v_.x); j = 0; i = 0
     while A['s0'] + A['korak'] * i <= A['s1']:
         if i not in A.get('preskoci', []):
