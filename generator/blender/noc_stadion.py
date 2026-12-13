@@ -82,7 +82,7 @@ def paneli(ls):
 def halo(grupe):
     """kugle čija prozirnost zavisi od ugla gledanja: isti sjaj iz svakog pogleda (kamera se okreće po azimutu)"""
     V, F, A = [], [], []
-    def kugla(c, r, jac, B=10, L=16):
+    def kugla(c, r, jac, B=16, L=32):
         i0 = len(V)
         for a in range(B + 1):
             t = math.pi * a / B
