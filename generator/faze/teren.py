@@ -100,6 +100,50 @@ for a in pod['areas']:
     povrsina = abs(np.dot(q[:, 0], np.roll(q[:, 1], 1)) - np.dot(q[:, 1], np.roll(q[:, 0], 1))) / 2
     if povrsina > 100000 or Path(q).contains_points(tacke_sane).any(): sana |= m
 poligoni_sane = ndimage.distance_transform_edt(~sana) * S if sana.any() else np.full(X.shape, 1e9)
+voda_poly = voda.copy()
+# --- glatka voda -----------------------------------------------------------------------------
+# Voda je polje potpisane udaljenosti F (m, < 0 u vodi) a ne maska ćelija: tok se gradi iz izglađene
+# ose (Chaikin) s širinom koja se polako mijenja, pa su rubovi glatki lukovi, bez stepenica mreže.
+GLATKO = S <= 4.0
+F = np.full(X.shape, 1e3)
+def glatka_osa(pts, prolaza=3):
+    a = np.array(pts, float)
+    if len(a) < 3: return a
+    for _ in range(2):                                   # ukloni cik-cak digitalizacije
+        a[1:-1] = 0.25 * a[:-2] + 0.5 * a[1:-1] + 0.25 * a[2:]
+    for _ in range(prolaza):                             # Chaikin: rezanje uglova -> krivulja
+        q = 0.75 * a[:-1] + 0.25 * a[1:]; r = 0.25 * a[:-1] + 0.75 * a[1:]
+        b = np.empty((2 * len(q), 2)); b[0::2] = q; b[1::2] = r
+        a = np.vstack([a[:1], b, a[-1:]])
+    return a
+def pola_sirine(osa, pola, kljuc):
+    """pola širine uz osu: prirodno promjenjiva (šira i uža mjesta), nikad uža od onog što mreža može nacrtati"""
+    s_ = np.r_[0, np.cumsum(np.hypot(*np.diff(osa, axis=0).T))]
+    ph = (sum(map(ord, kljuc)) % 628) / 100.0
+    f = 1 + 0.16 * np.sin(s_ / 55.0 + ph) + 0.09 * np.sin(s_ / 23.0 + 2 * ph)
+    return np.maximum(pola * f, 0.8 * S)
+def traka_sd(Fx, a, b, pa, pb, marg=14.0, dozvoli=None):
+    """Fx = min(Fx, udaljenost do dužine a-b minus pola širine); računa se samo u obuhvatu dužine"""
+    r = max(pa, pb) + marg
+    j0 = max(0, int((min(a[0], b[0]) - r - x0) / S)); j1 = min(X.shape[1], int((max(a[0], b[0]) + r - x0) / S) + 2)
+    i0 = max(0, int((min(a[1], b[1]) - r - z0) / S)); i1 = min(X.shape[0], int((max(a[1], b[1]) + r - z0) / S) + 2)
+    if i0 >= i1 or j0 >= j1: return
+    sx, sz = X[i0:i1, j0:j1], Z[i0:i1, j0:j1]; dx, dz = b[0] - a[0], b[1] - a[1]; L = max(1e-6, dx * dx + dz * dz)
+    t = np.clip(((sx - a[0]) * dx + (sz - a[1]) * dz) / L, 0, 1)
+    d = np.hypot(sx - a[0] - t * dx, sz - a[1] - t * dz) - (pa + t * (pb - pa))
+    if dozvoli is not None: d = np.where(dozvoli[i0:i1, j0:j1], d, 1e3)
+    Fx[i0:i1, j0:j1] = np.minimum(Fx[i0:i1, j0:j1], d)
+def osa_trake(Fx, osa, pola_, dozvoli=None, preskoci=None):
+    for i_ in range(len(osa) - 1):
+        a, b = osa[i_], osa[i_ + 1]
+        if preskoci and preskoci(a, b): continue
+        traka_sd(Fx, a, b, pola_[i_], pola_[i_ + 1], dozvoli=dozvoli)
+def potp_sd(m, sig=1.0):
+    """izglađena potpisana udaljenost do ruba maske (poligoni vode iz OSM-a)"""
+    if not m.any(): return np.full(X.shape, 1e3)
+    sd = np.where(m, -(ndimage.distance_transform_edt(m) * S - 0.5 * S), ndimage.distance_transform_edt(~m) * S - 0.5 * S)
+    return ndimage.gaussian_filter(sd, sig)
+OSE = {}      # izglađene ose tokova (za mostove i sačuvanu vodu)
 def traka_vode(a, b, pola):
     """ćelije bliže od 'pola' metara dužini a-b (računa se samo u obuhvatu dužine)"""
     m = np.zeros(X.shape, bool)
@@ -115,17 +159,35 @@ def traka_vode(a, b, pola):
 PLITKI = [(cfg, np.array(osa_plitkog_potoka(pod, cfg), float)) for cfg in T.get('plitki_potoci', [])]
 H_tlo = H.copy()
 for w in pod['waterways']:               # potoci kao trake
-    pts = np.array(w['points'], float); wd = max(2.0, w.get('width', 3))
+    pts = np.array(w['points'], float); wd0 = max(2.0, w.get('width', 3))
+    uze = [c for c in T.get('sirine_potoka', []) if c['potok'] == w['id']]     # stvarna širina potoka (OSM daje 9 m svima)
     raspon = next((cfg['x'] for cfg, _ in PLITKI if cfg['potok'] == w['id']), None)
     glavna = w.get('name') == T.get('glavna_rijeka')
+    if GLATKO:
+        osa = glatka_osa(pts); OSE[w['id']] = osa; wd = wd0
+        sir_ = np.array([next((c['sirina'] for c in uze if c['x'][0] < x_ < c['x'][1]), wd0) for x_ in osa[:, 0]], float)
+        pola_ = pola_sirine(osa, sir_ / 2, w['id'])
+        izvan = (lambda a, b: raspon[0] < (a[0] + b[0]) / 2 < raspon[1]) if raspon else None
+        osa_trake(F, osa, pola_, preskoci=izvan)
+        if glavna:
+            Fg = np.full(X.shape, 1e3); osa_trake(Fg, osa, pola_, preskoci=izvan); sana |= Fg < 0
+            # gdje OSM nema poligon korita, linija se proširi na stvarnu širinu rijeke
+            osa_trake(F, osa, np.full(len(osa), T.get('sirina_glavne_rijeke', wd) / 2), dozvoli=poligoni_sane > 120, preskoci=izvan)
+            Fg = np.full(X.shape, 1e3); osa_trake(Fg, osa, np.full(len(osa), T.get('sirina_glavne_rijeke', wd) / 2), dozvoli=poligoni_sane > 120, preskoci=izvan); sana |= Fg < 0
+        continue
     for a, b in zip(pts[:-1], pts[1:]):
         if raspon and raspon[0] < (a[0] + b[0]) / 2 < raspon[1]: continue
+        wd = next((c['sirina'] for c in uze if c['x'][0] < (a[0] + b[0]) / 2 < c['x'][1]), wd0)
         m = traka_vode(a, b, wd / 2); voda |= m
         if glavna:
             sana |= m
             # gdje OSM nema poligon korita, linija se proširi na stvarnu širinu rijeke
             sir = traka_vode(a, b, T.get('sirina_glavne_rijeke', wd) / 2) & (poligoni_sane > 120)
             voda |= sir; sana |= sir
+if GLATKO:
+    F = np.minimum(F, potp_sd(voda_poly, 1.0)); voda = F < 0; sana &= voda
+else:
+    F = potp_sd(voda, 0.7)
 
 # --- mostovi i ceste uz vodu ---------------------------------------------------------------------
 # ploče automatskih mostova određuju se prema vodi kakva je u podacima; zatim se pod cestama koje
@@ -136,7 +198,8 @@ POSEBNI = set(k.get('rampe_mostova', {}).get('mostovi', {})) | {k['most']['osm']
 MOSTOVI = MO.ploce(pod, k, lambda x, z: bool(voda[celija(x, z)]), POSEBNI)
 sacuvaj = np.zeros(X.shape, bool)         # voda koju ne diramo: uz osu toka i oko mostova
 for w in pod['waterways']:
-    for a, b in zip(w['points'][:-1], w['points'][1:]): sacuvaj |= traka_vode(a, b, T['mostovi_auto'].get('uz_osu', 2.2))
+    _o = OSE.get(w['id'], w['points'])
+    for a, b in zip(_o[:-1], _o[1:]): sacuvaj |= traka_vode(a, b, T['mostovi_auto'].get('uz_osu', 2.2))
 for r in pod['roads']:
     if r.get('bridge'):
         for a, b in zip(r['points'][:-1], r['points'][1:]): sacuvaj |= traka_vode(a, b, 8.0)
@@ -150,6 +213,7 @@ for r in pod['roads']:
         uz_cestu |= traka_vode(a, b, (r.get('width') or 5.0) / 2 + T['mostovi_auto'].get('obala_uz_cestu', 1.5))
 povuci = voda & uz_cestu & ~sacuvaj
 voda &= ~povuci; sana &= ~povuci
+F = np.where(voda, np.minimum(F, -0.25 * S), np.maximum(F, 0.25 * S))      # F ostaje u skladu s maskom
 log('voda povučena ispod cesta na', int(povuci.sum()), 'ćelija')
 
 # --- 3. rijeka i obala ----------------------------------------------------------------------------
@@ -167,14 +231,18 @@ dist, (ii, jj) = ndimage.distance_transform_edt(~voda, return_indices=True)
 dist = dist * S
 W = np.where(dist < 30, nivo[ii, jj], W_sane)   # nivo najbliže vode; dalje od voda vrijedi nivo Sane
 dno = W - np.where(sana[ii, jj], T['dubina_korita'], 0.8)
-ss = np.clip(dist / T['sirina_obale'], 0, 1); ss = ss * ss * (3 - 2 * ss)
+ss = np.clip((np.maximum(F, 0) if GLATKO else dist) / T['sirina_obale'], 0, 1); ss = ss * ss * (3 - 2 * ss)
 H = (W + 0.4) + (H - (W + 0.4)) * ss            # obala se spušta do 0,4 m iznad vode
 H = np.maximum(H, W + 0.3)                      # kopno nikad ispod vode (DEM uz rijeku zna biti nizak)
 # uski kanal plitkog potoka: voda 'dubina' ispod okolnog tla, na krajevima se spušta na nivo ostatka
 for cfg, osa in PLITKI:
     kanal = np.zeros(X.shape, bool); siri = np.zeros(X.shape, bool)
-    for a, b in zip(osa[:-1], osa[1:]):
-        kanal |= traka_vode(a, b, cfg['pola']); siri |= traka_vode(a, b, cfg['pola'] + 5.0)
+    if GLATKO:
+        Fk = np.full(X.shape, 1e3); _o = glatka_osa(osa); osa_trake(Fk, _o, np.full(len(_o), float(cfg['pola'])))
+        kanal = Fk < 0; siri = Fk < 5.0; F = np.minimum(F, Fk)
+    else:
+        for a, b in zip(osa[:-1], osa[1:]):
+            kanal |= traka_vode(a, b, cfg['pola']); siri |= traka_vode(a, b, cfg['pola'] + 5.0)
     red_ = np.argsort(osa[:, 0]); ox = osa[red_, 0]
     tlo_ = np.max([gl((osa[red_, 0], osa[red_, 1] + d), H_tlo) for d in (-9.0, 9.0)], axis=0)
     tlo_ = ndimage.uniform_filter1d(tlo_, 9, mode='nearest')
@@ -184,9 +252,13 @@ for cfg, osa in PLITKI:
     W = np.where(siri & (kanal | ~voda), Wp, W)
     dno = np.where(kanal, Wp - 0.4, dno)
     voda |= kanal; C[kanal] = KLASE['voda']
-H = np.where(voda, dno, H)
+# korito: dno se uz rub vode glatko diže do obale (po F, pa je crta vode luk, a ne stepenice mreže)
+F = np.where(voda, np.minimum(F, -0.25 * S), np.maximum(F, 0.25 * S))
+_t = np.clip(-F / 1.5, 0, 1); _t = _t * _t * (3 - 2 * _t)
+KORITO = (W + 0.4) + (dno - (W + 0.4)) * _t
+H = np.where(voda, KORITO, H)
 H = ispravi(H, R)                               # kontrolne tačke imaju prednost nad obalom
-H = np.where(voda, dno, H)
+H = np.where(voda, KORITO, H)
 C[voda] = KLASE['voda']
 
 # visine ploča i prilaza (voda i obale su sada poznate)
@@ -322,11 +394,11 @@ H = H + (Hn - H) * Wc
 # uz kuće se nasip ne sipa; na samoj trasi prilaza ipak, da trava ne viri kroz cestu
 H = np.where(zgrade_m & (uz_nasip | (uz_prilaz & ~trasa)), H_prije, H)
 H = ispravi(H, 30.0)                            # završno: tačke iz Street Viewa su na cestama
-H = np.where(voda, dno, np.maximum(H, W + 0.3))
+H = np.where(voda, KORITO, np.maximum(H, W + 0.3))
 # poravnanja iz konfiguracije (npr. parking ispod ceste, s oštrom ivicom = potporni zid)
 for por in T.get('poravnanja', []):
-    a = next((a for a in pod['areas'] if a['id'] == por['osm']), None)
-    if not a: log('nema površine', por['osm']); continue
+    a = {'points': por['poligon']} if por.get('poligon') else next((a for a in pod['areas'] + pod['buildings'] if a['id'] == por.get('osm')), None)
+    if not a: log('nema površine', por.get('osm')); continue
     m = maska(a['points']); dd = ndimage.distance_transform_edt(~m) * S
     w = 1 - np.clip(dd / por.get('ivica', 1.0), 0, 1)
     H = H + (por['kota'] - H) * w
@@ -420,7 +492,7 @@ if k.get('zidovi_sane'):
 for b in pod['buildings']:
     C[maska(b['points']) & ~voda] = KLASE['zgrada']      # korito ostaje voda i kad tlocrt zalazi u rijeku
 
-np.savez_compressed(izlaz(o['ime'], 'teren.npz'), H=H.astype(np.float32), Hv=Hv.astype(np.float32), C=C, x0=x0, z0=z0, korak=S,
+np.savez_compressed(izlaz(o['ime'], 'teren.npz'), H=H.astype(np.float32), Hv=Hv.astype(np.float32), C=C, x0=x0, z0=z0, korak=S, F=np.clip(F, -50, 50).astype(np.float32),
                     nivo_vode=W0, W=W.astype(np.float32), klase=json.dumps(KLASE))
 pisi(izlaz(o['ime'], 'ceste.json'), ceste)
 err = [round(float(gl(([x], [z]))[0] - h), 2) for x, z, h, _ in tlo]

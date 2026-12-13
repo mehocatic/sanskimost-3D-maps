@@ -19,9 +19,13 @@ def na_vodi(p):
     i = int(round((-p.y - z0_) / S_)); j = int(round((p.x - x0_) / S_))
     return 0 <= i < C_.shape[0] and 0 <= j < C_.shape[1] and C_[i, j] == VODA
 
+_stara = D.collections.get('Mostovi preko potoka')               # ponovno pokretanje na istoj sceni (pregled)
+if _stara:
+    for _o in list(_stara.objects): D.objects.remove(_o, do_unlink=True)
+    D.collections.remove(_stara)
 col = kolekcija('Mostovi preko potoka')
 m = kit.Mreza('Mostovi · konstrukcija')
-BETON = boja('#bab6ac'); BETON_T = boja('#98948a'); VIJENAC = boja('#d2cfc5'); METAL = boja('#8d949a'); CIJEV = boja('#6f747a')
+BETON = boja('#bab6ac'); BETON_T = boja('#98948a'); VIJENAC = boja('#d2cfc5'); METAL = boja('#8d949a'); CIJEV = boja('#6f747a'); ZUTA = boja('#e0ac12')
 GLAVNE = ('primary', 'secondary', 'tertiary', 'primary_link', 'tertiary_link')
 
 # kolovozi svih cesta: ograda mosta ne smije preko ulice koja se spaja uz most
@@ -88,6 +92,11 @@ for mo in mostovi:
                 for j in range(1, 6):
                     r = p.lerp(q, j / 6); zr = z0 + (z1 - z0) * j / 6
                     m.kutija(r.x, r.y, zr + 0.42, 0.05, 0.05, 0.8, ang, METAL)
+            elif tip == 'zuta':                 # niski betonski vijenac i žuta cijevna ograda (Otoke kod TNG-a, Street View)
+                m.kutija(p.x, p.y, z0 + 0.2, 0.12, 0.12, 1.0, ang, ZUTA)
+                greda(m, (p.x, p.y, z0 + 1.1), (q.x, q.y, z1 + 1.1), 0.08, ZUTA)
+                greda(m, (p.x, p.y, z0 + 0.65), (q.x, q.y, z1 + 0.65), 0.07, ZUTA)
+                greda(m, (p.x, p.y, z0 + 0.35), (q.x, q.y, z1 + 0.35), 0.06, ZUTA)
             else:                               # makadamski most: cijevi
                 m.kutija(p.x, p.y, z0 + 0.2, 0.12, 0.12, 0.85, ang, CIJEV)
                 greda(m, (p.x, p.y, z0 + 1.0), (q.x, q.y, z1 + 1.0), 0.1, CIJEV)

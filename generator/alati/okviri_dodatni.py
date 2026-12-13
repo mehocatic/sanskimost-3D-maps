@@ -86,6 +86,7 @@ OBJEKTI = [
     ob('musala-kamengrad', 'Musala u Kamengradu', 'Vjerski objekat', [(rect(-7520, 2097, -7504, 2112, 3), 54, 66)]),
     ob('jama-zvecarka', 'Jama Zvečarka', SPOMEN, [(rect(-25093, 1117, -25063, 1160), 334, 343)]),
     ob('hrastova-glavica', 'Hrastova glavica', SPOMEN, [(rect(-14357, 8642, -14348, 8651, 4), 279, 285)]),
+    ob('izletiste-vrse', 'Izletište Vrše', PRIRODA, [(rect(-8035, 4690, -7870, 4780), 275, 284)]),
     ob('hrustovo', 'Spomen-obilježje u Hrustovu', SPOMEN, [(rect(4015, -10271, 4027, -10259, 4), 94, 105)]),
     ob('vrhpolje', 'Spomenik u Vrhpolju', SPOMEN, [(rect(6410, -10810, 6430, -10790), 107, 116)]),
     ob('vrhpolje-most', 'Spomenik na mostu u Vrhpolju', SPOMEN, [(pojas(list(VM), 11), 16, 26)]),
