@@ -105,8 +105,20 @@ for wid, (refs, t) in sorted(put.items()):
         for kljuc, vrijednosti in (('natural', ('water', 'wood', 'scrub', 'heath', 'grassland')), ('landuse', ('residential', 'forest', 'farmland', 'meadow', 'orchard', 'cemetery', 'quarry', 'industrial', 'commercial', 'grass', 'farmyard')),
                                    ('leisure', ('pitch',)), ('amenity', ('grave_yard', 'parking', 'school')), ('waterway', ('riverbank',))):
             if t.get(kljuc) in vrijednosti:
-                plohe.append({'v': {'grave_yard': 'cemetery', 'riverbank': 'water', 'wood': 'forest'}.get(t[kljuc], t[kljuc]), 't': p[:-1]})
+                plohe.append({'id': wid, 'v': {'grave_yard': 'cemetery', 'riverbank': 'water', 'wood': 'forest'}.get(t[kljuc], t[kljuc]), 't': p[:-1]})
                 break
+# Parcele koje na satelitu uopće nisu to što piše u OSM-u (CORINE kamenolomi su obrasli šumom, 443923347 je šuma uz put):
+# ne crtaju se, pa ostaje pokrivač tla i šuma.
+BEZ_PLOHE = {'190489633', '190489696', '190489649', '443923347'}
+plohe = [pl for pl in plohe if pl.get('id') not in BEZ_PLOHE]
+# Bara kod mezarja u Vrhpolju: OSM poligon (14.500 m2) obuhvata i okolno drveće, a na satelitu je otvorena voda
+# (zamočvarena bara) tek oko 4.000 m2; zato se poligon stisne prema središtu.
+SMANJI_VODU = {'600521584': 0.55}
+for pl in plohe:
+    f_ = SMANJI_VODU.get(pl.get('id'))
+    if f_ and pl['v'] == 'water':
+        cx_ = sum(q[0] for q in pl['t']) / len(pl['t']); cz_ = sum(q[1] for q in pl['t']) / len(pl['t'])
+        pl['t'] = [[round(cx_ + (q[0] - cx_) * f_, 2), round(cz_ + (q[1] - cz_) * f_, 2)] for q in pl['t']]
 for lat, lon, t in cvorovi_tagovi:
     x, z = u_lokalno(k, lat, lon)
     if X0 < x < X1 and Z0 < z < Z1 and not any(math.hypot(x - b['x'], z - b['z']) < 30 for b in bogomolje):
@@ -268,9 +280,47 @@ POLJA = [(0.30, 0.24, 0.10), (0.46, 0.45, 0.17), (0.41, 0.53, 0.19), (0.31, 0.57
 BOJE_PLOHA = {'meadow': (0.37, 0.56, 0.22), 'grassland': (0.38, 0.54, 0.22), 'grass': (0.34, 0.56, 0.21), 'farmyard': (0.52, 0.47, 0.33),
               'quarry': (0.40, 0.31, 0.21), 'industrial': (0.47, 0.46, 0.43), 'commercial': (0.50, 0.49, 0.46), 'parking': (0.20, 0.20, 0.21),
               'school': (0.46, 0.46, 0.40), 'cemetery': (0.38, 0.52, 0.30), 'orchard': (0.34, 0.52, 0.20), 'heath': (0.40, 0.46, 0.22), 'residential': (0.42, 0.55, 0.25)}
+# Industrijske i komercijalne parcele u OSM-u obuhvataju i travu, šumu i šljunak oko hala. Siva ploča (beton, asfalt)
+# crta se samo do DVORISTE_M od zgrada unutar parcele, a ostatak ostaje pokrivač tla (trava, šuma) i na njemu rastu stabla.
+# Parcele bez ijedne zgrade unutar sebe ne crtaju se sive. IZBACENE: parcele koje na satelitu uopće nisu betonske.
+DVORISTE_M = 22.0
+SLJUNAK = {'207745404', '481987208'}     # parkirališta koja su na satelitu šljunak i zemlja (Banja Ilidža, Grmeč)
+IZBACENE = {'443925844'}     # livada, šljunak, ovalna staza i hala preko puta stadiona Rudara (Kamengrad)
+SIVE_PLOHE = ('industrial', 'commercial', 'school')
+BOJE_DVORISTA = {'industrial': (0.50, 0.47, 0.41), 'commercial': (0.47, 0.46, 0.43), 'school': (0.46, 0.47, 0.38)}     # industrijska dvorišta su često šljunak i pijesak, ne crni asfalt
+
+
+def dvoriste_maska(pl):
+    """(gdje je dvorište: L maska 0-255 u prozoru plohe, lijevi gornji piksel prozora) ili None ako nema zgrada"""
+    ax = [q[0] for q in pl['t']]; az = [q[1] for q in pl['t']]
+    ox = int((min(ax) - X0) / P) - 2; oz = int((min(az) - Z0) / P) - 2
+    w = int((max(ax) - min(ax)) / P) + 5; h = int((max(az) - min(az)) / P) + 5
+    lik = Image.new('L', (w, h), 0); ImageDraw.Draw(lik).polygon([((x - X0) / P - ox, (z - Z0) / P - oz) for x, z in pl['t']], fill=255)
+    zona = Image.new('L', (w, h), 0); dz = ImageDraw.Draw(zona); n = 0
+    for z_ in zgrade:
+        cx, cz = z_['c']
+        if not (min(ax) <= cx <= max(ax) and min(az) <= cz <= max(az)): continue
+        i = int((cx - X0) / P) - ox; j = int((cz - Z0) / P) - oz
+        if not (0 <= i < w and 0 <= j < h) or lik.getpixel((i, j)) == 0: continue
+        q = [((x - X0) / P - ox, (z - Z0) / P - oz) for x, z in z_['points']]
+        dz.polygon(q, fill=255); dz.line(q + q[:1], fill=255, width=int(2 * DVORISTE_M / P), joint='curve'); n += 1
+    if not n: return None
+    zona = zona.filter(ImageFilter.GaussianBlur(5))
+    from PIL import ImageChops
+    return ImageChops.multiply(lik, zona.point(lambda v: 255 if v > 110 else 0)), (ox, oz)
+
+
 for pl in sorted(plohe, key=lambda p: 0 if p['v'] == 'residential' else 1):
     if pl['v'] in BOJE_PLOHA:
-        d.polygon(px(pl['t']), fill=lin_u_srgb(BOJE_PLOHA[pl['v']]))
+        if pl['v'] in SIVE_PLOHE:
+            if pl['id'] in IZBACENE: continue
+            r_ = dvoriste_maska(pl)
+            if r_ is None: continue
+            m_, pozicija = r_
+            tlo.paste(Image.new('RGB', m_.size, lin_u_srgb(BOJE_DVORISTA[pl['v']])), pozicija, m_)
+            maska.paste(4, pozicija, m_.point(lambda v: 255 if v > 127 else 0))
+            continue
+        d.polygon(px(pl['t']), fill=lin_u_srgb((0.56, 0.51, 0.40) if pl.get('id') in SLJUNAK else BOJE_PLOHA[pl['v']]))
         dm.polygon(px(pl['t']), fill={'residential': 2, 'meadow': 1, 'grassland': 1, 'heath': 1, 'cemetery': 4, 'orchard': 4, 'quarry': 4, 'industrial': 4, 'commercial': 4, 'parking': 4, 'grass': 1, 'farmyard': 4, 'school': 2}[pl['v']])
 
 # njive: trake pravih ivica po blokovima od ~220 m, samo na ravnijem otvorenom tlu
