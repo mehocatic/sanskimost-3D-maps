@@ -99,15 +99,44 @@ mr = D.meshes.new('Ivica makete'); bm.to_mesh(mr); bm.free(); mr.materials.appen
 o_iv = D.objects.new('Ivica makete', mr); C_TER.objects.link(o_iv)
 
 # --- voda ---------------------------------------------------------------------------------------
-vm = (C == KL['voda'])
-for _ in range(2):   # proširi masku za 2 ćelije (voda ide malo pod obalu)
-    g = vm.copy(); g[1:] |= vm[:-1]; g[:-1] |= vm[1:]; g[:, 1:] |= vm[:, :-1]; g[:, :-1] |= vm[:, 1:]; vm = g
-bm = bmesh.new(); vid = {}
-def vv(i, j):
-    if (i, j) not in vid: vid[(i, j)] = bm.verts.new((x0 + j * S, -(z0 + i * S), float(WG[min(i, WG.shape[0] - 1), min(j, WG.shape[1] - 1)])))
-    return vid[(i, j)]
-for i, j in zip(*np.nonzero(vm[:-1, :-1])):
-    bm.faces.new((vv(i, j), vv(i + 1, j), vv(i + 1, j + 1), vv(i, j + 1)))
+def glatka_voda(bm, F, nivo, razina=0.5):
+    """površina vode kao izolinija polja F (marching squares): rub je glatki luk, a ne stepenice ćelija"""
+    g = F.astype(np.float64) - razina; vid = {}
+    def tacka(i, j):
+        if (i, j) not in vid: vid[(i, j)] = bm.verts.new((x0 + j * S, -(z0 + i * S), float(nivo[i, j])))
+        return vid[(i, j)]
+    def rub(p, q):
+        key = (p, q) if p < q else (q, p)
+        if key not in vid:
+            gp, gq = g[p], g[q]; t = gp / (gp - gq)
+            vid[key] = bm.verts.new((x0 + (p[1] + t * (q[1] - p[1])) * S, -(z0 + (p[0] + t * (q[0] - p[0])) * S),
+                                     float(nivo[p] + t * (nivo[q] - nivo[p]))))
+        return vid[key]
+    neg = g < 0
+    n = neg[:-1, :-1].astype(np.int8) + neg[1:, :-1] + neg[:-1, 1:] + neg[1:, 1:]
+    for i, j in zip(*np.nonzero(n == 4)):
+        bm.faces.new((tacka(i, j), tacka(i + 1, j), tacka(i + 1, j + 1), tacka(i, j + 1)))
+    for i, j in zip(*np.nonzero((n > 0) & (n < 4))):
+        ugao = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]; poly = []
+        for a_, b_ in zip(ugao, ugao[1:] + ugao[:1]):
+            if neg[a_]: poly.append(tacka(*a_))
+            if neg[a_] != neg[b_]: poly.append(rub(a_, b_))
+        if len(poly) >= 3:
+            try: bm.faces.new(poly)
+            except ValueError: pass
+bm = bmesh.new()
+if 'F' in t.files:
+    glatka_voda(bm, t['F'], np.broadcast_to(WG, H.shape))
+else:
+    vm = (C == KL['voda'])
+    for _ in range(2):   # proširi masku za 2 ćelije (voda ide malo pod obalu)
+        g = vm.copy(); g[1:] |= vm[:-1]; g[:-1] |= vm[1:]; g[:, 1:] |= vm[:, :-1]; g[:, :-1] |= vm[:, 1:]; vm = g
+    vid = {}
+    def vv(i, j):
+        if (i, j) not in vid: vid[(i, j)] = bm.verts.new((x0 + j * S, -(z0 + i * S), float(WG[min(i, WG.shape[0] - 1), min(j, WG.shape[1] - 1)])))
+        return vid[(i, j)]
+    for i, j in zip(*np.nonzero(vm[:-1, :-1])):
+        bm.faces.new((vv(i, j), vv(i + 1, j), vv(i + 1, j + 1), vv(i, j + 1)))
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
 for f in bm.faces:
     if f.normal.z < 0: f.normal_flip()
