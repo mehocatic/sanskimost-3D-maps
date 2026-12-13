@@ -35,6 +35,7 @@ const M: Record<string, Cilj> = {
   korcanica: { n: 'Korčanica', id: 'korcanica', kartica: 'Korčanica' },
   zvecarka: { n: 'Jama Zvečarka', id: 'jama-zvecarka', kartica: 'Jama Zvečarka' },
   glavica: { n: 'Hrastova glavica', id: 'hrastova-glavica', kartica: 'Hrastova glavica' },
+  izletiste: { n: 'Izletište Vrše', id: 'izletiste-vrse', kartica: 'Izletište Vrše' },
   hrustovo: { n: 'Spomen-obilježje u Hrustovu', id: 'hrustovo', kartica: 'Spomen-obilježje u Hrustovu' },
   vrhpolje: { n: 'Spomenik u Vrhpolju', id: 'vrhpolje', kartica: 'Spomenik u Vrhpolju' },
   vrhpoljeMost: { n: 'Spomenik na mostu u Vrhpolju', id: 'vrhpolje-most', kartica: 'Spomenik na mostu u Vrhpolju' },
@@ -45,7 +46,7 @@ const M: Record<string, Cilj> = {
 const GLAVNA = ['centar', 'most', 'hamzibegova', 'stanica', 'korzo', 'venecija', 'susnjar', 'kamengrad',
   'rimski', 'blihe', 'dabarska', 'hrustovacka', 'oko', 'zvecarka', 'glavica'];
 const TEME: [string, string[]][] = [
-  ['Priroda', ['blihe', 'sanica', 'oko', 'dabarska', 'hrustovacka', 'kerkezova', 'dvogrla', 'celic', 'japra', 'kljevac', 'mulez', 'korcanica']],
+  ['Priroda', ['blihe', 'sanica', 'oko', 'dabarska', 'hrustovacka', 'kerkezova', 'dvogrla', 'celic', 'japra', 'kljevac', 'mulez', 'korcanica', 'izletiste']],
   ['Baština', ['kamengrad', 'rimski', 'hamzibegova', 'pravoslavna', 'katolicka', 'sasina', 'musala', 'stanica']],
   ['Sjećanje', ['susnjar', 'spomenikKamengrad', 'zvecarka', 'glavica', 'hrustovo', 'vrhpolje', 'vrhpoljeMost', 'mezarje']],
 ];
