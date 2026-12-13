@@ -85,9 +85,27 @@ def maska(poly):
     m[i0:i1, j0:j1] = Path(a).contains_points(sub).reshape(i1 - i0, j1 - j0)
     return m
 red = ['residential', 'commercial', 'industrial', 'farmland', 'orchard', 'forest', 'cemetery', 'grass', 'park', 'pitch', 'sand', 'paved', 'parking']
+# OSM 'industrial' parcele često obuhvataju i livade, šumu i šljunak (Šušnjar, Vrhpolje...): asfalt se crta samo do
+# DVORISTE_M od zgrada unutar parcele (isto kao u oštrom sloju općine, ostro_podaci.py), ostalo ostaje trava/šuma.
+# Zona Zdene (x < ZDENA_X) ostaje kako jeste: tamo je industrija stvarna i o njoj brine posebna sesija.
+DVORISTE_M = 22.0; ZDENA_X = -2500.0
+def dvoriste_parcele(poly):
+    """maska ćelija parcele koje su do DVORISTE_M od neke zgrade čije je središte unutar parcele; None ako zgrade nema"""
+    a = np.asarray(poly, float); P_ = Path(a)
+    unutra = [b for b in pod['buildings'] if P_.contains_point(np.mean(np.asarray(b['points'], float), axis=0))]
+    if not unutra: return None
+    zg = np.zeros(X.shape, bool)
+    for b in unutra: zg |= maska(b['points'])
+    if not zg.any(): return None
+    return ndimage.distance_transform_edt(~zg) * S <= DVORISTE_M
 for vrsta in red:
     for a in pod['areas']:
-        if a['kind'] == vrsta and a['kind'] in POVRSINE: C[maska(a['points'])] = KLASE[POVRSINE[a['kind']]]
+        if a['kind'] == vrsta and a['kind'] in POVRSINE:
+            m_ = maska(a['points'])
+            if vrsta == 'industrial' and np.mean(np.asarray(a['points'], float)[:, 0]) > ZDENA_X:
+                d_ = dvoriste_parcele(a['points'])
+                m_ = np.zeros_like(m_) if d_ is None else m_ & d_
+            C[m_] = KLASE[POVRSINE[a['kind']]]
 voda = np.zeros(X.shape, bool)
 sana = np.zeros(X.shape, bool)           # glavna rijeka: drži nivo s padom; ostale vode prate teren
 tacke_sane = np.array([p for w in pod['waterways'] if w.get('name') == T.get('glavna_rijeka') for p in w['points']] or [[1e9, 1e9]])
