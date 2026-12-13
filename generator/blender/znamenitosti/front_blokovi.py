@@ -300,7 +300,7 @@ def tip_lokali(osm):
 def tip_niz(osm, n_):
     P, z0 = osnova(osm)
     ys = [q.y for q in P]; y0, y1 = min(ys), max(ys)
-    br = max(3, round((y1 - y0) / 9.0)); korak = (y1 - y0) / br
+    br = K.get('niz_br', {}).get(osm) or max(3, round((y1 - y0) / 9.0)); korak = (y1 - y0) / br
     def presjek(y):
         xs = []
         for i in range(len(P)):
@@ -325,7 +325,7 @@ def tip_niz(osm, n_):
         c = Vector(((xa + xb) / 2, (ya + yb) / 2)); d = Vector((0, 1)); p = Vector((-1, 0))
         ps = (xb - xa) / 2
         sivi = K.get('niz_krov', {}).get(osm)
-        if sivi: krov_dvije_vode(c, d, p, korak / 2, ps, z0 + H, 2.1, boja(sivi), boja(sivi), 0.35, kapa=min(3.4, korak / 2 * 0.45))
+        if sivi: krov_dvije_vode(c, d, p, korak / 2, ps, z0 + H, 2.1, boja(sivi), boja(sivi), 0.35, kapa=0.0 if osm in K.get('niz_stitovi', []) else min(3.4, korak / 2 * 0.45))
         else: krov_dvije_vode(c, d, p, korak / 2, ps, z0 + H, 2.1, CRIJEP if j % 3 else boja('#8a432f'), zid, 0.35)
         dimnjak(c, d, p, korak * 0.2, ps * 0.3 * (1 if j % 2 else -1), ps, z0 + H, 2.1, boja('#b06a50'), 1.0)
 
