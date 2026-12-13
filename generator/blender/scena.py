@@ -126,7 +126,7 @@ def glatka_voda(bm, F, nivo, razina=0.5):
             except ValueError: pass
 bm = bmesh.new()
 if 'F' in t.files:
-    glatka_voda(bm, t['F'], np.broadcast_to(WG, H.shape))
+    glatka_voda(bm, t['F'], np.broadcast_to(WG, H.shape) + 0.42, 0.2)   # lice vode tik iznad obale: rub = tačno izolinija
 else:
     vm = (C == KL['voda'])
     for _ in range(2):   # proširi masku za 2 ćelije (voda ide malo pod obalu)
