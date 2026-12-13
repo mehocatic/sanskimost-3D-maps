@@ -96,15 +96,17 @@ def hip(x, z, z0, w, d, h, ang, rgb):
 
 
 def stub_svjetlo(x, z, visina=9.0):
-    box(x, z, 0, 0.22, 0.22, visina, 0, (0.34, 0.34, 0.36))
-    box(x, z, visina, 1.1, 0.45, 0.3, AL, (0.20, 0.20, 0.22))
-    box(x, z, visina - 0.05, 0.9, 0.3, 0.06, AL, (0.95, 0.92, 0.70))
+    """stub sa nosačem; visoki (>10 m) ima tri bloka svjetiljki, niski jednu"""
+    box(x, z, 0, 0.3 if visina > 10 else 0.22, 0.3 if visina > 10 else 0.22, visina, 0, (0.62, 0.60, 0.56) if visina > 10 else (0.34, 0.34, 0.36))
+    if visina > 10:
+        box(x, z, visina - 0.2, 4.4, 0.18, 0.18, AL, (0.55, 0.55, 0.57))
+        for d_ in (-1.8, 0, 1.8):
+            xx, zz = x + d_ * math.cos(AL), z + d_ * math.sin(AL)
+            box(xx, zz, visina, 1.2, 0.35, 0.9, AL, (0.22, 0.22, 0.24)); box(xx, zz, visina + 0.1, 1.05, 0.05, 0.7, AL, (1.0, 0.97, 0.82))
+    else:
+        box(x, z, visina, 1.1, 0.45, 0.3, AL, (0.20, 0.20, 0.22)); box(x, z, visina - 0.05, 0.9, 0.3, 0.06, AL, (0.95, 0.92, 0.70))
 
 
-from ostrvo import zgusni as selo_zgusni
-for c in o.pod['ceste']:                                    # istočni servisni putevi: makadam
-    if c['v'] == 'service' and min(x for x, z in c['t']) > 4090:
-        kit.traka(m, [(x, -z, g(x, z)) for x, z in selo_zgusni(c['t'], 2.5)][::-1], 3.0, 0.2, (0.56, 0.49, 0.38))
 # ---- asfaltna traka (parking uz OSM cestu), pješčani plato, ploče ------------------------------------------------
 asfalt = [sp(*p) for p in ((372, 0), (560, 0), (545, 170), (482, 300), (472, 346), (597, 410), (606, 470), (520, 562), (500, 690), (452, 733),
                            (420, 563), (370, 552), (370, 500), (322, 487), (325, 300), (345, 100))]
@@ -131,52 +133,57 @@ x, z = sp(474, 388); box(x, z, 0.16, 0.9, 0.9, 0.02, -0.3, (0.16, 0.30, 0.62))
 traka_l(sp(452, 358), sp(578, 407), 0.10, BIJELO, 0.13)
 traka_l(sp(330, 495), sp(463, 513), 0.10, BIJELO, 0.13)
 
-# ---- ograđeni kompleks: teren s umjetnom travom ispod tamnog krova i betonski teren ---------------------------------
-DUZ, SIR_T = 40.9, 20.8                                     # cijeli sklop (m) do donjeg ruba krova
-PIT = 12.8                                                  # igralište: trava v 0..12,8; južno od njega je tribina pod tamnim krovom
+# ---- ograđeni kompleks: teren s umjetnom travom + tribina pored njega, betonski teren sa stepenastom tribinom ----------
+# (po fotografijama: dron, noćni snimak, tribina od tirkiznih sjedišta, klupe za rezerve, LED ekran i reflektori na stubovima)
+DUZ, SIR_T = 40.9, 20.8                                     # cijeli sklop (m) do ruba tribine
+PIT = 15.0                                                  # igralište: trava v 0..15; od 15 do 20,8 tribina; do 24,3 hodnik iza nje
+TURF = (0.14, 0.33, 0.14); TIRK = (0.16, 0.56, 0.56); TIRK2 = (0.86, 0.90, 0.88)
 poli_o = [kf(-1.0, -24.2), kf(DUZ + 4.5, -24.2), kf(DUZ + 4.5, 25.3), kf(-1.0, 25.3)]
 tlo(poli_o, BETON, 0.12)                                    # podloga ispod ograde
-tlo([kf(0, 0), kf(DUZ, 0), kf(DUZ, PIT), kf(0, PIT)], TRAVA_V, 0.17)
-tlo([kf(0, PIT), kf(DUZ, PIT), kf(DUZ, SIR_T), kf(0, SIR_T)], (0.55, 0.55, 0.54), 0.17)
+tlo([kf(0, 0), kf(DUZ, 0), kf(DUZ, PIT), kf(0, PIT)], TURF, 0.17)
 tlo([kf(7.5, -23.6), kf(DUZ + 3.5, -23.6), kf(DUZ + 3.5, -0.4), kf(7.5, -0.4)], BETON, 0.16)         # betonski teren
-tlo([kf(0, SIR_T), kf(DUZ, SIR_T), kf(DUZ, SIR_T + 3.5), kf(0, SIR_T + 3.5)], (0.66, 0.66, 0.64), 0.40)  # betonski hodnik uz krov
-traka_l(kf(0.2, SIR_T + 3.5), kf(DUZ - 0.2, SIR_T + 3.5), 0.1, MREZA, 0.45)
-# linije malog fudbala
+tlo([kf(0, SIR_T), kf(DUZ, SIR_T), kf(DUZ, SIR_T + 3.5), kf(0, SIR_T + 3.5)], (0.66, 0.66, 0.64), 0.40)  # hodnik iza tribine
 for (a, b) in (((0, 0), (DUZ, 0)), ((DUZ, 0), (DUZ, PIT)), ((DUZ, PIT), (0, PIT)), ((0, PIT), (0, 0)), ((DUZ / 2, 0), (DUZ / 2, PIT)),
-               ((0, 2.4), (4.5, 2.4)), ((4.5, 2.4), (4.5, 10.4)), ((4.5, 10.4), (0, 10.4)),
-               ((DUZ, 2.4), (DUZ - 4.5, 2.4)), ((DUZ - 4.5, 2.4), (DUZ - 4.5, 10.4)), ((DUZ - 4.5, 10.4), (DUZ, 10.4))):
+               ((0, 3.0), (4.5, 3.0)), ((4.5, 3.0), (4.5, PIT - 3.0)), ((4.5, PIT - 3.0), (0, PIT - 3.0)),
+               ((DUZ, 3.0), (DUZ - 4.5, 3.0)), ((DUZ - 4.5, 3.0), (DUZ - 4.5, PIT - 3.0)), ((DUZ - 4.5, PIT - 3.0), (DUZ, PIT - 3.0))):
     traka_l(kf(*a), kf(*b), 0.10, BIJELO, 0.22)
-# golovi (3 x 2 m, bijeli okvir s mrežom)
-for u in (0.0, DUZ):
+for u in (0.0, DUZ):                                        # golovi (3 x 2 m, bijeli okvir)
     for dv in (-1.5, 1.5):
         x, z = kf(u, PIT / 2 + dv); box(x, z, 0, 0.1, 0.1, 2.0, 0, BIJELO)
     a, b = kf(u, PIT / 2 - 1.5), kf(u, PIT / 2 + 1.5)
     pe.greda(m, (a[0], -a[1], g(*a) + 2.0), (b[0], -b[1], g(*b) + 2.0), 0.1, 0.1, BIJELO)
-# betonski teren: crte, koševi
+# tribina: pet stepenika s tirkiznim i bijelim sjedištima, dva stepeništa, bez krova
+NT = 4; DT = (SIR_T - PIT) / NT
+for r_ in range(NT):
+    v0 = PIT + r_ * DT; hh = 0.35 + 0.42 * r_
+    x, z = kf(DUZ / 2, v0 + DT / 2); box(x, z, 0, DUZ - 1.0, DT, hh, AL, (0.74, 0.74, 0.72))                 # betonski stepenik
+    x, z = kf(DUZ / 2, v0 + DT * 0.72); box(x, z, hh, DUZ - 1.4, 0.45, 0.07, AL, TIRK if r_ % 2 == 0 else TIRK2)  # sjedala (naizmjenično)
+    x, z = kf(DUZ / 2, v0 + DT * 0.30); box(x, z, hh, DUZ - 1.4, 0.45, 0.07, AL, TIRK2 if r_ % 2 == 0 else TIRK)
+for us in (DUZ * 0.28, DUZ * 0.72):                         # stepeništa
+    x, z = kf(us, PIT + (SIR_T - PIT) / 2); box(x, z, 0, 1.3, SIR_T - PIT, 0.45 + 0.42 * (NT - 1) + 0.02, AL, (0.82, 0.82, 0.80))
+x, z = kf(DUZ / 2, SIR_T + 0.1); box(x, z, 0, DUZ - 1.0, 0.2, 0.35 + 0.42 * (NT - 1) + 1.0, AL, (0.85, 0.86, 0.84))   # zid iza tribine
+traka_l(kf(0.2, SIR_T + 3.5), kf(DUZ - 0.2, SIR_T + 3.5), 0.1, MREZA, 0.45)
+# klupe za rezerve (natkrivene, zelena bočna ploča) uz suprotnu dužu stranu terena
+for u in (9.5, 27.0):
+    x, z = kf(u, 0.9); box(x, z, 0, 3.8, 0.9, 0.45, AL, (0.90, 0.90, 0.88))                                  # sjedala
+    x, z = kf(u, 0.35); box(x, z, 0.5, 4.0, 0.08, 1.9, AL, (0.82, 0.88, 0.86))                               # prozirna leđna ploča
+    x, z = kf(u, 0.75); box(x, z, 2.2, 4.2, 1.5, 0.07, AL, (0.74, 0.82, 0.80))                               # krov
+    x, z = kf(u - 2.0, 0.75); box(x, z, 0.1, 0.1, 1.5, 2.1, AL, (0.55, 0.78, 0.60))                          # zelena bočna ploča
+# betonski teren: linije, koševi, zid, stepenasta tribina uz sjeverni zid, LED ekran
 for (a, b) in (((8.0, -23.0), (DUZ + 3, -23.0)), ((DUZ + 3, -23.0), (DUZ + 3, -1.0)), ((DUZ + 3, -1.0), (8.0, -1.0)), ((8.0, -1.0), (8.0, -23.0)), ((26, -23), (26, -1))):
     traka_l(kf(*a), kf(*b), 0.08, (0.80, 0.80, 0.78), 0.20)
 for u in (9.5, DUZ + 1.5):
     x, z = kf(u, -12.0); box(x, z, 0, 0.18, 0.18, 3.1, 0, (0.55, 0.15, 0.12)); box(x, z, 3.0, 0.5, 1.2, 0.08, AL, BIJELO)
-# tamni zid (3 m) uz sjevernu stranu betonskog terena
 n = int((DUZ + 3.5 - 14.0) / 1.7)
-for i in range(n):
-    x, z = kf(14.0 + 0.85 + i * 1.7, -24.0); box(x, z, 0, 1.75, 0.32, 3.0, AL, (0.14, 0.15, 0.17))
-for i in range(n):
-    x, z = kf(14.0 + 0.85 + i * 1.7, -23.4); box(x, z, 0, 1.75, 0.5, 0.9, AL, (0.58, 0.70, 0.64))
-# tamni krov nad južnim dijelom terena (v 12,8 .. 20,8): oslonci i kosa ploča
-VK0, VK1 = PIT, SIR_T + 0.2
-for r_ in range(4):                                         # tribina: četiri stepenika s klupama (sjedala svijetlosiva)
-    v0 = PIT + 0.3 + r_ * 1.9
-    x, z = kf(DUZ / 2, v0 + 0.95); box(x, z, 0, DUZ - 2.0, 1.9, 0.25 + 0.3 * r_, AL, (0.50, 0.50, 0.50))
-    x, z = kf(DUZ / 2, v0 + 0.7); box(x, z, 0.25 + 0.3 * r_, DUZ - 2.4, 0.4, 0.06, AL, (0.72, 0.72, 0.74))
-for u in np.linspace(0.8, DUZ - 0.8, 8):
-    for v, hh in ((VK0, 5.9), (VK1, 4.8)):
-        x, z = kf(u, v); box(x, z, 0, 0.24, 0.24, hh, 0, SIVI)
-q = [kf(-0.3, VK0), kf(DUZ + 0.3, VK0), kf(DUZ + 0.3, VK1 + 0.3), kf(-0.3, VK1 + 0.3)]
-hz = g(*kf(DUZ / 2, 16.0))
-qq = [(x, -z, hz + (6.0 if i < 2 else 4.9)) for i, (x, z) in enumerate(q)]
-m.poly(qq, TAMNI); m.poly(qq[::-1], TAMNI)
-# mrežasta ograda 4 m oko cijelog kompleksa i unutarnja između terena
+for i in range(n):                                          # betonski zid ~3 m s mrežom iznad
+    x, z = kf(14.0 + 0.85 + i * 1.7, -24.0); box(x, z, 0, 1.75, 0.32, 3.0, AL, (0.74, 0.70, 0.62))
+for r_ in range(2):                                         # dva reda tirkiznih sjedišta uz zid
+    x, z = kf(27.5, -23.4 + r_ * 0.9); box(x, z, 0, DUZ - 15.0, 0.9, 0.35 + 0.35 * (1 - r_), AL, (0.72, 0.72, 0.70)); box(x, z, 0.35 + 0.35 * (1 - r_), DUZ - 15.0, 0.5, 0.06, AL, TIRK if r_ == 0 else TIRK2)
+x, z = kf(30.0, -24.6)                                       # LED ekran na dva stuba iznad zida
+for dd in (-2.8, 2.8):
+    xx, zz = kf(30.0 + dd, -24.6); box(xx, zz, 0, 0.22, 0.22, 6.8, 0, (0.30, 0.30, 0.32))
+box(x, z, 3.4, 6.2, 0.25, 3.0, AL, (0.12, 0.13, 0.15)); box(x, z + 0.15, 3.55, 5.8, 0.06, 2.7, AL, (0.55, 0.76, 0.96))
+# mrežasta ograda 4 m oko cijelog kompleksa, niža između terena i tribine
 ob = [kf(-0.5, -24.2), kf(DUZ + 4.5, -24.2), kf(DUZ + 4.5, 25.3), kf(-0.5, 25.3)]
 
 
@@ -191,34 +198,65 @@ def ograda(a, b, hh=4.0, korak=2.8):
 
 for p, q_ in zip(ob, ob[1:] + ob[:1]): ograda(p, q_)
 ograda(kf(-0.5, -0.3), kf(DUZ + 4.5, -0.3), 3.0)
-# stubovi s reflektorima na uglovima
-for (u, v) in ((-0.8, -24.0), (DUZ + 4.3, -24.0), (DUZ + 4.3, 25.0), (-0.8, 25.0)):
-    stub_svjetlo(*kf(u, v), 9.5)
+ograda(kf(-0.4, PIT), kf(DUZ + 0.4, PIT), 1.3)
+# reflektori: visoki stubovi s tri svjetiljke (po fotografiji), uz igralište
+for (u, v) in ((-1.6, 3.0), (-1.6, 12.0), (DUZ + 5.5, -23.0), (DUZ + 5.5, 24.0)):
+    stub_svjetlo(*kf(u, v), 12.0)
+# zastave iza tribine (bijeli transparenti na jarbolima)
+for u in (5.0, 13.5, 22.0, 30.5):
+    x, z = kf(u, SIR_T + 6.0); box(x, z, 0, 0.1, 0.1, 5.5, 0, (0.75, 0.75, 0.77)); box(x + 0.5 * math.cos(AL), z + 0.5 * math.sin(AL), 2.6, 0.9, 0.04, 2.6, AL, (0.92, 0.92, 0.90))
 
-# ---- zgrada s dječijom igraonicom (tamni krovovi) ---------------------------------------------------------------------
-KR_T = (0.13, 0.15, 0.20); KR_S = (0.29, 0.31, 0.35)
+# ---- zgrada s dječijom igraonicom: bijeli zidovi, tamni krovovi, velika staklena stolarija ---------------------------
+KR_T = (0.17, 0.18, 0.20); KR_S = (0.30, 0.32, 0.35); STAKLO = (0.08, 0.13, 0.17)
 B1 = [sp(*p) for p in ((330, 685), (452, 735), (400, 875), (285, 827))]
 B2 = [sp(*p) for p in ((322, 487), (370, 500), (370, 552), (420, 563), (452, 732), (330, 688), (255, 692), (300, 557))]
 B3 = [sp(*p) for p in ((255, 692), (330, 688), (285, 827), (262, 795))]
-prizma(B2, 6.0, ZID, KR_T, 1.6, 0.55)
-prizma(B1, 7.4, ZID, KR_S, 1.5, 0.45)
-prizma(B3, 5.2, ZID, KR_T, 1.2, 0.5)
+prizma(B2, 6.2, ZID, KR_T, 1.4, 0.6, 0.7)
+prizma(B1, 7.0, ZID, KR_S, 1.2, 0.55, 0.7)
+prizma(B3, 4.0, (0.88, 0.88, 0.86), KR_T, 0.6, 0.7, 0.4)
 kx, kz = sp(335, 595)
-box(kx, kz, 7.4 - 0.4 + 0.2, 6.6, 6.8, 2.2, math.radians(22), (0.46, 0.48, 0.52))             # nadogradnja na tamnom krovu
-for P in (B1,):                                                                                  # prozori na istočnoj strani
-    for t in (0.2, 0.45, 0.7):
-        x = P[1][0] + (P[2][0] - P[1][0]) * t; z = P[1][1] + (P[2][1] - P[1][1]) * t
-        box(x, z, 3.5, 0.2, 1.4, 1.3, AL + 0.35, (0.06, 0.10, 0.14))
+box(kx, kz, 7.0, 6.6, 6.8, 1.6, math.radians(22), (0.40, 0.42, 0.45))                       # nadogradnja na krovu
+for P, vis in ((B1, 7.0), (B2, 6.2)):                        # prozori: prizemlje velika stakla, sprat vrpca prozora
+    cxp = sum(p[0] for p in P) / len(P); czp = sum(p[1] for p in P) / len(P)
+    for a_, b_ in zip(P, P[1:] + P[:1]):
+        L = math.hypot(b_[0] - a_[0], b_[1] - a_[1])
+        if L < 4: continue
+        ex, ez = (b_[0] - a_[0]) / L, (b_[1] - a_[1]) / L; nx_, nz_ = ez, -ex
+        if (a_[0] - cxp) * nx_ + (a_[1] - czp) * nz_ < 0: nx_, nz_ = -nx_, -nz_
+        ang = math.atan2(ez, ex); k_ = int((L - 1.5) / 3.0)
+        for i in range(k_):
+            t = (1.0 + 1.5 + i * 3.0) / L
+            x = a_[0] + (b_[0] - a_[0]) * t + nx_ * 0.1; z = a_[1] + (b_[1] - a_[1]) * t + nz_ * 0.1
+            box(x, z, 0.4, 2.2, 0.12, 2.5, ang, STAKLO)
+            box(x, z, vis - 2.4, 2.2, 0.12, 1.3, ang, STAKLO)
 stub_svjetlo(*sp(480, 562), 7.5)
 
-# ---- tri drvene nadstrešnice sa stolovima (maroon krovovi) -----------------------------------------------------------
-for (cp, w, d) in (((683, 497), 8.6, 8.6), ((667, 553), 8.0, 8.0), ((605, 672), 6.4, 6.4)):
-    x, z = sp(*cp); gg = g(x, z); ang = math.radians(32)
-    for sx_, sz_ in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-        u_ = sx_ * (w / 2 - 0.25); v_ = sz_ * (d / 2 - 0.25)
-        box(x + u_ * math.cos(ang) - v_ * math.sin(ang), z + u_ * math.sin(ang) + v_ * math.cos(ang), 0, 0.22, 0.22, 2.6, 0, STUB)
-    hip(x, z, gg + 2.6, w + 0.9, d + 0.9, 1.7, ang, MAROON)
-    box(x, z, 0.72, w - 2.2, 0.9, 0.09, ang, (0.46, 0.30, 0.16)); box(x, z, 0, w - 2.6, 0.14, 0.72, ang, (0.34, 0.22, 0.12))
+# ---- dječija igrališta (maroon gumena podloga, ljuljačke, drveni toranj s toboganom) ---------------------------------
+GUMA = (0.42, 0.11, 0.12); PLAVA = (0.30, 0.65, 0.88); DRVO_ = (0.62, 0.42, 0.22); SIVO_ZEL = (0.58, 0.66, 0.62)
+for (cp, w, d, ang_d) in (((683, 497), 8.6, 8.6, 32), ((667, 553), 8.0, 7.0, 32), ((605, 672), 6.4, 6.4, 32)):
+    x, z = sp(*cp); ang = math.radians(ang_d)
+    box(x, z, 0.0, w + 1.6, d + 1.6, 0.14, ang, SIVO_ZEL)                                  # pločnik oko podloge
+    box(x, z, 0.0, w, d, 0.20, ang, GUMA)                                                  # gumena podloga
+    ca, sa = math.cos(ang), math.sin(ang)
+
+    def pl(u, v): return (x + u * ca - v * sa, z + u * sa + v * ca)
+    if (cp[0], cp[1]) == (683, 497):                         # ljuljačka (dvostruka, svijetloplavi lukovi) + tobogan
+        for du_ in (-1.6, 1.6):
+            xx, zz = pl(du_, -2.0); box(xx, zz, 0.2, 0.12, 0.12, 2.4, ang, PLAVA)
+        xx, zz = pl(0, -2.0); box(xx, zz, 2.55, 3.4, 0.12, 0.1, ang, (0.35, 0.36, 0.38))
+        for du_ in (-0.5, 0.5):
+            xx, zz = pl(du_, -2.0); box(xx, zz, 0.55, 0.03, 0.03, 2.0, ang, (0.5, 0.5, 0.5)); box(xx, zz, 0.5, 0.4, 0.25, 0.05, ang, (0.1, 0.1, 0.12))
+    elif (cp[0], cp[1]) == (667, 553):                       # drveni toranj s crvenim krovićem i toboganom
+        xx, zz = pl(-1.0, 0.5)
+        for sx_, sz_ in ((-.7, -.7), (.7, -.7), (.7, .7), (-.7, .7)):
+            box(xx + sx_ * ca - sz_ * sa, zz + sx_ * sa + sz_ * ca, 0.2, 0.12, 0.12, 2.6, ang, DRVO_)
+        box(xx, zz, 1.3, 1.6, 1.6, 0.1, ang, DRVO_); hip(xx, zz, g(xx, zz) + 2.8, 1.9, 1.9, 0.9, ang, (0.75, 0.15, 0.12))
+        xx2, zz2 = pl(1.6, 0.5); box(xx2, zz2, 0.2, 2.6, 0.5, 0.12, ang + 0.0, (0.95, 0.80, 0.15))
+    else:                                                    # ljuljačka na oprugama / klackalica
+        xx, zz = pl(0, 0); box(xx, zz, 0.2, 2.6, 0.3, 0.12, ang, DRVO_); box(xx, zz, 0.2, 0.2, 0.3, 0.5, ang, PLAVA)
+for (ip, jp) in ((660, 440), (748, 470), (640, 590), (700, 640)):          # busenje lavande uz pločnik
+    x, z = sp(ip, jp); box(x, z, 0, 0.7, 0.7, 0.4, 0, (0.45, 0.52, 0.45))
+
 # ---- mezarje zapadno od trake: bijele ploče (humke) i uzglavlja, položaji očitani sa satelita --------------------------------
 GROBOVI = [(272, 20), (276, 62), (279, 104), (283, 147), (322, 198), (315, 223), (310, 240), (302, 259), (292, 300), (285, 350), (272, 403), (270, 448), (267, 505)]
 for (gi, gj) in GROBOVI:
