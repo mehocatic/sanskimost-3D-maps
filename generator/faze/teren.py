@@ -164,7 +164,9 @@ for w in pod['waterways']:               # potoci kao trake
     raspon = next((cfg['x'] for cfg, _ in PLITKI if cfg['potok'] == w['id']), None)
     glavna = w.get('name') == T.get('glavna_rijeka')
     if GLATKO:
-        osa = glatka_osa(pts); OSE[w['id']] = osa; pola_ = pola_sirine(osa, wd / 2, w['id'])
+        osa = glatka_osa(pts); OSE[w['id']] = osa; wd = wd0
+        sir_ = np.array([next((c['sirina'] for c in uze if c['x'][0] < x_ < c['x'][1]), wd0) for x_ in osa[:, 0]], float)
+        pola_ = pola_sirine(osa, sir_ / 2, w['id'])
         izvan = (lambda a, b: raspon[0] < (a[0] + b[0]) / 2 < raspon[1]) if raspon else None
         osa_trake(F, osa, pola_, preskoci=izvan)
         if glavna:
