@@ -368,7 +368,9 @@ def tip_ciglen(C):
         for q in range(len(P)):
             A_, B_ = P[q - 1], P[q]
             if (A_.y > ym) != (B_.y > ym): xs.append(A_.x + (B_.x - A_.x) * (ym - A_.y) / (B_.y - A_.y))
-        xa, xb = min(xs), max(xs); H = 0.9 + e * KAT
+        xa, xb = min(xs), max(xs)
+        if C.get('ravno'): xa, xb = min(q.x for q in P), max(q.x for q in P)      # jedno ravno sljeme duž cijele zgrade
+        H = 0.9 + e * KAT
         c = Vector(((xa + xb) / 2, (a + b) / 2)); d = Vector((0, 1)); p = Vector((-1, 0))
         krov_dvije_vode(c, d, p, (b - a) / 2, (xb - xa) / 2, z0 + H, up, LIM_PL, CIGLA, 0.4)
         dimnjak(c, d, p, (b - a) * 0.15, (xb - xa) * 0.12, (xb - xa) / 2, z0 + H, up, boja('#a8a49b'), 1.0)

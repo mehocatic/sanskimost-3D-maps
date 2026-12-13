@@ -27,6 +27,17 @@ for x0, z0_, x1, z1_ in K['pijesak']:
 
 # --- servisni putevi koje OSM crta kao ceste, a na satelitu su neasfaltirani: pijesak preko asfalta ---------
 ceste = {r['id']: r for r in citaj(izlaz(o['ime'], 'podaci.json'))['roads']}
+asfalt_ = [([B(p) for p in r['points']], r.get('width', 3.6) / 2) for rid, r in ceste.items()
+           if rid not in K['pijesak_ceste'] and r['kind'] not in ('footway', 'path', 'track', 'steps', 'cycleway') and not r.get('bridge')]
+def u_asfaltu(t):
+    """tačka leži na asfaltnoj cesti (pijesak se ne smije crtati preko nje: inače se cesta vidi kao prekinuta)"""
+    for P_, hw in asfalt_:
+        for a_, b_ in zip(P_[:-1], P_[1:]):
+            ab = b_ - a_; l2 = ab.length_squared
+            if l2 < 1e-9: continue
+            sp = max(0.0, min(1.0, (t - a_).dot(ab) / l2))
+            if (a_ + ab * sp - t).length < hw + 0.1: return True
+    return False
 for rid in K['pijesak_ceste']:
     r = ceste.get(rid)
     if not r: log('ispravke: nema puta', rid); continue
@@ -34,7 +45,11 @@ for rid in K['pijesak_ceste']:
     for a, b in zip(pts[:-1], pts[1:]):
         if (b - a).length < 0.05: continue
         d = (b - a).normalized(); n = Vector((-d.y, d.x)) * w
-        ploha_po_terenu(m, smjer_ccw([a - n, b - n, b + n, a + n]), lambda t: zt(t.x, t.y) + 0.078, PIJESAK, 2.0)
+        koraka = max(1, int(math.ceil((b - a).length / 0.5)))
+        for q in range(koraka):                                  # kratki komadi; komadi na asfaltu se izostavljaju
+            a1 = a + (b - a) * (q / koraka); b1 = a + (b - a) * ((q + 1) / koraka)
+            if u_asfaltu((a1 + b1) / 2): continue
+            ploha_po_terenu(m, smjer_ccw([a1 - n, b1 - n, b1 + n, a1 + n]), lambda t: zt(t.x, t.y) + 0.078, PIJESAK, 2.0)
 
 # --- garaže: nizovi s vratima (ploče, krov od lima), po satelitu ------------------------------------------
 def garaza_red(x, z, sir, dub, boje_zida, boje_krova, vrata_boje):
