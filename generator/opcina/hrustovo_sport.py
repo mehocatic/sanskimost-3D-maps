@@ -109,7 +109,7 @@ for c in o.pod['ceste']:                                    # istočni servisni 
 asfalt = [sp(*p) for p in ((372, 0), (560, 0), (545, 170), (482, 300), (472, 346), (597, 410), (606, 470), (520, 562), (500, 690), (452, 733),
                            (420, 563), (370, 552), (370, 500), (322, 487), (325, 300), (345, 100))]
 tlo(asfalt, ASFALT, 0.10)
-plato = [sp(*p) for p in ((470, 330), (540, 210), (610, 105), (650, 200), (770, 255), (935, 375), (965, 470), (905, 560), (800, 600), (705, 560), (640, 470), (600, 420))]
+plato = [sp(*p) for p in ((470, 330), (500, 245), (565, 205), (660, 215), (770, 255), (935, 375), (965, 470), (905, 560), (800, 600), (705, 560), (640, 470), (600, 420))]
 tlo(plato, PLATO, 0.13)
 plocnik = [sp(*p) for p in ((455, 705), (500, 610), (560, 575), (660, 560), (720, 610), (650, 700), (560, 748), (480, 740))]
 tlo(plocnik, PLOCE, 0.16)
@@ -218,11 +218,9 @@ a, b = sp(612, 412), sp(582, 585)
 for t in np.linspace(0, 1, 6):
     x, z = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
     box(x, z, 0, 3.4, 1.0, 0.45, math.atan2(b[1] - a[1], b[0] - a[0]) + math.pi / 2, (0.76, 0.70, 0.58))
-for s_ in (-1, 1):
-    pa = (a[0] + s_ * 1.1, a[1]); pb = (b[0] + s_ * 1.1, b[1])
-    for t in np.linspace(0, 1, 14):
-        x, z = pa[0] + (pb[0] - pa[0]) * t, pa[1] + (pb[1] - pa[1]) * t
-        box(x, z, 0, 0.7, 0.7, 0.7, 0, (0.16, 0.30, 0.12))
+ang_z = math.atan2(b[1] - a[1], b[0] - a[0]) + math.pi / 2
+for s_ in (-1, 1):                                          # živica uz obje duže strane žardinjere
+    box((a[0] + b[0]) / 2 + s_ * 1.1, (a[1] + b[1]) / 2, 0, 0.6, math.hypot(b[0] - a[0], b[1] - a[1]) + 0.6, 0.7, 0, (0.16, 0.30, 0.12))
 
 # ---- mezarje zapadno od trake: bijele ploče (humke) i uzglavlja, položaji očitani sa satelita --------------------------------
 GROBOVI = [(272, 20), (276, 62), (279, 104), (283, 147), (322, 198), (315, 223), (310, 240), (302, 259), (292, 300), (285, 350), (272, 403), (270, 448), (267, 505)]
@@ -244,5 +242,19 @@ o.zauzmi([sp(i, j) for i in range(250, 1000, 28) for j in range(0, 1150, 28)
           if (250 <= i <= 940 and 480 <= j <= 1140) or (370 <= i <= 960 and 200 <= j <= 600) or (330 <= i <= 560 and 0 <= j <= 480)], 4.0)
 o.zauzmi([sp(i, j) for i in range(1085, 1250, 25) for j in range(890, 1090, 25)], 5.0)
 selo.kuce(o)
-selo.zelenilo(o, [[sp(250, 0), sp(380, 0), sp(380, 480), sp(250, 480)]])
+# raslinje samo gdje ga satelit pokazuje (maska krošnji, alat hrustovo_krosnje.py), ne po ESA WorldCover i ne nasumično
+kr = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'opcina', 'hrustovo-sport-krosnje.npz'))
+KM = kr['m']; Xc, Zc, MM = float(kr['Xc']), float(kr['Zc']), float(kr['M'])
+for poli in selo.tlocrti(o):                                # pojas oko kuća (sjene zgrada nisu krošnje)
+    xs = [p_[0] for p_ in poli]; zs = [p_[1] for p_ in poli]
+    o.zauzmi([(x, z) for x in np.arange(min(xs) - 2, max(xs) + 2.1, 1.5) for z in np.arange(min(zs) - 2, max(zs) + 2.1, 1.5)], 3.0)
+D_ = KM.copy()                                              # proširenje maske za 2 piksela (bez scipy)
+for dx_, dz_ in ((1, 0), (-1, 0), (0, 1), (0, -1), (2, 0), (-2, 0), (0, 2), (0, -2), (1, 1), (-1, -1), (1, -1), (-1, 1)):
+    D_ |= np.roll(np.roll(KM, dx_, 1), dz_, 0)
+KM = D_
+for i_ in range(o.ny):
+    for j_ in range(o.nx):
+        pi_ = int(round(640 + (o.xs[j_] - Xc) / MM)); pj_ = int(round(640 + (o.zs[i_] - Zc) / MM))
+        if not (0 <= pi_ < KM.shape[1] and 0 <= pj_ < KM.shape[0]) or not KM[pj_, pi_]: o.zauzeto[i_, j_] = True
+selo.zelenilo(o, [[sp(250, 0), sp(380, 0), sp(380, 480), sp(250, 480)]], vocnjaci=0)
 o.zavrsi()
