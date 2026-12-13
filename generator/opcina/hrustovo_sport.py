@@ -138,10 +138,11 @@ traka_l(sp(330, 495), sp(463, 513), 0.10, BIJELO, 0.13)
 DUZ, SIR_T = 40.9, 20.8                                     # cijeli sklop (m) do ruba tribine
 PIT = 15.0                                                  # igralište: trava v 0..15; od 15 do 20,8 tribina; do 24,3 hodnik iza nje
 TURF = (0.14, 0.33, 0.14); TIRK = (0.16, 0.56, 0.56); TIRK2 = (0.86, 0.90, 0.88)
-poli_o = [kf(-1.0, -24.2), kf(DUZ + 4.5, -24.2), kf(DUZ + 4.5, 25.3), kf(-1.0, 25.3)]
+UC = 12.0                                                   # zapadni rub betonskog terena (zapadnije je ploča s dječijim igralištem, van ograde)
+poli_o = [kf(-1.0, 0.0), kf(UC - 0.5, 0.0), kf(UC - 0.5, -24.2), kf(DUZ + 4.5, -24.2), kf(DUZ + 4.5, 25.3), kf(-1.0, 25.3)]
 tlo(poli_o, BETON, 0.12)                                    # podloga ispod ograde
 tlo([kf(0, 0), kf(DUZ, 0), kf(DUZ, PIT), kf(0, PIT)], TURF, 0.17)
-tlo([kf(7.5, -23.6), kf(DUZ + 3.5, -23.6), kf(DUZ + 3.5, -0.4), kf(7.5, -0.4)], BETON, 0.16)         # betonski teren
+tlo([kf(UC, -23.6), kf(DUZ + 3.5, -23.6), kf(DUZ + 3.5, -0.4), kf(UC, -0.4)], BETON, 0.16)         # betonski teren
 tlo([kf(0, SIR_T), kf(DUZ, SIR_T), kf(DUZ, SIR_T + 3.5), kf(0, SIR_T + 3.5)], (0.66, 0.66, 0.64), 0.40)  # hodnik iza tribine
 for (a, b) in (((0, 0), (DUZ, 0)), ((DUZ, 0), (DUZ, PIT)), ((DUZ, PIT), (0, PIT)), ((0, PIT), (0, 0)), ((DUZ / 2, 0), (DUZ / 2, PIT)),
                ((0, 3.0), (4.5, 3.0)), ((4.5, 3.0), (4.5, PIT - 3.0)), ((4.5, PIT - 3.0), (0, PIT - 3.0)),
@@ -170,21 +171,21 @@ for u in (9.5, 27.0):
     x, z = kf(u, 0.75); box(x, z, 2.2, 4.2, 1.5, 0.07, AL, (0.74, 0.82, 0.80))                               # krov
     x, z = kf(u - 2.0, 0.75); box(x, z, 0.1, 0.1, 1.5, 2.1, AL, (0.55, 0.78, 0.60))                          # zelena bočna ploča
 # betonski teren: linije, koševi, zid, stepenasta tribina uz sjeverni zid, LED ekran
-for (a, b) in (((8.0, -23.0), (DUZ + 3, -23.0)), ((DUZ + 3, -23.0), (DUZ + 3, -1.0)), ((DUZ + 3, -1.0), (8.0, -1.0)), ((8.0, -1.0), (8.0, -23.0)), ((26, -23), (26, -1))):
+for (a, b) in (((UC + 1, -23.0), (DUZ + 3, -23.0)), ((DUZ + 3, -23.0), (DUZ + 3, -1.0)), ((DUZ + 3, -1.0), (UC + 1, -1.0)), ((UC + 1, -1.0), (UC + 1, -23.0)), ((26, -23), (26, -1))):
     traka_l(kf(*a), kf(*b), 0.08, (0.80, 0.80, 0.78), 0.20)
-for u in (9.5, DUZ + 1.5):
+for u in (UC + 2.5, DUZ + 1.5):
     x, z = kf(u, -12.0); box(x, z, 0, 0.18, 0.18, 3.1, 0, (0.55, 0.15, 0.12)); box(x, z, 3.0, 0.5, 1.2, 0.08, AL, BIJELO)
-n = int((DUZ + 3.5 - 14.0) / 1.7)
+n = int((DUZ + 3.5 - UC - 2.0) / 1.7)
 for i in range(n):                                          # betonski zid ~3 m s mrežom iznad
-    x, z = kf(14.0 + 0.85 + i * 1.7, -24.0); box(x, z, 0, 1.75, 0.32, 3.0, AL, (0.74, 0.70, 0.62))
+    x, z = kf(UC + 2.0 + 0.85 + i * 1.7, -24.0); box(x, z, 0, 1.75, 0.32, 3.0, AL, (0.74, 0.70, 0.62))
 for r_ in range(2):                                         # dva reda tirkiznih sjedišta uz zid
-    x, z = kf(27.5, -23.4 + r_ * 0.9); box(x, z, 0, DUZ - 15.0, 0.9, 0.35 + 0.35 * (1 - r_), AL, (0.72, 0.72, 0.70)); box(x, z, 0.35 + 0.35 * (1 - r_), DUZ - 15.0, 0.5, 0.06, AL, TIRK if r_ == 0 else TIRK2)
+    x, z = kf(UC + 2.0 + (DUZ + 3.5 - UC - 2.0) / 2, -23.4 + r_ * 0.9); box(x, z, 0, DUZ - UC - 2.0, 0.9, 0.35 + 0.35 * (1 - r_), AL, (0.72, 0.72, 0.70)); box(x, z, 0.35 + 0.35 * (1 - r_), DUZ - UC - 2.0, 0.5, 0.06, AL, TIRK if r_ == 0 else TIRK2)
 x, z = kf(30.0, -24.6)                                       # LED ekran na dva stuba iznad zida
 for dd in (-2.8, 2.8):
     xx, zz = kf(30.0 + dd, -24.6); box(xx, zz, 0, 0.22, 0.22, 6.8, 0, (0.30, 0.30, 0.32))
 box(x, z, 3.4, 6.2, 0.25, 3.0, AL, (0.12, 0.13, 0.15)); box(x, z + 0.15, 3.55, 5.8, 0.06, 2.7, AL, (0.55, 0.76, 0.96))
 # mrežasta ograda 4 m oko cijelog kompleksa, niža između terena i tribine
-ob = [kf(-0.5, -24.2), kf(DUZ + 4.5, -24.2), kf(DUZ + 4.5, 25.3), kf(-0.5, 25.3)]
+ob = [kf(-0.5, -0.3), kf(UC - 0.5, -0.3), kf(UC - 0.5, -24.2), kf(DUZ + 4.5, -24.2), kf(DUZ + 4.5, 25.3), kf(-0.5, 25.3)]
 
 
 def ograda(a, b, hh=4.0, korak=2.8):
@@ -197,7 +198,7 @@ def ograda(a, b, hh=4.0, korak=2.8):
 
 
 for p, q_ in zip(ob, ob[1:] + ob[:1]): ograda(p, q_)
-ograda(kf(-0.5, -0.3), kf(DUZ + 4.5, -0.3), 3.0)
+ograda(kf(UC - 0.5, -0.3), kf(DUZ + 4.5, -0.3), 3.0)
 ograda(kf(-0.4, PIT), kf(DUZ + 0.4, PIT), 1.3)
 # reflektori: visoki stubovi s tri svjetiljke (po fotografiji), uz igralište
 for (u, v) in ((-1.6, 3.0), (-1.6, 12.0), (DUZ + 5.5, -23.0), (DUZ + 5.5, 24.0)):
