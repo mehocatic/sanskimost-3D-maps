@@ -100,7 +100,11 @@ for krajnja, sm in ((sjever, 1), (jug, -1)):
     c = krajnja + os_ * (1.0 * sm)
     a_, b_ = c - poprijeko * 3.66, c + poprijeko * 3.66
     gol((a_.x, a_.y), (b_.x, b_.y), (-os_.x * sm, -os_.y * sm))
-ograda(m, [OGRADA[0], OGRADA[3]], 3.0, MREZA, 2.8, (0.34, 0.67, 1.0), 0.06)                 # zapad
+# zapadna ograda staje na tribini (tribina je dio ograde): sjeverni i južni komad
+fa, fb = Vector(OGRADA[0]), Vector(OGRADA[3]); fu = (fb - fa).normalized(); fL = (fb - fa).length
+TR_OD, TR_DO = 5.0, 44.0                                          # tribina duž ograde (m od sjeverozapadnog ugla)
+ograda(m, [OGRADA[0], tuple(fa + fu * (TR_OD - 0.5))], 3.0, MREZA, 2.8, (0.34, 0.67, 1.0), 0.06)
+ograda(m, [tuple(fa + fu * (TR_DO + 0.5)), OGRADA[3]], 3.0, MREZA, 2.8, (0.34, 0.67, 1.0), 0.06)
 ograda(m, [OGRADA[3], OGRADA[2]], 1.4, MREZA, 2.8, (0.5, 1.0), 0.06)                        # jug
 ograda(m, [OGRADA[2], OGRADA[1]], 1.4, MREZA, 2.8, (0.5, 1.0), 0.06)                        # istok
 ograda(m, [OGRADA[1], OGRADA[0]], 1.4, MREZA, 2.8, (0.5, 1.0), 0.06)                        # sjever
@@ -115,6 +119,44 @@ for t in (-0.12, 0.12):
     m.kutija(q.x, q.y, z + 0.45, 3.6, 0.45, 0.08, ang, DRVO); m.kutija(q.x, q.y, z, 0.12, 0.4, 0.45, ang, LIM)
     for e in (-1.6, 1.6): m.kutija(q.x + e * math.cos(ang), q.y + e * math.sin(ang), z, 0.12, 0.4, 0.45, ang, LIM)
 
+
+# ---- natkrivena betonska tribina uz zapadnu stranu igrališta (po snimku korisnika: zelena traka ~39 x 6 m, krov iznad) ----
+BET_A = boja('#a8a59b'); BET_B = boja('#9a978d'); BET_C = boja('#b7b4a9'); SPOJ = boja('#6f6d66'); SJED = boja('#2f7a3c'); KROV_Z = boja('#3d8a47'); KROV_R = boja('#2b6a35')
+fe = Vector((fu.y, -fu.x))                                        # lokalno: okomito na ogradu, prema igralištu (istok)
+ang_t = math.atan2(-fu.y, fu.x)                                   # Blender ugao duž tribine
+def tr(u, d, z=None):                                             # u: duž ograde od TR_OD, d: udaljenost od prednje ivice prema zapadu (m)
+    q = B(fa + fu * (TR_OD + u) + fe * (0.6 - d)); return q
+TL = TR_DO - TR_OD; NT = 5; DT = 1.15
+zt0 = min(zt(*tr(u, d)) for u in (0, TL) for d in (0, NT * DT))
+for i in range(NT):                                               # betonski stepenici: svaki pokriva cijelu dubinu ispod sebe
+    d_c = i * DT + (NT - i) * DT / 2 + 0.0
+    hh = 0.35 + (i + 1) * 0.42
+    c = tr(TL / 2, i * DT + (NT - i) * DT / 2)
+    m.kutija(c.x, c.y, zt0 - 0.3, TL, (NT - i) * DT, hh + 0.3, ang_t, BET_A if i % 2 else BET_B)
+    pl = max(2, int(TL / 3.0))                                     # ploče 3 m: razlike u boji i vidljive dilatacije
+    for k_ in range(pl):
+        u0_ = (k_ + 0.5) * TL / pl; q = tr(u0_, i * DT + 0.02)
+        m.kutija(q.x, q.y, zt0 + hh - 0.42, TL / pl - 0.06, 0.04, 0.42, ang_t, (BET_C if (k_ + i) % 3 == 0 else BET_B if (k_ + i) % 3 == 1 else BET_A))
+    for k_ in range(pl + 1):
+        q = tr(k_ * TL / pl, i * DT + 0.0); m.kutija(q.x, q.y, zt0 + hh - 0.4, 0.05, 0.1, 0.4, ang_t, SPOJ)
+    q = tr(TL / 2, i * DT + 0.65)                                  # zelena plastična sjedala
+    m.kutija(q.x, q.y, zt0 + hh, TL - 0.8, 0.42, 0.08, ang_t, SJED)
+    q = tr(TL / 2, i * DT + 0.96)
+    m.kutija(q.x, q.y, zt0 + hh, TL - 0.8, 0.06, 0.4, ang_t, SJED)
+for u_ in (0.0, TL):                                              # bočni betonski zidovi
+    q = tr(u_, NT * DT / 2); m.kutija(q.x, q.y, zt0 - 0.3, 0.3, NT * DT, 0.35 + NT * 0.42 + 0.9, ang_t, BET_C)
+q = tr(TL / 2, NT * DT + 0.1); m.kutija(q.x, q.y, zt0 - 0.3, TL, 0.3, 0.35 + NT * 0.42 + 1.2, ang_t, BET_B)   # zadnji zid
+# krov: zelena limena ploča nagnuta prema napred, na čeličnim stubovima
+hf, hb = 4.3, 5.3
+kp = lambda u, d, h: (*tr(u, d), zt0 + h)
+obje_strane(m, [kp(-0.5, -0.8, hf), kp(TL + 0.5, -0.8, hf), kp(TL + 0.5, NT * DT + 0.4, hb), kp(-0.5, NT * DT + 0.4, hb)], KROV_Z)
+for e_ in range(int(TL // 6) + 2):
+    u_ = min(TL, e_ * TL / max(1, int(TL // 6)))
+    q = tr(u_, -0.4); m.kutija(q.x, q.y, zt0 - 0.3, 0.16, 0.16, hf + 0.3, ang_t, LIM)
+    greda(m, kp(u_, -0.8, hf - 0.1), kp(u_, NT * DT + 0.4, hb - 0.1), 0.12, KROV_R)
+greda(m, kp(-0.5, -0.8, hf - 0.1), kp(TL + 0.5, -0.8, hf - 0.1), 0.14, KROV_R)
+ocisti_zelenilo(lambda t: unutra(smjer_ccw([B(fa + fu * (TR_OD - 1) + fe * 1.5), B(fa + fu * (TR_DO + 1) + fe * 1.5), B(fa + fu * (TR_DO + 1) - fe * 8), B(fa + fu * (TR_OD - 1) - fe * 8)]), t))
+
 # asfaltni teren za mali fudbal sjeverno od igrališta, s golovima na kratkim stranama
 trava_na(ASFALT_P, ASFALT, 0.06)
 sa, sb, sc_, sd = [Vector(p) for p in ASFALT_P]
@@ -124,6 +166,28 @@ for kraj in (-1, 1):
     c = cc + w_os * (21.0 * kraj)
     a_, b_ = c - w_n * 1.5, c + w_n * 1.5
     gol((a_.x, a_.y), (b_.x, b_.y), (w_os.x * kraj, w_os.y * kraj), 2.0, 1.1, TAMNO, mreza=False)
+# tekstura betonskog/asfaltnog terena: ploče s dilatacijama, mrlje različitih nijansi, napukline i bijele linije igrališta
+LW = (sb - sa).length; LH = (sd - sa).length; h_os = (sd - sa).normalized()
+def na_terenu(u, v): return sa + w_os * u + h_os * v
+for k_ in range(26):                                              # mrlje: svjetlije (suho) i tamnije (mokro/zakrpe)
+    cu, cv = rnd.uniform(2, LW - 2), rnd.uniform(2, LH - 2); r_ = rnd.uniform(1.5, 4.5)
+    pts = [tuple(na_terenu(cu + r_ * math.cos(i * math.tau / 9) * rnd.uniform(0.7, 1.2), cv + r_ * 0.7 * math.sin(i * math.tau / 9) * rnd.uniform(0.7, 1.2))) for i in range(9)]
+    trava_na(pts, boja('#7e7f80') if k_ % 2 else boja('#6e7072'), 0.062 + k_ * 0.0003)
+def linija(u0, v0, u1, v1, sir, rgb, dz):
+    a_, b_ = na_terenu(u0, v0), na_terenu(u1, v1); d_ = (b_ - a_).normalized(); n_ = Vector((-d_.y, d_.x)) * sir / 2
+    trava_na([tuple(a_ - n_), tuple(b_ - n_), tuple(b_ + n_), tuple(a_ + n_)], rgb, dz)
+for k_ in range(1, int(LW // 4.0) + 1):                           # dilatacije ploča 4 m
+    linija(k_ * 4.0, 0, k_ * 4.0, LH, 0.06, boja('#4c4d4f'), 0.075)
+for k_ in range(1, int(LH // 4.0) + 1):
+    linija(0, k_ * 4.0, LW, k_ * 4.0, 0.06, boja('#4c4d4f'), 0.075)
+for _ in range(14):                                               # napukline
+    u_, v_ = rnd.uniform(1, LW - 6), rnd.uniform(1, LH - 1)
+    linija(u_, v_, u_ + rnd.uniform(1.5, 5), v_ + rnd.uniform(-1.2, 1.2), 0.05, boja('#3c3d3f'), 0.078)
+BL = boja('#d8d8d0')                                              # linije malog fudbala
+mu, mv = 2.0, 2.0
+linija(mu, mv, LW - mu, mv, 0.1, BL, 0.082); linija(mu, LH - mv, LW - mu, LH - mv, 0.1, BL, 0.082)
+linija(mu, mv, mu, LH - mv, 0.1, BL, 0.082); linija(LW - mu, mv, LW - mu, LH - mv, 0.1, BL, 0.082)
+linija(LW / 2, mv, LW / 2, LH - mv, 0.1, BL, 0.082)
 ograda(m, [tuple(sa), tuple(sb), tuple(sc_), tuple(sd), tuple(sa)], 1.1, MREZA, 3.0, (0.5, 1.0), 0.05)
 stub_rasvjete(tuple(cc + w_os * 0 + w_n * 12.0), 8.0)
 
