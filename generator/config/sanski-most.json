@@ -363,7 +363,7 @@
       "vkb17_istok",
       "pumpe",
       "gimnazija",
-      "zdena", "lovac", "korzo", "zelena", "prijedorska", "parking_konzum", "front", "front_zuta", "vatrogasni", "vkb17_mansarde", "front_blokovi", "vkb17_ispravke", "dvorana_bingo", "skola_kikic", "mala_venecija", "na_sani", "bitne_zgrade", "dzamije", "kort",
+      "zdena", "zdena_sport", "lovac", "korzo", "zelena", "prijedorska", "parking_konzum", "front", "front_zuta", "vatrogasni", "vkb17_mansarde", "front_blokovi", "vkb17_ispravke", "dvorana_bingo", "skola_kikic", "mala_venecija", "na_sani", "bitne_zgrade", "dzamije", "kort",
       "bulevar_fis",
       "bulevar_blokovi",
       "stanicna",
@@ -391,7 +391,7 @@
       "asfalt"
     ],
     "preskoci_centar": ["Zgrada banke na Trgu oslobodilaca w959151441", "Zelena stambeno-poslovna zgrada w510397159", "Zgrada UniCredit banke w1080919898", "Parking kod Konzuma", "Parking kod Konzuma.001"],
-    "zamjenjuju_osm": {
+    "zamjenjuju_osm": {"w1088482874": "zdena_sport", 
       "w959149487": "iza_hotela",
       "w959149488": "iza_hotela",
       "ms_-235_83": "iza_hotela",
