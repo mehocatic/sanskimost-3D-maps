@@ -475,6 +475,10 @@ for fx, fz in ((-5671.8, -2055.1), (-5603.6, -2022.0), (-5704.6, -1991.5), (-563
             lx, lz = fx + e_[0] * k_ + n_[0] * 0.45, fz + e_[1] * k_ + n_[1] * 0.45
             kvad(lx, lz, h + 0.1, 0.72, 0.36, 0.62, a_, (0.07, 0.075, 0.08))
             kvad(lx + n_[0] * 0.2, lz + n_[1] * 0.2, h + 0.17, 0.60, 0.05, 0.48, a_, (0.82, 0.84, 0.80))
+            # oznaka lampe za noć (blender/noc.py): nema geometrije, pa dnevni izgled ostaje isti
+            e_o = bpy.data.objects.new('Reflektor lampa', None); e_o.location = (lx + n_[0] * 0.23, -(lz + n_[1] * 0.23), TLO + h + 0.41 - o.ZR)
+            e_o['n'] = (n_[0], -n_[1]); e_o['e'] = (e_[0], -e_[1]); e_o['stub'] = (fx, -fz)
+            e_o['cilj'] = (cilj[0], -cilj[1], TLO + 0.07 - o.ZR); kol.objects.link(e_o)
 
 # --- igralište: trake košene trave, izlizana mjesta, linije, golovi i zastavice ----------------------------------
 trava = kit.Mreza('Igralište')
