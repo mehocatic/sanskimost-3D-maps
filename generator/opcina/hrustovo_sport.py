@@ -132,23 +132,25 @@ traka_l(sp(452, 358), sp(578, 407), 0.10, BIJELO, 0.13)
 traka_l(sp(330, 495), sp(463, 513), 0.10, BIJELO, 0.13)
 
 # ---- ograđeni kompleks: teren s umjetnom travom ispod tamnog krova i betonski teren ---------------------------------
-DUZ, SIR_T = 40.9, 20.8                                     # trava (m), do donjeg ruba krova
+DUZ, SIR_T = 40.9, 20.8                                     # cijeli sklop (m) do donjeg ruba krova
+PIT = 12.8                                                  # igralište: trava v 0..12,8; južno od njega je tribina pod tamnim krovom
 poli_o = [kf(-1.0, -24.2), kf(DUZ + 4.5, -24.2), kf(DUZ + 4.5, 25.3), kf(-1.0, 25.3)]
 tlo(poli_o, BETON, 0.12)                                    # podloga ispod ograde
-tlo([kf(0, 0), kf(DUZ, 0), kf(DUZ, SIR_T), kf(0, SIR_T)], TRAVA_V, 0.17)
+tlo([kf(0, 0), kf(DUZ, 0), kf(DUZ, PIT), kf(0, PIT)], TRAVA_V, 0.17)
+tlo([kf(0, PIT), kf(DUZ, PIT), kf(DUZ, SIR_T), kf(0, SIR_T)], (0.55, 0.55, 0.54), 0.17)
 tlo([kf(7.5, -23.6), kf(DUZ + 3.5, -23.6), kf(DUZ + 3.5, -0.4), kf(7.5, -0.4)], BETON, 0.16)         # betonski teren
 tlo([kf(0, SIR_T), kf(DUZ, SIR_T), kf(DUZ, SIR_T + 3.5), kf(0, SIR_T + 3.5)], (0.66, 0.66, 0.64), 0.40)  # betonski hodnik uz krov
 traka_l(kf(0.2, SIR_T + 3.5), kf(DUZ - 0.2, SIR_T + 3.5), 0.1, MREZA, 0.45)
 # linije malog fudbala
-for (a, b) in (((0, 0), (DUZ, 0)), ((DUZ, 0), (DUZ, SIR_T)), ((DUZ, SIR_T), (0, SIR_T)), ((0, SIR_T), (0, 0)), ((DUZ / 2, 0), (DUZ / 2, SIR_T)),
-               ((0, 5.5), (4.5, 5.5)), ((4.5, 5.5), (4.5, 15.3)), ((4.5, 15.3), (0, 15.3)),
-               ((DUZ, 5.5), (DUZ - 4.5, 5.5)), ((DUZ - 4.5, 5.5), (DUZ - 4.5, 15.3)), ((DUZ - 4.5, 15.3), (DUZ, 15.3))):
+for (a, b) in (((0, 0), (DUZ, 0)), ((DUZ, 0), (DUZ, PIT)), ((DUZ, PIT), (0, PIT)), ((0, PIT), (0, 0)), ((DUZ / 2, 0), (DUZ / 2, PIT)),
+               ((0, 2.4), (4.5, 2.4)), ((4.5, 2.4), (4.5, 10.4)), ((4.5, 10.4), (0, 10.4)),
+               ((DUZ, 2.4), (DUZ - 4.5, 2.4)), ((DUZ - 4.5, 2.4), (DUZ - 4.5, 10.4)), ((DUZ - 4.5, 10.4), (DUZ, 10.4))):
     traka_l(kf(*a), kf(*b), 0.10, BIJELO, 0.22)
 # golovi (3 x 2 m, bijeli okvir s mrežom)
 for u in (0.0, DUZ):
     for dv in (-1.5, 1.5):
-        x, z = kf(u, SIR_T / 2 + dv); box(x, z, 0, 0.1, 0.1, 2.0, 0, BIJELO)
-    a, b = kf(u, SIR_T / 2 - 1.5), kf(u, SIR_T / 2 + 1.5)
+        x, z = kf(u, PIT / 2 + dv); box(x, z, 0, 0.1, 0.1, 2.0, 0, BIJELO)
+    a, b = kf(u, PIT / 2 - 1.5), kf(u, PIT / 2 + 1.5)
     pe.greda(m, (a[0], -a[1], g(*a) + 2.0), (b[0], -b[1], g(*b) + 2.0), 0.1, 0.1, BIJELO)
 # betonski teren: crte, koševi
 for (a, b) in (((8.0, -23.0), (DUZ + 3, -23.0)), ((DUZ + 3, -23.0), (DUZ + 3, -1.0)), ((DUZ + 3, -1.0), (8.0, -1.0)), ((8.0, -1.0), (8.0, -23.0)), ((26, -23), (26, -1))):
@@ -162,7 +164,11 @@ for i in range(n):
 for i in range(n):
     x, z = kf(14.0 + 0.85 + i * 1.7, -23.4); box(x, z, 0, 1.75, 0.5, 0.9, AL, (0.58, 0.70, 0.64))
 # tamni krov nad južnim dijelom terena (v 12,8 .. 20,8): oslonci i kosa ploča
-VK0, VK1 = 12.8, SIR_T + 0.2
+VK0, VK1 = PIT, SIR_T + 0.2
+for r_ in range(4):                                         # tribina: četiri stepenika s klupama (sjedala svijetlosiva)
+    v0 = PIT + 0.3 + r_ * 1.9
+    x, z = kf(DUZ / 2, v0 + 0.95); box(x, z, 0, DUZ - 2.0, 1.9, 0.25 + 0.3 * r_, AL, (0.50, 0.50, 0.50))
+    x, z = kf(DUZ / 2, v0 + 0.7); box(x, z, 0.25 + 0.3 * r_, DUZ - 2.4, 0.4, 0.06, AL, (0.72, 0.72, 0.74))
 for u in np.linspace(0.8, DUZ - 0.8, 8):
     for v, hh in ((VK0, 5.9), (VK1, 4.8)):
         x, z = kf(u, v); box(x, z, 0, 0.24, 0.24, hh, 0, SIVI)
@@ -213,15 +219,6 @@ for (cp, w, d) in (((683, 497), 8.6, 8.6), ((667, 553), 8.0, 8.0), ((605, 672), 
         box(x + u_ * math.cos(ang) - v_ * math.sin(ang), z + u_ * math.sin(ang) + v_ * math.cos(ang), 0, 0.22, 0.22, 2.6, 0, STUB)
     hip(x, z, gg + 2.6, w + 0.9, d + 0.9, 1.7, ang, MAROON)
     box(x, z, 0.72, w - 2.2, 0.9, 0.09, ang, (0.46, 0.30, 0.16)); box(x, z, 0, w - 2.6, 0.14, 0.72, ang, (0.34, 0.22, 0.12))
-# klupa u žardinjeri (duga bež staza ograđena živicom)
-a, b = sp(612, 412), sp(582, 585)
-for t in np.linspace(0, 1, 6):
-    x, z = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
-    box(x, z, 0, 3.4, 1.0, 0.45, math.atan2(b[1] - a[1], b[0] - a[0]) + math.pi / 2, (0.76, 0.70, 0.58))
-ang_z = math.atan2(b[1] - a[1], b[0] - a[0]) + math.pi / 2
-for s_ in (-1, 1):                                          # živica uz obje duže strane žardinjere
-    box((a[0] + b[0]) / 2 + s_ * 1.1, (a[1] + b[1]) / 2, 0, 0.6, math.hypot(b[0] - a[0], b[1] - a[1]) + 0.6, 0.7, 0, (0.16, 0.30, 0.12))
-
 # ---- mezarje zapadno od trake: bijele ploče (humke) i uzglavlja, položaji očitani sa satelita --------------------------------
 GROBOVI = [(272, 20), (276, 62), (279, 104), (283, 147), (322, 198), (315, 223), (310, 240), (302, 259), (292, 300), (285, 350), (272, 403), (270, 448), (267, 505)]
 for (gi, gj) in GROBOVI:
