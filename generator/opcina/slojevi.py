@@ -19,6 +19,7 @@ PRETAPANJE.update({'jama-zvecarka': (10.0, 45.0), 'hrastova-glavica': (10.0, 45.
 PRETAPANJE.update({ime: (10.0, 45.0) for ime in ('kerkezova', 'dvogrla', 'celic', 'japra-izvor', 'usorci', 'pancic', 'hrustovo', 'vrhpolje', 'vrhpolje-most', 'vrhpolje-mezarje')})
 PRETAPANJE['kop-majdan'] = (10.0, 60.0)
 PRETAPANJE['izletiste-vrse'] = (10.0, 45.0)
+PRETAPANJE['deponija'] = (10.0, 60.0)
 SLOJEVI = list(PRETAPANJE)
 MJESTA = [('grad', 'Sanski Most', 44.76559, 16.66702, 225), ('blihe', 'Vodopad Blihe', 44.78899, 16.52476, 135),
           ('kamengrad', 'Kamengrad i musala', 44.78558, 16.57185, 225), ('stari-majdan', 'Stari Majdan', 44.82787, 16.60498, 135),
@@ -31,7 +32,7 @@ MJESTA += [('tvrdjava-kamengrad', 'Stari grad Kamengrad', 44.77925, 16.56310, 13
            ('hrastova-glavica', 'Hrastova glavica', 44.84446, 16.48521, 45)]
 MJESTA += [('kerkezova', 'Kerkezova pećina', 44.74844, 16.40885, 45), ('dvogrla', 'Pećina Dvogrla', 44.64999, 16.59853, 135),
            ('celic', 'Čelić pećina', 44.66088, 16.59271, 225), ('japra-izvor', 'Izvor Japre', 44.77738, 16.40246, 225),
-           ('kop-majdan', 'Kop kod Starog Majdana', 44.84440, 16.59610, 225), ('usorci', 'Škola Usorci', 44.85347, 16.70585, 135),
+           ('kop-majdan', 'Kop kod Starog Majdana', 44.84440, 16.59610, 225), ('deponija', 'Deponija', 44.75042, 16.64966, 135), ('usorci', 'Škola Usorci', 44.85347, 16.70585, 135),
            ('pancic', 'Škola „Josif Pančić“', 44.69168, 16.82365, 315), ('hrustovo', 'Spomen-obilježje u Hrustovu', 44.67437, 16.71791, 225),
            ('vrhpolje', 'Spomenik u Vrhpolju', 44.66958, 16.74835, 225), ('vrhpolje-most', 'Spomenik na mostu u Vrhpolju', 44.68992, 16.73700, 225),
            ('vrhpolje-mezarje', 'Šehidsko mezarje Vrhpolje', 44.68545, 16.73365, 45)]

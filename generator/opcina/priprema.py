@@ -74,19 +74,23 @@ def main():
     xs = np.arange(o['x'][0], o['x'][1] + S, S); zs = np.arange(o['z'][0], o['z'][1] + S, S)
     X, Z = np.meshgrid(xs, zs)
     dem = Dem()
-    H = dem(X, Z)
-    C = pokrivac(X, Z).astype(np.uint8)
-    np.savez_compressed(izlaz('opcina', 'teren.npz'), H=H.astype(np.float32), C=C, x0=xs[0], z0=zs[0], korak=S)
-    log('teren', H.shape, 'visine %.0f - %.0f m' % (H.min(), H.max()))
+    samo = sys.argv[1:]   # python priprema.py deponija: samo ta ostrva (teren.npz i podaci.json opcine ostaju kakvi jesu)
+    if not samo:
+        H = dem(X, Z)
+        C = pokrivac(X, Z).astype(np.uint8)
+        np.savez_compressed(izlaz('opcina', 'teren.npz'), H=H.astype(np.float32), C=C, x0=xs[0], z0=zs[0], korak=S)
+        log('teren', H.shape, 'visine %.0f - %.0f m' % (H.min(), H.max()))
 
     # detaljna ostrva: ista dva izvora (reljef i pokrivač), samo gušća mreža
-    for ime in ('blihe', 'bobijasko-oko', 'korcanica', 'kamengrad', 'stadion-rudara', 'dabarska', 'hrustovacka', 'stari-majdan', 'mostisce', 'slapovi-sanice', 'mulez', 'jama-zvecarka', 'hrastova-glavica',
-                'kerkezova', 'dvogrla', 'celic', 'japra-izvor', 'kop-majdan', 'usorci', 'pancic', 'hrustovo', 'vrhpolje', 'vrhpolje-most', 'vrhpolje-mezarje', 'izletiste-vrse'):
+    OSTRVA = ('blihe', 'bobijasko-oko', 'korcanica', 'kamengrad', 'stadion-rudara', 'dabarska', 'hrustovacka', 'stari-majdan', 'mostisce', 'slapovi-sanice', 'mulez', 'jama-zvecarka', 'hrastova-glavica',
+                'kerkezova', 'dvogrla', 'celic', 'japra-izvor', 'kop-majdan', 'deponija', 'usorci', 'pancic', 'hrustovo', 'vrhpolje', 'vrhpolje-most', 'vrhpolje-mezarje', 'izletiste-vrse')
+    for ime in [i for i in OSTRVA if not samo or i in samo]:
         oo = okvir(k, ime); s = float(oo['korak'])
         ox = np.arange(oo['x'][0], oo['x'][1] + s, s); oz = np.arange(oo['z'][0], oo['z'][1] + s, s)
         OX, OZ = np.meshgrid(ox, oz)
         np.savez_compressed(izlaz(ime, 'teren.npz'), H=dem(OX, OZ).astype(np.float32), C=pokrivac(OX, OZ).astype(np.uint8), x0=ox[0], z0=oz[0], korak=s)
 
+    if samo: return log('teren ostrva', samo)
     cvor, put, slapovi = citaj_osm()
     def tacke(refs):
         return [[round(v, 1) for v in u_lokalno(k, *cvor[r])] for r in refs if r in cvor]
