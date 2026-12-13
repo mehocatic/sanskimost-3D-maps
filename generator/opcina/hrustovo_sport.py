@@ -63,10 +63,10 @@ def tlo(poli, rgb, iznad=0.12):
     pe.plato(o, m, poli, rgb, iznad, 14)
 
 
-def prizma(poli, h, zid, krov, rise=1.3, k=0.55, strehe=0.5):
+def prizma(poli, h, zid, krov, rise=1.3, k=0.55, strehe=0.5, z_off=0.0):
     """zgrada nepravilnog tlocrta (konveksnog): zidovi do h, pa niski četverovodni krov koji se sužava do k"""
     cx = sum(p[0] for p in poli) / len(poli); cz = sum(p[1] for p in poli) / len(poli)
-    z0 = min(g(*p) for p in poli) - 0.3
+    z0 = min(g(*p) for p in poli) - 0.3 + z_off
     donji = [(p[0], -p[1], z0) for p in poli]; gornji = [(p[0], -p[1], z0 + h) for p in poli]
     if sum((b[0] - a[0]) * (b[1] + a[1]) for a, b in zip(gornji, gornji[1:] + gornji[:1])) > 0:    # redoslijed da se normale gledaju prema van
         donji, gornji, poli = donji[::-1], gornji[::-1], poli[::-1]
@@ -207,29 +207,41 @@ for (u, v) in ((-1.6, 3.0), (-1.6, 12.0), (DUZ + 5.5, -23.0), (DUZ + 5.5, 24.0))
 for u in (5.0, 13.5, 22.0, 30.5):
     x, z = kf(u, SIR_T + 6.0); box(x, z, 0, 0.1, 0.1, 5.5, 0, (0.75, 0.75, 0.77)); box(x + 0.5 * math.cos(AL), z + 0.5 * math.sin(AL), 2.6, 0.9, 0.04, 2.6, AL, (0.92, 0.92, 0.90))
 
-# ---- zgrada s dječijom igraonicom: bijeli zidovi, tamni krovovi, velika staklena stolarija ---------------------------
-KR_T = (0.17, 0.18, 0.20); KR_S = (0.30, 0.32, 0.35); STAKLO = (0.08, 0.13, 0.17)
+# ---- zgrada s dječijom igraonicom (po fotografiji: bijela dvospratnica, tamni ravni krov s debelim vijencem, staklo) ----
+KR_T = (0.16, 0.17, 0.19); TAM = (0.20, 0.21, 0.23); STAKLO = (0.08, 0.13, 0.17); OKVIR_B = (0.93, 0.93, 0.91)
 B1 = [sp(*p) for p in ((330, 685), (452, 735), (400, 875), (285, 827))]
 B2 = [sp(*p) for p in ((322, 487), (370, 500), (370, 552), (420, 563), (452, 732), (330, 688), (255, 692), (300, 557))]
 B3 = [sp(*p) for p in ((255, 692), (330, 688), (285, 827), (262, 795))]
-prizma(B2, 6.2, ZID, KR_T, 1.4, 0.6, 0.7)
-prizma(B1, 7.0, ZID, KR_S, 1.2, 0.55, 0.7)
-prizma(B3, 4.0, (0.88, 0.88, 0.86), KR_T, 0.6, 0.7, 0.4)
+prizma(B1, 6.8, ZID, KR_T, 0.55, 0.97, 0.6)                 # glavna zgrada: bijeli zidovi, ravni tamni krov
+prizma(B2, 3.2, ZID, KR_T, 0.2, 0.99, 0.2)                  # sjeverno krilo: prizemlje bijelo,
+prizma(B2, 3.0, TAM, KR_T, 0.5, 0.97, 0.6, z_off=3.2)       # sprat obložen tamnom oblogom, ravni krov
+prizma(B3, 3.4, (0.90, 0.90, 0.88), KR_T, 0.3, 0.97, 0.4)   # niski aneks s tamnim vratima i dimnjakom
 kx, kz = sp(335, 595)
-box(kx, kz, 7.0, 6.6, 6.8, 1.6, math.radians(22), (0.40, 0.42, 0.45))                       # nadogradnja na krovu
-for P, vis in ((B1, 7.0), (B2, 6.2)):                        # prozori: prizemlje velika stakla, sprat vrpca prozora
+box(kx, kz, 6.2 + 0.5, 5.0, 5.2, 1.0, math.radians(22), (0.34, 0.36, 0.40))                  # nadogradnja na krovu sjevernog krila (sa satelita)
+bx, bz = sp(272, 770); box(bx, bz, 3.8, 0.55, 0.55, 1.3, 0, (0.80, 0.80, 0.78))                # dimnjak aneksa
+
+
+def otvori(P, vis, vrsta):
     cxp = sum(p[0] for p in P) / len(P); czp = sum(p[1] for p in P) / len(P)
     for a_, b_ in zip(P, P[1:] + P[:1]):
         L = math.hypot(b_[0] - a_[0], b_[1] - a_[1])
         if L < 4: continue
         ex, ez = (b_[0] - a_[0]) / L, (b_[1] - a_[1]) / L; nx_, nz_ = ez, -ex
         if (a_[0] - cxp) * nx_ + (a_[1] - czp) * nz_ < 0: nx_, nz_ = -nx_, -nz_
-        ang = math.atan2(ez, ex); k_ = int((L - 1.5) / 3.0)
-        for i in range(k_):
-            t = (1.0 + 1.5 + i * 3.0) / L
-            x = a_[0] + (b_[0] - a_[0]) * t + nx_ * 0.1; z = a_[1] + (b_[1] - a_[1]) * t + nz_ * 0.1
-            box(x, z, 0.4, 2.2, 0.12, 2.5, ang, STAKLO)
-            box(x, z, vis - 2.4, 2.2, 0.12, 1.3, ang, STAKLO)
+        ang = math.atan2(ez, ex)
+        def tacka(t, d=0.1): return (a_[0] + (b_[0] - a_[0]) * t + nx_ * d, a_[1] + (b_[1] - a_[1]) * t + nz_ * d)
+        if vrsta == 'zgrada':
+            k_ = max(1, int((L - 1.0) / 3.6))
+            for i in range(k_):                              # prizemlje: velike kližne staklene stijene s tamnim okvirom
+                x, z = tacka((0.5 + (i + 0.5) * (L - 1.0) / k_) / L)
+                box(x, z, 0.3, (L - 1.0) / k_ - 0.3, 0.12, 2.6, ang, (0.10, 0.11, 0.13)); box(*tacka((0.5 + (i + 0.5) * (L - 1.0) / k_) / L, 0.14), 0.4, (L - 1.0) / k_ - 0.7, 0.05, 2.4, ang, STAKLO)
+            x, z = tacka(0.5); box(x, z, vis - 2.5, L - 2.4, 0.12, 1.7, ang, OKVIR_B); box(*tacka(0.5, 0.14), vis - 2.3, L - 2.8, 0.05, 1.3, ang, STAKLO)   # sprat: vrpca prozora u bijelom okviru
+        else:                                                # aneks: dva tamna vrata
+            for t in (0.3, 0.65):
+                x, z = tacka(t); box(x, z, 0.1, 1.5, 0.1, 2.3, ang, (0.10, 0.11, 0.12))
+
+
+otvori(B1, 6.8, 'zgrada'); otvori(B2, 6.2, 'zgrada'); otvori(B3, 3.4, 'aneks')
 stub_svjetlo(*sp(480, 562), 7.5)
 
 # ---- dječija igrališta (maroon gumena podloga, ljuljačke, drveni toranj s toboganom) ---------------------------------
