@@ -115,11 +115,13 @@ def traka_vode(a, b, pola):
 PLITKI = [(cfg, np.array(osa_plitkog_potoka(pod, cfg), float)) for cfg in T.get('plitki_potoci', [])]
 H_tlo = H.copy()
 for w in pod['waterways']:               # potoci kao trake
-    pts = np.array(w['points'], float); wd = max(2.0, w.get('width', 3))
+    pts = np.array(w['points'], float); wd0 = max(2.0, w.get('width', 3))
+    uze = [c for c in T.get('sirine_potoka', []) if c['potok'] == w['id']]     # stvarna širina potoka (OSM daje 9 m svima)
     raspon = next((cfg['x'] for cfg, _ in PLITKI if cfg['potok'] == w['id']), None)
     glavna = w.get('name') == T.get('glavna_rijeka')
     for a, b in zip(pts[:-1], pts[1:]):
         if raspon and raspon[0] < (a[0] + b[0]) / 2 < raspon[1]: continue
+        wd = next((c['sirina'] for c in uze if c['x'][0] < (a[0] + b[0]) / 2 < c['x'][1]), wd0)
         m = traka_vode(a, b, wd / 2); voda |= m
         if glavna:
             sana |= m
@@ -325,8 +327,8 @@ H = ispravi(H, 30.0)                            # završno: tačke iz Street Vie
 H = np.where(voda, dno, np.maximum(H, W + 0.3))
 # poravnanja iz konfiguracije (npr. parking ispod ceste, s oštrom ivicom = potporni zid)
 for por in T.get('poravnanja', []):
-    a = next((a for a in pod['areas'] if a['id'] == por['osm']), None)
-    if not a: log('nema površine', por['osm']); continue
+    a = {'points': por['poligon']} if por.get('poligon') else next((a for a in pod['areas'] + pod['buildings'] if a['id'] == por.get('osm')), None)
+    if not a: log('nema površine', por.get('osm')); continue
     m = maska(a['points']); dd = ndimage.distance_transform_edt(~m) * S
     w = 1 - np.clip(dd / por.get('ivica', 1.0), 0, 1)
     H = H + (por['kota'] - H) * w
