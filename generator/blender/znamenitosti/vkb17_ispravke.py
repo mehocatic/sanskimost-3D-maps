@@ -52,12 +52,14 @@ for rid in K['pijesak_ceste']:
             ploha_po_terenu(m, smjer_ccw([a1 - n, b1 - n, b1 + n, a1 + n]), lambda t: zt(t.x, t.y) + 0.078, PIJESAK, 2.0)
 
 # --- garaže: nizovi s vratima (ploče, krov od lima), po satelitu ------------------------------------------
-def garaza_red(x, z, sir, dub, boje_zida, boje_krova, vrata_boje):
+def garaza_red(x, z, sir, dub, boje_zida, boje_krova, vrata_boje, ugao=0.0):
     c = B((x, z)); z0 = min(zt(c.x + dx, c.y + dy) for dx in (-sir / 2, sir / 2) for dy in (-dub / 2, dub / 2))
     ocisti_zelenilo(lambda t: abs(t.x - c.x) < sir / 2 + 0.8 and abs(t.y - c.y) < dub / 2 + 0.8)
     uzduz = sir >= dub; duz = max(sir, dub); ud = min(sir, dub)
     br = max(1, round(duz / 3.1)); korak = duz / br
-    osa = Vector((1, 0)) if uzduz else Vector((0, 1)); pop = Vector((-osa.y, osa.x)); ang = math.atan2(osa.y, osa.x)
+    osa = Vector((1, 0)) if uzduz else Vector((0, 1))
+    if ugao: _a = math.radians(ugao); osa = Vector((osa.x * math.cos(_a) + osa.y * math.sin(_a), -osa.x * math.sin(_a) + osa.y * math.cos(_a)))   # niz zakošen kao ulica
+    pop = Vector((-osa.y, osa.x)); ang = math.atan2(osa.y, osa.x)
     for j in range(br):
         q = c + osa * (-duz / 2 + korak * (j + 0.5)); h = 2.35 + ((j * 7) % 3) * 0.08
         m.kutija(q.x, q.y, z0 - 0.3, korak - 0.06, ud, h + 0.3, ang, boja(boje_zida[(j * 5 + 1) % len(boje_zida)]))
@@ -68,8 +70,8 @@ def garaza_red(x, z, sir, dub, boje_zida, boje_krova, vrata_boje):
             r = q + pop * (s * (ud / 2 + 0.02))
             m.kutija(r.x, r.y, z0, korak - 0.6, 0.05, 2.0, ang, boja(vrata_boje[(j + s) % len(vrata_boje)]))
 
-for x, z, sir, dub, zidovi, krovovi, vrata in K['garaze']:
-    garaza_red(x, z, sir, dub, zidovi, krovovi, vrata)
+for x, z, sir, dub, zidovi, krovovi, vrata, *_u in K['garaze']:
+    garaza_red(x, z, sir, dub, zidovi, krovovi, vrata, *_u)
 
 # --- plava šupa (kiosk) kraj garaža -----------------------------------------------------------------------
 for x, z, sir, dub in K['supe_plave']:

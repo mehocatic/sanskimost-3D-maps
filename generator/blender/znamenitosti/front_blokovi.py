@@ -368,9 +368,13 @@ def tip_ciglen(C):
         for q in range(len(P)):
             A_, B_ = P[q - 1], P[q]
             if (A_.y > ym) != (B_.y > ym): xs.append(A_.x + (B_.x - A_.x) * (ym - A_.y) / (B_.y - A_.y))
-        xa, xb = min(xs), max(xs)
-        if C.get('ravno'): xa, xb = min(q.x for q in P), max(q.x for q in P)      # jedno ravno sljeme duž cijele zgrade
-        H = 0.9 + e * KAT
+        xa, xb = min(xs), max(xs); H = 0.9 + e * KAT
+        if C.get('ravno'):                                   # jedno ravno sljeme paralelno s dužim stranama (zakošeno kao ulica)
+            c, d, p, pd, ps = okvir_zgrade(P)
+            if d.y < 0: d = -d; p = -p
+            krov_dvije_vode(c, d, p, pd, ps, z0 + H, up, LIM_PL, CIGLA, 0.4)
+            dimnjak(c, d, p, pd * 0.15, ps * 0.12, ps, z0 + H, up, boja('#a8a49b'), 1.0)
+            continue
         c = Vector(((xa + xb) / 2, (a + b) / 2)); d = Vector((0, 1)); p = Vector((-1, 0))
         krov_dvije_vode(c, d, p, (b - a) / 2, (xb - xa) / 2, z0 + H, up, LIM_PL, CIGLA, 0.4)
         dimnjak(c, d, p, (b - a) * 0.15, (xb - xa) * 0.12, (xb - xa) / 2, z0 + H, up, boja('#a8a49b'), 1.0)
@@ -612,6 +616,16 @@ for x0, z0_, x1, z1_ in K['zivice']:
 # --- auta i ulične svjetiljke s okruglim šeširom ------------------------------------------------------
 for j, (x, z, ugao) in enumerate(K['auta']):
     c = B((x, z)); auto(m, c, math.radians(ugao), zt(c.x, c.y) + 0.04, AUTA[j % len(AUTA)])
+# kosi parking uz ulicu (paralelno s cestom): asfalt, auta okomito prema zgradi
+if 'kosi' in K:
+    Q = K['kosi']; jug = B(Q['jug']); sj_ = B(Q['sjever']); u_ = (sj_ - jug).normalized(); v_ = Vector((u_.y, -u_.x))
+    def okv(t0, t1, s0, s1): return smjer_ccw([jug + u_ * s0 + v_ * t0, jug + u_ * s0 + v_ * t1, jug + u_ * s1 + v_ * t1, jug + u_ * s1 + v_ * t0])
+    for t0, t1, s0, s1 in Q['asfalt']: podloga(okv(t0, t1, s0, s1), 'asfalt')
+    A = Q['auta']; ang = math.atan2(v_.y, v_.x); j = 0; i = 0
+    while A['s0'] + A['korak'] * i <= A['s1']:
+        if i not in A.get('preskoci', []):
+            c = jug + u_ * (A['s0'] + A['korak'] * i) + v_ * A['t']; auto(m, c, ang, zt(c.x, c.y) + 0.04, AUTA[j % len(AUTA)]); j += 1
+        i += 1
 proto = D.collections.get('Proto · svjetiljka')
 for j, (x, z) in enumerate(K['svjetiljke']):
     c = B((x, z)); e = D.objects.new('Svjetiljka Front %d' % j, None)
