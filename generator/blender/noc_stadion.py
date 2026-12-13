@@ -94,9 +94,9 @@ def halo(grupe):
                 F.append((i0 + a * L + b, i0 + a * L + (b + 1) % L, i0 + (a + 1) * L + (b + 1) % L, i0 + (a + 1) * L + b))
     for stub, ls in grupe.items():
         c = sum((o.location for o in ls), Vector()) / len(ls) + Vector((ls[0]['n'][0], ls[0]['n'][1], 0)) * 0.6
-        kugla(c, 0.65, 1.0); kugla(c, 3.8, 0.5)
+        kugla(c, 0.45, 1.0); kugla(c, 3.2, 0.35)
     # jedan materijal: kugle se razlikuju samo po polumjeru, pa jače jezgro i blag široki sjaj daju dvije kugle jednakog sjaja i različitog facing-a
-    o = predmet('Noć · halo', V, F, blend_mat('Noć · halo', BIJELO, 2.6, facing=2.2, atribut='Jacina'), A)
+    o = predmet('Noć · halo', V, F, blend_mat('Noć · halo', BIJELO, 2.2, facing=3.5, atribut='Jacina'), A)
 
 
 def zraci(grupe, zt):
@@ -109,7 +109,7 @@ def zraci(grupe, zt):
         cilj = Vector(ls[0]['cilj']); cilj.z = zt(cilj.x, cilj.y, cilj.z) + 0.2
         osa = (cilj - c).normalized()
         a1 = osa.cross(Vector((0, 0, 1))).normalized(); a2 = osa.cross(a1).normalized()
-        pol = math.radians(16.0)
+        pol = math.radians(9.0)
         tlo = cilj.z
         i0 = len(V)
         for j in range(M + 1):
@@ -118,11 +118,11 @@ def zraci(grupe, zt):
                 th = 2 * math.pi * k / N
                 d = (osa * math.cos(pol) + (a1 * math.cos(th) + a2 * math.sin(th)) * math.sin(pol)).normalized()
                 t = min(DUZINA, (tlo - c.z) / d.z) if d.z < -0.02 else DUZINA
-                V.append(c + d * t * s); A.append(max(0.0, (1 - s) ** 1.2) * min(1.0, s * 12))
+                V.append(c + d * t * s); A.append(max(0.0, (1 - s) ** 2.0) * min(1.0, s * 12))
         for j in range(M):
             for k in range(N):
                 F.append((i0 + j * N + k, i0 + j * N + (k + 1) % N, i0 + (j + 1) * N + (k + 1) % N, i0 + (j + 1) * N + k))
-    predmet('Noć · zraci', V, F, blend_mat('Noć · zraci', BIJELO, 0.5, facing=1.6, atribut='Jacina'), A)
+    predmet('Noć · zraci', V, F, blend_mat('Noć · zraci', BIJELO, 0.2, facing=3.0, atribut='Jacina'), A)
 
 
 def bazeni(grupe, zt):
@@ -145,10 +145,9 @@ def bazeni(grupe, zt):
     sx = sy = 0.0
     for stub, ls in grupe.items():
         cilj = Vector(ls[0]['cilj']); sx += cilj.x; sy += cilj.y
-        elipsa(cilj, 30.0, 22.0, math.atan2(ls[0]['n'][1], ls[0]['n'][0]), 1.0)
     n = len(grupe)
-    elipsa(Vector((sx / n, sy / n, Vector(ls[0]['cilj']).z)), 62.0, 40.0, math.atan2(*reversed(ls[0]['e'])) + 0.0, 0.9)
-    predmet('Noć · bazeni', V, F, blend_mat('Noć · bazeni', (1.0, 0.93, 0.78), 0.08, atribut='Jacina'), A)
+    elipsa(Vector((sx / n, sy / n, Vector(ls[0]['cilj']).z)), 66.0, 44.0, math.atan2(*reversed(ls[0]['e'])), 1.0)
+    predmet('Noć · bazeni', V, F, blend_mat('Noć · bazeni', (1.0, 0.93, 0.78), 0.1, atribut='Jacina'), A)
 
 
 def zarista(grupe):
@@ -156,7 +155,7 @@ def zarista(grupe):
         c = sum((o.location for o in ls), Vector()) / len(ls)
         cilj = Vector(ls[0]['cilj'])
         l = D.lights.new('Reflektor stadion %d' % br, 'SPOT'); l.energy = SNAGA; l.color = BIJELO
-        l.spot_size = math.radians(78); l.spot_blend = 0.85; l.shadow_soft_size = 1.8
+        l.spot_size = math.radians(100); l.spot_blend = 1.0; l.shadow_soft_size = 2.5
         o = D.objects.new('Reflektor stadion %d' % br, l); bpy.context.scene.collection.objects.link(o)
         o.location = c + Vector((ls[0]['n'][0], ls[0]['n'][1], 0)) * 0.6
         o.rotation_euler = (cilj - o.location).to_track_quat('-Z', 'Y').to_euler()
