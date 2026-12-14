@@ -103,7 +103,44 @@ class Ostrvo:
     def osnovne_boje(s):
         col = np.ones((s.ny, s.nx, 4), np.float32); col[..., :3] = (0.34, 0.54, 0.20)
         col[s.C == 10, :3] = (0.19, 0.37, 0.13); col[s.C == 40, :3] = (0.45, 0.50, 0.20)
+        if hasattr(s, 'voda_maska'): col[s.voda_maska, :3] = (0.20, 0.30, 0.27)
         return col
+
+    def jezera_ostrog(s, bez=(), margina=3.0):
+        """Jezera i bare iz oštrog sloja (build/ostro/objekti.json) koji upadaju u okvir: korito u terenu, vodena ploha iste boje i visine
+        kao u oštrom sloju, i bez stabala u njoj i uz nju (inače šuma ostrva prekrije vodu preko koje se pretapa).
+        Zvati prije teren(). bez = redni brojevi poligona koje ostrvo crta samo (npr. rijeka)."""
+        put = izlaz('ostro', 'objekti.json')
+        if not os.path.exists(put): return log('jezera: nema ostro/objekti.json')
+        verts, faces = [], []
+        s.voda_maska = np.zeros((s.ny, s.nx), bool)
+        for n, a in enumerate(citaj(put)['jezera']):
+            P = np.array(a, float)
+            if n in bez or P[:, 0].max() < s.xs[0] or P[:, 0].min() > s.xs[-1] or P[:, 1].max() < s.zs[0] or P[:, 1].min() > s.zs[-1]: continue
+            poli = [(x, z) for x, z, h in a]
+            j0 = max(0, int((P[:, 0].min() - 12 - s.x0) / s.S)); j1 = min(s.nx, int((P[:, 0].max() + 12 - s.x0) / s.S) + 2)
+            i0 = max(0, int((P[:, 1].min() - 12 - s.z0) / s.S)); i1 = min(s.ny, int((P[:, 1].max() + 12 - s.z0) / s.S) + 2)
+            if j1 <= j0 or i1 <= i0: continue
+            X = s.X[i0:i1, j0:j1]; Z = s.Z[i0:i1, j0:j1]
+            unutra = np.zeros(X.shape, bool)
+            for (ax, az), (bx, bz) in zip(poli, poli[1:] + poli[:1]):
+                if az == bz: continue
+                unutra ^= ((az > Z) != (bz > Z)) & (X < ax + (bx - ax) * (Z - az) / (bz - az))
+            d = udaljenost(X, Z, zgusni(poli + poli[:1], 2.0))
+            if not (unutra | (d < 6.0)).any(): continue                      # okvir polygona dodiruje okvir, sam polygon ne
+            nivo = float(P[:, 2].min())
+            blok = s.H[i0:i1, j0:j1]
+            obala = glatko((6.0 - d) / 6.0) * ~unutra                       # blag nasip oko vode
+            blok[:] = np.where(unutra, np.minimum(blok, nivo - 0.9), blok * (1 - obala) + np.minimum(blok, nivo + 0.4 + 0.25 * d) * obala)
+            s.voda_maska[i0:i1, j0:j1] |= unutra
+            s.zauzeto[i0:i1, j0:j1] |= unutra | (d < margina)
+            baza = len(verts); verts += [(x, -z, h - s.ZR) for x, z, h in a]
+            pov = sum(a[i - 1][0] * -a[i][1] - a[i][0] * -a[i - 1][1] for i in range(len(a)))
+            f = tuple(range(baza, baza + len(a)))
+            faces.append(f if pov > 0 else f[::-1])
+        if faces:
+            s.objekat('Jezera', verts, faces, kit.mat_voda(), 'Voda')
+        log('jezera iz oštrog sloja:', len(faces))
 
     def teren(s, col):
         ny, nx = s.ny, s.nx
