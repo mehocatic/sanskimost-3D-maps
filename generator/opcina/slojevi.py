@@ -20,6 +20,9 @@ PRETAPANJE.update({ime: (10.0, 45.0) for ime in ('kerkezova', 'dvogrla', 'celic'
 PRETAPANJE['kop-majdan'] = (10.0, 60.0)
 PRETAPANJE['izletiste-vrse'] = (10.0, 45.0)
 PRETAPANJE['deponija'] = (10.0, 60.0)
+# Uzak prelaz: široka pretapanja miješala su dva različita rendera (duhovi stabala, kuća i puteva), pa je rub ostrva sada skoro oštar
+for _ime in PRETAPANJE:
+    PRETAPANJE[_ime] = (20.0, 16.0) if _ime == 'grad' else (8.0, 5.0)
 SLOJEVI = list(PRETAPANJE)
 MJESTA = [('grad', 'Sanski Most', 44.76559, 16.66702, 225), ('blihe', 'Vodopad Blihe', 44.78899, 16.52476, 135),
           ('kamengrad', 'Kamengrad i musala', 44.78558, 16.57185, 225), ('stari-majdan', 'Stari Majdan', 44.82787, 16.60498, 135),
