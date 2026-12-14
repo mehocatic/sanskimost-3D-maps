@@ -12,6 +12,17 @@ from zajedno import konfig, okvir, izlaz, citaj, log
 import kit
 
 
+_OSTRO = {}
+
+
+def _ostro():
+    """podaci oštrog sloja, učitani jednom: tlo.npy (mmap), stabla.npz i početak/korak mreže"""
+    if not _OSTRO:
+        ob = citaj(izlaz('ostro', 'objekti.json'))
+        _OSTRO.update(x0=ob['x0'], z0=ob['z0'], piksel=ob['piksel'], tlo=np.load(izlaz('ostro', 'tlo.npy'), mmap_mode='r'), stabla=(lambda z: {k: z[k] for k in z.files})(np.load(izlaz('ostro', 'stabla.npz'))))
+    return _OSTRO
+
+
 def glatko(v):
     v = np.clip(v, 0, 1); return v * v * (3 - 2 * v)
 
@@ -110,15 +121,19 @@ class Ostrvo:
         return a
 
     def osnovne_boje(s):
-        # WorldCover ima ćelije od 10 m: bez zamućenja šuma i njive izgledaju kao oštre kockaste zaplate, pa se boje miješaju po zamućenoj težini
-        r = max(2, int(round(7.0 / s.S)))
-        w10 = s._zaglada(s.C == 10, r); w40 = s._zaglada(s.C == 40, r) * (1 - w10)
-        rn = np.random.default_rng(5)
-        sitno = np.kron(rn.random((s.ny // 12 + 2, s.nx // 12 + 2)), np.ones((12, 12)))[:s.ny, :s.nx]
-        sitno = s._zaglada(sitno, 5)[..., None] - 0.5
-        col = np.ones((s.ny, s.nx, 4), np.float32)
-        col[..., :3] = ((0.34, 0.54, 0.20) * (1 - w10 - w40)[..., None] + np.array((0.19, 0.37, 0.13)) * w10[..., None]
-                        + np.array((0.45, 0.50, 0.20)) * w40[..., None]) * (1 + 0.5 * sitno)
+        """Boja tla je ona iz oštrog sloja (build/ostro/tlo.npy, 1,5 m po pikselu): na rubu ostrva tlo je isto kao izvan njega,
+        pa nema pravougaonika s drugačijim njivama i livadama. Slika je u sRGB, boje tjemena su linearne."""
+        O = _ostro()
+        fx = (s.X - O['x0']) / O['piksel'] - 0.5; fz = (s.Z - O['z0']) / O['piksel'] - 0.5
+        T = O['tlo']; h, w = T.shape[:2]
+        j0 = max(0, int(np.floor(fx.min())) - 1); j1 = min(w - 1, int(np.ceil(fx.max())) + 1)
+        i0 = max(0, int(np.floor(fz.min())) - 1); i1 = min(h - 1, int(np.ceil(fz.max())) + 1)
+        B = np.asarray(T[i0:i1 + 1, j0:j1 + 1], np.float32) / 255.0
+        a = np.clip(fx - j0, 0, B.shape[1] - 1.001); b = np.clip(fz - i0, 0, B.shape[0] - 1.001)
+        jj = a.astype(int); ii = b.astype(int); u = (a - jj)[..., None]; v = (b - ii)[..., None]
+        rgb = (B[ii, jj] * (1 - u) * (1 - v) + B[ii, jj + 1] * u * (1 - v) + B[ii + 1, jj] * (1 - u) * v + B[ii + 1, jj + 1] * u * v)
+        lin = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
+        col = np.ones((s.ny, s.nx, 4), np.float32); col[..., :3] = lin
         if hasattr(s, 'voda_maska'): col[s.voda_maska, :3] = (0.20, 0.30, 0.27)
         return col
 
@@ -267,20 +282,64 @@ class Ostrvo:
         z_ = s.h_at(x, z) - 0.2 if h is None else h - s.ZR
         s.grupe.setdefault((vrsta, v), []).append((x, -z, z_, vel, s.R.uniform(0, 6.28)))
 
+    def _ostro_prototipi(s):
+        """isti modeli krošnji i četinara kao u oštrom sloju (ostro_scena.py), da stabla na ostrvu i izvan njega izgledaju isto"""
+        if hasattr(s, 'ostro_protos'): return s.ostro_protos
+        if not hasattr(s, 'protos'):
+            c = s.kolekcija('Prototipovi'); s.protos = kit.prototipovi(c)
+            s.sc.view_layers[0].layer_collection.children['Prototipovi'].exclude = True
+        D = bpy.data; protos = s.kolekcija('Prototipovi'); vrste = []
+        NIJANSE = [(0.09, 0.25, 0.07), (0.13, 0.33, 0.08), (0.17, 0.41, 0.09), (0.22, 0.46, 0.11), (0.29, 0.52, 0.11), (0.37, 0.57, 0.14)]
+
+        def krosnja(ime, dijelovi, materijal):
+            c = D.collections.new(ime); protos.children.link(c)
+            bm = bmesh.new()
+            for x, y, z, r, sz, pod in dijelovi:
+                g = bmesh.ops.create_icosphere(bm, subdivisions=pod, radius=r)
+                bmesh.ops.scale(bm, vec=(1, 1, sz), verts=g['verts']); bmesh.ops.translate(bm, vec=(x, y, z), verts=g['verts'])
+            m = D.meshes.new(ime); bm.to_mesh(m); bm.free(); m.materials.append(materijal)
+            c.objects.link(D.objects.new(ime, m))
+            return c
+        for v, boja in enumerate(NIJANSE):
+            r = random.Random(50 + v)
+            dij = [(0, 0, 5.0 + r.uniform(-0.4, 0.6), 2.9, 0.86, 2)]
+            for j in range(3):
+                a = j / 3 * math.tau + r.uniform(-0.5, 0.5)
+                dij.append((math.cos(a) * 1.9, math.sin(a) * 1.9, 4.0 + r.uniform(-0.5, 1.3), r.uniform(1.6, 2.1), 0.85, 1))
+            vrste.append(krosnja('Krošnja %d' % v, dij, kit.mat_boja('Oštro · krošnja %d' % v, boja, 0.88)))
+        for v, (boja, sir) in enumerate((((0.09, 0.26, 0.13), 2.6), ((0.13, 0.31, 0.11), 3.0))):
+            c = D.collections.new('Četinar %d' % v); protos.children.link(c)
+            bm = bmesh.new()
+            for r_, z_, hh in ((sir, 1.2, 4.2), (sir * 0.75, 3.6, 3.8), (sir * 0.5, 5.8, 3.4)): kit._cyl(bm, (0, 0, z_), r_, hh, 8, 0.1)
+            kit._obj(c, 'Četinar %d' % v, bm, [kit.mat_boja('Oštro · četinar %d' % v, boja, 0.88)])
+            vrste.append(c)
+        s.ostro_protos = vrste
+        return vrste
+
     def suma(s, korak=4.9, uslov=None, cetinari=0.08):
-        """stabla po klasama ESA WorldCover; uslov(x, z, i, j) vraća množilac veličine ili 0 za bez stabla"""
-        R = s.R
-        for zz in np.arange(s.zs[0] + 2, s.zs[-1] - 2, korak):
-            for xx in np.arange(s.xs[0] + 2, s.xs[-1] - 2, korak):
-                x = xx + R.uniform(-2, 2); z = zz + R.uniform(-2, 2)
-                i, j = s.indeks(x, z)
-                if s.zauzeto[i, j]: continue
-                f = uslov(x, z, i, j) if uslov else 1.0
-                if not f: continue
-                if s.C[i, j] in (30, 40) and R.random() < 0.88: continue
-                if s.C[i, j] in (50, 80) and R.random() < 0.8: continue
-                guste = noise.noise(Vector((x * 0.028, z * 0.028, 1.0)))
-                s.sadi('cetinar' if R.random() < cetinari else 'listopadno', x, z, f * max(0.6, 1.02 + 0.55 * guste + R.uniform(-0.2, 0.2)))
+        """Stabla su ona iz oštrog sloja (build/ostro/stabla.npz): ista mjesta, veličine i modeli kao izvan ostrva, pa se na rubu
+        nastavljaju bez razlike u gustini. uslov(x, z, i, j) vraća množilac veličine ili 0 za bez stabla; korak i cetinari se ne koriste."""
+        O = _ostro(); st = O['stabla']; vrste = s._ostro_prototipi()
+        SX, SZ, SVEL, SVRSTA, SPOC = st['x'], st['z'], st['vel'], st['vrsta'], st['poc']; kol_ = int(st['kol']); kanta = float(st['kanta'])
+        red_ = (len(SPOC) - 1) // kol_
+        bb = (s.xs[0] + 2, s.zs[0] + 2, s.xs[-1] - 2, s.zs[-1] - 2)
+        j0 = max(0, int((bb[0] - O['x0']) // kanta)); j1 = min(kol_ - 1, int((bb[2] - O['x0']) // kanta))
+        i0 = max(0, int((bb[1] - O['z0']) // kanta)); i1 = min(red_ - 1, int((bb[3] - O['z0']) // kanta))
+        dij = [np.arange(SPOC[i * kol_ + j0], SPOC[i * kol_ + j1 + 1]) for i in range(i0, i1 + 1) if j1 >= j0]
+        if not dij: return
+        n = np.concatenate(dij); x = SX[n].astype(np.float64); z = SZ[n].astype(np.float64)
+        m = (x >= bb[0]) & (x <= bb[2]) & (z >= bb[1]) & (z <= bb[3])
+        n, x, z = n[m], x[m], z[m]
+        vel = SVEL[n] / 100.0; vrsta = SVRSTA[n]; grupe = {}
+        for k in range(len(n)):
+            i, j = s.indeks(x[k], z[k])
+            if s.zauzeto[i, j]: continue
+            f = uslov(x[k], z[k], i, j) if uslov else 1.0
+            if not f: continue
+            grupe.setdefault(int(vrsta[k]), []).append((float(x[k]), -float(z[k]), s.h_at(x[k], z[k]) - 0.6, float(vel[k]) * f, float(np.mod(x[k] * 12.9898 + z[k] * 78.233, math.tau))))
+        for v, lista in grupe.items():
+            kit.instance_na_tackama(s.kolekcija('Vegetacija'), 'Oštra stabla %d' % v, lista, vrste[v])
+        log('stabala iz oštrog sloja', sum(len(l) for l in grupe.values()))
 
     def zavrsi(s):
         for (vrsta, v), lista in s.grupe.items():
