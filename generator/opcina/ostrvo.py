@@ -100,9 +100,25 @@ class Ostrvo:
         return o
 
     # --- teren -------------------------------------------------------------------------------
+    def _zaglada(s, a, r):
+        """tri prolaza pokretnog prosjeka (približno Gaussovo zamućenje) radijusa r ćelija"""
+        a = a.astype(np.float32)
+        for _ in range(3):
+            for os_ in (0, 1):
+                c = np.cumsum(np.pad(a, [(r + 1, r) if i == os_ else (0, 0) for i in (0, 1)], mode='edge'), axis=os_)
+                a = (np.take(c, range(2 * r + 1, c.shape[os_]), axis=os_) - np.take(c, range(0, c.shape[os_] - 2 * r - 1), axis=os_)) / (2 * r + 1)
+        return a
+
     def osnovne_boje(s):
-        col = np.ones((s.ny, s.nx, 4), np.float32); col[..., :3] = (0.34, 0.54, 0.20)
-        col[s.C == 10, :3] = (0.19, 0.37, 0.13); col[s.C == 40, :3] = (0.45, 0.50, 0.20)
+        # WorldCover ima ćelije od 10 m: bez zamućenja šuma i njive izgledaju kao oštre kockaste zaplate, pa se boje miješaju po zamućenoj težini
+        r = max(2, int(round(7.0 / s.S)))
+        w10 = s._zaglada(s.C == 10, r); w40 = s._zaglada(s.C == 40, r) * (1 - w10)
+        rn = np.random.default_rng(5)
+        sitno = np.kron(rn.random((s.ny // 12 + 2, s.nx // 12 + 2)), np.ones((12, 12)))[:s.ny, :s.nx]
+        sitno = s._zaglada(sitno, 5)[..., None] - 0.5
+        col = np.ones((s.ny, s.nx, 4), np.float32)
+        col[..., :3] = ((0.34, 0.54, 0.20) * (1 - w10 - w40)[..., None] + np.array((0.19, 0.37, 0.13)) * w10[..., None]
+                        + np.array((0.45, 0.50, 0.20)) * w40[..., None]) * (1 + 0.5 * sitno)
         if hasattr(s, 'voda_maska'): col[s.voda_maska, :3] = (0.20, 0.30, 0.27)
         return col
 
