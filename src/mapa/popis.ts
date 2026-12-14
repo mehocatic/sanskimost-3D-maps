@@ -41,6 +41,11 @@ const M: Record<string, Cilj> = {
   vrhpoljeMost: { n: 'Spomenik na mostu u Vrhpolju', id: 'vrhpolje-most', kartica: 'Spomenik na mostu u Vrhpolju' },
   spomenikKamengrad: { n: 'Spomenik osmanskim šehidima', id: 'kamengrad', p: [-7699, 1826, 90], kartica: 'Spomenik osmanskim šehidima u Kamengradu' },
   mezarje: { n: 'Šehidsko mezarje Vrhpolje', id: 'vrhpolje-mezarje', kartica: 'Šehidsko mezarje Vrhpolje' },
+  hrustovoSport: { n: 'Sportski centar Hrustovo', id: 'hrustovo-sport' },
+  deponija: { n: 'Deponija', id: 'deponija' },
+  kopMajdan: { n: 'Kop kod Starog Majdana', id: 'kop-majdan' },
+  usorci: { n: 'Škola Usorci', id: 'usorci' },
+  pancic: { n: 'Škola „Josif Pančić“', id: 'pancic' },
 };
 
 const GLAVNA = ['centar', 'most', 'hamzibegova', 'stanica', 'korzo', 'venecija', 'susnjar', 'kamengrad',
@@ -48,6 +53,7 @@ const GLAVNA = ['centar', 'most', 'hamzibegova', 'stanica', 'korzo', 'venecija',
 const TEME: [string, string[]][] = [
   ['Priroda', ['blihe', 'sanica', 'oko', 'dabarska', 'hrustovacka', 'kerkezova', 'dvogrla', 'celic', 'japra', 'kljevac', 'mulez', 'korcanica', 'izletiste']],
   ['Baština', ['kamengrad', 'rimski', 'hamzibegova', 'pravoslavna', 'katolicka', 'sasina', 'musala', 'stanica']],
+  ['Okolina', ['hrustovoSport', 'deponija', 'kopMajdan', 'usorci', 'pancic']],
   ['Sjećanje', ['susnjar', 'spomenikKamengrad', 'zvecarka', 'glavica', 'hrustovo', 'vrhpolje', 'vrhpoljeMost', 'mezarje']],
 ];
 
