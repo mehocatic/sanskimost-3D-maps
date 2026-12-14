@@ -101,6 +101,8 @@ class Rijeka:
                     ispod = float(s.linija(n, x)) - z
                     if 0 <= ispod < 3 + h * 4:
                         c = mijesaj(c, PJENA, (1 - ispod / (3 + h * 4)) * min(1.0, h * 0.9) + 0.35 * noise.noise(Vector((x * 0.6, z * 0.6, 4.0))) - 0.15)
+            rub = min(x - o.xs[0], o.xs[-1] - x, z - o.zs[0], o.zs[-1] - z)            # uz ivicu ostrva voda prelazi u boju vode oštrog sloja, pa nema šava na rijeci
+            c = mijesaj(c, (0.24, 0.50, 0.52), 1.0 - float(glatko(min(max(rub / 45.0, 0.0), 1.0))))
             boje.append(c)
         faces = []
         for i in range(o.ny - 1):
