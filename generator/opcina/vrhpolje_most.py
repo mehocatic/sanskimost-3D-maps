@@ -38,7 +38,7 @@ for kraj in (K_J, K_S, SP):
     o.H = o.H * (1 - f) + HM * f
 col = o.osnovne_boje()
 col[o.voda_d < 9, :3] = (0.46, 0.40, 0.28)
-col[o.voda_d < 4, :3] = (0.14, 0.20, 0.12)
+col[o.voda_d < 4, :3] = (0.27, 0.27, 0.16)          # vlažna obala, ne crna traka uz vodu
 o.teren(col)
 
 # --- put i most --------------------------------------------------------------------------------------
@@ -60,7 +60,7 @@ def visina_puta(i):
 
 
 tacke = [(x, z, visina_puta(i)) for i, (x, z) in enumerate(cijeli) if o.u_okviru(x, z, 1)]
-kit.traka(m, [(x, -z, h - o.ZR) for x, z, h in tacke], 8.4, 0.0, (0.17, 0.17, 0.17), pratiteren=False)
+kit.traka(m, [(x, -z, h - o.ZR) for x, z, h in tacke], 8.4, 0.0, kit.boja('asfalt'), pratiteren=False)   # isti asfalt kao ceste oštrog sloja
 
 
 def uz_put(pomak):
@@ -73,8 +73,8 @@ def uz_put(pomak):
 
 
 for pomak in (-3.5, 3.5):
-    kit.traka(m, [(x, -z, h - o.ZR + 0.03) for x, z, h in uz_put(pomak)], 0.18, 0.0, (0.85, 0.85, 0.82), pratiteren=False)
-kit.traka(m, [(x, -z, h - o.ZR + 0.03) for x, z, h in tacke], 0.14, 0.0, (0.85, 0.85, 0.82), pratiteren=False)
+    kit.traka(m, [(x, -z, h - o.ZR + 0.03) for x, z, h in uz_put(pomak)], 0.18, 0.0, kit.boja('oznaka'), pratiteren=False)
+kit.traka(m, [(x, -z, h - o.ZR + 0.03) for x, z, h in tacke], 0.14, 0.0, kit.boja('oznaka'), pratiteren=False)
 HRDJA = (0.34, 0.13, 0.04)
 
 def na_mostu(p):
