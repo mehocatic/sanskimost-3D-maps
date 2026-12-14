@@ -46,6 +46,8 @@ PRSTEN = T((254, 599), (261, 579), (255, 564), (242, 557), (230, 559), (220, 571
 PAV = t(241, 579)
 CESMA = t(520, 222)
 
+o.jezera_ostrog()                                           # bara sjeveroistočno od škole: voda i bez šume na njoj (ranije je šuma ostrva prekrivala vodu oštrog sloja)
+
 # blaga zaravan pod parkom i česmom
 hp = selo.ravnaj(o, *t(505, 190), 18.0, 34.0)
 selo.ravnaj(o, *PAV, 5.0, 11.0)
