@@ -101,8 +101,8 @@
     },
     "vrhpolje-mezarje": {
       "opis": "šehidsko mezarje i OŠ „Vrhpolje“",
-      "x": [5080, 5560],
-      "z": [8855, 9215],
+      "x": [5080, 5660],
+      "z": [8775, 9215],
       "korak": 1.5,
       "m_po_pikselu": 0.12
     },
