@@ -19,7 +19,7 @@ def _ostro():
     """podaci oštrog sloja, učitani jednom: tlo.npy (mmap), stabla.npz i početak/korak mreže"""
     if not _OSTRO:
         ob = citaj(izlaz('ostro', 'objekti.json'))
-        _OSTRO.update(x0=ob['x0'], z0=ob['z0'], piksel=ob['piksel'], tlo=np.load(izlaz('ostro', 'tlo.npy'), mmap_mode='r'), stabla=(lambda z: {k: z[k] for k in z.files})(np.load(izlaz('ostro', 'stabla.npz'))))
+        _OSTRO.update(ceste=sorted(ob['ceste'], key=lambda c: (not c['makadam'], c['s'])), x0=ob['x0'], z0=ob['z0'], piksel=ob['piksel'], tlo=np.load(izlaz('ostro', 'tlo.npy'), mmap_mode='r'), stabla=(lambda z: {k: z[k] for k in z.files})(np.load(izlaz('ostro', 'stabla.npz'))))
     return _OSTRO
 
 
@@ -65,7 +65,7 @@ class Ostrvo:
         s.ny, s.nx = s.H0.shape
         s.xs = s.x0 + np.arange(s.nx) * s.S; s.zs = s.z0 + np.arange(s.ny) * s.S
         s.X, s.Z = np.meshgrid(s.xs, s.zs)
-        s.pod = citaj(izlaz('opcina', 'podaci.json'))
+        s.pod = citaj(izlaz('opcina', 'podaci.json')); s.pod_ceste0 = list(s.pod['ceste'])
         s.R = random.Random(sjeme)
         s.H = s.H0.copy()
         bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -261,17 +261,78 @@ class Ostrvo:
     def u_okviru(s, x, z, rub=4.0):
         return s.xs[0] + rub < x < s.xs[-1] - rub and s.zs[0] + rub < z < s.zs[-1] - rub
 
+    def _h0(s, x, z):
+        """visina izvornog terena (prije kopanja korita i poravnanja), umanjena za z_ref"""
+        fx = (x - s.x0) / s.S; fz = (z - s.z0) / s.S
+        j = min(max(int(fx), 0), s.nx - 2); i = min(max(int(fz), 0), s.ny - 2)
+        u = min(max(fx - j, 0), 1); v = min(max(fz - i, 0), 1); H = s.H0
+        return float(H[i, j] * (1 - u) * (1 - v) + H[i, j + 1] * u * (1 - v) + H[i + 1, j] * (1 - u) * v + H[i + 1, j + 1] * u * v) - s.ZR
+
     def putevi(s, preskoci=()):
-        """putevi iz OSM-a: staze i makadam svijetli, asfalt siv (bez linija)"""
-        m = kit.Mreza('Putevi')
-        for c in s.pod['ceste']:
-            p = [(x, z) for x, z in c['t'] if s.u_okviru(x, z, 0)]
-            if len(p) < 2 or c['v'] in preskoci: continue
-            g = zgusni(p, 2.5); s.zauzmi(g, 2.5)
-            sirina = {'path': 1.8, 'footway': 1.8, 'track': 3.0}.get(c['v'], 4.6)
-            boja = (0.62, 0.52, 0.36) if c['v'] in ('path', 'footway', 'track') else (0.23, 0.23, 0.22)
-            kit.traka(m, [(x, -z, s.h_at(x, z)) for x, z in g], sirina, 0.25, boja, pratiteren=True)
-        m.objekat(s.kolekcija('Putevi'), kit.mat_atribut(s.ime + ' · put', 0.9))
+        """Putevi su oni iz oštrog sloja (build/ostro/objekti.json), gradeni istim kodom: ista širina, boja asfalta i makadama, bijele linije
+        na glavnim cestama i mostovi preko vode. Tako se cesta na rubu ostrva nastavlja bez prekida i promjene izgleda.
+        Putevi koje je skripta ostrva izbacila iz s.pod['ceste'] ili ih navela u preskoci ne crtaju se ni ovdje (crta ih sama)."""
+        O = _ostro(); ceste = O['ceste']
+        orig = s.pod_ceste0; sad = {id(c) for c in s.pod['ceste'] if c['v'] not in preskoci}
+        izbaceni = [c for c in orig if id(c) not in sad]
+        kolo = kit.Mreza('Ceste'); oznake = kit.Mreza('Oznake'); mostovi = kit.Mreza('Mostovi')
+        iz = [np.array(c['t']) for c in izbaceni if any(s.u_okviru(x, z, -60) for x, z in c['t'])]
+
+        def izbacen(c):
+            if not iz: return False
+            P = np.array(c['t'])[::max(1, len(c['t']) // 6)]
+            for L in iz:
+                d = np.min(np.hypot(P[:, None, 0] - L[None, :, 0], P[:, None, 1] - L[None, :, 1]), axis=1)
+                if np.mean(d < 6.0) > 0.6: return True
+            return False
+        n_cesta = 0
+        for c in ceste:
+            if not any(s.u_okviru(x, z, 0) for x, z in c['t']) and not any(s.u_okviru(*q, 0) for q in zgusni([tuple(a) for a in c['t']], 5.0)): continue
+            if izbacen(c): continue
+            g = zgusni([tuple(a) for a in c['t']], 5.0); w = c['s'] / 2
+            N = []
+            for i, (x, z) in enumerate(g):
+                ax, az = g[max(0, i - 1)]; bx, bz = g[min(len(g) - 1, i + 1)]
+                d = math.hypot(bx - ax, bz - az) or 1.0
+                N.append((-(bz - az) / d, (bx - ax) / d))
+            boja = kit.boja('staza') if c['v'] in ('footway', 'path', 'steps', 'bridleway') else kit.boja('makadam') if c['makadam'] else kit.boja('asfalt')
+            sloj = 0.22 + 0.012 * min(c['s'], 8) + (0.0 if c['makadam'] else 0.03)
+            L, R, most = [], [], []
+            for (x, z), (nx_, nz_) in zip(g, N):
+                lx, lz = x + nx_ * w, z + nz_ * w; rx, rz = x - nx_ * w, z - nz_ * w
+                h = max(s._h0(x, z), s._h0(lx, lz), s._h0(rx, rz), s.h_at(x, z), s.h_at(lx, lz), s.h_at(rx, rz)) + sloj
+                L.append((lx, -lz, h)); R.append((rx, -rz, h))
+                most.append(s._h0(x, z) - s.h_at(x, z) > 0.7)
+            nacrtano = False
+            for i in range(len(g) - 1):
+                if not (s.u_okviru(*g[i], 0) and s.u_okviru(*g[i + 1], 0)): continue
+                q = [R[i], R[i + 1], L[i + 1], L[i]]
+                a, b, d_ = np.array(q[0]), np.array(q[1]), np.array(q[3])
+                if np.cross(b - a, d_ - a)[2] < 0: q = q[::-1]
+                kolo.poly(q, boja); nacrtano = True
+                if most[i] or most[i + 1]:
+                    for S_ in (L, R):
+                        a, b = S_[i], S_[i + 1]
+                        for s_ in (1, -1):
+                            qq = [(a[0], a[1], a[2] - 0.9), (b[0], b[1], b[2] - 0.9), (b[0], b[1], b[2] + 0.05), (a[0], a[1], a[2] + 0.05)]
+                            mostovi.poly(qq[::s_], kit.boja('beton'))
+                        if c['s'] > 2:
+                            ang = math.atan2(b[1] - a[1], b[0] - a[0]); d = math.hypot(b[0] - a[0], b[1] - a[1])
+                            mostovi.kutija((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2 + 0.9, d, 0.18, 0.18, ang, kit.boja('ograda'))
+                            mostovi.kutija(a[0], a[1], a[2], 0.2, 0.2, 1.0, ang, kit.boja('ograda'))
+            if not nacrtano: continue
+            n_cesta += 1
+            s.zauzmi([q for q in g if s.u_okviru(*q, 0)], max(2.5, w))
+            if c['v'] in ('trunk', 'primary', 'secondary', 'tertiary') and not c['makadam']:
+                pts = [((l[0] + r[0]) / 2, (l[1] + r[1]) / 2, l[2]) for l, r in zip(L, R)]
+                niz = []
+                for q, tacka in zip(pts + [None], list(g) + [None]):
+                    if q is not None and s.u_okviru(*tacka, 0): niz.append(q); continue
+                    if len(niz) > 1: kit.isprekidana(oznake, niz, 0.02, sir=0.3)
+                    niz = []
+        C = s.kolekcija('Putevi')
+        for m in (kolo, oznake, mostovi): m.objekat(C, kit.mat_atribut('Oštro · ' + m.ime, 0.85))
+        log('puteva iz oštrog sloja', n_cesta)
 
     # --- raslinje ----------------------------------------------------------------------------
     def sadi(s, vrsta, x, z, vel, h=None):
