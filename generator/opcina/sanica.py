@@ -32,6 +32,33 @@ def _krivudaj(linija, n, korak=0.8):
     return list(zip(xs.tolist(), zs.tolist()))
 
 
+def uskladi_obale(o, zapad, istok, ime='Sanica', fade=70.0):
+    """Obale ostrva se uz sjeverni i južni rub okvira pomjeraju na os i širinu rijeke iz oštrog sloja (OSM, build/ostro/objekti.json),
+    pa rijeka na rubu ostrva nastavlja istu liniju (bez skoka u stranu i u širini). Unutar fade metara od ruba prijelaz je glatk."""
+    from zajedno import izlaz, citaj
+    put = izlaz('ostro', 'objekti.json')
+    if not os.path.exists(put): return zapad, istok
+    v = next((q for q in citaj(put)['vode'] if q.get('ime') == ime), None)
+    if v is None: return zapad, istok
+    t = sorted(((p[1], p[0]) for p in v['t']))
+    cz = np.array([a for a, _ in t]); cx = np.array([b for _, b in t]); pola_o = v['s'] / 2.0
+    def sortirano(l):
+        l = sorted(l, key=lambda p: p[1]); return np.array([p[1] for p in l]), np.array([p[0] for p in l])
+    wz, wx = sortirano(zapad); ez, ex = sortirano(istok)
+    def oblik(z):
+        w = np.interp(z, wz, wx); e = np.interp(z, ez, ex); return (w + e) / 2.0, max((e - w) / 2.0, 1.0)
+    def nova(l):
+        out = []
+        for x, z in l:
+            d = max(0.0, min(z - o.zs[0], o.zs[-1] - z))
+            w = float(glatko(min(max((fade - d) / fade, 0.0), 1.0)))
+            c, h = oblik(z); co = float(np.interp(z, cz, cx))
+            hn = h * (1 - w) + pola_o * w
+            out.append((c + (x - c) * hn / h + w * (co - c), z) if w > 0 else (x, z))
+        return out
+    return nova(zapad), nova(istok)
+
+
 class Rijeka:
     def __init__(s, o, zapad, istok, dno_nivo, pad, pregrade):
         """
