@@ -122,6 +122,19 @@ class Ostrvo:
         if hasattr(s, 'voda_maska'): col[s.voda_maska, :3] = (0.20, 0.30, 0.27)
         return col
 
+    def _odsijeci(s, p):
+        """Sutherland-Hodgman: poligon [(x, z, h)] odsječen na pravougaonik terena (uvučen 0,5 m)"""
+        for os_, gr, jeste in ((0, s.xs[0] + 0.5, lambda v: v >= 0), (0, s.xs[-1] - 0.5, lambda v: v <= 0), (1, s.zs[0] + 0.5, lambda v: v >= 0), (1, s.zs[-1] - 0.5, lambda v: v <= 0)):
+            out = []
+            for i in range(len(p)):
+                A, B = p[i - 1], p[i]; da, db = A[os_] - gr, B[os_] - gr
+                if jeste(da) != jeste(db):
+                    t = da / (da - db); out.append(tuple(A[k] + (B[k] - A[k]) * t for k in range(3)))
+                if jeste(db): out.append(B)
+            p = out
+            if not p: break
+        return p
+
     def jezera_ostrog(s, bez=(), margina=3.0, korito=True):
         """Jezera, bare i riječni poligoni iz oštrog sloja (build/ostro/objekti.json) koji upadaju u okvir: vodena ploha iste boje i visine
         kao u oštrom sloju, bez stabala u njoj i uz nju (inače šuma ostrva prekrije vodu preko koje se pretapa) i, ako je korito=True,
@@ -155,6 +168,8 @@ class Ostrvo:
             s.voda_nivo[i0:i1, j0:j1] = np.where(unutra, niv, s.voda_nivo[i0:i1, j0:j1])
             s.voda_d[i0:i1, j0:j1] = np.minimum(s.voda_d[i0:i1, j0:j1], np.where(unutra, 0.0, d))
             s.zauzeto[i0:i1, j0:j1] |= unutra | (d < margina)
+            a = s._odsijeci(a)                                               # voda ne smije preko ruba terena ostrva
+            if len(a) < 3: continue
             baza = len(verts); verts += [(x, -z, h - s.ZR) for x, z, h in a]
             pov = sum(a[i - 1][0] * -a[i][1] - a[i][0] * -a[i - 1][1] for i in range(len(a)))
             f = tuple(range(baza, baza + len(a)))
