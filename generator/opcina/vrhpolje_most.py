@@ -44,7 +44,7 @@ w = kit.Mreza('Rijeka')
 voda = zgusni(SANA, 5.0)
 voda = [p for p in voda if o.u_okviru(*p, 1)]
 kit.traka(w, [(x, -z, VODA - o.ZR) for x, z in voda], 46.0, 0.0, (0.03, 0.16, 0.14), pratiteren=False)
-w.objekat(o.kolekcija('Voda'), pe.mat_vode(o, 'voda', 0.12))
+w.objekat(o.kolekcija('Voda'), kit.mat_voda())          # ista boja kao rijeka u oštrom sloju (tamna voda ostrva se vidjela kao zaplata)
 
 # --- put i most --------------------------------------------------------------------------------------
 m = kit.Mreza('Most')
