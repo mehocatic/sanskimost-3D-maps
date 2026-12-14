@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ostrvo import Ostrvo, kit, mijesaj
 import pecina as pe
 import selo
+from ostrvo import zgusni as zgusni_
 
 o = Ostrvo('hrustovo-sport', 73)
 ZR = o.ZR
@@ -117,6 +118,11 @@ plocnik = [sp(*p) for p in ((455, 705), (500, 610), (560, 575), (660, 560), (720
 tlo(plocnik, PLOCE, 0.16)
 apron = [sp(*p) for p in ((210, 845), (418, 880), (430, 960), (188, 930))]
 tlo(apron, (0.70, 0.66, 0.58), 0.12)
+# asfaltni prilaz od R410 do trake (OSM servisna cesta: (4048, 10337) .. (4030, 10377)); satelitski snimak počinje tek južnije, pa je ranije
+# traka završavala usred livade. Ista boja i širina kao ostale asfaltne ceste, jedan komad s kolovozom R410
+veza = [(4046.0, 10332.0), (4048.0, 10337.0), (4044.0, 10346.0), (4040.0, 10355.0), (4037.0, 10361.0)]
+kit.traka(m, [(x, -z, g(x, z)) for x, z in veza], 5.4, 0.25, (0.23, 0.23, 0.22), pratiteren=True)
+o.zauzmi(zgusni_(veza, 2.0), 3.0)
 # makadamski put zapadno od mezarja (neasfaltiran, ~4,5 m)
 put = [sp(*p) for p in ((100, 0), (135, 120), (185, 330), (180, 560), (150, 760), (150, 1000), (90, 1280))]
 put = [(x, z) for (x0, z0), (x1, z1) in zip(put, put[1:]) for x, z in [(x0 + (x1 - x0) * t / 6, z0 + (z1 - z0) * t / 6) for t in range(6)]] + [put[-1]]
