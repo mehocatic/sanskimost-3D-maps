@@ -23,10 +23,11 @@ def rel(a, b):
 SANA = [rel(*p) for p in ((230, 86), (173, 61), (56, 10), (-5, -20), (-70, -55), (-182, -88), (-230, -100))]
 PUT = [rel(*p) for p in ((-70, 151), (-33, 63), (-13, 13), (17, -55), (38, -101), (55, -140), (59, -180), (60, -215))]
 d = udaljenost(o.X, o.Z, SANA)
-VODA = float(np.percentile(o.H[d < 14], 15)) - 0.8
+o.jezera_ostrog(korito=False)                              # rijeka je poligon iz oštrog sloja: isti oblik i boja, pa se ne vidi šav na rubu ostrva
+VODA = float(np.median(o.voda_nivo[o.voda_maska & (d < 25)]))
 OBALA = VODA + 3.4
 o.H = np.where(d < 40, np.minimum(o.H, OBALA) * (1 - glatko((40 - d) / 12)) + OBALA * glatko((40 - d) / 12), o.H)
-korito = glatko((27 - d) / 9)
+korito = np.where(o.voda_maska, 1.0, glatko((7.0 - o.voda_d) / 7.0))
 o.H = o.H * (1 - korito) + (VODA - 2.0) * korito
 # zaravan uz sjeverni kraj mosta
 K_J, K_S = rel(-23, 36), rel(24, -71)                      # krajevi mosta
@@ -36,15 +37,9 @@ for kraj in (K_J, K_S, SP):
     f = glatko((20 - np.hypot(o.X - kraj[0], o.Z - kraj[1])) / 12) * (1 - korito)
     o.H = o.H * (1 - f) + HM * f
 col = o.osnovne_boje()
-col[d < 29, :3] = (0.46, 0.40, 0.28)
-col[d < 22, :3] = (0.14, 0.20, 0.12)
+col[o.voda_d < 9, :3] = (0.46, 0.40, 0.28)
+col[o.voda_d < 4, :3] = (0.14, 0.20, 0.12)
 o.teren(col)
-
-w = kit.Mreza('Rijeka')
-voda = zgusni(SANA, 5.0)
-voda = [p for p in voda if o.u_okviru(*p, 1)]
-kit.traka(w, [(x, -z, VODA - o.ZR) for x, z in voda], 46.0, 0.0, (0.03, 0.16, 0.14), pratiteren=False)
-w.objekat(o.kolekcija('Voda'), kit.mat_voda())          # ista boja kao rijeka u oštrom sloju (tamna voda ostrva se vidjela kao zaplata)
 
 # --- put i most --------------------------------------------------------------------------------------
 m = kit.Mreza('Most')
@@ -141,13 +136,13 @@ o.pod = dict(o.pod, ceste=[c for c in o.pod['ceste'] if not any(math.dist(p, K_J
 o.putevi()
 o.zauzmi([(x, z) for x, z, h in tacke], 7.0)
 o.zauzmi([(SP[0] + a, SP[1] + b) for a in range(-8, 9, 2) for b in range(-8, 9, 2)], 1.5)
-o.zauzeto |= d < 25
+o.zauzeto |= o.voda_d < 7.0
 selo.kuce(o)
 selo.zelenilo(o, korak=4.4)
 for x, z in zgusni(SANA, 3.5):                              # vrbe i šiblje po obalama
     for strana in (-1, 1):
         px, pz = x + o.R.uniform(-2, 2) + 0.45 * strana * o.R.uniform(24, 34), z + strana * o.R.uniform(22, 30)
         i, j = o.indeks(px, pz)
-        if o.u_okviru(px, pz, 4) and 23 < d[i, j] < 36 and not o.zauzeto[i, j]:
+        if o.u_okviru(px, pz, 4) and 7 < o.voda_d[i, j] < 22 and not o.zauzeto[i, j]:
             o.sadi('grm' if o.R.random() < 0.5 else 'listopadno', px, pz, o.R.uniform(0.5, 0.95))
 o.zavrsi()
