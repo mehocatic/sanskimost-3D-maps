@@ -111,7 +111,7 @@ def isjeci(p):
 C_VOD = kolekcija('Voda'); vm = kit.Mreza('Vode')
 for w in pod['vode']:
     sir = 48.0 if w['ime'] == 'Sana' else 22.0 if w['v'] == 'river' else 9.0
-    for p in isjeci(w['t']): traka(vm, p, sir, 1.2, (0.24, 0.50, 0.52))
+    for p in isjeci(w['t']): traka(vm, p, sir, 1.2, kit.VODA)
 vo = vm.objekat(C_VOD, kit.mat_atribut('Opcina · voda', 0.12))
 
 CESTE = {'trunk': (22, (0.20, 0.20, 0.21)), 'primary': (22, (0.20, 0.20, 0.21)), 'secondary': (18, (0.22, 0.22, 0.23)),

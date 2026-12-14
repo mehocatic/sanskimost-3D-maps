@@ -158,7 +158,7 @@ class Ostrvo:
         put = izlaz('ostro', 'objekti.json')
         s.voda_maska = np.zeros((s.ny, s.nx), bool); s.voda_nivo = np.full((s.ny, s.nx), np.nan); s.voda_d = np.full((s.ny, s.nx), 1e9)
         if not os.path.exists(put): return log('jezera: nema ostro/objekti.json')
-        verts, faces = [], []
+        verts, faces, boje = [], [], []
         for n, a in enumerate(citaj(put)['jezera']):
             P = np.array(a, float)
             if n in bez or P[:, 0].max() < s.xs[0] or P[:, 0].min() > s.xs[-1] or P[:, 1].max() < s.zs[0] or P[:, 1].min() > s.zs[-1]: continue
@@ -183,14 +183,12 @@ class Ostrvo:
             s.voda_nivo[i0:i1, j0:j1] = np.where(unutra, niv, s.voda_nivo[i0:i1, j0:j1])
             s.voda_d[i0:i1, j0:j1] = np.minimum(s.voda_d[i0:i1, j0:j1], np.where(unutra, 0.0, d))
             s.zauzeto[i0:i1, j0:j1] |= unutra | (d < margina)
-            a = s._odsijeci(a)                                               # voda ne smije preko ruba terena ostrva
-            if len(a) < 3: continue
-            baza = len(verts); verts += [(x, -z, h - s.ZR) for x, z, h in a]
-            pov = sum(a[i - 1][0] * -a[i][1] - a[i][0] * -a[i - 1][1] for i in range(len(a)))
-            f = tuple(range(baza, baza + len(a)))
-            faces.append(f if pov > 0 else f[::-1])
+            # voda ne smije preko ruba terena ostrva; boja po udaljenosti od obale kao u oštrom sloju (kit.voda_poligon)
+            vj, fj, bj = kit.voda_poligon(a, (s.xs[0] + 0.5, s.zs[0] + 0.5, s.xs[-1] - 0.5, s.zs[-1] - 0.5))
+            baza = len(verts); verts += [(x, -z, h - s.ZR) for x, z, h in vj]; boje += bj
+            faces += [tuple(baza + i for i in f) for f in fj]
         if faces:
-            s.objekat('Jezera', verts, faces, kit.mat_voda(), 'Voda')
+            kit.voda_objekat('Jezera', verts, faces, boje, s.kolekcija('Voda'))
         log('jezera iz oštrog sloja:', len(faces))
 
     def teren(s, col):

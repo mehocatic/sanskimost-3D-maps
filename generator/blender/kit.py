@@ -74,8 +74,108 @@ def mat_boja(ime, rgb, rough=0.8, metal=0.0, emit=0.0):
         b.inputs['Emission Color'].default_value = (*rgb, 1); b.inputs['Emission Strength'].default_value = emit
     m.diffuse_color = (*rgb, 1); return m
 
+# --- voda: jedna paleta za sve slojeve (grad, podloga općine, oštri sloj, ostrva) -----------------
+# Boja zavisi samo od udaljenosti do obale: uz obalu plitko, zelenkasto-smeđe dno, prema matici tamnija
+# zelena. Oštri sloj i ostrva računaju je iz istih poligona, pa je na istom mjestu ista i nema šava.
+VODA_PLITKO = (0.150, 0.220, 0.130)
+VODA_DUBOKO = (0.030, 0.130, 0.110)
+VODA_DUBINA = 14.0                     # m od obale do pune dubine boje
+VODA_KORAK = 4.0                       # m, mreža tačaka u vodenim poligonima
+
+
+def voda_boja(d):
+    """boja vode d metara od obale"""
+    t = min(max(d / VODA_DUBINA, 0.0), 1.0); t = t * t * (3 - 2 * t)
+    return tuple(a + (b - a) * t for a, b in zip(VODA_PLITKO, VODA_DUBOKO))
+
+
+VODA = voda_boja(VODA_DUBINA * 0.6)    # jedna boja tamo gdje dubine nema (podloga, uski potoci u gradu)
+
+
 def mat_voda():
-    return mat_boja('Voda · Sana', (0.24, 0.50, 0.52), 0.08)
+    return mat_boja('Voda · Sana', VODA, 0.08)
+
+
+def mat_voda_dubina():
+    """voda s bojom po vrhu iz atributa 'Boja' (voda_boja po udaljenosti od obale)"""
+    return D.materials.get('Voda · dubina') or mat_atribut('Voda · dubina', 0.08)
+
+
+def _odsijeci_pravougaonik(p, bb):
+    for os_, granica, znak in ((0, bb[0], 1), (0, bb[2], -1), (1, bb[1], 1), (1, bb[3], -1)):
+        out = []
+        for a, b in zip(p[-1:] + p[:-1], p):
+            da, db = znak * (a[os_] - granica), znak * (b[os_] - granica)
+            if (da >= 0) != (db >= 0): out.append([a[i] + (b[i] - a[i]) * da / (da - db) for i in range(3)])
+            if db >= 0: out.append(list(b))
+        p = out
+        if not p: break
+    return p
+
+
+def voda_do_obale(px, pz, poli, rub=None):
+    """udaljenost tačaka (px, pz) do obale poligona poli [(x, z, ...)] (samo segmenti blizu tačaka)"""
+    import numpy as np
+    P = np.asarray([q[:2] for q in poli], float); A = P; B = np.roll(P, -1, 0)
+    if rub is not None:
+        x0, z0, x1, z1 = rub
+        m = (np.maximum(A[:, 0], B[:, 0]) >= x0) & (np.minimum(A[:, 0], B[:, 0]) <= x1) & (np.maximum(A[:, 1], B[:, 1]) >= z0) & (np.minimum(A[:, 1], B[:, 1]) <= z1)
+        A, B = A[m], B[m]
+    out = np.full(len(px), VODA_DUBINA * 4.0)
+    if not len(A): return out
+    AB = B - A; L2 = np.maximum((AB ** 2).sum(1), 1e-9)
+    for i in range(0, len(px), 2048):
+        x = px[i:i + 2048, None]; z = pz[i:i + 2048, None]
+        t = np.clip(((x - A[:, 0]) * AB[:, 0] + (z - A[:, 1]) * AB[:, 1]) / L2, 0, 1)
+        dx = x - (A[:, 0] + t * AB[:, 0]); dz = z - (A[:, 1] + t * AB[:, 1])
+        out[i:i + 2048] = np.sqrt(dx * dx + dz * dz).min(1)
+    return out
+
+
+def voda_poligon(poli, bb):
+    """vodeni poligon [(x, z, h)] u koordinatama karte, odsječen na bb = (x0, z0, x1, z1), kao trouglovi
+    s bojom po udaljenosti od obale CIJELOG poligona. Vraća (vrhovi [(x, z, h)], lica, boje)."""
+    import numpy as np
+    from mathutils import geometry
+    p = _odsijeci_pravougaonik([list(q) for q in poli], bb)
+    if len(p) < 3: return [], [], []
+    C = np.array(p, float); k = VODA_KORAK
+    xs = np.arange(math.ceil(C[:, 0].min() / k) * k, C[:, 0].max(), k)
+    zs = np.arange(math.ceil(C[:, 1].min() / k) * k, C[:, 1].max(), k)
+    gx, gz = [a.ravel() for a in np.meshgrid(xs, zs)]
+    unutra = np.zeros(len(gx), bool)
+    for (ax, az, _), (bx, bz, _) in zip(p, p[1:] + p[:1]):
+        if az == bz: continue
+        unutra ^= ((az > gz) != (bz > gz)) & (gx < ax + (bx - ax) * (gz - az) / (bz - az))
+    gx, gz = gx[unutra], gz[unutra]
+    if len(gx):
+        dalje = voda_do_obale(gx, gz, p) > k * 0.35          # ne pretijesno uz rub (i uz rub odsijecanja)
+        gx, gz = gx[dalje], gz[dalje]
+    n = len(p)
+    v2 = [Vector((q[0], q[1])) for q in p] + [Vector((x, z)) for x, z in zip(gx, gz)]
+    rez = geometry.delaunay_2d_cdt(v2, [(i, (i + 1) % n) for i in range(n)], [list(range(n))], 1, 1e-6)
+    vco, lica = rez[0], rez[2]
+    if not lica: return [], [], []
+    VX = np.array([v.x for v in vco]); VZ = np.array([v.y for v in vco])
+    m = 30.0
+    d = voda_do_obale(VX, VZ, poli, (VX.min() - VODA_DUBINA * 2 - m, VZ.min() - VODA_DUBINA * 2 - m, VX.max() + VODA_DUBINA * 2 + m, VZ.max() + VODA_DUBINA * 2 + m))
+    H = np.empty(len(VX))
+    for i in range(0, len(VX), 2048):                         # visina vode kod najbližeg vrha obale
+        H[i:i + 2048] = C[((VX[i:i + 2048, None] - C[:, 0]) ** 2 + (VZ[i:i + 2048, None] - C[:, 1]) ** 2).argmin(1), 2]
+    verts = list(zip(VX.tolist(), VZ.tolist(), H.tolist()))
+    return verts, [tuple(f) for f in lica], [voda_boja(float(x)) for x in d]
+
+
+def voda_objekat(ime, verts, lica, boje, kol, mat=None):
+    """mreža vode u koordinatama Blendera s bojom po vrhu (atribut 'Boja')"""
+    def gore(f):                                              # lica prema gore
+        (ax, ay, _), (bx, by, _), (cx, cy, _) = verts[f[0]], verts[f[1]], verts[f[2]]
+        return f if (bx - ax) * (cy - ay) - (by - ay) * (cx - ax) >= 0 else tuple(reversed(f))
+    me = D.meshes.new(ime); me.from_pydata(verts, [], [gore(f) for f in lica]); me.update()
+    a = me.color_attributes.new('Boja', 'FLOAT_COLOR', 'POINT')
+    a.data.foreach_set('color', [x for c in boje for x in (*c, 1.0)])
+    me.materials.append(mat or mat_voda_dubina())
+    o = D.objects.new(ime, me); kol.objects.link(o); return o
 
 class Mreza:
     """skuplja poligone s bojom po poligonu; na kraju jedan objekat"""

@@ -74,7 +74,8 @@ class Rijeka:
         pe.oboji(col, glatko((d + 3.5) / 2.5), (0.17, 0.24, 0.08))            # vlažna obala
         pe.oboji(col, glatko((d + 0.8) / 1.2), (0.26, 0.27, 0.15))            # dno uz rub
 
-    def voda(s, boja_duboko=(0.008, 0.115, 0.095), boja_plitko=(0.12, 0.23, 0.12)):
+    def voda(s, boja_duboko=kit.VODA_DUBOKO, boja_plitko=kit.VODA_PLITKO):
+        """vodena ploha s bojom po dubini iz zajedničke palete (kit.VODA_*), da se na rubu ostrva poklopi s oštrim slojem"""
         o = s.o; X, Z, d, L = o.X, o.Z, s.d, s.L
         skok = np.zeros(X.shape)
         for os_ in (0, 1):
@@ -89,7 +90,7 @@ class Rijeka:
             val = 0.03 * noise.noise(Vector((x * 0.5, z * 0.5, 2.0)))
             verts.append(o.P(x, z, L[i, j] + val))
             c = mijesaj(boja_plitko, boja_duboko, (d[i, j] - 0.5) / 6.0 + 0.4 * mirno)
-            c = mijesaj(c, (0.05, 0.24, 0.19), (struja - 0.05) * 1.3)
+            c = mijesaj(c, mijesaj(boja_duboko, boja_plitko, 0.35), (struja - 0.05) * 1.3)
             iznad = min((z - float(s.linija(n, x)) for n, (_, h) in enumerate(s.pregrade) if h > 1.0 and z > float(s.linija(n, x))), default=99.0)
             if iznad < 13:                                    # blijeda sedra providi kroz plitku vodu
                 sara = noise.noise(Vector((x * 0.35, z * 0.35, 5.0)))
@@ -102,14 +103,14 @@ class Rijeka:
                     if 0 <= ispod < 3 + h * 4:
                         c = mijesaj(c, PJENA, (1 - ispod / (3 + h * 4)) * min(1.0, h * 0.9) + 0.35 * noise.noise(Vector((x * 0.6, z * 0.6, 4.0))) - 0.15)
             rub = min(x - o.xs[0], o.xs[-1] - x, z - o.zs[0], o.zs[-1] - z)            # uz ivicu ostrva voda prelazi u boju vode oštrog sloja, pa nema šava na rijeci
-            c = mijesaj(c, (0.24, 0.50, 0.52), 1.0 - float(glatko(min(max(rub / 45.0, 0.0), 1.0))))
+            c = mijesaj(c, kit.voda_boja(float(d[i, j])), 1.0 - float(glatko(min(max(rub / 45.0, 0.0), 1.0))))
             boje.append(c)
         faces = []
         for i in range(o.ny - 1):
             for j in range(o.nx - 1):
                 q = (idx[i, j], idx[i + 1, j], idx[i + 1, j + 1], idx[i, j + 1])
                 if min(q) >= 0: faces.append(q)
-        o.objekat_boje('Sanica', verts, faces, boje, pe.mat_vode(o, 'voda', 0.07), 'Voda')
+        o.objekat_boje('Sanica', verts, faces, boje, kit.mat_voda_dubina(), 'Voda')
 
     def slapovi(s, i, mlazova=1.0):
         """lice sedrene pregrade: tamne mahovinaste grude, bijeli mlazovi i pjena u podnožju"""

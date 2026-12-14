@@ -142,7 +142,7 @@ for i in range(len(stanice) - 1):
     a, _, na = mjesto(s0); b, _, nb = mjesto(s1)
     w = POLA + 0.15
     vm.poly([(a.x - na.x * w, a.y - na.y * w, voda_z(s0)), (a.x + na.x * w, a.y + na.y * w, voda_z(s0)),
-             (b.x + nb.x * w, b.y + nb.y * w, voda_z(s1)), (b.x - nb.x * w, b.y - nb.y * w, voda_z(s1))][::-1], (0.24, 0.50, 0.52))
+             (b.x + nb.x * w, b.y + nb.y * w, voda_z(s1)), (b.x - nb.x * w, b.y - nb.y * w, voda_z(s1))][::-1], kit.VODA)
     kraj_mosta = (p - (GA + GB) / 2).length < 4.5
     # južna strana (prema cesti)
     if uz_cestu(p.x):

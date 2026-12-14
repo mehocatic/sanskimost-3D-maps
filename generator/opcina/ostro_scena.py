@@ -127,7 +127,7 @@ for v, (boja, sir) in enumerate((((0.09, 0.26, 0.13), 2.6), ((0.13, 0.31, 0.11),
     vrste.append(c)
 sc.view_layers[0].layer_collection.children['Prototipovi'].exclude = True
 
-mat_vode = kit.mat_boja('Voda · Sana', (0.24, 0.50, 0.52), 0.08)
+mat_vode = kit.mat_voda_dubina()
 KOMAD = None
 
 
@@ -305,31 +305,31 @@ def odsijeci(p):
 
 
 def gradi_vode(bb):
-    m = D.meshes.new('Vode'); verts, faces = [], []
+    """rijeke kao trake (obala, matica, obala) i vodeni poligoni s bojom po udaljenosti od obale (kit.voda_boja)"""
+    verts, faces, boje = [], [], []
     for n in dodiruje(OV, bb):
         v = ob['vode'][n]; t = v['t']; w = v['s'] / 2
         N = normale([(p[0], p[1]) for p in t])
         dig = 0.0 if v['s'] > 6 else 0.12
         baza = len(verts)
         for (x, z, h), (nx, nz) in zip(t, N):
-            verts.append((x + nx * w, -(z + nz * w), h - ZR + dig + w * 1e-4)); verts.append((x - nx * w, -(z - nz * w), h - ZR + dig + w * 1e-4))
+            zz = h - ZR + dig + w * 1e-4
+            verts += [(x + nx * w, -(z + nz * w), zz), (x, -z, zz), (x - nx * w, -(z - nz * w), zz)]
+            boje += [kit.voda_boja(0.0), kit.voda_boja(w), kit.voda_boja(0.0)]
         for i in range(len(t) - 1):
             if not (na_karti(*t[i][:2]) and na_karti(*t[i + 1][:2])): continue
             if unutar(t[i][0], t[i][1], bb, w) or unutar(t[i + 1][0], t[i + 1][1], bb, w):
-                a = baza + 2 * i
-                f = (a, a + 1, a + 3, a + 2)
-                p0, p1, p3 = np.array(verts[f[0]]), np.array(verts[f[1]]), np.array(verts[f[3]])
-                faces.append(f if np.cross(p1 - p0, p3 - p0)[2] > 0 else f[::-1])
+                a = baza + 3 * i
+                faces += [(a, a + 1, a + 4), (a, a + 4, a + 3), (a + 1, a + 2, a + 5), (a + 1, a + 5, a + 4)]
+    m = 10.0
+    okvir = (max(bb[0] - m, X0), max(bb[1] - m, Z0), min(bb[2] + m, ob['x1']), min(bb[3] + m, ob['z1']))
     for n in dodiruje(OJ, bb):
-        p = odsijeci(ob['jezera'][n])
-        if len(p) < 3: continue
-        baza = len(verts); verts += [(x, -z, h - ZR) for x, z, h in p]
-        pov = sum(p[i - 1][0] * -p[i][1] - p[i][0] * -p[i - 1][1] for i in range(len(p)))
-        f = tuple(range(baza, baza + len(p)))
-        faces.append(f if pov > 0 else f[::-1])
+        vj, fj, bj = kit.voda_poligon(ob['jezera'][n], okvir)
+        baza = len(verts)
+        verts += [(x, -z, h - ZR) for x, z, h in vj]; boje += bj
+        faces += [tuple(baza + i for i in f) for f in fj]
     if faces:
-        m.from_pydata(verts, [], faces); m.update(); m.materials.append(mat_vode)
-        kol('Vode').objects.link(D.objects.new('Vode', m))
+        kit.voda_objekat('Vode', verts, faces, boje, kol('Vode'), mat_vode)
 
 
 def gradi_bogomolju(m, b):
