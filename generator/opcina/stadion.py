@@ -730,7 +730,7 @@ k.objekat(o.kolekcija('Kuće'), kit.mat_atribut('Stadion · kuće', 0.9))
 # --- voda, putevi i raslinje ----------------------------------------------------------------------------------
 w = kit.Mreza('Voda')
 for v_ in vode:
-    kit.traka(w, [(x, -z, o.h_at(x, z)) for x, z in v_], 9.0, 0.45, (0.05, 0.20, 0.22), pratiteren=True)
+    kit.traka(w, [(x, -z, o.h_at(x, z)) for x, z in v_], 9.0, 0.45, kit.voda_boja(4.5), pratiteren=True)
     o.zauzmi(v_, 6.0)
 w.objekat(o.kolekcija('Voda'), kit.mat_atribut('Stadion · voda', 0.15))
 for c in o.pod['ceste']:                                       # sjeverna uličica na snimku završava kod klupa

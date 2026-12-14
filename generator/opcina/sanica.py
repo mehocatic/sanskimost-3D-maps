@@ -38,9 +38,11 @@ def uskladi_obale(o, zapad, istok, ime='Sanica', fade=70.0):
     from zajedno import izlaz, citaj
     put = izlaz('ostro', 'objekti.json')
     if not os.path.exists(put): return zapad, istok
-    v = next((q for q in citaj(put)['vode'] if q.get('ime') == ime), None)
-    if v is None: return zapad, istok
-    t = sorted(((p[1], p[0]) for p in v['t']))
+    def u_okviru(q): return o.xs[0] - 5 <= q[0] <= o.xs[-1] + 5 and o.zs[0] - 5 <= q[1] <= o.zs[-1] + 5
+    kand = [q for q in citaj(put)['vode'] if q.get('ime') == ime and sum(map(u_okviru, q['t'])) > 3]
+    if not kand: return zapad, istok
+    v = max(kand, key=lambda q: sum(map(u_okviru, q['t'])))      # krak rijeke koji najviše prolazi kroz okvir ostrva
+    t = sorted(((p[1], p[0]) for p in v['t'] if o.zs[0] - 150 <= p[1] <= o.zs[-1] + 150))
     cz = np.array([a for a, _ in t]); cx = np.array([b for _, b in t]); pola_o = v['s'] / 2.0
     def sortirano(l):
         l = sorted(l, key=lambda p: p[1]); return np.array([p[1] for p in l]), np.array([p[0] for p in l])

@@ -36,6 +36,7 @@ SLAP = [(4752, 11740), (4764, 11749), (4772, 11758), (4777, 11763), (4784, 11761
 BRZAK1 = [(4755, 11738), (4771, 11743), (4777, 11747), (4789, 11736), (4812, 11731)]
 BRZAK2 = [(4757, 11711), (4777, 11711), (4787, 11708), (4793, 11708), (4812, 11716)]
 BRZAK3 = [(4760, 11697), (4783, 11698), (4790, 11695), (4804, 11697), (4812, 11699)]
+ZAPAD, ISTOK = sa.uskladi_obale(o, ZAPAD, ISTOK)             # rijeka na rubu ostrva nastavlja liniju i širinu rijeke oštrog sloja
 r = sa.Rijeka(o, ZAPAD, ISTOK, 185.2, 0.0012, [(BRZAK3, 0.35), (BRZAK2, 0.45), (BRZAK1, 0.55), (SLAP, 2.8)])
 GORE = float(r.nivo(4778, 11766))                    # nivo vode iznad slapa
 

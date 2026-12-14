@@ -219,7 +219,7 @@ def ravna(poli, boja, eps=0.14, mreza=None, h_fn=None):
 o.teren(col)
 voda = kit.Mreza('Voda')
 for v in vode:
-    kit.traka(voda, [(x, -z, o.h_at(x, z)) for x, z in v], 4.4, 0.4, (0.09, 0.19, 0.17))
+    kit.traka(voda, [(x, -z, o.h_at(x, z)) for x, z in v], 4.4, 0.4, kit.voda_boja(2.2))
     o.zauzmi(v, 4.0)
 voda.objekat(o.kolekcija('Voda'), kit.mat_atribut('Majdan · voda', 0.12))
 for v in vode:                                              # oblutci uz vodu
