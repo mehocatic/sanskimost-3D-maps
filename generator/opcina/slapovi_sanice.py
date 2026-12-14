@@ -117,12 +117,9 @@ o.zauzmi([(cx, cz)], 16.0)
 sa.put(o, m, PRUGA, 3.4, sa.MAKADAM)
 sa.put(o, m, PRILAZ, 2.8, (0.46, 0.39, 0.26))
 sa.put(o, m, R410, 8.4, (0.40, 0.36, 0.27), 0.16)                    # bankina
-sa.put(o, m, R410, 6.4, (0.16, 0.16, 0.16), 0.24, zauzmi=False)
+sa.put(o, m, R410, 6.4, kit.boja('asfalt'), 0.24, zauzmi=False)
 kit.isprekidana(m, [(x, -z, o.h_at(x, z)) for x, z in zgusni(R410, 1.5)], 0.29)
-for c in o.pod['ceste']:
-    if c['v'] != 'residential': continue
-    p = [(x, z) for x, z in c['t'] if o.u_okviru(x, z, 0)]
-    if len(p) > 1: sa.put(o, m, p, 3.4, (0.24, 0.24, 0.23))
+o.putevi(preskoci=('secondary',))                    # ostali putevi kao u oštrom sloju; R410 je ručno ucrtan gore
 for n, (z_, boja) in enumerate(((9560.0, (0.60, 0.04, 0.03)), (9780.0, (0.72, 0.72, 0.70)))):       # auta na cesti
     zz = zgusni(R410, 1.0)
     i = min(range(1, len(zz) - 1), key=lambda i: abs(zz[i][1] - z_))

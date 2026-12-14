@@ -274,9 +274,7 @@ for n, (x, z) in enumerate(((11546.0, 13668.0), (11548.0, 13671.0), (11560.0, 13
     penjac(px_ - nx * 2.5 + n * 0.8, pz_ - nz * 2.5, vrh + 0.5, [(0.60, 0.04, 0.03), (0.03, 0.03, 0.05), (0.15, 0.45, 0.10)][n], 0.85)
 
 # --- staze iz OSM-a ----------------------------------------------------------------------------------
-for c in o.pod['ceste']:
-    p = [(x, z) for x, z in c['t'] if o.u_okviru(x, z, 0)]
-    if len(p) > 1: sa.put(o, m, p, 3.2 if c['v'] == 'track' else 2.0, (0.50, 0.40, 0.24), 0.35)
+o.putevi()                                          # isti putevi kao u oštrom sloju, pa se nastavljaju preko ruba
 m.objekat(o.kolekcija('Detalji'), kit.mat_atribut('Mulež · detalji', 0.75))
 
 # --- raslinje --------------------------------------------------------------------------------------

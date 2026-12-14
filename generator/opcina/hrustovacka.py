@@ -188,7 +188,7 @@ for u, d, boja in ((-6.0, -3.0, (0.60, 0.04, 0.03)), (-4.4, -2.4, (0.04, 0.10, 0
     o.covjek(m, x, z, o.h_at(x, z) + o.ZR + 0.1, boja)
 
 # --- putevi (svi su makadam, bez linija), parking, kuće ------------------------------------------
-MAKADAM = (0.52, 0.45, 0.31)
+MAKADAM = kit.boja('makadam')
 for c in o.pod['ceste']:
     p = [(x, z) for x, z in c['t'] if o.u_okviru(x, z, 0)]
     if len(p) < 2: continue
