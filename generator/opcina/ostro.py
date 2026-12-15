@@ -1,6 +1,6 @@
 """Vodi render oštrog sloja cijele općine: komad po komad, prvo naselja, pa doline, pa šuma.
 
-python generator/opcina/ostro.py [--radnika 2] [--samo-komada N] [--blizu x,z,r] [--azimuti 225,315] [--klase 0,1]
+python generator/opcina/ostro.py [--radnika 2] [--samo-komada N] [--blizu x,z,r[;x,z,r...]] [--azimuti 225,315] [--klase 0,1]
 Svaki render od 1022 px odmah se reže na četiri DZI pločice i briše, pa na disku nema velikih privremenih fajlova.
 Prekinuti render nastavlja se gdje je stao (generator/build/ostro/gotovo.txt).
 Izlaz: public/mapa/ostro-<azimut>.dzi, _files/, ostro-<azimut>.json (koje pločice postoje) i ostro.json
@@ -232,8 +232,8 @@ def main():
     red = [e for e in svi if '%d/%s' % (e['az'], e['k']) not in gotovo and str(e['klasa']) in arg.klase.split(',')]
     if arg.azimuti: red = [e for e in red if str(e['az']) in arg.azimuti.split(',')]
     if arg.blizu:
-        x, z, r = [float(a) for a in arg.blizu.split(',')]
-        red = [e for e in red if math.hypot(e['x'] - x, e['z'] - z) <= r]
+        tacke = [[float(a) for a in t.split(',')] for t in arg.blizu.split(';')]           # više tačaka: x,z,r;x,z,r
+        red = [e for e in red if any(math.hypot(e['x'] - x, e['z'] - z) <= r for x, z, r in tacke)]
     if arg.samo_komada: red = red[:arg.samo_komada]
     ukupno = sum(len(e['plocice']) for e in red)
     log('za render', len(red), 'komada,', ukupno, 'rendera')

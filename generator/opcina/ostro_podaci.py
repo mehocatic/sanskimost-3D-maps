@@ -420,7 +420,7 @@ for c in ceste:
     linija(dm, c['t'], c['s'] + 5.0, 4)
 for b in bogomolje:
     dm.ellipse([((b['x'] - X0 - 16) / P, (b['z'] - Z0 - 16) / P), ((b['x'] - X0 + 16) / P, (b['z'] - Z0 + 16) / P)], fill=4)
-    d.ellipse([((b['x'] - X0 - 13) / P, (b['z'] - Z0 - 13) / P), ((b['x'] - X0 + 13) / P, (b['z'] - Z0 + 13) / P)], fill=lin_u_srgb((0.62, 0.60, 0.52)))
+    d.ellipse([((b['x'] - X0 - 6) / P, (b['z'] - Z0 - 6) / P), ((b['x'] - X0 + 6) / P, (b['z'] - Z0 + 6) / P)], fill=lin_u_srgb((0.42, 0.50, 0.26)))
 np.save(izlaz('ostro', 'tlo.npy'), np.asarray(tlo))
 log('slika tla', tlo.size)
 del tlo, d
