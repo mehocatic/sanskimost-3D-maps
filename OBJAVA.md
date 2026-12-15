@@ -1,6 +1,6 @@
 # Objava karte
 
-Stranica karte je mala (oko 3 MB). Pločice (oko 7 GB, oko 160.000 fajlova) idu na zaseban hosting.
+Stranica karte je mala (oko 3 MB). Pločice zauzimaju više gigabajta i idu na zaseban hosting.
 Predviđen je Cloudflare R2. Ključeve upisuj samo u `rclone config`, nikad u projekat ili razgovor.
 
 ## Jednom: priprema
@@ -35,20 +35,19 @@ Pokreće se iz glavnog foldera projekta.
    python generator/opcina/rubovi.py grad
    ```
 
-2. Pošalji pločice (prvo probno, pa bez `-Probno`):
+2. Provjeri razlike prema R2 u probnom prolazu. Skripta poredi sadržaj pločica iz `mapa-opcina/public/mapa` i četiri JSON datoteke iz glavnog projekta.
 
    ```powershell
-   .\scripts\objavi_plocice.ps1 -Odrediste r2:karta-sanski-most -Probno
+   .\scripts\objavi_plocice.ps1 -Odrediste r2:karta-sanski-most/tiles -Probno
    ```
 
-3. Izgradi stranicu s adresom pločica:
+3. Nakon izričitog odobrenja ponovi komandu bez `-Probno`, pa izgradi stranicu s adresom koja uključuje prefiks `/tiles/`:
 
    ```powershell
-   $env:VITE_PLOCICE = 'https://plocice.tvojadomena.ba/'; npm run build
+   $env:VITE_PLOCICE = 'https://plocice.tvojadomena.ba/tiles/'; npm run build
    ```
 
 4. Sadržaj foldera `dist` prenesi na hosting sajta. Karta je na `/mapa/` (korijen je stari 3D atlas).
    Ako ne ide u korijen domene, izgradi s `npm run build -- --base /putanja/`.
 
 Provjereno lokalno: izgradnja s `VITE_PLOCICE` na drugoj adresi učitava pločice i podatke s nje.
-Slanje na R2 nije isprobano, jer račun još ne postoji.

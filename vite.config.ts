@@ -1,28 +1,44 @@
-import { defineConfig, type Plugin } from 'vite';
-import { resolve, join, extname } from 'node:path';
+import { defineConfig, type Connect, type Plugin } from 'vite';
+import { resolve, join, extname, sep } from 'node:path';
 import { createReadStream, existsSync, readdirSync, rmSync, statSync } from 'node:fs';
 
 // Pločice cijele općine (nekoliko GB) nisu u gitu. Razvojni server ih čita samo iz jednog foldera
 // (mapa-opcina ili MAPA_PLOCICE), da se generacije rendera iz različitih foldera ne miješaju pločicu po pločicu.
-// Iz public/mapa ovog repozitorija dolaze samo podaci karte koji su u gitu i ono čega u izvoru nema.
+// Četiri datoteke s podacima karte uvijek se čitaju iz glavnog projekta.
 function plociceOpcine(): Plugin {
   const IZVOR = resolve(process.env.MAPA_PLOCICE || join(__dirname, '../mapa-opcina/public/mapa'));
+  const PODACI = resolve(__dirname, 'public/mapa');
   const VRSTE: Record<string, string> = { '.json': 'application/json', '.dzi': 'application/xml', '.webp': 'image/webp' };
   const IZ_GITA = new Set(['/objekti.json', '/objekti-dodatni.json', '/svjetla.json', '/slojevi.json']);
+  const dodaj = (middlewares: Connect.Server) => {
+    middlewares.use('/mapa', (req, res, next) => {
+      let put: string;
+      try {
+        put = decodeURIComponent((req.url || '').split('?')[0]);
+      } catch {
+        res.statusCode = 400;
+        return res.end();
+      }
+      const vrsta = VRSTE[extname(put)];
+      if (!vrsta) return next();
+      const korijen = IZ_GITA.has(put) ? PODACI : IZVOR;
+      const fajl = resolve(korijen, '.' + put);
+      const zapis = fajl.startsWith(korijen + sep) && statSync(fajl, { throwIfNoEntry: false });
+      if (!zapis || !zapis.isFile()) {
+        res.statusCode = 404;
+        return res.end();
+      }
+      res.setHeader('Content-Type', vrsta);
+      res.setHeader('Content-Length', zapis.size);
+      res.setHeader('Cache-Control', 'no-cache');
+      if (req.method === 'HEAD') return res.end();
+      createReadStream(fajl).on('error', (err) => res.destroy(err)).pipe(res);
+    });
+  };
   return {
     name: 'plocice-opcine',
-    configureServer(server) {
-      server.middlewares.use('/mapa', (req, res, next) => {
-        const put = decodeURIComponent((req.url || '').split('?')[0]), vrsta = VRSTE[extname(put)];
-        const fajl = join(IZVOR, put);
-        if (!vrsta || !fajl.startsWith(IZVOR) || !existsSync(fajl)) return next();
-        if (IZ_GITA.has(put) && existsSync(join(__dirname, 'public/mapa', put))) return next();
-        res.setHeader('Content-Type', vrsta);
-        res.setHeader('Content-Length', statSync(fajl).size);
-        res.setHeader('Cache-Control', 'no-cache');
-        createReadStream(fajl).pipe(res);
-      });
-    },
+    configureServer: (server) => dodaj(server.middlewares),
+    configurePreviewServer: (server) => dodaj(server.middlewares),
   };
 }
 

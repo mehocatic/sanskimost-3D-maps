@@ -83,6 +83,18 @@ o.H = o.H - 1.5 * glatko((9.0 - d_voda) / 4.5)
 
 # --- boje terena: njive u trakama, šljunak parkinga, gustiš -------------------------------------------------
 col = o.osnovne_boje()
+# Stara industrijska parcela zapadno od stadiona sadrži pogrešnu sivu površinu.
+# Sačuvaj postojeće zelene dijelove i posebno modelirani prilaz stadionu.
+PARCELA_RUDAR = [(-5826.6, -2339.4), (-5901.3, -2308.6), (-5921.8, -2285.6),
+                 (-5945.4, -2256.7), (-5955.0, -2238.8), (-5964.6, -2122.7),
+                 (-5974.5, -2022.1), (-5982.4, -1946.2), (-5907.4, -1927.4),
+                 (-5814.8, -1908.2), (-5685.0, -1883.9), (-5681.5, -1889.6),
+                 (-5682.8, -1897.9), (-5701.1, -1955.0), (-5747.0, -2031.6),
+                 (-5816.3, -2122.1), (-5811.5, -2184.0)]
+parcela = maska(PARCELA_RUDAR) & ~ravan
+rgb = col[..., :3]
+siva = (np.max(rgb, axis=2) - np.min(rgb, axis=2)) < 0.10
+col[parcela & siva, :3] = (0.34, 0.50, 0.18)
 traka_ = np.floor((X * 0.95 - Z * 0.31) / 21.0 + np.floor((X * 0.31 + Z * 0.95) / 150.0) * 7).astype(int)
 paleta = np.array([(0.36, 0.50, 0.17), (0.43, 0.52, 0.20), (0.50, 0.45, 0.21), (0.30, 0.46, 0.15), (0.45, 0.34, 0.19), (0.37, 0.55, 0.21)])
 njive = (o.C == 40) | ((o.C == 30) & (Z < -2075))
@@ -578,7 +590,7 @@ for u_, v_, boja in ((-9.5, 60.0, (0.65, 0.66, 0.68)), (-6.4, 60.2, (0.04, 0.07,
                      (12.2, 60.0, (0.03, 0.03, 0.035)), (15.4, 60.1, (0.42, 0.03, 0.02)), (40.5, 60.0, (0.30, 0.32, 0.35))):
     o.auto(m, *uv(u_, v_), ugao(*V) + R.uniform(-0.04, 0.04), boja)
 
-# --- fabrika namještaja preko puta R405 ----------------------------------------------------------------------
+# --- nekadašnja tvornica Sanakeram preko puta R405 -----------------------------------------------------------
 PLAVA, LIM = (0.025, 0.11, 0.42), (0.58, 0.62, 0.66)
 
 
@@ -606,6 +618,26 @@ hala(508, 271, 560, 331, 9.0, PLAVA, LIM)
 hala(534, 302, 593, 363, 11.0, PLAVA, LIM)
 hala(560, 276, 596, 300, 6.0, LIM, LIM)
 hala(609, 358, 662, 400, 5.0, (0.45, 0.44, 0.42), (0.20, 0.20, 0.21), math.radians(-8.0))
+
+# Spomen-ploča ubijenim logorašima. Oblik prema fotografiji Udruženja logoraša
+# koju je objavio Detektor. Položaj je procijenjen na pojasu uz ulaz s R405.
+PX, PZ = -5519.5, -1860.5
+PH = o.h_at(PX, PZ) + o.ZR - TLO
+for dx in (-0.39, 0.39):
+    oslonac = [(PX + dx + a, PZ + b) for a, b in
+              ((-0.155, -0.27), (0.155, -0.27), (0.155, 0.27), (-0.155, 0.27))]
+    for (ax, az), (bx, bz) in zip(oslonac, oslonac[1:] + oslonac[:1]):
+        plocha([P(ax, az, PH - 0.1), P(bx, bz, PH - 0.1),
+               P(bx, bz, PH + 0.68 + 0.76 * (bz - PZ + 0.38)),
+               P(ax, az, PH + 0.68 + 0.76 * (az - PZ + 0.38))], (0.72, 0.71, 0.66))
+
+
+def lice_ploce(x, dubina, pomak=0.0):
+    return P(PX + x, PZ + dubina, PH + 0.68 + 0.76 * (dubina + 0.38) + pomak)
+
+
+plocha([lice_ploce(x, d) for x, d in ((-0.75, -0.38), (0.75, -0.38), (0.75, 0.38), (-0.75, 0.38))],
+       (0.034, 0.047, 0.064))
 
 # --- stubovi dalekovoda uz R405 -------------------------------------------------------------------------------
 for x in np.arange(-5960, -5320, 38.0):

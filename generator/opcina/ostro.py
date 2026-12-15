@@ -218,6 +218,7 @@ def main():
     ap.add_argument('--samo-komada', type=int, default=0)
     ap.add_argument('--blizu')
     ap.add_argument('--azimuti')
+    ap.add_argument('--tacke', help='x,z;x,z: komadi u čijem su pogledu ove tačke (sa marginom)')
     ap.add_argument('--klase', default='0,1,2')
     ap.add_argument('--uzorci', type=int, default=16)
     ap.add_argument('--ponovo', action='store_true', help='renderuj i već gotove komade')
@@ -234,6 +235,21 @@ def main():
     if arg.blizu:
         tacke = [[float(a) for a in t.split(',')] for t in arg.blizu.split(';')]           # više tačaka: x,z,r;x,z,r
         red = [e for e in red if any(math.hypot(e['x'] - x, e['z'] - z) <= r for x, z, r in tacke)]
+    if arg.tacke:                                                     # komadi u čijem se pogledu nalaze tačke (x,z;x,z): projekcija kao u komadi()
+        ob_ = citaj(izlaz('ostro', 'objekti.json')); H_ = np.load(izlaz('ostro', 'H0.npy'), mmap_mode='r')
+        T_, x0_, z0_ = ob_['korak'], ob_['x0'], ob_['z0']
+        tacke_ = [[float(a) for a in t.split(',')[:2]] for t in arg.tacke.split(';')]
+        zaPogled = {}
+        for az_, V_ in P.items():
+            zaPogled[az_] = []
+            for x_, z_ in tacke_:
+                hh = float(H_[min(max(int((z_ - z0_) / T_), 0), H_.shape[0] - 1), min(max(int((x_ - x0_) / T_), 0), H_.shape[1] - 1)])
+                d_ = np.array([x_ - V_['centar'][0], -z_ - V_['centar'][1], hh - ZR - V_['centar'][2]])
+                zaPogled[az_].append((((d_ @ np.array(V_['desno'])) - V_['u0']) / RES / TS, (V_['v1'] - d_ @ np.array(V_['gore'])) / RES / TS))
+        def blizu_(e, M=0.7):
+            c_, r_ = [int(a) for a in e['k'].split(':')]
+            return any(c_ - M <= cc < c_ + SUPER + M and r_ - M - 1.0 <= rr < r_ + SUPER + M for cc, rr in zaPogled[e['az']])
+        red = [e for e in red if blizu_(e)]
     if arg.samo_komada: red = red[:arg.samo_komada]
     ukupno = sum(len(e['plocice']) for e in red)
     log('za render', len(red), 'komada,', ukupno, 'rendera')

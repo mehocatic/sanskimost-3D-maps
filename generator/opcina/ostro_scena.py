@@ -81,6 +81,18 @@ ceste = sorted(ob['ceste'], key=lambda c: (not c['makadam'], c['s']))
 OC = okviri(ceste, lambda c: c['t']); OV = okviri(ob['vode'], lambda v: v['t'])
 OZ = okviri(ob['zgrade'], lambda z: z['points']); OG = okviri(ob['groblja'], lambda p: p)
 OJ = okviri(ob['jezera'], lambda p: p); OI = okviri(ob['igralista'], lambda p: p)
+# U području Šušnjara dva jezera imaju stalan vodostaj i obale s malo OSM tačaka.
+JEZERA_SUSNJAR = {}
+for n, (xa, za, xb, zb) in enumerate(OJ):
+    if 1300 < xa < 1550 and 500 < za < 800 and xb < 1750 and zb < 1100:
+        obala = np.asarray(ob['jezera'][n], dtype=float)
+        if np.array_equal(obala[0], obala[-1]):
+            obala = obala[:-1]
+        for _ in range(2):
+            sljedeca = np.roll(obala, -1, axis=0)
+            obala = np.stack((0.85 * obala + 0.15 * sljedeca,
+                              0.15 * obala + 0.85 * sljedeca), axis=1).reshape(-1, 3)
+        JEZERA_SUSNJAR[n] = obala.tolist()
 
 
 def dodiruje(O, bb):
@@ -193,6 +205,29 @@ def teren(V, rect, bb):
     h = np.asarray(H[i0:i1 + 1, j0:j1 + 1], np.float64) - ZR
     xs = X0 + np.arange(j0, j1 + 1) * T; zs = Z0 + np.arange(i0, i1 + 1) * T
     X, Z = np.meshgrid(xs, zs)
+    jezera = [n for n in dodiruje(OJ, bb) if n in JEZERA_SUSNJAR]
+    if jezera:
+        korak = T / 2
+        xs = np.arange(j0 * 2, j1 * 2 + 1) * korak + X0
+        zs = np.arange(i0 * 2, i1 * 2 + 1) * korak + Z0
+        X, Z = np.meshgrid(xs, zs)
+        h = visine(H, X, Z) - ZR
+        for n in jezera:
+            xa, za, xb, zb = OJ[n]
+            blizu = (X >= xa - T) & (X <= xb + T) & (Z >= za - T) & (Z <= zb + T)
+            x, z = X[blizu], Z[blizu]
+            obala = JEZERA_SUSNJAR[n]
+            unutra = np.zeros(len(x), bool)
+            for (ax, az, _), (bx, bz, _) in zip(obala, obala[1:] + obala[:1]):
+                if az != bz:
+                    unutra ^= ((az > z) != (bz > z)) & (x < ax + (bx - ax) * (z - az) / (bz - az))
+            razina = obala[0][2] - ZR
+            # Pod vodenom plohom tlo pada cijelim rubom, bez zubaca rastera od 6 m.
+            udaljenost = kit.voda_do_obale(x, z, obala)
+            obalna_traka = np.clip((udaljenost - 1.5) / (T + 1.5), 0, 1)
+            obalna_traka[unutra] = 0
+            pod = np.minimum(h[blizu], razina - 0.45)
+            h[blizu] = pod * (1 - obalna_traka) + h[blizu] * obalna_traka
     px, py = V.piksel(X, Z, h)
     unutra = (px >= rect[0]) & (px <= rect[2]) & (py >= rect[1]) & (py <= rect[3])
     q = unutra[:-1, :-1] | unutra[1:, :-1] | unutra[:-1, 1:] | unutra[1:, 1:]
@@ -324,7 +359,8 @@ def gradi_vode(bb):
     m = 10.0
     okvir = (max(bb[0] - m, X0), max(bb[1] - m, Z0), min(bb[2] + m, ob['x1']), min(bb[3] + m, ob['z1']))
     for n in dodiruje(OJ, bb):
-        vj, fj, bj = kit.voda_poligon(ob['jezera'][n], okvir)
+        obala = JEZERA_SUSNJAR.get(n, ob['jezera'][n])
+        vj, fj, bj = kit.voda_poligon(obala, okvir, korak=2.0 if n in JEZERA_SUSNJAR else kit.VODA_KORAK)
         baza = len(verts)
         verts += [(x, -z, h - ZR) for x, z, h in vj]; boje += bj
         faces += [tuple(baza + i for i in f) for f in fj]

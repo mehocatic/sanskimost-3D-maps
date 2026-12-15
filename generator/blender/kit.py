@@ -93,7 +93,7 @@ VODA = voda_boja(VODA_DUBINA * 0.6)    # jedna boja tamo gdje dubine nema (podlo
 
 
 def mat_voda():
-    return mat_boja('Voda · Sana', VODA, 0.08)
+    return mat_boja('Voda · Sana', VODA, 0.8)
 
 
 def mat_voda_dubina():
@@ -132,14 +132,14 @@ def voda_do_obale(px, pz, poli, rub=None):
     return out
 
 
-def voda_poligon(poli, bb):
+def voda_poligon(poli, bb, korak=VODA_KORAK):
     """vodeni poligon [(x, z, h)] u koordinatama karte, odsječen na bb = (x0, z0, x1, z1), kao trouglovi
     s bojom po udaljenosti od obale CIJELOG poligona. Vraća (vrhovi [(x, z, h)], lica, boje)."""
     import numpy as np
     from mathutils import geometry
     p = _odsijeci_pravougaonik([list(q) for q in poli], bb)
     if len(p) < 3: return [], [], []
-    C = np.array(p, float); k = VODA_KORAK
+    C = np.array(p, float); k = korak
     xs = np.arange(math.ceil(C[:, 0].min() / k) * k, C[:, 0].max(), k)
     zs = np.arange(math.ceil(C[:, 1].min() / k) * k, C[:, 1].max(), k)
     gx, gz = [a.ravel() for a in np.meshgrid(xs, zs)]

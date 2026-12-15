@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ostrvo import Ostrvo, kit
 import pecina as pe
 import selo
+import dzamije_sela as DS
 
 o = Ostrvo('hrustovo', 61)
 CX, CZ = (o.xs[0] + o.xs[-1]) / 2 + 1.0, (o.zs[0] + o.zs[-1]) / 2 - 10.0
@@ -63,6 +64,12 @@ for i in range(26):
     k = math.tau * i / 26
     o.sadi('grm', CX + 3.9 * math.cos(k), CZ + 3.9 * math.sin(k), 0.28, TLO + 0.2)
 o.zauzmi([(CX + a, CZ + b) for a in range(-9, 10, 2) for b in range(-9, 10, 2)], 1.5)
+# džamija s vlastitim modelom iz oštrog sloja (inače je ostrvo pokrije ravnim tlom, a viri samo munara)
+DZ = {'x': 4013.9, 'z': 10147.2, 'model': 'Hrustovo'}
+dz = kit.Mreza('Džamija Hrustovo')
+DS.gradi(dz, DZ, o.h_at)
+dz.objekat(o.kolekcija('Spomen'), kit.mat_atribut('Hrustovo · džamija', 0.6))
+o.zauzmi([(DZ['x'] + a, DZ['z'] + b) for a in range(-14, 15, 2) for b in range(-14, 15, 2)], 1.5)
 selo.kuce(o)
 selo.zelenilo(o)
 o.zavrsi()

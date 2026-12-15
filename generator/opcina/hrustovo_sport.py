@@ -43,7 +43,7 @@ o.teren(o.osnovne_boje())
 o.putevi(preskoci=('service',))                             # servisna cesta uz traku je ucrtana ručno (asfalt/beton niže)
 
 m = kit.Mreza('Sportski centar Hrustovo')
-BETON = (0.62, 0.57, 0.50); ASFALT = (0.58, 0.56, 0.52); PLATO = (0.56, 0.48, 0.35); PLOCE = (0.66, 0.62, 0.55)
+BETON = (0.62, 0.57, 0.50); ASFALT = (0.30, 0.29, 0.27); PLATO = (0.56, 0.48, 0.35); PLOCE = (0.66, 0.62, 0.55)
 TRAVA_V = (0.20, 0.38, 0.17); TAMNI = (0.09, 0.10, 0.12); SIVI = (0.40, 0.42, 0.45); BIJELO = (0.88, 0.88, 0.84)
 MREZA = (0.30, 0.32, 0.32); ZID = (0.84, 0.82, 0.76); MAROON = (0.30, 0.11, 0.13); STUB = (0.36, 0.22, 0.12)
 
@@ -109,9 +109,12 @@ def stub_svjetlo(x, z, visina=9.0):
 
 
 # ---- asfaltna traka (parking uz OSM cestu), pješčani plato, ploče ------------------------------------------------
-asfalt = [sp(*p) for p in ((372, 0), (560, 0), (545, 170), (482, 300), (472, 346), (597, 410), (606, 470), (520, 562), (500, 690), (452, 733),
-                           (420, 563), (370, 552), (370, 500), (322, 487), (325, 300), (345, 100))]
-tlo(asfalt, ASFALT, 0.10)
+# Prilazna traka i proširenje parkinga dijele rub. Svaki dio može se popločati od težišta do ruba.
+asfalt = (((372, -12), (560, -12), (545, 170), (482, 300), (472, 346), (324, 346), (325, 300), (345, 100)),
+          ((324, 346), (472, 346), (597, 410), (606, 470), (520, 562), (500, 690), (452, 733),
+           (420, 563), (370, 552), (370, 500), (322, 487)))
+for dio in asfalt:
+    tlo([sp(*p) for p in dio], ASFALT, 0.10)
 plato = [sp(*p) for p in ((470, 330), (500, 245), (565, 205), (660, 215), (770, 255), (935, 375), (965, 470), (905, 560), (800, 600), (705, 560), (640, 470), (600, 420))]
 tlo(plato, PLATO, 0.13)
 plocnik = [sp(*p) for p in ((455, 705), (500, 610), (560, 575), (660, 560), (720, 610), (650, 700), (560, 748), (480, 740))]
@@ -121,7 +124,7 @@ tlo(apron, (0.70, 0.66, 0.58), 0.12)
 # asfaltni prilaz od R410 do trake (OSM servisna cesta: (4048, 10337) .. (4030, 10377)); satelitski snimak počinje tek južnije, pa je ranije
 # traka završavala usred livade. Ista boja i širina kao ostale asfaltne ceste, jedan komad s kolovozom R410
 veza = [(4046.0, 10332.0), (4048.0, 10337.0), (4044.0, 10346.0), (4040.0, 10355.0), (4037.0, 10361.0)]
-kit.traka(m, [(x, -z, g(x, z)) for x, z in veza], 5.4, 0.25, (0.23, 0.23, 0.22), pratiteren=True)
+kit.traka(m, [(x, -z, g(x, z)) for x, z in zgusni_(veza, 2.0)], 5.4, 0.25, kit.boja('asfalt'), pratiteren=True)
 o.zauzmi(zgusni_(veza, 2.0), 3.0)
 # makadamski put zapadno od mezarja (neasfaltiran, ~4,5 m)
 put = [sp(*p) for p in ((100, 0), (135, 120), (185, 330), (180, 560), (150, 760), (150, 1000), (90, 1280))]
