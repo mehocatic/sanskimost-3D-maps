@@ -10,6 +10,7 @@ Izlaz: generator/build/<okvir>/scena.blend
 import bpy, bmesh, math, os, sys, json, random, hashlib
 import numpy as np
 from mathutils import Vector, Matrix
+from mathutils.kdtree import KDTree
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'faze'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from zajedno import konfig, okvir, izlaz, citaj, log, putanja
@@ -140,7 +141,25 @@ else:
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
 for f in bm.faces:
     if f.normal.z < 0: f.normal_flip()
-mv = D.meshes.new('Sana'); bm.to_mesh(mv); bm.free(); mv.materials.append(kit.mat_voda())
+mv = D.meshes.new('Sana'); bm.to_mesh(mv); bm.free()
+# Boja se računa prema udaljenosti do obale, kao u oštrom sloju.
+broj_lica = [0] * len(mv.edges)
+for poligon in mv.polygons:
+    for petlja in poligon.loop_indices:
+        broj_lica[mv.loops[petlja].edge_index] += 1
+obala = {v for brid, broj in zip(mv.edges, broj_lica) if broj == 1 for v in brid.vertices}
+if obala:
+    stablo = KDTree(len(obala))
+    for i, v in enumerate(obala):
+        stablo.insert(mv.vertices[v].co, i)
+    stablo.balance()
+    boje = mv.color_attributes.new('Boja', 'FLOAT_COLOR', 'POINT')
+    for v in mv.vertices:
+        _, _, udaljenost = stablo.find(v.co)
+        boje.data[v.index].color = (*kit.voda_boja(udaljenost), 1.0)
+    mv.materials.append(kit.mat_voda_dubina())
+else:
+    mv.materials.append(kit.mat_voda())
 C_VOD = kolekcija('Voda'); C_VOD.objects.link(D.objects.new('Sana', mv))
 
 # --- ceste ---------------------------------------------------------------------------------------
