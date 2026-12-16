@@ -34,7 +34,9 @@ TLO = selo.ravnaj(o, zx, zz, du * 0.8, du * 0.8 + 14)
 igr = PODACI['igraliste']
 ix, iz = sum(p[0] for p in igr) / 4, sum(p[1] for p in igr) / 4
 HI = selo.ravnaj(o, ix, iz, 24, 38)
+import voda_ostrva; voda_ostrva.izdubi_rijeke(o)                       # 16.12.2026.: korito Sane uz ostrvo prije terena
 o.teren(o.osnovne_boje())
+import voda_ostrva; voda_ostrva.rijeke_ostrog(o)                   # 16.12.2026.: Sana uz ostrvo (do sada samo boja terena), isti izgled kao oštri sloj
 
 # --- zgrada škole -------------------------------------------------------------------------------------
 m = kit.Mreza('Škola')
