@@ -370,6 +370,63 @@ def odsijeci(p):
     return p
 
 
+def u_poligonu_vode(x, z, poli):
+    unutra = False
+    for a, b in zip(poli, poli[1:] + poli[:1]):
+        if (a[1] > z) != (b[1] > z) and x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]:
+            unutra = not unutra
+    return unutra
+
+
+USCE = next((p for p in ob['jezera'] if u_poligonu_vode(4775.49, 8443.22, p)), None)
+JBB = [(min(q[0] for q in p), min(q[1] for q in p), max(q[0] for q in p), max(q[1] for q in p)) for p in ob['jezera']]
+
+
+def u_poligonu_korita(x, z):
+    """da li je tačka unutar nekog vodenog poligona (korita, jezera): tamo rijeku crta poligon, a ne traka"""
+    return any(b[0] <= x <= b[2] and b[1] <= z <= b[3] and u_poligonu_vode(x, z, p) for p, b in zip(ob['jezera'], JBB))
+
+
+def tok_uv(vs, lica):
+    """(u, v) u metrima za vrhove vode: u = put duž najbliže rijeke, v = bočni pomak; daleko od rijeka izotropno (x, z)"""
+    korist = np.unique(np.array([i for f in lica for i in f], int))      # samo vrhovi koji se crtaju (rijeka u cijelosti ima desetke hiljada)
+    Pf = np.array([(x, -y) for x, y, _ in vs], float)
+    out_f = Pf * 0.9
+    P = Pf[korist]
+    out = out_f[korist]
+    pmin, pmax = P.min(0), P.max(0)
+    best = np.full(len(P), 150.0)
+    for v_ in ob['vode']:
+        if v_['s'] <= 6: continue
+        t = np.asarray(v_['t'], float)[:, :2]
+        if len(t) < 2: continue
+        # samo dijelovi toka blizu vrhova (inače je za dugu Sanu 11 000 segmenata po vrhu)
+        bl = (t[:, 0] >= pmin[0] - 160) & (t[:, 0] <= pmax[0] + 160) & (t[:, 1] >= pmin[1] - 160) & (t[:, 1] <= pmax[1] + 160)
+        if not bl.any(): continue
+        od = max(int(np.argmax(bl)) - 1, 0); do_ = min(len(bl) - int(np.argmax(bl[::-1])) + 1, len(t))
+        cum0 = float(np.hypot(*np.diff(t[:od + 1], axis=0).T).sum()) if od > 0 else 0.0
+        t = t[od:do_]
+        if len(t) < 2: continue
+        lo, hi = t.min(0) - 150, t.max(0) + 150
+        m = (P[:, 0] >= lo[0]) & (P[:, 0] <= hi[0]) & (P[:, 1] >= lo[1]) & (P[:, 1] <= hi[1])
+        if not m.any(): continue
+        idx = np.where(m)[0]
+        A = t[:-1]; Bv = t[1:]; AB = Bv - A; L = np.hypot(AB[:, 0], AB[:, 1]); L2 = np.maximum(L * L, 1e-9)
+        cum = cum0 + np.concatenate(([0.0], np.cumsum(L)))[:-1]
+        for i0 in range(0, len(idx), 1024):
+            ii = idx[i0:i0 + 1024]; q = P[ii]
+            tt = np.clip(((q[:, None, 0] - A[:, 0]) * AB[:, 0] + (q[:, None, 1] - A[:, 1]) * AB[:, 1]) / L2, 0, 1)
+            dx = q[:, None, 0] - (A[:, 0] + tt * AB[:, 0]); dz = q[:, None, 1] - (A[:, 1] + tt * AB[:, 1])
+            d = np.hypot(dx, dz); j = d.argmin(1); r = np.arange(len(ii)); dm = d[r, j]
+            bolje = dm < best[ii]
+            if not bolje.any(): continue
+            side = np.sign(AB[j, 0] * dz[r, j] - AB[j, 1] * dx[r, j]); side[side == 0] = 1
+            u = cum[j] + tt[r, j] * L[j]; vv = side * dm
+            sel = ii[bolje]; out[sel, 0] = u[bolje]; out[sel, 1] = vv[bolje]; best[sel] = dm[bolje]
+    out_f[korist] = out
+    return out_f.tolist()
+
+
 def gradi_vode(bb):
     """rijeke kao trake (obala, matica, obala) i vodeni poligoni s bojom po udaljenosti od obale (kit.voda_boja)"""
     verts, faces, boje = [], [], []
