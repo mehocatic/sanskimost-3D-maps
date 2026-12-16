@@ -760,11 +760,9 @@ for br, (pts, vis) in enumerate(kuce):
 k.objekat(o.kolekcija('Kuće'), kit.mat_atribut('Stadion · kuće', 0.9))
 
 # --- voda, putevi i raslinje ----------------------------------------------------------------------------------
-w = kit.Mreza('Voda')
-for v_ in vode:
-    kit.traka(w, [(x, -z, o.h_at(x, z)) for x, z in v_], 9.0, 0.45, kit.voda_boja(4.5), pratiteren=True)
-    o.zauzmi(v_, 6.0)
-w.objekat(o.kolekcija('Voda'), kit.mat_atribut('Stadion · voda', 0.15))
+import voda_ostrva                                                         # 16.12.2026.: potok kao u oštrom sloju (svijetlo plav, pruge toka)
+voda_ostrva.traka(o.kolekcija('Voda'), 'Voda', vode, 9.0, 0.45)
+for v_ in vode: o.zauzmi(v_, 6.0)
 for c in o.pod['ceste']:                                       # sjeverna uličica na snimku završava kod klupa
     if c['v'] == 'service':
         c['t'] = [p for p in c['t'] if not (-5700 < p[0] < -5640 and -2080 < p[1] < -2030)]
