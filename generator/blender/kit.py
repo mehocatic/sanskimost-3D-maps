@@ -160,14 +160,25 @@ def voda_poligon(poli, bb, korak=VODA_KORAK):
     VX = np.array([v.x for v in vco]); VZ = np.array([v.y for v in vco])
     m = 30.0
     d = voda_do_obale(VX, VZ, poli, (VX.min() - VODA_DUBINA * 2 - m, VZ.min() - VODA_DUBINA * 2 - m, VX.max() + VODA_DUBINA * 2 + m, VZ.max() + VODA_DUBINA * 2 + m))
-    H = np.empty(len(VX))
-    for i in range(0, len(VX), 2048):                         # visina vode kod najbližeg vrha obale
-        H[i:i + 2048] = C[((VX[i:i + 2048, None] - C[:, 0]) ** 2 + (VZ[i:i + 2048, None] - C[:, 1]) ** 2).argmin(1), 2]
-    verts = list(zip(VX.tolist(), VZ.tolist(), H.tolist()))
+    # Interpoliraj visinu duž najbližeg dijela cijele obale. Najbliži vrh
+    # odsječenog poligona stvarao je nagle stepenice i razlike među komadima.
+    H = np.zeros(len(VX))
+    najblize = np.full(len(VX), np.inf)
+    for a, b in zip(poli, poli[1:] + poli[:1]):
+        dx, dz = b[0] - a[0], b[1] - a[1]
+        duzina2 = dx * dx + dz * dz
+        if duzina2 == 0:
+            continue
+        t = np.clip(((VX - a[0]) * dx + (VZ - a[1]) * dz) / duzina2, 0, 1)
+        udaljenost2 = (VX - a[0] - t * dx) ** 2 + (VZ - a[1] - t * dz) ** 2
+        blize = udaljenost2 < najblize
+        H[blize] = a[2] + t[blize] * (b[2] - a[2])
+        najblize[blize] = udaljenost2[blize]
+    verts = list(zip(VX.tolist(), VZ.tolist(), (H + VODA_PODIZANJE).tolist()))
     return verts, [tuple(f) for f in lica], [voda_boja(float(x)) for x in d]
 
 
-def voda_objekat(ime, verts, lica, boje, kol, mat=None):
+def voda_objekat(ime, verts, lica, boje, kol, mat=None, uv=None):
     """mreža vode u koordinatama Blendera s bojom po vrhu (atribut 'Boja')"""
     def gore(f):                                              # lica prema gore
         (ax, ay, _), (bx, by, _), (cx, cy, _) = verts[f[0]], verts[f[1]], verts[f[2]]
