@@ -186,6 +186,9 @@ def voda_objekat(ime, verts, lica, boje, kol, mat=None, uv=None):
     me = D.meshes.new(ime); me.from_pydata(verts, [], [gore(f) for f in lica]); me.update()
     a = me.color_attributes.new('Boja', 'FLOAT_COLOR', 'POINT')
     a.data.foreach_set('color', [x for c in boje for x in (*c, 1.0)])
+    if uv is not None:                                        # (u, v) po vrhu: u duž toka, v preko toka, u metrima (pruge toka u materijalu)
+        sloj = me.uv_layers.new(name='tok'); vi = [0] * len(me.loops); me.loops.foreach_get('vertex_index', vi)
+        sloj.data.foreach_set('uv', [c for i in vi for c in uv[i]])
     me.materials.append(mat or mat_voda_dubina())
     o = D.objects.new(ime, me); kol.objects.link(o); return o
 
