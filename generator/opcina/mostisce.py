@@ -126,7 +126,7 @@ m = kit.Mreza('Mostišće detalji')
 mat_kanal = pe.mat_vode(o, 'kanal', 0.07)
 
 
-def vodena_traka(ime, linija, sirina, visine, boja=(0.015, 0.14, 0.11), do_rijeke=False):
+def vodena_traka(ime, linija, sirina, visine, boja=kit.voda_boja(1.2), do_rijeke=False):
     g = zgusni(linija, 1.2)
     if do_rijeke:                                       # odvod završava na obali, ne crta se preko rijeke
         n_obala = next((n for n, (x, z) in enumerate(g) if r.d[o.indeks(x, z)] > 0.0), len(g) - 1)
