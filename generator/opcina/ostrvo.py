@@ -188,7 +188,8 @@ class Ostrvo:
             baza = len(verts); verts += [(x, -z, h - s.ZR) for x, z, h in vj]; boje += bj
             faces += [tuple(baza + i for i in f) for f in fj]
         if faces:
-            kit.voda_objekat('Jezera', verts, faces, boje, s.kolekcija('Voda'))
+            import voda_ostrva                                               # 16.12.2026.: isti materijal i pruge toka kao oštri sloj
+            voda_ostrva.postavi_tok(kit.voda_objekat('Jezera', verts, faces, boje, s.kolekcija('Voda')))
         log('jezera iz oštrog sloja:', len(faces))
 
     def teren(s, col):
