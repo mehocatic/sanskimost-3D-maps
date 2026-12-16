@@ -20,6 +20,7 @@ PRETAPANJE.update({ime: (10.0, 45.0) for ime in ('kerkezova', 'dvogrla', 'celic'
 PRETAPANJE['kop-majdan'] = (10.0, 60.0)
 PRETAPANJE['izletiste-vrse'] = (10.0, 45.0)
 PRETAPANJE['deponija'] = (10.0, 60.0)
+PRETAPANJE['fajtovci-lager'] = (10.0, 60.0)
 # Uzak prelaz: široka pretapanja miješala su dva različita rendera (duhovi stabala, kuća i puteva), pa je rub ostrva sada skoro oštar
 for _ime in PRETAPANJE:
     PRETAPANJE[_ime] = (20.0, 16.0) if _ime == 'grad' else (8.0, 5.0)
