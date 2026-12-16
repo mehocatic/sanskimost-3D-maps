@@ -77,9 +77,10 @@ def mat_boja(ime, rgb, rough=0.8, metal=0.0, emit=0.0):
 # --- voda: jedna paleta za sve slojeve (grad, podloga općine, oštri sloj, ostrva) -----------------
 # Boja zavisi samo od udaljenosti do obale: uz obalu plitko, zelenkasto-smeđe dno, prema matici tamnija
 # zelena. Oštri sloj i ostrva računaju je iz istih poligona, pa je na istom mjestu ista i nema šava.
-VODA_PLITKO = (0.120, 0.230, 0.120)    # kao na Slapovima Sanice (opcina/sanica.py)
-VODA_DUBOKO = (0.008, 0.115, 0.095)
-VODA_DUBINA = 9.0                      # m od obale do pune dubine boje
+VODA_PLITKO = (0.28, 0.53, 0.53)      # svijetlo plava, pliće uz obalu svjetlije (16.12.2026.)
+VODA_DUBOKO = (0.15, 0.38, 0.45)
+VODA_DUBINA = 7.0                      # m od obale do pune dubine boje
+VODA_PODIZANJE = 1.0
 VODA_KORAK = 4.0                       # m, mreža tačaka u vodenim poligonima
 
 
