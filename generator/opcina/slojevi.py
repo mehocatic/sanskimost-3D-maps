@@ -43,6 +43,7 @@ MJESTA += [('kerkezova', 'Kerkezova pećina', 44.74844, 16.40885, 45), ('dvogrla
            ('vrhpolje', 'Spomenik u Vrhpolju', 44.66958, 16.74835, 225), ('vrhpolje-most', 'Spomenik na mostu u Vrhpolju', 44.68992, 16.73700, 225),
            ('vrhpolje-mezarje', 'Šehidsko mezarje Vrhpolje', 44.68545, 16.73365, 45)]
 MJESTA += [('izletiste-vrse', 'Izletište Vrše', 44.80947, 16.56641, 225), ('hrustovo-sport', 'Sportski centar Hrustovo', 44.67310, 16.71818, 225)]
+MJESTA += [('fajtovci-lager', 'Lager i jezera u Fajtovcima', 44.786507, 16.493303, 225)]
 MJESTA += [('skola-vrhpolje', 'Škola „Vrhpolje“', 44.68522, 16.73578, 225), ('skola-kamengrad', 'Škola „Skender Kulenović“', 44.78712, 16.57500, 45)]
 NA_DRUGOM = {'kljevacko-vrelo', 'tvrdjava-kamengrad', 'skola-vrhpolje', 'skola-kamengrad'}   # detaljno prikazano na tuđem sloju (ostrva Hrustovačke pećine, Kamengrada i mezarja u Vrhpolju)
 
