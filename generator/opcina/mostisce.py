@@ -142,7 +142,8 @@ def vodena_traka(ime, linija, sirina, visine, boja=kit.voda_boja(1.2), do_rijeke
         pad = abs(float(np.interp(min(f + 0.08, 1), np.linspace(0, 1, len(visine)), visine)) - h)
         for t in (-sirina / 2, sirina / 2):
             verts.append(o.P(x + nx_ * t, z + nz_ * t, h)); boje.append(mijesaj(boja, sa.PJENA, (pad - 0.25) * 2.0))
-    o.objekat_boje(ime, verts, [(2 * n, 2 * n + 1, 2 * n + 3, 2 * n + 2) for n in range(len(g) - 1)], boje, mat_kanal, 'Voda')
+    import voda_ostrva                                  # 16.12.2026.: kanali u istom izgledu vode kao rijeka (oštri sloj)
+    voda_ostrva.postavi_tok(o.objekat_boje(ime, verts, [(2 * n, 2 * n + 1, 2 * n + 3, 2 * n + 2) for n in range(len(g) - 1)], boje, mat_kanal, 'Voda'))
     o.zauzmi(g, sirina / 2 + 1.0)
 
 
