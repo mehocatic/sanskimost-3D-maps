@@ -217,11 +217,9 @@ def ravna(poli, boja, eps=0.14, mreza=None, h_fn=None):
 
 
 o.teren(col)
-voda = kit.Mreza('Voda')
-for v in vode:
-    kit.traka(voda, [(x, -z, o.h_at(x, z)) for x, z in v], 4.4, 0.4, kit.voda_boja(2.2))
-    o.zauzmi(v, 4.0)
-voda.objekat(o.kolekcija('Voda'), kit.mat_atribut('Majdan · voda', 0.12))
+import voda_ostrva                                                         # 16.12.2026.: potok kao u oštrom sloju (svijetlo plav, pruge toka)
+voda_ostrva.traka(o.kolekcija('Voda'), 'Voda', vode, 4.4, 0.4)
+for v in vode: o.zauzmi(v, 4.0)
 for v in vode:                                              # oblutci uz vodu
     for i, (x, z) in enumerate(v):
         blizu = math.hypot(x - MOST[0], z - MOST[1]) < 45
