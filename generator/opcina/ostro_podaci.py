@@ -214,6 +214,22 @@ for v in sorted(vode, key=lambda v: v['s']):
         np.minimum(blok, np.where(d <= pola + obala, dno, 1e9).astype(np.float32), out=blok)
 H = np.minimum(H, KORITO)
 del KORITO
+# Na ušću Sanice DEM je dao različite nivoe za dvije rijeke koje se sastaju.
+# Razliku postepeno uklanjamo uzvodno, bez promjene ostatka toka.
+sana = next((v for v in vode if v['ime'] == 'Sana'), None)
+sanica = next((v for v in vode if v['ime'] == 'Sanica'), None)
+if sana and sanica:
+    A = np.asarray(sana['t'], dtype=float)
+    B = np.asarray(sanica['t'], dtype=float)
+    cilj = np.array((4775.49, 8443.22))
+    i = int(np.argmin(np.linalg.norm(B[:, :2] - cilj, axis=1)))
+    j = int(np.argmin(np.linalg.norm(A[:, :2] - B[i, :2], axis=1)))
+    if np.linalg.norm(B[i, :2] - A[j, :2]) < 10:
+        udaljenost = np.linalg.norm(B[:, :2] - B[i, :2], axis=1)
+        f = np.clip(1 - udaljenost / 400.0, 0, 1)
+        f = f * f * (3 - 2 * f)
+        B[:, 2] -= (B[i, 2] - A[j, 2]) * f
+        sanica['t'] = B.round(2).tolist()
 # jezera i proširenja korita: nivo uz rijeku prati rijeku, inače je ravan; teren unutra ide ispod vode
 rijecne = np.array([p for v in vode if v['s'] > 6 for p in v['t']])
 jezera = []
