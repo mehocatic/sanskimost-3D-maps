@@ -441,6 +441,12 @@ def gradi_vode(bb):
             boje += [kit.voda_boja(0.0), kit.voda_boja(w), kit.voda_boja(0.0)]
         for i in range(len(t) - 1):
             if not (na_karti(*t[i][:2]) and na_karti(*t[i + 1][:2])): continue
+            mx, mz = (t[i][0] + t[i + 1][0]) / 2, (t[i][1] + t[i + 1][1]) / 2
+            # traku preskoči samo gdje su i matica i obje obale unutar poligona korita (inače dvije vodene plohe leže jedna preko druge)
+            dx, dz = t[i + 1][0] - t[i][0], t[i + 1][1] - t[i][1]; dl = math.hypot(dx, dz) or 1.0
+            nx_, nz_ = -dz / dl, dx / dl
+            if all(u_poligonu_korita(mx + k * nx_ * w * 1.15, mz + k * nz_ * w * 1.15) for k in (-1, 0, 1)):
+                continue
             if unutar(t[i][0], t[i][1], bb, w) or unutar(t[i + 1][0], t[i + 1][1], bb, w):
                 a = baza + 3 * i
                 faces += [(a, a + 1, a + 4), (a, a + 4, a + 3), (a + 1, a + 2, a + 5), (a + 1, a + 5, a + 4)]
