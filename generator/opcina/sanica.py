@@ -139,7 +139,8 @@ class Rijeka:
             for j in range(o.nx - 1):
                 q = (idx[i, j], idx[i + 1, j], idx[i + 1, j + 1], idx[i, j + 1])
                 if min(q) >= 0: faces.append(q)
-        o.objekat_boje('Sanica', verts, faces, boje, kit.mat_voda_dubina(), 'Voda')
+        import voda_ostrva                                                   # 16.12.2026.: isti materijal i pruge toka kao oštri sloj
+        voda_ostrva.postavi_tok(o.objekat_boje('Sanica', verts, faces, boje, kit.mat_voda_dubina(), 'Voda'))
 
     def slapovi(s, i, mlazova=1.0):
         """lice sedrene pregrade: tamne mahovinaste grude, bijeli mlazovi i pjena u podnožju"""
