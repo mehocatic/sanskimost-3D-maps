@@ -459,7 +459,7 @@ def gradi_vode(bb):
         verts += [(x, -z, h - ZR) for x, z, h in vj]; boje += bj
         faces += [tuple(baza + i for i in f) for f in fj]
     if faces:
-        kit.voda_objekat('Vode', verts, faces, boje, kol('Vode'), mat_vode)
+        kit.voda_objekat('Vode', verts, faces, boje, kol('Vode'), mat_vode, None if os.environ.get('TOK_UV') == '0' else tok_uv(verts, faces))
 
 
 def gradi_bogomolju(m, b):
