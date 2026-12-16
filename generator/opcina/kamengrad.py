@@ -410,11 +410,9 @@ m.objekat(o.kolekcija('Kamengrad'), kit.mat_atribut('Kamengrad · zidovi', 0.9))
 skola_kamengrad.nacrtaj(o)
 
 # --- voda, putevi i raslinje ------------------------------------------------------------------------------
-w = kit.Mreza('Voda')
-for v_ in vode:
-    kit.traka(w, [(x, -z, o.h_at(x, z)) for x, z in v_], 4.2, 0.45, kit.voda_boja(2.1), pratiteren=True)
-    o.zauzmi(v_, 4.0)
-w.objekat(o.kolekcija('Voda'), kit.mat_atribut('Kamengrad · voda', 0.15))
+import voda_ostrva                                                         # 16.12.2026.: potok kao u oštrom sloju (svijetlo plav, pruge toka)
+voda_ostrva.traka(o.kolekcija('Voda'), 'Voda', vode, 4.2, 0.45)
+for v_ in vode: o.zauzmi(v_, 4.0)
 o.putevi(preskoci=('secondary',))
 glavna = kit.Mreza('Glavna cesta')                            # R405: širi asfalt sa srednjom linijom
 for c in o.pod['ceste']:
