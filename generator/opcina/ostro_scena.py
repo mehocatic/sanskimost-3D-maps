@@ -139,7 +139,38 @@ for v, (boja, sir) in enumerate((((0.09, 0.26, 0.13), 2.6), ((0.13, 0.31, 0.11),
     vrste.append(c)
 sc.view_layers[0].layer_collection.children['Prototipovi'].exclude = True
 
-mat_vode = kit.mat_voda_dubina()
+mat_vode = kit.mat_atribut('Voda · tok', 0.08)
+_nt = mat_vode.node_tree; _bsdf = _nt.nodes.get('Principled BSDF')
+# Površina rijeke prati pad doline, ali njene plohe trebaju svjetlo kao voda (ravna normala).
+_nz = _nt.nodes.new('ShaderNodeCombineXYZ'); _nz.inputs['Z'].default_value = 1.0
+_nt.links.new(_nz.outputs[0], _bsdf.inputs['Normal'])
+# Tok: blage pruge uzduž rijeke (UV 'tok': u duž toka, v preko toka, u metrima), pa prati zavoje.
+_uv = _nt.nodes.new('ShaderNodeUVMap'); _uv.uv_map = 'tok'
+
+
+def _sum(mjerilo, detalj):
+    sc_ = _nt.nodes.new('ShaderNodeVectorMath'); sc_.operation = 'MULTIPLY'
+    _nt.links.new(_uv.outputs['UV'], sc_.inputs[0]); sc_.inputs[1].default_value = mjerilo
+    n_ = _nt.nodes.new('ShaderNodeTexNoise'); n_.inputs['Detail'].default_value = detalj; n_.inputs['Scale'].default_value = 1.0
+    _nt.links.new(sc_.outputs[0], n_.inputs['Vector']); return n_.outputs[0]
+
+
+def _mat(op, a, b_=None, c=None):
+    n_ = _nt.nodes.new('ShaderNodeMath'); n_.operation = op
+    for i, v in enumerate((a, b_, c)):
+        if v is None: continue
+        if isinstance(v, (int, float)): n_.inputs[i].default_value = v
+        else: _nt.links.new(v, n_.inputs[i])
+    return n_.outputs[0]
+
+
+_p1 = _mat('SUBTRACT', _sum((0.045, 0.28, 1.0), 3.0), 0.5)        # duge pruge
+_p2 = _mat('SUBTRACT', _sum((0.16, 0.90, 1.0), 2.0), 0.5)         # sitnije, blagi treperenje
+_f = _mat('ADD', 1.0, _mat('ADD', _mat('MULTIPLY', _p1, 0.30), _mat('MULTIPLY', _p2, 0.14)))
+_at = next(n for n in _nt.nodes if n.type == 'ATTRIBUTE')
+_bc = _nt.nodes.new('ShaderNodeVectorMath'); _bc.operation = 'SCALE'
+_nt.links.new(_at.outputs['Color'], _bc.inputs[0]); _nt.links.new(_f, _bc.inputs['Scale'])
+_nt.links.new(_bc.outputs[0], _bsdf.inputs['Base Color'])
 KOMAD = None
 
 
