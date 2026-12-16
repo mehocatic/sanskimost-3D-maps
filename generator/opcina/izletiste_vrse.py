@@ -192,10 +192,8 @@ for a, b in ((A(330, 470), A(280, 440)), (A(450, 470), A(450, 400)), (A(560, 468
     kit.traka(m, [(a[0], -a[1], tlo(*a)), (b[0], -b[1], tlo(*b))], 1.6, 0.09, (0.45, 0.38, 0.26), pratiteren=True)
 
 # --- potok Suhača s mostićem ------------------------------------------------------------------------------------
-v = kit.Mreza('Suhača')
-vod = [(x, -z, o.h_at(x, z) + 0.08) for x, z in SUHACA if -8240 < x < -7700]
-kit.traka(v, vod, 4.2, 0.0, (0.22, 0.44, 0.40), pratiteren=False)
-v.objekat(o.kolekcija('Voda'), pe.mat_vode(o, 'potok'))
+import voda_ostrva                                                         # 16.12.2026.: potok kao u oštrom sloju (svijetlo plav, pruge toka)
+voda_ostrva.traka(o.kolekcija('Voda'), 'Suhača', [[(x, z) for x, z in SUHACA if -8240 < x < -7700]], 4.2, 0.08)
 # mostić: drveni, preko potoka, s ogradom
 mx, mz = B(470, 432)
 i = min(range(len(SUHACA)), key=lambda k: math.hypot(SUHACA[k][0] - mx, SUHACA[k][1] - mz))
